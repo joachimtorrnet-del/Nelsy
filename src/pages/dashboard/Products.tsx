@@ -92,7 +92,11 @@ function ProductsManager({ profile, api, onNavigate }: { profile: ProductsProfil
   const [orders, setOrders] = useState<ProductOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [editing, setEditing] = useState<Product | 'new' | 'new_free' | null>(null);
+  // My Studio's offer picker links here with ?new=digital or ?new=free to open the form directly.
+  const [editing, setEditing] = useState<Product | 'new' | 'new_free' | null>(() => {
+    const wanted = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('new') : null;
+    return wanted === 'digital' ? 'new' : wanted === 'free' ? 'new_free' : null;
+  });
   const [notice, setNotice] = useState<string | null>(null);
   const currency = (profile.business_currency ?? 'eur').toLowerCase();
 

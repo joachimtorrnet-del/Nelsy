@@ -97,25 +97,25 @@ interface OfferType {
 }
 
 const OFFER_TYPES: OfferType[] = [
-  { id: 'beauty',     name: 'Beauty service',        description: 'Nails, lashes, brows, makeup, hair, skincare — bookable with calendar', icon: Sparkles,  live: true  },
-  { id: 'digital',    name: 'Digital product',        description: 'Guides, ebooks, templates and downloadable resources',                  icon: FileDown,  live: false },
+  { id: 'beauty',     name: 'Beauty service',        description: 'Nails, lashes, brows, makeup, hair, skincare, bookable with calendar', icon: Sparkles,  live: true  },
+  { id: 'digital',    name: 'Digital product',        description: 'Guides, ebooks, templates and downloadable resources',                  icon: FileDown,  live: true  },
+  { id: 'free',       name: 'Free resource',          description: 'Free content with a simple form to collect contacts',                   icon: Gift,      live: true  },
+  { id: 'coaching',   name: 'Online session',        description: 'Video consultations and coaching, booked on your calendar',                  icon: UserRound, live: true  },
+  { id: 'link',       name: 'Shop my kit',            description: 'The products you use, with your affiliate links',                       icon: Link2,     live: true  },
   { id: 'physical',   name: 'Physical product',       description: 'Press-ons, kits and products you ship',                                 icon: Package,   live: false },
-  { id: 'coaching',   name: 'Coaching / consultation',description: 'Individual sessions, audits and consultations',                         icon: UserRound, live: false },
   { id: 'course',     name: 'Course / workshop',      description: 'Structured training or live event with registration',                   icon: BookOpen,  live: false },
   { id: 'membership', name: 'Membership / community', description: 'Recurring access with monthly or annual billing',                       icon: Users,     live: false },
-  { id: 'free',       name: 'Free resource',          description: 'Free content with a simple form to collect contacts',                   icon: Gift,      live: false },
-  { id: 'link',       name: 'External link',          description: 'Link to an external destination, affiliate or content',                 icon: Link2,     live: false },
 ];
 
 function getOfferTypeFromCategory(category?: string): OfferType {
   const typeMap: Record<string, OfferType> = {
-    '_digital':    OFFER_TYPES[1],
-    '_physical':   OFFER_TYPES[2],
-    '_coaching':   OFFER_TYPES[3],
-    '_course':     OFFER_TYPES[4],
-    '_membership': OFFER_TYPES[5],
-    '_free':       OFFER_TYPES[6],
-    '_link':       OFFER_TYPES[7],
+    '_digital': OFFER_TYPES.find((t) => t.id === 'digital')!,
+    '_physical': OFFER_TYPES.find((t) => t.id === 'physical')!,
+    '_coaching': OFFER_TYPES.find((t) => t.id === 'coaching')!,
+    '_course': OFFER_TYPES.find((t) => t.id === 'course')!,
+    '_membership': OFFER_TYPES.find((t) => t.id === 'membership')!,
+    '_free': OFFER_TYPES.find((t) => t.id === 'free')!,
+    '_link': OFFER_TYPES.find((t) => t.id === 'link')!,
   };
   return (category && typeMap[category]) ? typeMap[category] : OFFER_TYPES[0];
 }
@@ -1129,8 +1129,12 @@ export default function Preview({ profile }: { profile: Profile | null }) {
         <>
           {studioScreen === 'type-picker' && (
             <OfferTypePicker
-              onSelect={() => {
-                navigate('/dashboard/offer/new');
+              onSelect={(type) => {
+                if (type.id === 'digital') navigate('/dashboard/products?new=digital');
+                else if (type.id === 'free') navigate('/dashboard/products?new=free');
+                else if (type.id === 'link') navigate('/dashboard/kit');
+                else if (type.id === 'coaching') navigate('/dashboard/offer/new?online=1');
+                else navigate('/dashboard/offer/new');
               }}
               onCancel={() => setStudioScreen('list')}
             />

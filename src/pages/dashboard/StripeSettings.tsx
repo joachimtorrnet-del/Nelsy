@@ -43,15 +43,15 @@ const COUNTRY_ALLOWED_CURRENCIES: Record<string, string[]> = {
 }
 
 const CURRENCY_LABELS: Record<string, string> = {
-  eur: 'EUR — Euro', usd: 'USD — US Dollar', gbp: 'GBP — British Pound',
-  aud: 'AUD — Australian Dollar', cad: 'CAD — Canadian Dollar',
-  chf: 'CHF — Swiss Franc', dkk: 'DKK — Danish Krone', hkd: 'HKD — Hong Kong Dollar',
-  huf: 'HUF — Hungarian Forint', inr: 'INR — Indian Rupee', idr: 'IDR — Indonesian Rupiah',
-  isk: 'ISK — Icelandic Krona', jpy: 'JPY — Japanese Yen', krw: 'KRW — South Korean Won',
-  mxn: 'MXN — Mexican Peso', myr: 'MYR — Malaysian Ringgit', nok: 'NOK — Norwegian Krone',
-  nzd: 'NZD — New Zealand Dollar', pln: 'PLN — Polish Zloty', ron: 'RON — Romanian Leu',
-  sek: 'SEK — Swedish Krona', sgd: 'SGD — Singapore Dollar', thb: 'THB — Thai Baht',
-  aed: 'AED — UAE Dirham', bgn: 'BGN — Bulgarian Lev', czk: 'CZK — Czech Koruna',
+  eur: 'EUR (Euro)', usd: 'USD (US Dollar)', gbp: 'GBP (British Pound)',
+  aud: 'AUD (Australian Dollar)', cad: 'CAD (Canadian Dollar)',
+  chf: 'CHF (Swiss Franc)', dkk: 'DKK (Danish Krone)', hkd: 'HKD (Hong Kong Dollar)',
+  huf: 'HUF (Hungarian Forint)', inr: 'INR (Indian Rupee)', idr: 'IDR (Indonesian Rupiah)',
+  isk: 'ISK (Icelandic Krona)', jpy: 'JPY (Japanese Yen)', krw: 'KRW (South Korean Won)',
+  mxn: 'MXN (Mexican Peso)', myr: 'MYR (Malaysian Ringgit)', nok: 'NOK (Norwegian Krone)',
+  nzd: 'NZD (New Zealand Dollar)', pln: 'PLN (Polish Zloty)', ron: 'RON (Romanian Leu)',
+  sek: 'SEK (Swedish Krona)', sgd: 'SGD (Singapore Dollar)', thb: 'THB (Thai Baht)',
+  aed: 'AED (UAE Dirham)', bgn: 'BGN (Bulgarian Lev)', czk: 'CZK (Czech Koruna)',
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -190,13 +190,13 @@ export default function StripeSettings() {
             </div>
             <div>
               <h2 className="text-lg font-bold text-[#1A1A1A]">Accept payments with Stripe</h2>
-              <p className="text-xs text-gray-400">Powered by Stripe — PCI DSS compliant</p>
+              <p className="text-xs text-gray-400">Powered by Stripe. PCI DSS compliant</p>
             </div>
           </div>
 
           <p className="text-sm text-gray-600 mb-5 leading-relaxed">
             Connect your payment account to accept bookings and sales and receive payouts.
-            Your identity and bank details are verified securely by Stripe — Nelsy never stores them.
+            Your identity and bank details are verified securely by Stripe. Nelsy never stores them.
           </p>
 
           <div className="mb-4">
@@ -223,7 +223,7 @@ export default function StripeSettings() {
 
           {selectedCountry && STRIPE_COUNTRIES[selectedCountry]?.preview && (
             <div className="mb-4 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-800">
-              <strong>Beta country</strong> — payout availability is being verified for this country. Restrictions may apply.
+              <strong>Beta country</strong>: payout availability is being verified for this country. Restrictions may apply.
             </div>
           )}
 
@@ -413,12 +413,12 @@ export default function StripeSettings() {
           <InfoRow label="Country" value={
             accountStatus?.country
               ? `${STRIPE_COUNTRIES[accountStatus.country]?.label ?? accountStatus.country} (${accountStatus.country})`
-              : '—'
+              : '-'
           } />
-          <InfoRow label="Default currency" value={(accountStatus?.default_currency ?? '—').toUpperCase()} />
+          <InfoRow label="Default currency" value={(accountStatus?.default_currency ?? '-').toUpperCase()} />
           <InfoRow label="Sales currency" value={
             <div className="flex items-center gap-2">
-              <span className="font-medium">{(currency ?? '—').toUpperCase()}</span>
+              <span className="font-medium">{(currency ?? '-').toUpperCase()}</span>
               {!currencyEditMode && allowedCurrencies.length > 1 && (
                 <button onClick={() => { setNewCurrency(currency ?? ''); setCurrencyEditMode(true); }}
                   className="text-[11px] text-[#F52B8C] underline"

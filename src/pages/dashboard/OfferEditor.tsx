@@ -445,7 +445,8 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
   const [category, setCategory] = useState('Nails');
 
   // Location (online video sessions are a Creator plan feature)
-  const [locationType, setLocationType] = useState<LocationType>('in_person');
+  const [locationType, setLocationType] = useState<LocationType>(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('online') === '1' ? 'online' : 'in_person');
   const [videoMode, setVideoMode] = useState<VideoMode>('link');
   const [videoUrl, setVideoUrl] = useState('');
   // Whether the services table already has location_type (migration applied)
