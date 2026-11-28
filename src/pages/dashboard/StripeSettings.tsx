@@ -548,7 +548,7 @@ function FeeCard() {
       <div className="space-y-2 text-sm">
         {[
           { label: 'Nelsy commission on sales', value: '0%', highlight: true },
-          { label: 'Stripe processing fee (paid by the pro)', value: '~1.5% + €0.25' },
+          { label: 'Stripe processing fee (paid by the pro)', value: 'Stripe rate for your country' },
           { label: 'Withdrawal fee', value: 'Free' },
         ].map(({ label, value, highlight }) => (
           <div key={label} className="flex justify-between">
@@ -558,8 +558,9 @@ function FeeCard() {
         ))}
       </div>
       <p className="text-xs text-gray-400 mt-3">
-        Stripe processing fees vary by country and card type. The exact amount is deducted directly from your account
-        by Stripe. Nelsy receives nothing on transactions.
+        Stripe processing fees vary by country and card type:{' '}
+        <a href="https://stripe.com/pricing" target="_blank" rel="noopener noreferrer" className="underline">see Stripe pricing</a>.
+        The exact amount is deducted directly from your account by Stripe. Nelsy receives nothing on transactions.
       </p>
     </motion.div>
   );
