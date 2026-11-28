@@ -21,12 +21,31 @@ interface DayAvailability {
 
 type WeekAvailability = Record<number, DayAvailability>;
 
+const BUFFER_OPTIONS = [
+  { value: 0, label: 'No gap' },
+  { value: 15, label: '15 minutes' },
+  { value: 30, label: '30 minutes' },
+  { value: 60, label: '1 hour' },
+];
+
+const NOTICE_OPTIONS = [
+  { value: 0, label: 'No minimum' },
+  { value: 60, label: '1 hour before' },
+  { value: 120, label: '2 hours before' },
+  { value: 240, label: '4 hours before' },
+  { value: 720, label: '12 hours before' },
+  { value: 1440, label: '24 hours before' },
+  { value: 2880, label: '48 hours before' },
+];
+
 const DEFAULT_DAY: DayAvailability = { active: false, start_time: '09:00', end_time: '19:00' };
 
 export default function AvailabilitySection({ profileId }: { profileId: string }) {
   const [availability, setAvailability] = useState<WeekAvailability>(() =>
     Object.fromEntries(DAYS.map((d) => [d.value, { ...DEFAULT_DAY }]))
   );
+  const [bufferMinutes, setBufferMinutes] = useState(0);
+  const [minNoticeMinutes, setMinNoticeMinutes] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,6 +69,16 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
           };
         }
         setAvailability(map);
+      });
+    void supabase
+      .from('profiles')
+      .select('buffer_minutes, min_notice_minutes')
+      .eq('id', profileId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!data) return;
+        setBufferMinutes(Number(data.buffer_minutes) || 0);
+        setMinNoticeMinutes(Number(data.min_notice_minutes) || 0);
       });
   }, [profileId]);
 
@@ -77,6 +106,12 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
         .upsert(rows, { onConflict: 'profile_id,day_of_week' });
 
       if (upsertError) throw upsertError;
+
+      const { error: rulesError } = await supabase
+        .from('profiles')
+        .update({ buffer_minutes: bufferMinutes, min_notice_minutes: minNoticeMinutes })
+        .eq('id', profileId);
+      if (rulesError) throw rulesError;
       setSaved(true);
       // Ticks "Set your opening hours" in the Home checklist
       void saveSetupState(profileId, { hours_set_at: new Date().toISOString() });
@@ -133,6 +168,37 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
         );
       })}
 
+      <div className="pt-4 mt-2 border-t border-gray-200 space-y-4">
+        <div>
+          <p className="text-sm font-semibold text-gray-900">Booking rules</p>
+          <p className="text-xs text-gray-500 mt-0.5">They apply to what clients can book on your page. You can still add any booking yourself.</p>
+        </div>
+        <div>
+          <label htmlFor="rule-buffer" className="block text-sm font-medium text-gray-700 mb-1">Time between appointments</label>
+          <select
+            id="rule-buffer"
+            value={bufferMinutes}
+            onChange={(e) => { setSaved(false); setBufferMinutes(Number(e.target.value)); }}
+            className="w-full h-11 text-base border border-gray-200 rounded-xl px-3 bg-white text-gray-900 focus:outline-none focus:border-[#F52B8C]"
+          >
+            {BUFFER_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+          <p className="text-xs text-gray-500 mt-1">Kept free before and after each booking, to clean up or catch up. Clients book on the hour or the half hour.</p>
+        </div>
+        <div>
+          <label htmlFor="rule-notice" className="block text-sm font-medium text-gray-700 mb-1">Latest a client can book</label>
+          <select
+            id="rule-notice"
+            value={minNoticeMinutes}
+            onChange={(e) => { setSaved(false); setMinNoticeMinutes(Number(e.target.value)); }}
+            className="w-full h-11 text-base border border-gray-200 rounded-xl px-3 bg-white text-gray-900 focus:outline-none focus:border-[#F52B8C]"
+          >
+            {NOTICE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+          <p className="text-xs text-gray-500 mt-1">No more last-minute bookings you did not see coming.</p>
+        </div>
+      </div>
+
       {error && (
         <p className="text-xs text-red-500 px-1">{error}</p>
       )}
@@ -141,10 +207,10 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
         <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl px-4 py-3">
           <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-green-700">Hours saved!</p>
+            <p className="text-sm font-semibold text-green-700">Saved</p>
             <p className="text-xs text-green-600">
               {activeDaysCount === 0
-                ? 'No active days — clients won\'t see any slots.'
+                ? 'No active days, so clients will not see any slots.'
                 : `Active ${activeDaysCount} day${activeDaysCount > 1 ? 's' : ''} per week.`}
             </p>
           </div>
@@ -156,7 +222,7 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
         disabled={saving}
         className="w-full mt-1 py-2.5 rounded-xl bg-[#F52B8C] text-white text-sm font-bold disabled:opacity-60 transition hover:bg-[#E0167A]"
       >
-        {saving ? 'Saving…' : 'Save Hours'}
+        {saving ? 'Saving…' : 'Save'}
       </button>
     </div>
   );
