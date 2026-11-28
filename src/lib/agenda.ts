@@ -29,6 +29,8 @@ export interface AgendaBooking {
   videoUrl: string | null;
   /** Private note of the pro on this appointment. Never shown to the client. */
   note?: string;
+  /** Permanent private note of the pro on this client (set in Customers). */
+  clientNote?: string;
 }
 
 export interface AgendaService {

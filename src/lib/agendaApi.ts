@@ -8,6 +8,7 @@ import {
 } from './supabase-queries';
 import { fetchVideoLinksForProfile } from './onlineSessions';
 import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, DayKey, TimeBlock } from './agenda';
+import { clientKey } from './agenda';
 
 export interface AgendaData {
   bookings: AgendaBooking[];
@@ -145,7 +146,7 @@ export const agendaApi: AgendaApi = {
 
   async load(profileId) {
     const db = client();
-    const [servicesRes, bookingsRes, availabilityRes, closedRes, paymentsRes, notesRes, blocksRes] = await Promise.all([
+    const [servicesRes, bookingsRes, availabilityRes, closedRes, paymentsRes, notesRes, blocksRes, clientNotesRes] = await Promise.all([
       db.from('services').select('*').eq('profile_id', profileId).order('display_order', { ascending: true }),
       getBookings(profileId),
       getAvailabilities(profileId),
@@ -153,6 +154,7 @@ export const agendaApi: AgendaApi = {
       db.from('booking_payments').select('booking_id, amount').eq('profile_id', profileId),
       db.from('booking_notes').select('booking_id, note').eq('profile_id', profileId),
       db.from('blocked_times').select('id, starts_at, ends_at, reason').eq('profile_id', profileId).order('starts_at', { ascending: true }),
+      db.from('client_notes').select('client_key, note').eq('profile_id', profileId),
     ]);
     if (bookingsRes.error) throw bookingsRes.error;
 
@@ -171,11 +173,18 @@ export const agendaApi: AgendaApi = {
     const noteByBooking = new Map<string, string>();
     for (const n of (notesRes.data ?? []) as { booking_id: string; note: string }[]) noteByBooking.set(n.booking_id, n.note);
 
+    const noteByClient = new Map<string, string>();
+    for (const n of (clientNotesRes.data ?? []) as { client_key: string; note: string }[]) noteByClient.set(n.client_key, n.note);
+
     const now = new Date();
     const bookings = ((bookingsRes.data ?? []) as DbBookingRow[])
       .map((b) => toAgendaBooking(b, serviceMap, videoLinks, paidByBooking, now))
       .filter((b): b is AgendaBooking => b !== null)
-      .map((b) => (noteByBooking.has(b.id) ? { ...b, note: noteByBooking.get(b.id) } : b));
+      .map((b) => (noteByBooking.has(b.id) ? { ...b, note: noteByBooking.get(b.id) } : b))
+      .map((b) => {
+        const about = noteByClient.get(clientKey(b));
+        return about ? { ...b, clientNote: about } : b;
+      });
 
     return {
       bookings,

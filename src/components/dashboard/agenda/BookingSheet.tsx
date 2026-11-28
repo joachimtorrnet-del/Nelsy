@@ -368,6 +368,14 @@ export default function BookingSheet({
             )}
           </div>
 
+          {/* What she wrote about this client in Customers */}
+          {b.clientNote && (
+            <div className="rounded-xl bg-[#fff8fa] border border-pink-100 px-3.5 py-3">
+              <p className="text-[12px] font-semibold text-gray-500">About this client</p>
+              <p className="mt-0.5 whitespace-pre-line break-words text-sm leading-snug text-[#1A1A1A]">{b.clientNote}</p>
+            </div>
+          )}
+
           {/* Private note */}
           <div>
             <label htmlFor="booking-note" className="mb-1.5 flex items-baseline justify-between gap-2">

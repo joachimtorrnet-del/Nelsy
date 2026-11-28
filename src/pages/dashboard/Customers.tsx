@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Download, Mail, Phone, X, Users, CalendarDays, AlertCircle, RefreshCw } from 'lucide-react';
+import { Search, Download, Mail, Phone, X, Users, CalendarDays, AlertCircle, RefreshCw, Loader2, StickyNote } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import type { DbBookingRow } from '../../lib/supabase';
 import { getBookings } from '../../lib/supabase-queries';
@@ -52,7 +52,7 @@ function customerKey(b: DbBookingRow) {
   if (email) return `e:${email}`;
   const phone = b.client_phone?.replace(/\D/g, '');
   if (phone) return `p:${phone}`;
-  return `n:${b.client_name?.trim().toLowerCase() ?? 'unknown'}`;
+  return `n:${b.client_name?.trim().toLowerCase() || 'unknown'}`;
 }
 
 function buildCustomers(bookings: DbBookingRow[]): Customer[] {
@@ -114,6 +114,9 @@ function exportCsv(customers: Customer[], currency: string) {
 export default function Customers({ profile }: { profile: CustomersProfile | null }) {
   const [bookings, setBookings] = useState<DbBookingRow[]>([]);
   const [serviceNames, setServiceNames] = useState<Record<string, string>>({});
+  // Private notes: one per client (kept forever) and one per appointment (written from the agenda).
+  const [clientNotes, setClientNotes] = useState<Record<string, string>>({});
+  const [bookingNotes, setBookingNotes] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   // The agenda links here with ?q=<client name> to land on that client.
@@ -131,11 +134,16 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
     setLoading(true);
     setError(false);
     try {
-      const [{ data: bk, error: bkErr }, { data: svc }] = await Promise.all([
+      const [{ data: bk, error: bkErr }, { data: svc }, { data: cn }, { data: bn }] = await Promise.all([
         getBookings(profile.id),
         supabase.from('services').select('id, name').eq('profile_id', profile.id),
+        supabase.from('client_notes').select('client_key, note').eq('profile_id', profile.id),
+        supabase.from('booking_notes').select('booking_id, note').eq('profile_id', profile.id),
       ]);
       if (bkErr) throw bkErr;
+      // Notes are optional: a failed read must not hide the list.
+      setClientNotes(Object.fromEntries(((cn ?? []) as { client_key: string; note: string }[]).map((n) => [n.client_key, n.note])));
+      setBookingNotes(Object.fromEntries(((bn ?? []) as { booking_id: string; note: string }[]).map((n) => [n.booking_id, n.note])));
       setBookings((bk ?? []) as DbBookingRow[]);
       setServiceNames(Object.fromEntries((svc ?? []).map((s: { id: string; name: string }) => [s.id, s.name])));
     } catch {
@@ -278,7 +286,7 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
               </div>
             </div>
             <div className="hidden md:block min-w-0">
-              <p className="text-sm text-gray-600 truncate">{c.email || '—'}</p>
+              <p className="text-sm text-gray-600 truncate">{c.email || '-'}</p>
               <p className="text-xs text-gray-400 truncate">{c.phone}</p>
             </div>
             <p className="hidden md:block text-sm text-gray-700">
@@ -286,7 +294,7 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
               {c.noShows > 0 && <span className="ml-1.5 text-[11px] text-orange-600">({c.noShows} no-show)</span>}
             </p>
             <p className="text-sm font-semibold text-[#1A1A1A] md:font-medium">{fmtMoney(c.totalBooked, currency)}</p>
-            <p className="hidden md:block text-sm text-gray-500">{c.visits ? fmtDate(c.lastVisit, tz) : '—'}</p>
+            <p className="hidden md:block text-sm text-gray-500">{c.visits ? fmtDate(c.lastVisit, tz) : '-'}</p>
           </button>
         ))}
       </div>
@@ -297,6 +305,22 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
           currency={currency}
           tz={tz}
           serviceNames={serviceNames}
+          note={clientNotes[selected.key] ?? ''}
+          bookingNotes={bookingNotes}
+          onSaveNote={async (text) => {
+            if (!supabase || !profile?.id) throw new Error('Not connected');
+            const table = supabase.from('client_notes');
+            const clean = text.trim();
+            const { error: err } = clean
+              ? await table.upsert({ profile_id: profile.id, client_key: selected.key, note: clean, updated_at: new Date().toISOString() }, { onConflict: 'profile_id,client_key' })
+              : await table.delete().eq('profile_id', profile.id).eq('client_key', selected.key);
+            if (err) throw err;
+            setClientNotes((prev) => {
+              const next = { ...prev };
+              if (clean) next[selected.key] = clean; else delete next[selected.key];
+              return next;
+            });
+          }}
           onClose={() => setSelected(null)}
         />
       )}
@@ -304,13 +328,33 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
   );
 }
 
-function CustomerDrawer({ customer: c, currency, tz, serviceNames, onClose }: {
+function CustomerDrawer({ customer: c, currency, tz, serviceNames, note, bookingNotes, onSaveNote, onClose }: {
   customer: Customer;
   currency: string;
   tz?: string;
   serviceNames: Record<string, string>;
+  note: string;
+  bookingNotes: Record<string, string>;
+  onSaveNote: (text: string) => Promise<void>;
   onClose: () => void;
 }) {
+  const [draft, setDraft] = useState(note);
+  const [busy, setBusy] = useState(false);
+  const [noteState, setNoteState] = useState<'idle' | 'saved' | 'failed'>('idle');
+  const dirty = draft.trim() !== note.trim();
+  const save = async () => {
+    setBusy(true);
+    try {
+      await onSaveNote(draft);
+      setNoteState('saved');
+    } catch (err) {
+      console.error('Saving the client note failed:', err);
+      setNoteState('failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -363,6 +407,38 @@ function CustomerDrawer({ customer: c, currency, tz, serviceNames, onClose }: {
             ))}
           </div>
 
+          {c.noShows > 0 && (
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-orange-50 border border-orange-200">
+              <AlertCircle className="w-4 h-4 text-orange-600 mt-0.5 flex-shrink-0" />
+              <p className="text-sm text-orange-800">
+                Missed {c.noShows} appointment{c.noShows === 1 ? '' : 's'} without cancelling.
+              </p>
+            </div>
+          )}
+
+          <div>
+            <label htmlFor="client-note" className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-sm font-semibold text-[#1A1A1A]">Notes about this client</span>
+              <span className="text-[12px] text-gray-500">Only you see this</span>
+            </label>
+            <textarea
+              id="client-note"
+              value={draft}
+              onChange={(e) => { setDraft(e.target.value.slice(0, 4000)); setNoteState('idle'); }}
+              rows={draft.length > 120 ? 6 : 3}
+              placeholder="Allergies, favourite shape and colours, how she likes her appointments"
+              className="w-full resize-none rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-base leading-snug text-[#1A1A1A] placeholder:text-gray-400 transition focus:border-[#1A1A1A] focus:outline-none focus:ring-1 focus:ring-[#1A1A1A]"
+            />
+            {dirty && (
+              <button type="button" onClick={() => void save()} disabled={busy}
+                className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1A1A1A] text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40">
+                {busy && <Loader2 className="h-4 w-4 animate-spin" />} Save note
+              </button>
+            )}
+            {!dirty && noteState === 'saved' && <p className="mt-1.5 text-xs text-green-700">Saved. It shows on her next appointments in your calendar.</p>}
+            {noteState === 'failed' && <p className="mt-1.5 text-xs text-red-600">The note was not saved. Check your connection and try again.</p>}
+          </div>
+
           {c.nextVisit && (
             <div className="flex items-center gap-3 p-3 rounded-xl bg-[#fff8fa] border border-pink-100">
               <CalendarDays className="w-4 h-4 text-[#F52B8C]" />
@@ -381,15 +457,23 @@ function CustomerDrawer({ customer: c, currency, tz, serviceNames, onClose }: {
               {c.bookings.map((b) => {
                 const st = STATUS_LABEL[b.status] ?? { label: b.status, cls: 'bg-gray-100 text-gray-600 border-gray-200' };
                 return (
-                  <div key={b.id} className="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-100">
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#1A1A1A] truncate">{(b.service_id && serviceNames[b.service_id]) || 'Service'}</p>
-                      <p className="text-xs text-gray-400">{fmtDate(b.booking_datetime, tz)}</p>
+                  <div key={b.id} className="p-3 rounded-xl border border-gray-100">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-[#1A1A1A] truncate">{(b.service_id && serviceNames[b.service_id]) || 'Service'}</p>
+                        <p className="text-xs text-gray-500">{fmtDate(b.booking_datetime, tz)}</p>
+                      </div>
+                      <div className="text-right flex-shrink-0">
+                        <p className="text-sm font-semibold text-[#1A1A1A]">{fmtMoney(Number(b.price_total) || 0, currency)}</p>
+                        <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-medium border ${st.cls}`}>{st.label}</span>
+                      </div>
                     </div>
-                    <div className="text-right flex-shrink-0">
-                      <p className="text-sm font-semibold text-[#1A1A1A]">{fmtMoney(Number(b.price_total) || 0, currency)}</p>
-                      <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-medium border ${st.cls}`}>{st.label}</span>
-                    </div>
+                    {bookingNotes[b.id] && (
+                      <p className="mt-2 flex items-start gap-1.5 text-[13px] italic leading-snug text-gray-600">
+                        <StickyNote className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-gray-400" />
+                        <span className="whitespace-pre-line break-words">{bookingNotes[b.id]}</span>
+                      </p>
+                    )}
                   </div>
                 );
               })}
