@@ -47,6 +47,14 @@ export interface AvailabilityWindow {
   endMin: number;
 }
 
+/** Part of a day she blocked herself (lunch break, personal appointment). Clients cannot book inside it. */
+export interface TimeBlock {
+  id: string;
+  start: Date;
+  end: Date;
+  reason: string | null;
+}
+
 export interface ClosedDate {
   id: string;
   day: DayKey;

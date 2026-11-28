@@ -5,7 +5,7 @@ import {
   dayBlocks, dayKeyInTz, findConflicts, formatDay, formatDuration, formatRange, knownClients, matchClients,
   minutesInTz, parseTimeInput, toTimeInput, workingWindow, zonedToUtc, GRID_STATUSES,
 } from '../../../lib/agenda';
-import type { AgendaBooking, AgendaService, AvailabilityWindow, ClosedDate, DayKey } from '../../../lib/agenda';
+import type { AgendaBooking, AgendaService, AvailabilityWindow, ClosedDate, DayKey, TimeBlock } from '../../../lib/agenda';
 import type { AgendaApi } from '../../../lib/agendaApi';
 import { currencySymbol, formatMoney } from '../../../lib/currency';
 
@@ -21,13 +21,15 @@ interface AddBookingSheetProps {
   prefill: AddBookingPrefill | null;
   onClose: () => void;
   /** Called after a booking or a day off is saved. */
-  onSaved: (result: { kind: 'booking' | 'day_off' | 'reopened'; day: DayKey; newService: boolean; source: AddBookingPrefill['source'] }) => void | Promise<void>;
+  onSaved: (result: { kind: 'booking' | 'day_off' | 'reopened' | 'blocked'; day: DayKey; newService: boolean; source: AddBookingPrefill['source'] }) => void | Promise<void>;
   api: AgendaApi;
   profileId: string;
   services: AgendaService[];
   bookings: AgendaBooking[];
   availability: AvailabilityWindow[];
   closedDates: ClosedDate[];
+  /** Time she already blocked, to warn when a manual booking lands inside it. */
+  timeBlocks?: TimeBlock[];
   timezone: string;
   currency: string;
   hour12: boolean;
@@ -35,9 +37,10 @@ interface AddBookingSheetProps {
 }
 
 type Tab = 'booking' | 'day_off';
-type ErrorKey = 'clientName' | 'clientEmail' | 'service' | 'serviceName' | 'servicePrice' | 'date' | 'time' | 'submit';
+type ErrorKey = 'clientName' | 'clientEmail' | 'service' | 'serviceName' | 'servicePrice' | 'date' | 'time' | 'blockTime' | 'submit';
 
 const NEW_SERVICE = '__new__';
+const NO_BLOCKS: TimeBlock[] = [];
 const DURATIONS = [15, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240];
 /** Above this many services a native picker is faster to use than a long list of cards. */
 const MAX_SERVICE_CARDS = 6;
@@ -59,7 +62,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
  * same insert as the offer editor, then the booking is added. The second tab marks a day off.
  */
 export default function AddBookingSheet({
-  prefill, onClose, onSaved, api, profileId, services, bookings, availability, closedDates, timezone, currency, hour12, now,
+  prefill, onClose, onSaved, api, profileId, services, bookings, availability, closedDates, timeBlocks = NO_BLOCKS, timezone, currency, hour12, now,
 }: AddBookingSheetProps) {
   const open = prefill !== null;
   const [tab, setTab] = useState<Tab>('booking');
@@ -74,6 +77,8 @@ export default function AddBookingSheet({
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [reason, setReason] = useState('');
+  const [allDay, setAllDay] = useState(false);
+  const [blockEnd, setBlockEnd] = useState('');
   const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const [saving, setSaving] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -94,6 +99,8 @@ export default function AddBookingSheet({
     setDate(prefill.day);
     setTime(toTimeInput(prefill.minutes));
     setReason('');
+    setAllDay(false);
+    setBlockEnd(toTimeInput(Math.min(prefill.minutes + 60, 23 * 60 + 59)));
     setErrors({});
     setSaving(false);
     // Services are read once when the sheet opens: a reload must not wipe what she typed.
@@ -128,7 +135,20 @@ export default function AddBookingSheet({
     else if (!window) notes.push('This is not one of your working days.');
     else if (minutes < window.startMin || minutes + durationMin > window.endMin) notes.push('This is outside your working hours.');
     if (start < now) notes.push('This time is in the past.');
+    const bookingEnd = new Date(start.getTime() + durationMin * 60_000);
+    if (timeBlocks.some((t) => t.start < bookingEnd && t.end > start)) notes.push('This overlaps time you blocked.');
   }
+
+  // Time off, part of a day
+  const blockEndMin = parseTimeInput(blockEnd);
+  const blockRange = useMemo(() => {
+    if (!date || minutes === null || blockEndMin === null || blockEndMin <= minutes) return null;
+    return { start: zonedToUtc(date, minutes, timezone), end: zonedToUtc(date, blockEndMin, timezone) };
+  }, [date, minutes, blockEndMin, timezone]);
+  const bookingsInBlock = useMemo(
+    () => (blockRange ? findConflicts(bookings, blockRange.start, blockRange.end).length : 0),
+    [bookings, blockRange],
+  );
 
   const bookingsThatDay = useMemo(
     () => (date ? dayBlocks(bookings.filter((b) => GRID_STATUSES.has(b.status) && b.status !== 'no_show' && b.status !== 'completed'), date, timezone).length : 0),
@@ -208,10 +228,17 @@ export default function AddBookingSheet({
   const saveDayOff = async () => {
     if (saving || !prefill) return;
     if (!date) { setErrors({ date: 'Pick a date.' }); return; }
+    if (!allDay && !blockRange) {
+      setErrors({ blockTime: minutes === null || blockEndMin === null ? 'Enter a start and an end time.' : 'The end must be after the start.' });
+      return;
+    }
     setSaving(true);
     setErrors({});
     try {
-      if (closedOnDate) {
+      if (!allDay && blockRange) {
+        await api.addBlock(profileId, blockRange.start.toISOString(), blockRange.end.toISOString(), reason.trim() || null);
+        await onSaved({ kind: 'blocked', day: date, newService: false, source: prefill.source });
+      } else if (closedOnDate) {
         await api.removeClosedDate(closedOnDate.id);
         await onSaved({ kind: 'reopened', day: date, newService: false, source: prefill.source });
       } else {
@@ -256,14 +283,14 @@ export default function AddBookingSheet({
       className="flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1A1A] px-5 text-base font-bold text-white transition hover:opacity-90 active:scale-[0.99] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2"
     >
       {saving && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
-      {closedOnDate ? 'Reopen this day' : 'Mark as day off'}
+      {!allDay ? 'Block this time' : closedOnDate ? 'Reopen this day' : 'Mark as day off'}
     </button>
   );
 
   return (
-    <Sheet open={open} onClose={onClose} title={tab === 'booking' ? 'New booking' : 'Day off'} footer={footer}>
+    <Sheet open={open} onClose={onClose} title={tab === 'booking' ? 'New booking' : 'Time off'} footer={footer}>
       <div role="group" aria-label="What to add" className="mb-5 flex rounded-2xl bg-gray-100 p-1">
-        {([['booking', 'Booking'], ['day_off', 'Day off']] as const).map(([id, label]) => (
+        {([['booking', 'Booking'], ['day_off', 'Time off']] as const).map(([id, label]) => (
           <button
             key={id}
             type="button"
@@ -504,9 +531,9 @@ export default function AddBookingSheet({
           </>
         ) : (
           <fieldset className="space-y-4">
-            <legend className="sr-only">Day off</legend>
+            <legend className="sr-only">Time off</legend>
             <p className="text-[15px] leading-relaxed text-gray-600">
-              Clients cannot book you online that day. Use it for holidays, training or a day you need for yourself.
+              Clients cannot book you online during this time. Use it for a lunch break, a personal appointment or a day off.
             </p>
             <div>
               <label htmlFor="ab-off-date" className={LABEL}>Date</label>
@@ -515,7 +542,48 @@ export default function AddBookingSheet({
                 aria-invalid={!!errors.date} className={fieldClass(!!errors.date)} />
               <FieldError id="ab-off-date-error" message={errors.date} />
             </div>
-            {closedOnDate ? (
+
+            <label className="flex min-h-[48px] cursor-pointer items-center justify-between gap-3 rounded-2xl bg-gray-50 px-4">
+              <span className="text-[15px] font-semibold text-[#1A1A1A]">All day</span>
+              <input type="checkbox" role="switch" checked={allDay} onChange={(e) => { setAllDay(e.target.checked); setErrors({}); }}
+                className="h-5 w-5 accent-[#1A1A1A]" />
+            </label>
+
+            {!allDay ? (
+              <>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="ab-off-from" className={LABEL}>From</label>
+                    <input id="ab-off-from" type="time" step={300} value={time}
+                      onChange={(e) => { setTime(e.target.value); setErrors({}); }}
+                      aria-invalid={!!errors.blockTime} className={fieldClass(!!errors.blockTime)} />
+                  </div>
+                  <div>
+                    <label htmlFor="ab-off-to" className={LABEL}>To</label>
+                    <input id="ab-off-to" type="time" step={300} value={blockEnd}
+                      onChange={(e) => { setBlockEnd(e.target.value); setErrors({}); }}
+                      aria-invalid={!!errors.blockTime} aria-describedby={errors.blockTime ? 'ab-off-time-error' : undefined}
+                      className={fieldClass(!!errors.blockTime)} />
+                  </div>
+                </div>
+                <FieldError id="ab-off-time-error" message={errors.blockTime} />
+                {blockRange && minutes !== null && blockEndMin !== null && (
+                  <p className="text-sm text-gray-500">
+                    <span className="font-semibold text-[#1A1A1A]">{dateLabel}</span>, {formatRange(minutes, blockEndMin, hour12)}
+                  </p>
+                )}
+                <div>
+                  <label htmlFor="ab-off-reason" className={LABEL}>Note <span className="font-normal text-gray-400">optional, only you see it</span></label>
+                  <input id="ab-off-reason" type="text" maxLength={80} placeholder="Lunch break" value={reason} onChange={(e) => setReason(e.target.value)} className={fieldClass()} />
+                </div>
+                {bookingsInBlock > 0 && (
+                  <p className="flex gap-2.5 rounded-2xl bg-amber-50 px-4 py-3 text-[14px] text-amber-800">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                    <span>You have {bookingsInBlock} booking{bookingsInBlock === 1 ? '' : 's'} in this time. {bookingsInBlock === 1 ? 'It stays' : 'They stay'} booked: move or cancel {bookingsInBlock === 1 ? 'it' : 'them'} yourself.</span>
+                  </p>
+                )}
+              </>
+            ) : closedOnDate ? (
               <p className="flex gap-2.5 rounded-2xl bg-gray-50 px-4 py-3 text-[14px] text-gray-600">
                 <Info className="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400" aria-hidden="true" />
                 <span>{dateLabel} is already a day off{closedOnDate.reason ? ` (${closedOnDate.reason})` : ''}. Reopen it to take bookings again.</span>

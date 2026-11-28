@@ -7,13 +7,15 @@ import {
   cancelBooking, completeBooking, confirmBooking, createService, getAvailabilities, getBookings, updateBooking,
 } from './supabase-queries';
 import { fetchVideoLinksForProfile } from './onlineSessions';
-import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, DayKey } from './agenda';
+import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, DayKey, TimeBlock } from './agenda';
 
 export interface AgendaData {
   bookings: AgendaBooking[];
   services: AgendaService[];
   availability: AvailabilityWindow[];
   closedDates: ClosedDate[];
+  /** Blocked parts of a day (whole days are in closedDates). */
+  blocks: TimeBlock[];
 }
 
 export interface NewBookingInput {
@@ -55,6 +57,9 @@ export interface AgendaApi {
   reschedule(id: string, startIso: string): Promise<'ok' | 'conflict'>;
   addClosedDate(profileId: string, day: DayKey, reason: string | null): Promise<void>;
   removeClosedDate(id: string): Promise<void>;
+  /** Blocks part of a day: get_available_slots stops offering the slots that overlap it. */
+  addBlock(profileId: string, startIso: string, endIso: string, reason: string | null): Promise<void>;
+  removeBlock(id: string): Promise<void>;
 }
 
 /** Postgres exclusion_violation raised by the bookings_no_overlap constraint. */
@@ -140,13 +145,14 @@ export const agendaApi: AgendaApi = {
 
   async load(profileId) {
     const db = client();
-    const [servicesRes, bookingsRes, availabilityRes, closedRes, paymentsRes, notesRes] = await Promise.all([
+    const [servicesRes, bookingsRes, availabilityRes, closedRes, paymentsRes, notesRes, blocksRes] = await Promise.all([
       db.from('services').select('*').eq('profile_id', profileId).order('display_order', { ascending: true }),
       getBookings(profileId),
       getAvailabilities(profileId),
       db.from('closed_dates').select('id, closed_date, reason').eq('profile_id', profileId),
       db.from('booking_payments').select('booking_id, amount').eq('profile_id', profileId),
       db.from('booking_notes').select('booking_id, note').eq('profile_id', profileId),
+      db.from('blocked_times').select('id, starts_at, ends_at, reason').eq('profile_id', profileId).order('starts_at', { ascending: true }),
     ]);
     if (bookingsRes.error) throw bookingsRes.error;
 
@@ -177,6 +183,8 @@ export const agendaApi: AgendaApi = {
       availability: toAvailability((availabilityRes.data ?? []) as DbAvailabilityRow[]),
       closedDates: ((closedRes.data ?? []) as Pick<DbClosedDateRow, 'id' | 'closed_date' | 'reason'>[])
         .map((c) => ({ id: c.id, day: c.closed_date, reason: c.reason })),
+      blocks: ((blocksRes.data ?? []) as { id: string; starts_at: string; ends_at: string; reason: string | null }[])
+        .map((r) => ({ id: r.id, start: new Date(r.starts_at), end: new Date(r.ends_at), reason: r.reason })),
     };
   },
 
@@ -272,6 +280,16 @@ export const agendaApi: AgendaApi = {
     const { error } = await client().from('closed_dates').insert({ profile_id: profileId, closed_date: day, reason });
     // 23505: that day is already closed, which is what she asked for.
     if (error && error.code !== '23505') throw error;
+  },
+
+  async addBlock(profileId, startIso, endIso, reason) {
+    const { error } = await client().from('blocked_times').insert({ profile_id: profileId, starts_at: startIso, ends_at: endIso, reason });
+    if (error) throw error;
+  },
+
+  async removeBlock(id) {
+    const { error } = await client().from('blocked_times').delete().eq('id', id);
+    if (error) throw error;
   },
 
   async removeClosedDate(id) {

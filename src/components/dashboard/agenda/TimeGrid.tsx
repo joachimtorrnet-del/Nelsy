@@ -4,7 +4,7 @@ import {
   blockRect, dayBlocks, formatDay, formatHourLabel, formatMinutes, formatRange, gridHeight, gridSlots, layoutColumns,
   minuteToY, workingWindow, GRID_STATUSES, SLOT_HEIGHT, STATUS_META,
 } from '../../../lib/agenda';
-import type { AgendaBooking, AvailabilityWindow, ClosedDate, DayKey, GridBounds } from '../../../lib/agenda';
+import type { AgendaBooking, AvailabilityWindow, ClosedDate, DayKey, GridBounds, TimeBlock } from '../../../lib/agenda';
 import { TONE } from './tones';
 
 interface TimeGridProps {
@@ -13,6 +13,9 @@ interface TimeGridProps {
   bookings: AgendaBooking[];
   availability: AvailabilityWindow[];
   closedDates: ClosedDate[];
+  /** Parts of a day she blocked: drawn behind the appointments, tap to remove. */
+  timeBlocks?: TimeBlock[];
+  onTimeBlock?: (block: TimeBlock) => void;
   timezone: string;
   today: DayKey;
   nowMin: number;
@@ -33,12 +36,19 @@ const OFF_HOURS = {
   backgroundImage: 'repeating-linear-gradient(135deg, transparent 0, transparent 7px, #F0F0F0 7px, #F0F0F0 8px)',
 };
 
+/** Darker hatch for time she blocked herself: visibly not bookable, clearly not an appointment. */
+const BLOCKED = {
+  backgroundColor: '#F1F1F1',
+  backgroundImage: 'repeating-linear-gradient(135deg, transparent 0, transparent 6px, #DCDCDC 6px, #DCDCDC 8px)',
+};
+const NO_BLOCKS: TimeBlock[] = [];
+
 /**
  * Vertical time grid: one column per day, 30 minute rows that open the add sheet, and
  * appointment blocks placed by time. One column is the Day view, 3 or 7 the Week view.
  */
 export default function TimeGrid({
-  days, bounds, bookings, availability, closedDates, timezone, today, nowMin, hour12, focusKey, autoFocus = true, onSlot, onBooking,
+  days, bounds, bookings, availability, closedDates, timeBlocks = NO_BLOCKS, onTimeBlock, timezone, today, nowMin, hour12, focusKey, autoFocus = true, onSlot, onBooking,
 }: TimeGridProps) {
   const compact = days.length > 1;
   const height = gridHeight(bounds);
@@ -52,7 +62,8 @@ export default function TimeGrid({
     day,
     blocks: layoutColumns(dayBlocks(visible, day, timezone)),
     window: closed.has(day) ? null : workingWindow(availability, day),
-  })), [days, visible, timezone, availability, closed]);
+    blocked: dayBlocks(timeBlocks, day, timezone),
+  })), [days, visible, timezone, availability, closed, timeBlocks]);
 
   // Where to land: the current time when today is visible, else the first booking, else opening time.
   const focusMinute = useMemo(() => {
@@ -112,7 +123,7 @@ export default function TimeGrid({
       >
         <div ref={focusRef} className="pointer-events-none absolute left-0 h-px w-px" style={{ top: minuteToY(focusMinute, bounds) }} aria-hidden="true" />
 
-        {columns.map(({ day, blocks, window }, index) => {
+        {columns.map(({ day, blocks, window, blocked }, index) => {
           const dayLabel = formatDay(day, { weekday: 'long', month: 'long', day: 'numeric' });
           return (
             <section
@@ -148,6 +159,30 @@ export default function TimeGrid({
                 />
               ))}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-gray-200" aria-hidden="true" />
+
+              {/* Blocked time */}
+              {blocked.map(({ booking: tb, startMin, endMin }) => {
+                const from = Math.max(startMin, bounds.startMin);
+                const to = Math.min(endMin, bounds.endMin);
+                if (to <= from) return null;
+                const top = minuteToY(from, bounds);
+                const blockHeight = minuteToY(to, bounds) - top;
+                const range = formatRange(startMin, endMin, hour12);
+                return (
+                  <button
+                    key={tb.id}
+                    type="button"
+                    onClick={() => onTimeBlock?.(tb)}
+                    aria-label={`Blocked time${tb.reason ? `, ${tb.reason}` : ''}, ${range}`}
+                    className="absolute inset-x-0 z-[3] flex items-start overflow-hidden border-y border-gray-300 px-2.5 py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1A1A1A]"
+                    style={{ top, height: blockHeight, ...BLOCKED }}
+                  >
+                    <span className={`truncate rounded bg-white/80 px-1.5 py-0.5 font-semibold leading-tight text-gray-600 ${compact ? 'text-[10px]' : 'text-[12px]'}`}>
+                      {tb.reason || 'Blocked'}{!compact && <span className="font-medium text-gray-500"> · {range}</span>}
+                    </span>
+                  </button>
+                );
+              })}
 
               {/* Appointments */}
               {blocks.map((block) => {

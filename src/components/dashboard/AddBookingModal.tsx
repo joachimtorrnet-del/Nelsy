@@ -16,7 +16,7 @@ interface AddBookingModalProps {
   services?: unknown[];
 }
 
-const EMPTY: AgendaData = { bookings: [], services: [], availability: [], closedDates: [] };
+const EMPTY: AgendaData = { bookings: [], services: [], availability: [], closedDates: [], blocks: [] };
 
 /**
  * "Add a booking" from anywhere in the dashboard (the Home shortcut uses it).
@@ -79,6 +79,7 @@ export default function AddBookingModal({ isOpen, onClose, onSuccess, profileId 
       bookings={agenda.bookings}
       availability={agenda.availability}
       closedDates={agenda.closedDates}
+      timeBlocks={agenda.blocks}
       timezone={timezone}
       currency={currency}
       hour12={hour12}

@@ -9,6 +9,7 @@ import AgendaHeader from '../../components/dashboard/agenda/AgendaHeader';
 import type { AgendaView } from '../../components/dashboard/agenda/AgendaHeader';
 import AgendaList from '../../components/dashboard/agenda/AgendaList';
 import BookingSheet from '../../components/dashboard/agenda/BookingSheet';
+import Sheet from '../../components/dashboard/agenda/Sheet';
 import TimeGrid from '../../components/dashboard/agenda/TimeGrid';
 import { useToast } from '../../hooks/useToast';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -17,7 +18,7 @@ import { agendaApi } from '../../lib/agendaApi';
 import type { AgendaApi, AgendaData } from '../../lib/agendaApi';
 import {
   addDays, dayBlocks, dayKeyInTz, defaultStartMinutes, formatDay, gridBounds, minutesInTz, monthLabel, nextFreeStart, rangeDays,
-  safeTimezone, weekDays, workingWindow, BLOCKING_STATUSES, GRID_STATUSES,
+  formatRange, safeTimezone, weekDays, workingWindow, BLOCKING_STATUSES, GRID_STATUSES,
 } from '../../lib/agenda';
 import type { AgendaBooking, DayKey } from '../../lib/agenda';
 import { deviceTimezone } from '../../lib/timezone';
@@ -38,7 +39,7 @@ interface CalendarProps {
 }
 
 const VIEW_KEY = 'nelsy_agenda_view';
-const EMPTY_DATA: AgendaData = { bookings: [], services: [], availability: [], closedDates: [] };
+const EMPTY_DATA: AgendaData = { bookings: [], services: [], availability: [], closedDates: [], blocks: [] };
 
 /** A phone opens on the day, a wide screen has room for the whole week. */
 function defaultView(): AgendaView {
@@ -101,6 +102,8 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
   const [loadError, setLoadError] = useState(false);
   const [prefill, setPrefill] = useState<AddBookingPrefill | null>(null);
   const [openBookingId, setOpenBookingId] = useState<string | null>(null);
+  const [openBlockId, setOpenBlockId] = useState<string | null>(null);
+  const [removingBlock, setRemovingBlock] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [focusTick, setFocusTick] = useState(0);
   const { toast, showSuccess, showError, showInfo, hideToast } = useToast();
@@ -159,6 +162,7 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
   }, [columnDays, gridBookings, data.availability, timezone]);
 
   const openBooking = openBookingId ? data.bookings.find((b) => b.id === openBookingId) ?? null : null;
+  const openBlock = openBlockId ? data.blocks.find((b) => b.id === openBlockId) ?? null : null;
   const isNewPro = !loading && !loadError && data.bookings.length === 0;
   const selectedCount = counts.get(selected) ?? 0;
   const selectedClosed = data.closedDates.find((c) => c.day === selected) ?? null;
@@ -181,7 +185,10 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
     let start = minutes;
     if (start === undefined) {
       const duration = (data.services.find((s) => s.active) ?? data.services[0])?.durationMin ?? 60;
-      const busy = dayBlocks(data.bookings.filter((b) => BLOCKING_STATUSES.has(b.status)), target, timezone);
+      const busy = [
+        ...dayBlocks(data.bookings.filter((b) => BLOCKING_STATUSES.has(b.status)), target, timezone),
+        ...dayBlocks(data.blocks, target, timezone),
+      ];
       start = nextFreeStart(defaultStartMinutes(target, today, nowMin, data.availability), duration, busy);
     }
     setPrefill({ day: target, minutes: start, source });
@@ -196,6 +203,21 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
       setTimeout(() => setLinkCopied(false), 2200);
     } catch {
       showToast('Could not copy your link', 'error');
+    }
+  };
+
+  const removeBlock = async () => {
+    if (!openBlock || removingBlock) return;
+    setRemovingBlock(true);
+    try {
+      await api.removeBlock(openBlock.id);
+      await load();
+      setOpenBlockId(null);
+      showToast('Time unblocked');
+    } catch {
+      showToast('Could not unblock this time', 'error');
+    } finally {
+      setRemovingBlock(false);
     }
   };
 
@@ -315,6 +337,8 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
             bookings={data.bookings}
             availability={data.availability}
             closedDates={data.closedDates}
+            timeBlocks={data.blocks}
+            onTimeBlock={(block) => setOpenBlockId(block.id)}
             timezone={timezone}
             today={today}
             nowMin={nowMin}
@@ -349,7 +373,8 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
             track('booking_added_manually', { source: result.source, new_service: result.newService, view });
             showToast('Booking added');
           } else {
-            showToast(result.kind === 'day_off' ? 'Day off saved' : 'Day reopened');
+            if (result.kind === 'blocked') track('time_blocked', { source: result.source, view });
+            showToast(result.kind === 'blocked' ? 'Time blocked' : result.kind === 'day_off' ? 'Day off saved' : 'Day reopened');
           }
           selectDay(result.day);
         }}
@@ -359,11 +384,39 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
         bookings={data.bookings}
         availability={data.availability}
         closedDates={data.closedDates}
+        timeBlocks={data.blocks}
         timezone={timezone}
         currency={currency}
         hour12={hour12}
         now={now}
       />
+
+      <Sheet
+        open={!!openBlock}
+        onClose={() => setOpenBlockId(null)}
+        title={openBlock?.reason || 'Blocked time'}
+        eyebrow="Time off"
+        footer={(
+          <button
+            type="button"
+            onClick={() => void removeBlock()}
+            disabled={removingBlock}
+            className="flex h-12 w-full items-center justify-center rounded-2xl border border-gray-200 bg-white px-5 text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-gray-50 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2"
+          >
+            {removingBlock ? 'Removing' : 'Unblock this time'}
+          </button>
+        )}
+      >
+        {openBlock && (
+          <div className="space-y-2 text-[15px] leading-relaxed text-gray-600">
+            <p className="font-semibold text-[#1A1A1A]">
+              {formatDay(dayKeyInTz(openBlock.start, timezone), { weekday: 'long', month: 'long', day: 'numeric' })}
+              , {formatRange(minutesInTz(openBlock.start, timezone), minutesInTz(openBlock.start, timezone) + Math.round((openBlock.end.getTime() - openBlock.start.getTime()) / 60_000), hour12)}
+            </p>
+            <p>Clients cannot book you online during this time. Unblock it to take bookings again.</p>
+          </div>
+        )}
+      </Sheet>
 
       <BookingSheet
         booking={openBooking}

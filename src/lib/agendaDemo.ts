@@ -1,6 +1,6 @@
 // In-memory agenda for the dev sandbox (/dev/calendar). Never imported by production code.
 import { addDays, dayKeyInTz, dayOfWeek, findConflicts, zonedToUtc } from './agenda';
-import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate } from './agenda';
+import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, TimeBlock } from './agenda';
 import type { AgendaApi, AgendaData } from './agendaApi';
 
 const SERVICES: AgendaService[] = [
@@ -65,6 +65,7 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
     };
   });
 
+  let blocks: TimeBlock[] = [];
   const wait = (ms = 250) => new Promise<void>((resolve) => setTimeout(resolve, ms));
   const setStatus = (id: string, status: BookingStatus) => {
     bookings = bookings.map((b) => (b.id === id ? { ...b, status } : b));
@@ -80,6 +81,7 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
         services: [...services],
         availability,
         closedDates: [...closedDates],
+        blocks: [...blocks],
       };
     },
 
@@ -138,6 +140,16 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
     async addClosedDate(_profileId, day, reason) {
       await wait();
       if (!closedDates.some((c) => c.day === day)) closedDates.push({ id: `closed-new-${++seq}`, day, reason });
+    },
+
+    async addBlock(_profileId, startIso, endIso, reason) {
+      await wait();
+      blocks.push({ id: `block-new-${++seq}`, start: new Date(startIso), end: new Date(endIso), reason });
+    },
+
+    async removeBlock(id) {
+      await wait();
+      blocks = blocks.filter((b) => b.id !== id);
     },
 
     async removeClosedDate(id) {
