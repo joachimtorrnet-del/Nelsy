@@ -29,6 +29,7 @@ import type { SubscriptionLike } from '../_shared/trial.ts'
 import { markProductOrderPaid } from '../_shared/product-orders.ts'
 // Pro's own policy when stored, else neutral "contact the studio" wording (no invented policy).
 import { policyNoteHtml } from '../_shared/booking-reminders.ts'
+import { manageUrlFor, manageLinkHtml } from '../_shared/manage-link.ts'
 import { fetchOnlineSession, onlineSessionRows, onlineSessionNote } from '../_shared/online-session.ts'
 // Pro push notifications: feature-flagged (PUSH_ENABLED), never throws, runs after ledger + emails.
 import { notifyPro, proPushPrefs, paidBookingMessage, cancellationMessage, pushAllowed, pushFeatureEnabled } from '../_shared/push.ts'
@@ -190,6 +191,7 @@ serve(async (req) => {
                     </table>
                   </div>
                   ${policyNoteHtml(checkoutSalonProfile?.salon_name || checkoutSalonProfile?.full_name || 'your beauty pro')}
+                  ${manageLinkHtml(await manageUrlFor(supabase, meta.booking_id))}
                   <p style="color:#9ca3af;font-size:12px;text-align:center;margin:0">Nelsy — Beauty booking platform</p>
                 </div>
                 `
@@ -822,6 +824,7 @@ serve(async (req) => {
                   </div>
                   ${onlineSessionNote(online, 'client', proDisplayName)}
                   ${policyNoteHtml(salonProfile?.salon_name || salonProfile?.full_name || 'your beauty pro')}
+                  ${manageLinkHtml(await manageUrlFor(supabase, booking.id))}
                   <p style="color:#9ca3af;font-size:12px;text-align:center;margin:0">Nelsy — Beauty booking platform</p>
                 </div>`
               )

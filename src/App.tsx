@@ -77,6 +77,7 @@ const StripeReturn = lazy(() => import('./pages/StripeReturn'));
 const Login = lazy(() => import('./pages/Login'));
 const BookingConfirmed = lazy(() => import('./pages/BookingConfirmed'));
 const ProductDownload = lazy(() => import('./pages/ProductDownload'));
+const ManageBooking = lazy(() => import('./pages/ManageBooking'));
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 const UnsubscribeLifecycle = lazy(() => import('./pages/UnsubscribeLifecycle'));
 // DEV-only sandboxes (digital products). import.meta.env.DEV is false in production builds.
@@ -346,6 +347,15 @@ export default function App() {
               }
             />
 
+            <Route
+              path="/manage/:token"
+              element={
+                <>
+                  <SEOMeta title="Your appointment" description="" noindex />
+                  <ManageBooking />
+                </>
+              }
+            />
             <Route
               path="/d/:orderId"
               element={

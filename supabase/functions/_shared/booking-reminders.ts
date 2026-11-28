@@ -144,6 +144,8 @@ export interface ReminderEmailInput {
   service?: Record<string, unknown> | null
   /** Run time, for "today" / "tomorrow" wording. */
   now?: Date
+  /** Ready-made HTML link to the client's manage page (see manage-link.ts). Empty when there is none. */
+  manageLinkHtml?: string
 }
 
 export function buildReminderEmail(input: ReminderEmailInput): { subject: string; html: string } {
@@ -174,7 +176,7 @@ export function buildReminderEmail(input: ReminderEmailInput): { subject: string
       `See you ${when}`,
       `${firstName ? `Hi ${esc(firstName)}, this` : 'This'} is a reminder of your appointment with ${esc(studio)}.`,
       rows,
-      policyNoteHtml(studio, input.policyText) + studioLink,
+      policyNoteHtml(studio, input.policyText) + (input.manageLinkHtml ?? '') + studioLink,
     ),
   }
 }

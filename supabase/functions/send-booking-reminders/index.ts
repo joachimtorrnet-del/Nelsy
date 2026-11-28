@@ -19,6 +19,7 @@ import {
   REMINDER_STATUSES, buildReminderEmail, reminderSkipReason, reminderWindow,
 } from '../_shared/booking-reminders.ts'
 import type { ReminderCandidate } from '../_shared/booking-reminders.ts'
+import { manageUrlFor, manageLinkHtml } from '../_shared/manage-link.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -146,6 +147,7 @@ serve(async (req) => {
         policyText: policy,
         service: b.services,
         now,
+        manageLinkHtml: manageLinkHtml(await manageUrlFor(supabase, b.id)),
       })
       ok = await sendEmail(String(b.client_email).trim(), subject, html)
     } catch (e) {

@@ -5,6 +5,7 @@ import { PostHog } from 'npm:posthog-node'
 import { sendEmail, esc, row, layout } from '../_shared/email.ts'
 import { fetchOnlineSession, onlineSessionRows, onlineSessionNote } from '../_shared/online-session.ts'
 import { notifyPro, newBookingMessage, pushFeatureEnabled } from '../_shared/push.ts'
+import { manageUrlFor, manageLinkHtml } from '../_shared/manage-link.ts'
 
 // ── Stripe client ─────────────────────────────────────────────────────────────
 
@@ -343,6 +344,8 @@ serve(async (req) => {
         const serviceName = esc(svc?.name ?? 'Your appointment')
         const clientName = esc(bd.client_name)
         const payWhere = online.online ? 'To pay at the session' : 'To pay at the studio'
+        // Private link to cancel or move the appointment. Never throws; empty when unavailable.
+        const manageHtml = manageLinkHtml(await manageUrlFor(supabase, booking.id))
 
         await Promise.all([
           sendEmail(
@@ -352,7 +355,7 @@ serve(async (req) => {
               'Your booking is confirmed',
               `With ${proName}. Nothing to pay now: you pay at the appointment.`,
               row('Service', serviceName) + row('When', esc(when)) + onlineSessionRows(online, tz, bookingDt, 'client') + row(payWhere, esc(amount)) + row('Payment', esc(methods), true),
-              onlineSessionNote(online, 'client', pro?.salon_name || pro?.full_name || 'your pro') +
+              onlineSessionNote(online, 'client', pro?.salon_name || pro?.full_name || 'your pro') + manageHtml +
                 (pro?.slug ? `<div style="text-align:center"><a href="https://getnelsy.com/${encodeURIComponent(pro.slug)}" style="color:#F52B8C;font-weight:600">View ${proName}&rsquo;s page</a></div>` : ''),
             ),
           ),

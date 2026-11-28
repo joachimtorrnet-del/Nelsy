@@ -38,6 +38,16 @@ const NOTICE_OPTIONS = [
   { value: 2880, label: '48 hours before' },
 ];
 
+// -1 means clients cannot change a booking themselves (profiles.client_changes_enabled = false).
+const CHANGE_OPTIONS = [
+  { value: 2, label: 'Up to 2 hours before' },
+  { value: 12, label: 'Up to 12 hours before' },
+  { value: 24, label: 'Up to 24 hours before' },
+  { value: 48, label: 'Up to 48 hours before' },
+  { value: 72, label: 'Up to 3 days before' },
+  { value: -1, label: 'Never, they contact me' },
+];
+
 const DEFAULT_DAY: DayAvailability = { active: false, start_time: '09:00', end_time: '19:00' };
 
 export default function AvailabilitySection({ profileId }: { profileId: string }) {
@@ -46,6 +56,7 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
   );
   const [bufferMinutes, setBufferMinutes] = useState(0);
   const [minNoticeMinutes, setMinNoticeMinutes] = useState(0);
+  const [changeHours, setChangeHours] = useState(24);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,13 +83,16 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
       });
     void supabase
       .from('profiles')
-      .select('buffer_minutes, min_notice_minutes')
+      .select('buffer_minutes, min_notice_minutes, cancellation_hours, client_changes_enabled')
       .eq('id', profileId)
       .maybeSingle()
       .then(({ data }) => {
         if (!data) return;
         setBufferMinutes(Number(data.buffer_minutes) || 0);
         setMinNoticeMinutes(Number(data.min_notice_minutes) || 0);
+        const hours = Number(data.cancellation_hours);
+        setChangeHours(data.client_changes_enabled === false ? -1
+          : CHANGE_OPTIONS.some((o) => o.value === hours) ? hours : 24);
       });
   }, [profileId]);
 
@@ -109,7 +123,13 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
 
       const { error: rulesError } = await supabase
         .from('profiles')
-        .update({ buffer_minutes: bufferMinutes, min_notice_minutes: minNoticeMinutes })
+        .update({
+          buffer_minutes: bufferMinutes,
+          min_notice_minutes: minNoticeMinutes,
+          client_changes_enabled: changeHours !== -1,
+          // The cut-off is kept when she switches client changes off, so switching back on restores it.
+          ...(changeHours !== -1 ? { cancellation_hours: changeHours } : {}),
+        })
         .eq('id', profileId);
       if (rulesError) throw rulesError;
       setSaved(true);
@@ -196,6 +216,22 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
             {NOTICE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
           <p className="text-xs text-gray-500 mt-1">No more last-minute bookings you did not see coming.</p>
+        </div>
+        <div>
+          <label htmlFor="rule-changes" className="block text-sm font-medium text-gray-700 mb-1">Clients can cancel or move a booking</label>
+          <select
+            id="rule-changes"
+            value={changeHours}
+            onChange={(e) => { setSaved(false); setChangeHours(Number(e.target.value)); }}
+            className="w-full h-11 text-base border border-gray-200 rounded-xl px-3 bg-white text-gray-900 focus:outline-none focus:border-[#F52B8C]"
+          >
+            {CHANGE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+          <p className="text-xs text-gray-500 mt-1">
+            {changeHours === -1
+              ? 'Their emails will not include a link to change the booking.'
+              : 'They use a private link in their confirmation email. You get an email each time. Deposits are never refunded automatically: you decide.'}
+          </p>
         </div>
       </div>
 
