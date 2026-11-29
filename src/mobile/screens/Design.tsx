@@ -1,67 +1,88 @@
-import { useEffect, useMemo, useState } from 'react';
-import type { MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Check, Loader2 } from 'lucide-react';
-import { StudioPhonePreview } from '@/components/dashboard/StudioPhonePreview';
-import { STUDIO_TEMPLATES } from '@/lib/templateDemos';
+import { PublicStudioView } from '@/components/studio/PublicStudioView';
+import { STUDIO_TEMPLATES, TEMPLATE_DEMOS } from '@/lib/templateDemos';
 import { updateProfile } from '@/lib/supabase-queries';
 import { track } from '@/lib/analytics';
+import type { Merchant } from '@/types';
 import { useProData } from '../hooks/useProData';
-import { DemoBanner } from '../components/ui';
 import { PINK } from '../lib/constants';
 import { haptic } from '../lib/native';
 
 type Template = (typeof STUDIO_TEMPLATES)[number];
 
-/** A few accents that sit well on every template, plus the template's own. */
+/** A few accents that sit well on every template, shown after the template's own. */
 const ACCENTS = ['#F52B8C', '#1A1A1A', '#B0125E', '#E85D75', '#C8A27A', '#7C5CFF', '#2F7D6B', '#D4AF37'];
 
+// Same proportions as the website gallery: a 390 x 750 page shown inside a smaller card.
+const INNER_W = 390;
+const INNER_H = 750;
+const GAP = 14;
+
+/** Card width that leaves room for the title above and the colours and button below. */
+function fitCardWidth(): number {
+  const byWidth = Math.round(window.innerWidth * 0.62);
+  const byHeight = Math.round(((window.innerHeight - 450) * INNER_W) / INNER_H);
+  return Math.max(150, Math.min(250, byWidth, byHeight));
+}
+
 /**
- * Pick a template and an accent colour for the public page, with a live preview of her own
- * page. Same fields as the website designer (profiles.theme_preset, color_accent); choosing a
- * template resets the custom background and font like the website does. Finer settings
- * (background colour, fonts) stay on the website.
+ * Template gallery, like the website designer: swipe through the templates, each shown on its
+ * own example studio. Nothing changes on her page until she taps "Use this template".
+ * Saves profiles.theme_preset and color_accent; a new template resets the custom background
+ * and font, as the website does. Background colour and fonts stay on the website.
  */
 export default function Design() {
   const navigate = useNavigate();
   const { data, refresh } = useProData();
   const m = data?.merchant;
-  const [theme, setTheme] = useState(m?.theme_preset ?? 'c_classic');
-  const [accent, setAccent] = useState(m?.color_accent ?? PINK);
-  const [templateChanged, setTemplateChanged] = useState(false);
+  const currentTheme = m?.theme_preset ?? '';
+  const startIdx = Math.max(0, STUDIO_TEMPLATES.findIndex((t) => t.themeId === currentTheme));
+  const [idx, setIdx] = useState(startIdx);
+  /** Accent picked for a template in this visit; a template without one shows its own. */
+  const [accents, setAccents] = useState<Record<string, string>>(() => (m?.color_accent && currentTheme ? { [currentTheme]: m.color_accent } : {}));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [width, setWidth] = useState(() => Math.min(250, window.innerWidth - 120));
+  const [cardW, setCardW] = useState(() => fitCardWidth());
+  const strip = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onResize = () => setWidth(Math.min(250, window.innerWidth - 120));
+    const onResize = () => setCardW(fitCardWidth());
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const preview = useMemo(() => {
-    if (!m) return null;
-    return {
-      ...m,
-      theme_preset: theme,
-      color_accent: accent,
-      // A new template starts from its own background and font, as on the website.
-      color_background: templateChanged ? undefined : m.color_background,
-      font_family: templateChanged ? undefined : m.font_family,
-    };
-  }, [m, theme, accent, templateChanged]);
+  const scale = cardW / INNER_W;
+  const cardH = Math.round(INNER_H * scale);
+  const step = cardW + GAP;
 
-  if (!data || !m || !preview) return null;
+  // Open on her current template.
+  useEffect(() => {
+    strip.current?.scrollTo({ left: startIdx * step });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const dirty = theme !== (m.theme_preset ?? 'c_classic') || accent.toLowerCase() !== (m.color_accent ?? PINK).toLowerCase();
-  const accents = [...new Set([STUDIO_TEMPLATES.find((t) => t.themeId === theme)?.accentColor ?? PINK, ...ACCENTS].map((c) => c.toUpperCase()))];
-
-  const pickTemplate = (t: Template) => {
-    haptic('tap');
-    setTheme(t.themeId);
-    setAccent(t.accentColor);
-    setTemplateChanged(t.themeId !== (m.theme_preset ?? 'c_classic'));
+  const onScroll = () => {
+    const el = strip.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(STUDIO_TEMPLATES.length - 1, Math.round(el.scrollLeft / step)));
+    if (next !== idx) {
+      setIdx(next);
+      haptic('tap');
+    }
   };
+
+  const goTo = (i: number) => strip.current?.scrollTo({ left: i * step, behavior: 'smooth' });
+
+  const tpl: Template = STUDIO_TEMPLATES[idx];
+  const accentOf = (t: Template) => accents[t.themeId] ?? t.accentColor;
+  const accent = accentOf(tpl);
+  const isCurrent = tpl.themeId === currentTheme;
+  const dirty = !isCurrent || accent.toLowerCase() !== (m?.color_accent ?? '').toLowerCase();
+  const swatches = useMemo(() => [...new Set([tpl.accentColor, ...ACCENTS].map((c) => c.toUpperCase()))], [tpl]);
+
+  if (!data || !m) return null;
 
   const save = async () => {
     if (saving || !dirty) return;
@@ -72,17 +93,18 @@ export default function Design() {
     }
     setSaving(true);
     try {
-      const fields: Record<string, unknown> = { theme_preset: theme, color_accent: accent };
-      if (templateChanged) {
+      const fields: Record<string, unknown> = { theme_preset: tpl.themeId, color_accent: accent };
+      if (!isCurrent) {
         fields.color_background = null;
         fields.font_family = null;
       }
       const { error: e } = await updateProfile(data.profileId, fields);
       if (e) throw e;
-      track('app_design_saved', { template: theme, template_changed: templateChanged });
+      track('app_design_saved', { template: tpl.themeId, template_changed: !isCurrent });
       haptic('success');
       await refresh();
-      navigate('/studio?tab=design');
+      // Straight to her own page, so she sees the result.
+      navigate('/preview');
     } catch (err) {
       console.error('Saving the design failed:', err);
       setError('We could not save your design. Check your connection and try again.');
@@ -90,52 +112,88 @@ export default function Design() {
     }
   };
 
-  // The preview scrolls, but its buttons and links do nothing.
-  const block = (e: MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
+  const sidePad = `calc(50vw - ${cardW / 2}px)`;
 
   return (
-    <div className="min-h-[100dvh] animate-screen-in bg-[#F2F2F2] pt-safe">
+    <div className="min-h-[100dvh] animate-screen-in bg-[#F6F4F5] pt-safe">
       <div className="px-4">
         <button type="button" onClick={() => navigate('/studio?tab=design')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
           <ArrowLeft size={18} /> My Studio
         </button>
-        <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">Design</h1>
-      </div>
-      {data.mode === 'demo' && <div className="pt-3"><DemoBanner /></div>}
-
-      {/* Only the top of the page shows, so the template and colour choices stay on screen. */}
-      <div className="mt-4 flex max-h-[42dvh] justify-center overflow-hidden" onClickCapture={block}>
-        <StudioPhonePreview merchant={preview} width={width} />
+        <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">Templates</h1>
+        <p className="mt-1 text-[14px] text-gray-500">Swipe to browse. Your services, photos and prices stay the same.</p>
       </div>
 
-      <div className="mt-5 rounded-t-3xl bg-white pb-36 pt-5">
-        <h2 className="px-4 text-[13px] font-bold uppercase tracking-wide text-gray-400">Template</h2>
-        <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto px-4 pb-1" role="radiogroup" aria-label="Template">
-          {STUDIO_TEMPLATES.map((t) => {
-            const on = t.themeId === theme;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => pickTemplate(t)}
-                className={`flex h-11 shrink-0 items-center gap-2 rounded-full border-2 px-4 text-[14px] font-semibold transition ${on ? 'border-[#F52B8C] bg-[#FFF0F7] text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-600'}`}
-              >
-                <span className="h-3.5 w-3.5 rounded-full border border-black/10" style={{ backgroundColor: t.accentColor }} aria-hidden="true" />
-                {t.name}
-              </button>
-            );
-          })}
+      {/* Gallery: one example studio per template. The middle card is the one she is looking at. */}
+      <div
+        ref={strip}
+        onScroll={onScroll}
+        className="no-scrollbar mt-5 flex snap-x snap-mandatory overflow-x-auto pb-4 pt-1"
+        style={{ gap: GAP, paddingLeft: sidePad, paddingRight: sidePad, scrollPaddingLeft: sidePad }}
+        role="listbox"
+        aria-label="Templates"
+      >
+        {STUDIO_TEMPLATES.map((t, i) => {
+          const focused = i === idx;
+          const near = Math.abs(i - idx) <= 1;
+          const demo: Merchant = {
+            ...((TEMPLATE_DEMOS[t.id] ?? m) as Merchant),
+            theme_preset: t.themeId,
+            color_accent: accentOf(t),
+            color_background: undefined,
+            font_family: undefined,
+          };
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="option"
+              aria-selected={focused}
+              aria-label={`${t.name} template`}
+              onClick={() => goTo(i)}
+              className="relative shrink-0 snap-start overflow-hidden rounded-[24px] bg-white text-left"
+              style={{
+                width: cardW,
+                height: cardH,
+                boxShadow: focused ? '0 24px 50px -18px rgba(26,26,26,0.38), 0 4px 14px rgba(26,26,26,0.08)' : '0 10px 26px -16px rgba(26,26,26,0.25)',
+                transform: focused ? 'scale(1)' : 'scale(0.94)',
+                opacity: focused ? 1 : 0.7,
+                transition: 'transform 220ms ease, opacity 220ms ease, box-shadow 220ms ease',
+              }}
+            >
+              {near ? (
+                <div style={{ width: INNER_W, height: INNER_H, transform: `scale(${scale})`, transformOrigin: 'top left', pointerEvents: 'none', userSelect: 'none' }}>
+                  <PublicStudioView merchant={demo} mode="preview" />
+                </div>
+              ) : (
+                <span className="flex h-full w-full items-center justify-center text-[15px] font-semibold text-gray-300">{t.name}</span>
+              )}
+              {t.themeId === currentTheme && (
+                <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-[#1A1A1A] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg">
+                  <Check size={12} strokeWidth={3} /> Your template
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Name of the template in view + position */}
+      <div className="px-4 text-center">
+        <p className="text-[20px] font-extrabold tracking-tight">{tpl.name}</p>
+        <div className="mt-2 flex justify-center gap-1.5" aria-hidden="true">
+          {STUDIO_TEMPLATES.map((t, i) => (
+            <span key={t.id} className="h-1.5 rounded-full transition-all" style={{ width: i === idx ? 18 : 6, backgroundColor: i === idx ? PINK : '#D9D4D7' }} />
+          ))}
         </div>
+      </div>
 
-        <h2 className="mt-5 px-4 text-[13px] font-bold uppercase tracking-wide text-gray-400">Accent colour</h2>
-        <div className="no-scrollbar mt-2 flex items-center gap-3 overflow-x-auto px-4 pb-1" role="radiogroup" aria-label="Accent colour">
-          {accents.map((c) => {
+      <div className="mt-5 pb-36">
+        <h2 className="px-4 text-[13px] font-bold uppercase tracking-wide text-gray-400">Accent colour</h2>
+        <div className="no-scrollbar mt-2 flex items-center gap-3 overflow-x-auto px-4 py-1" role="radiogroup" aria-label="Accent colour">
+          {swatches.map((c) => {
             const on = c === accent.toUpperCase();
+            const light = c === '#FFFFFF' || c === '#FFE3F1';
             return (
               <button
                 key={c}
@@ -143,16 +201,19 @@ export default function Design() {
                 role="radio"
                 aria-checked={on}
                 aria-label={`Accent ${c}`}
-                onClick={() => { haptic('tap'); setAccent(c); }}
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 ${on ? 'ring-2 ring-[#F52B8C] ring-offset-2' : ''}`}
+                onClick={() => {
+                  haptic('tap');
+                  setAccents((a) => ({ ...a, [tpl.themeId]: c }));
+                }}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 ${on ? 'ring-2 ring-[#F52B8C] ring-offset-2 ring-offset-[#F6F4F5]' : ''}`}
                 style={{ backgroundColor: c }}
               >
-                {on && <Check size={18} strokeWidth={3} style={{ color: c === '#FFFFFF' || c === '#FFE3F1' ? '#1A1A1A' : '#FFFFFF' }} />}
+                {on && <Check size={18} strokeWidth={3} style={{ color: light ? '#1A1A1A' : '#FFFFFF' }} />}
               </button>
             );
           })}
         </div>
-        <p className="mt-4 px-4 text-[12.5px] leading-relaxed text-gray-400">Background colour and fonts are edited on getnelsy.com.</p>
+        <p className="mt-3 px-4 text-[12.5px] leading-relaxed text-gray-400">Background colour and fonts are edited on getnelsy.com.</p>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 border-t border-gray-100 bg-white px-4 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
@@ -165,7 +226,7 @@ export default function Design() {
           style={{ backgroundColor: PINK }}
         >
           {saving && <Loader2 className="animate-spin" size={18} />}
-          {dirty ? 'Save design' : 'Saved'}
+          {!dirty ? 'This is your template' : isCurrent ? 'Save colour' : `Use ${tpl.name}`}
         </button>
       </div>
     </div>
