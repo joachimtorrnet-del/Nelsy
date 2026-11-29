@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useProData } from '../hooks/useProData';
 import { ArrowLeft, Bell, Check, ChevronDown, LockKeyhole, LockKeyholeOpen, Mail, Search, Star, User, X } from 'lucide-react';
 import { saveProfileTimezone } from '@/lib/timezone';
 import { supabase } from '@/lib/supabase';
@@ -117,6 +118,7 @@ type SlugState = 'idle' | 'checking' | 'free' | 'taken' | 'reserved';
 
 export default function Onboarding() {
   const navigate = useNavigate();
+  const { refresh } = useProData();
   const demo = useMemo(() => readDemoFlag(), []);
   const initialStep = useMemo(() => {
     if (!demo) return 0;
@@ -262,7 +264,8 @@ export default function Onboarding() {
   const saveDetails = async (): Promise<boolean> => {
     if (demo || !supabase || !userId) return true;
     try {
-      const { error: e } = await updateProfile(userId, { full_name: form.fullName.trim(), phone: form.phone });
+      // salon_name is what clients see on her page: start it as her name (she can change it in My Studio).
+      const { error: e } = await updateProfile(userId, { full_name: form.fullName.trim(), salon_name: form.fullName.trim(), phone: form.phone });
       if (e) throw new Error(`[details] ${e.message}`);
       // Keep auth metadata in line with the website signup (same keys)
       await supabase.auth.updateUser({ data: { full_name: form.fullName.trim(), phone: form.phone } }).catch(() => undefined);
@@ -329,6 +332,8 @@ export default function Onboarding() {
       const outcome = res.checkoutRequired ? 'trial_already_used' : res.alreadySubscribed ? 'already_subscribed' : res.status ?? 'trialing';
       track('app_onboarding_trial_started', { plan: planParam, outcome });
       track('app_onboarding_completed', { plan: planParam, outcome });
+      // Home reads the plan from the loaded snapshot: reload it so the trial shows as started.
+      await refresh().catch(() => undefined);
       navigate('/home', { replace: true });
     } catch (e) {
       backendError('start_trial', e);
