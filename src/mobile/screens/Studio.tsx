@@ -11,7 +11,7 @@ import type { KitItem } from '@/lib/kit';
 import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import Design from './Design';
 import { useProData } from '../hooks/useProData';
-import { Avatar, DemoBanner, EmptyState, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
+import { Avatar, DemoBanner, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
 import { PlanGate } from '../components/PlanGate';
 import { PINK, WEB, pageUrl } from '../lib/constants';
 import { openExternal } from '../lib/native';
@@ -35,6 +35,48 @@ function FloatingPill({ label, onClick }: { label: string; onClick: () => void }
     >
       {label} <Plus size={18} strokeWidth={2.5} />
     </button>
+  );
+}
+
+/**
+ * Empty tab: says what the feature is for, shows a few ideas (clearly ideas, not her data)
+ * and puts the first action right there instead of leaving a blank screen.
+ */
+function StarterCard({ icon, title, text, ideasLabel, ideas, cta, onClick }: {
+  icon: ReactNode;
+  title: string;
+  text: string;
+  ideasLabel: string;
+  ideas: { icon: ReactNode; title: string; sub: string }[];
+  cta: string;
+  onClick: () => void;
+}) {
+  return (
+    <div className="mx-4">
+      <div className="rounded-3xl bg-[#FFF0F7] px-5 pb-5 pt-6 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#F52B8C] shadow-[0_6px_18px_rgba(245,43,140,0.18)]">{icon}</span>
+        <h2 className="mt-4 text-[20px] font-extrabold leading-tight tracking-tight">{title}</h2>
+        <p className="mx-auto mt-2 max-w-[300px] text-[14px] leading-relaxed text-gray-600">{text}</p>
+        <button type="button" onClick={onClick} className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold text-white active:opacity-85" style={{ backgroundColor: PINK }}>
+          <Plus size={18} strokeWidth={2.5} /> {cta}
+        </button>
+      </div>
+      <p className="mb-2 mt-6 text-[13px] font-bold uppercase tracking-wide text-gray-400">{ideasLabel}</p>
+      <ul className="space-y-2">
+        {ideas.map((i) => (
+          <li key={i.title}>
+            <button type="button" onClick={onClick} className="flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-dashed border-gray-200 px-3.5 text-left active:bg-gray-50">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-500">{i.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-semibold">{i.title}</span>
+                <span className="block truncate text-[13px] text-gray-500">{i.sub}</span>
+              </span>
+              <Plus size={18} className="shrink-0 text-gray-300" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -169,8 +211,19 @@ export default function Studio() {
           />
         ) : data.products.length === 0 ? (
           <>
-            <EmptyState icon={<ShoppingBag size={24} />} title="No products yet" sub="Add a guide, a template or a free resource." />
-            <FloatingPill label="New product" onClick={() => navigate('/studio/products')} />
+            <StarterCard
+              icon={<ShoppingBag size={26} />}
+              title="Sell what you already know"
+              text="Clients ask you the same questions every week. Turn the answers into a download they get by email, paid or free."
+              ideasLabel="Ideas to start with"
+              ideas={[
+                { icon: <FileText size={18} />, title: 'Aftercare guide', sub: 'How to make a set last' },
+                { icon: <FileText size={18} />, title: 'Price list template', sub: 'For other nail techs' },
+                { icon: <Gift size={18} />, title: 'Free nail shape chart', sub: 'In exchange for an email' },
+              ]}
+              cta="Create my first product"
+              onClick={() => navigate('/studio/products')}
+            />
           </>
         ) : (
           <>
@@ -199,8 +252,19 @@ export default function Studio() {
           />
         ) : data.kit.length === 0 ? (
           <>
-            <EmptyState icon={<Tag size={24} />} title="Your kit is empty" sub="Add the products you use with your affiliate links." />
-            <FloatingPill label="Add item" onClick={() => navigate('/studio/kit')} />
+            <StarterCard
+              icon={<Tag size={26} />}
+              title="Share the products you swear by"
+              text="Show your lamp, your gels and your tools on your page, with your own links and promo codes. Clients and other techs shop them from there."
+              ideasLabel="Ideas to start with"
+              ideas={[
+                { icon: <Tag size={18} />, title: 'Your lamp', sub: 'With your affiliate link' },
+                { icon: <Tag size={18} />, title: 'Your builder gel', sub: 'Add your promo code' },
+                { icon: <Tag size={18} />, title: 'Cuticle oil', sub: 'What you send clients home with' },
+              ]}
+              cta="Add my first product"
+              onClick={() => navigate('/studio/kit')}
+            />
           </>
         ) : (
           <>
