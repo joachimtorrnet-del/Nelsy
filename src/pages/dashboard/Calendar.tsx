@@ -36,6 +36,13 @@ interface CalendarProps {
   /** Data source. The dev sandbox passes an in-memory one. */
   api?: AgendaApi;
   initialView?: AgendaView;
+  /** Called after the agenda reloads following a change (the app refreshes its own data). */
+  onDataChanged?: () => void;
+  /**
+   * Where "View in Customers" goes. Omitted: the dashboard Customers page.
+   * null: the row is hidden (the app has no Customers screen yet).
+   */
+  onViewClient?: ((booking: AgendaBooking) => void) | null;
 }
 
 const VIEW_KEY = 'nelsy_agenda_view';
@@ -85,7 +92,7 @@ function useNow(intervalMs = 30_000): Date {
   return now;
 }
 
-export default function Calendar({ profile, api = agendaApi, initialView }: CalendarProps) {
+export default function Calendar({ profile, api = agendaApi, initialView, onDataChanged, onViewClient }: CalendarProps) {
   const navigate = useNavigate();
   const desktop = useMediaQuery('(min-width: 1024px)');
   const timezone = useMemo(() => safeTimezone(profile?.timezone ?? deviceTimezone()), [profile?.timezone]);
@@ -131,6 +138,12 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
   }, [api, profileId]);
 
   useEffect(() => { void load(); }, [load]);
+
+  /** Reload after a change, then tell the host. */
+  const reload = useCallback(async () => {
+    await load();
+    onDataChanged?.();
+  }, [load, onDataChanged]);
 
   const changeView = (next: AgendaView) => {
     if (next === view) return;
@@ -368,7 +381,7 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
         prefill={prefill}
         onClose={() => setPrefill(null)}
         onSaved={async (result) => {
-          await load();
+          await reload();
           if (result.kind === 'booking') {
             track('booking_added_manually', { source: result.source, new_service: result.newService, view });
             showToast('Booking added');
@@ -428,11 +441,12 @@ export default function Calendar({ profile, api = agendaApi, initialView }: Cale
         currency={currency}
         hour12={hour12}
         now={now}
-        onChanged={load}
+        onChanged={reload}
         onToast={showToast}
-        onViewClient={(b: AgendaBooking) => {
+        onViewClient={onViewClient === null ? undefined : (b: AgendaBooking) => {
           setOpenBookingId(null);
-          navigate(`/dashboard/customers?q=${encodeURIComponent(b.clientName)}`);
+          if (onViewClient) onViewClient(b);
+          else navigate(`/dashboard/customers?q=${encodeURIComponent(b.clientName)}`);
         }}
       />
 

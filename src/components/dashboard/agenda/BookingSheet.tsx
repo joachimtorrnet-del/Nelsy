@@ -27,7 +27,8 @@ interface BookingSheetProps {
   /** Reload the agenda after a change. */
   onChanged: () => void | Promise<void>;
   onToast: (message: string, type?: 'success' | 'error' | 'info') => void;
-  onViewClient: (booking: AgendaBooking) => void;
+  /** Omitted: the "View in Customers" row is not shown. */
+  onViewClient?: (booking: AgendaBooking) => void;
 }
 
 type Mode = 'view' | 'reschedule' | 'cancel' | 'noshow';
@@ -407,11 +408,11 @@ export default function BookingSheet({
                 <ChevronRight className="h-4 w-4 text-gray-300" aria-hidden="true" />
               </button>
             )}
-            <button type="button" onClick={() => onViewClient(b)}
+            {onViewClient && <button type="button" onClick={() => onViewClient(b)}
               className="flex min-h-[52px] w-full items-center gap-3 px-4 text-left text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none">
               <UserRound className="h-5 w-5 text-gray-400" aria-hidden="true" /> <span className="flex-1">View {firstName} in Customers</span>
               <ChevronRight className="h-4 w-4 text-gray-300" aria-hidden="true" />
-            </button>
+            </button>}
             {active && started && b.status !== 'pending' && (
               <button type="button" onClick={() => { setError(null); setMode('noshow'); }}
                 className="flex min-h-[52px] w-full items-center gap-3 px-4 text-left text-[15px] font-semibold text-[#C2410C] transition hover:bg-orange-50 focus-visible:bg-orange-50 focus-visible:outline-none">

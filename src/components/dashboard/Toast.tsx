@@ -49,7 +49,7 @@ export default function Toast({ type, message, onClose, duration = 3000 }: Props
   const Icon = config.icon;
 
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 animate-slide-down">
+    <div className="fixed top-[calc(env(safe-area-inset-top,0px)+16px)] left-1/2 -translate-x-1/2 z-50 animate-slide-down">
       <div className={`${config.bg} ${config.border} border rounded-2xl shadow-lg p-4 flex items-center gap-3 min-w-[320px] max-w-md`}>
         <Icon className={`w-5 h-5 ${config.iconColor} flex-shrink-0`} />
         <p className={`${config.text} font-medium flex-1 text-sm`}>{message}</p>

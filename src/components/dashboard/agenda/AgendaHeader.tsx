@@ -42,7 +42,7 @@ export default function AgendaHeader({
   const onTodayView = selected === today;
 
   return (
-    <div data-agenda-header className="sticky top-0 z-20 border-b border-gray-100 bg-white">
+    <div data-agenda-header className="sticky top-[var(--agenda-top,0px)] z-20 border-b border-gray-100 bg-white">
       {/* Month + Today + view switch */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2 pt-2 lg:gap-x-3 lg:gap-y-3 lg:px-8 lg:pb-1 lg:pt-5">
         <h2 className="min-w-0 flex-1 truncate text-[22px] font-bold leading-tight tracking-tight text-[#1A1A1A] lg:flex-none lg:text-2xl" aria-live="polite">
