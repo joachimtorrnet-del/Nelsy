@@ -29,6 +29,8 @@ interface Props {
   api?: ProductsApi;
   /** Sandbox only: force the locked (upgrade) state. */
   forceLocked?: boolean;
+  /** Open straight on a new product form (the app passes it; the website uses ?new= in the URL). */
+  initialNew?: 'digital' | 'free';
 }
 
 const WAITLIST_HREF = 'mailto:hello@getnelsy.com?subject=Creator%20waitlist';
@@ -36,12 +38,12 @@ const WAITLIST_HREF = 'mailto:hello@getnelsy.com?subject=Creator%20waitlist';
 const inputCls =
   'w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:ring-2 focus:ring-[#F52B8C] focus:border-transparent outline-none bg-white';
 
-export default function Products({ profile, onNavigate, api = productsApi, forceLocked = false }: Props) {
+export default function Products({ profile, onNavigate, api = productsApi, forceLocked = false, initialNew }: Props) {
   const unlocked = !forceLocked && (hasFeature(profile?.plan, 'digital_products') || isProductsDemo());
 
   if (!profile) return null;
   if (!unlocked) return <UpgradePanel />;
-  return <ProductsManager profile={profile} api={api} onNavigate={onNavigate} />;
+  return <ProductsManager profile={profile} api={api} onNavigate={onNavigate} initialNew={initialNew} />;
 }
 
 // ── Locked state ─────────────────────────────────────────────────────────────
@@ -86,7 +88,7 @@ function UpgradePanel() {
 
 // ── Manager ──────────────────────────────────────────────────────────────────
 
-function ProductsManager({ profile, api, onNavigate }: { profile: ProductsProfile; api: ProductsApi; onNavigate?: (tab: string) => void }) {
+function ProductsManager({ profile, api, onNavigate, initialNew }: { profile: ProductsProfile; api: ProductsApi; onNavigate?: (tab: string) => void; initialNew?: 'digital' | 'free' }) {
   const [tab, setTab] = useState<'products' | 'orders'>('products');
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<ProductOrder[]>([]);
@@ -94,7 +96,7 @@ function ProductsManager({ profile, api, onNavigate }: { profile: ProductsProfil
   const [loadError, setLoadError] = useState<string | null>(null);
   // My Studio's offer picker links here with ?new=digital or ?new=free to open the form directly.
   const [editing, setEditing] = useState<Product | 'new' | 'new_free' | null>(() => {
-    const wanted = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('new') : null;
+    const wanted = initialNew ?? (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('new') : null);
     return wanted === 'digital' ? 'new' : wanted === 'free' ? 'new_free' : null;
   });
   const [notice, setNotice] = useState<string | null>(null);

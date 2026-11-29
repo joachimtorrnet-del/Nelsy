@@ -51,8 +51,8 @@ export function routeForWebUrl(raw: string): string | null {
     '/dashboard/calendar': '/bookings',
     '/dashboard/preview': '/preview',
     '/dashboard/settings': '/settings',
-    '/dashboard/products': '/studio?tab=products',
-    '/dashboard/kit': '/studio?tab=kit',
+    '/dashboard/products': '/studio/products',
+    '/dashboard/kit': '/studio/kit',
     '/dashboard/audience': '/audience',
     '/login': '/login',
   };

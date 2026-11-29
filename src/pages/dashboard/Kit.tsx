@@ -27,6 +27,8 @@ interface Props {
   api?: KitApi;
   /** Sandbox only: force the locked (upgrade) state. */
   forceLocked?: boolean;
+  /** Open straight on the form to add an item (the app passes it). */
+  startAdding?: boolean;
 }
 
 const WAITLIST_HREF = 'mailto:hello@getnelsy.com?subject=Creator%20waitlist';
@@ -34,13 +36,13 @@ const WAITLIST_HREF = 'mailto:hello@getnelsy.com?subject=Creator%20waitlist';
 const inputCls =
   'w-full min-h-[44px] px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:ring-2 focus:ring-[#F52B8C] focus:border-transparent outline-none bg-white';
 
-export default function Kit({ profile, api = kitApi, forceLocked = false }: Props) {
+export default function Kit({ profile, api = kitApi, forceLocked = false, startAdding = false }: Props) {
   // Shop my kit is the Creator feature key 'affiliates' (see src/lib/plans.ts).
   const unlocked = !forceLocked && (hasFeature(profile?.plan, 'affiliates') || isProductsDemo());
 
   if (!profile) return null;
   if (!unlocked) return <UpgradePanel />;
-  return <KitManager profile={profile} api={api} />;
+  return <KitManager profile={profile} api={api} startAdding={startAdding} />;
 }
 
 // ── Locked state ─────────────────────────────────────────────────────────────
@@ -87,13 +89,13 @@ function UpgradePanel() {
 
 type Period = '7d' | '28d';
 
-function KitManager({ profile, api }: { profile: KitProfile; api: KitApi }) {
+function KitManager({ profile, api, startAdding }: { profile: KitProfile; api: KitApi; startAdding?: boolean }) {
   const [items, setItems] = useState<KitItem[]>([]);
   const [clicks, setClicks] = useState<KitClickCount[]>([]);
   const [sectionTitle, setSectionTitle] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [editing, setEditing] = useState<KitItem | 'new' | null>(null);
+  const [editing, setEditing] = useState<KitItem | 'new' | null>(startAdding ? 'new' : null);
   const [period, setPeriod] = useState<Period>('7d');
   const [notice, setNotice] = useState<string | null>(null);
 

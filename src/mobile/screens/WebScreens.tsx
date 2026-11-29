@@ -102,14 +102,17 @@ function useRefreshOnLeave() {
 
 export function ProductsScreen() {
   const { data } = useProData();
+  const [params] = useSearchParams();
+  const wanted = params.get('new');
   useRefreshOnLeave();
   if (!data) return null;
   return (
-    <Shell back="/studio?tab=products" backLabel="My Studio">
+    <Shell back="/studio" backLabel="My Studio">
       {data.mode === 'demo' ? (
         <DemoOnly what="Add and edit your digital products and free resources" />
       ) : (
         <Products
+          initialNew={wanted === 'digital' || wanted === 'free' ? wanted : undefined}
           profile={{ id: data.profileId, slug: data.slug, plan: data.plan, business_currency: data.currency, stripe_onboarding_complete: data.stripeConnected }}
           // The only place this page sends her elsewhere: connecting Stripe, which lives on the website.
           onNavigate={(tab) => { if (tab === 'stripe') openExternal(WEB.payouts); }}
@@ -121,14 +124,15 @@ export function ProductsScreen() {
 
 export function KitScreen() {
   const { data } = useProData();
+  const [params] = useSearchParams();
   useRefreshOnLeave();
   if (!data) return null;
   return (
-    <Shell back="/studio?tab=kit" backLabel="My Studio">
+    <Shell back="/studio" backLabel="My Studio">
       {data.mode === 'demo' ? (
         <DemoOnly what="Add the products you use, with your links and promo codes" />
       ) : (
-        <Kit profile={{ id: data.profileId, slug: data.slug, plan: data.plan }} />
+        <Kit profile={{ id: data.profileId, slug: data.slug, plan: data.plan }} startAdding={params.get('new') === '1'} />
       )}
     </Shell>
   );

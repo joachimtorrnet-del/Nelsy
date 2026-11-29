@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Download, Eye, EyeOff, FileText, Gift, ImageIcon, MoreVertical, Pencil, Plus, ShoppingBag, SquarePen, Tag } from 'lucide-react';
+import { Download, Eye, EyeOff, FileText, Gift, ImageIcon, MoreVertical, Pencil, Plus, Scissors, SquarePen, Tag } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
 import { formatProductPrice, isFreeResource } from '@/lib/products';
@@ -12,17 +12,22 @@ import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import Design from './Design';
 import { useProData } from '../hooks/useProData';
 import { Avatar, DemoBanner, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
-import { PlanGate } from '../components/PlanGate';
 import { PINK, WEB, pageUrl } from '../lib/constants';
 import { openExternal } from '../lib/native';
 import type { ProService } from '../lib/types';
 
-type Tab = 'services' | 'products' | 'kit' | 'design';
+type Tab = 'services' | 'design';
 const TABS: [Tab, string][] = [
-  ['services', 'Services'],
-  ['products', 'Products'],
-  ['kit', 'Shop my kit'],
+  ['services', 'My page'],
   ['design', 'Edit design'],
+];
+
+/** What she can add to her page from the app. Same live types as the website's offer picker. */
+const ADD_CHOICES: { id: string; label: string; sub: string; icon: ReactNode; to: string; needs?: 'products' | 'kit' }[] = [
+  { id: 'service', label: 'Service', sub: 'An appointment clients book: manicure, full set, removal', icon: <Scissors size={20} />, to: '/studio/service/new' },
+  { id: 'digital', label: 'Digital product', sub: 'A guide, template or video you sell as a download', icon: <FileText size={20} />, to: '/studio/products?new=digital', needs: 'products' },
+  { id: 'free', label: 'Free resource', sub: 'A free download in exchange for an email', icon: <Gift size={20} />, to: '/studio/products?new=free', needs: 'products' },
+  { id: 'kit', label: 'Shop my kit item', sub: 'A product you use, with your link and promo code', icon: <Tag size={20} />, to: '/studio/kit?new=1', needs: 'kit' },
 ];
 
 function FloatingPill({ label, onClick }: { label: string; onClick: () => void }) {
@@ -35,48 +40,6 @@ function FloatingPill({ label, onClick }: { label: string; onClick: () => void }
     >
       {label} <Plus size={18} strokeWidth={2.5} />
     </button>
-  );
-}
-
-/**
- * Empty tab: says what the feature is for, shows a few ideas (clearly ideas, not her data)
- * and puts the first action right there instead of leaving a blank screen.
- */
-function StarterCard({ icon, title, text, ideasLabel, ideas, cta, onClick }: {
-  icon: ReactNode;
-  title: string;
-  text: string;
-  ideasLabel: string;
-  ideas: { icon: ReactNode; title: string; sub: string }[];
-  cta: string;
-  onClick: () => void;
-}) {
-  return (
-    <div className="mx-4">
-      <div className="rounded-3xl bg-[#FFF0F7] px-5 pb-5 pt-6 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#F52B8C] shadow-[0_6px_18px_rgba(245,43,140,0.18)]">{icon}</span>
-        <h2 className="mt-4 text-[20px] font-extrabold leading-tight tracking-tight">{title}</h2>
-        <p className="mx-auto mt-2 max-w-[300px] text-[14px] leading-relaxed text-gray-600">{text}</p>
-        <button type="button" onClick={onClick} className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold text-white active:opacity-85" style={{ backgroundColor: PINK }}>
-          <Plus size={18} strokeWidth={2.5} /> {cta}
-        </button>
-      </div>
-      <p className="mb-2 mt-6 text-[13px] font-bold uppercase tracking-wide text-gray-400">{ideasLabel}</p>
-      <ul className="space-y-2">
-        {ideas.map((i) => (
-          <li key={i.title}>
-            <button type="button" onClick={onClick} className="flex min-h-[64px] w-full items-center gap-3 rounded-2xl border border-dashed border-gray-200 px-3.5 text-left active:bg-gray-50">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-500">{i.icon}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-semibold">{i.title}</span>
-                <span className="block truncate text-[13px] text-gray-500">{i.sub}</span>
-              </span>
-              <Plus size={18} className="shrink-0 text-gray-300" />
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
 
@@ -107,6 +70,7 @@ export default function Studio() {
   const [productMenu, setProductMenu] = useState<Product | null>(null);
   const [kitMenu, setKitMenu] = useState<KitItem | null>(null);
   const [editProfile, setEditProfile] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
 
   if (!data) return null;
   const m = data.merchant;
@@ -198,78 +162,23 @@ export default function Studio() {
               ))}
             </ul>
           </div>
-          <FloatingPill label="New service" onClick={() => navigate('/studio/service/new')} />
-        </>
-      )}
 
-      {tab === 'products' &&
-        (!productsOn ? (
-          <PlanGate
-            icon={<ShoppingBag size={22} />}
-            feature="Products"
-            what="Sell guides and templates, and give away free resources in exchange for an email, right from your page."
-          />
-        ) : data.products.length === 0 ? (
-          <>
-            <StarterCard
-              icon={<ShoppingBag size={26} />}
-              title="Sell what you already know"
-              text="Clients ask you the same questions every week. Turn the answers into a download they get by email, paid or free."
-              ideasLabel="Ideas to start with"
-              ideas={[
-                { icon: <FileText size={18} />, title: 'Aftercare guide', sub: 'How to make a set last' },
-                { icon: <FileText size={18} />, title: 'Price list template', sub: 'For other nail techs' },
-                { icon: <Gift size={18} />, title: 'Free nail shape chart', sub: 'In exchange for an email' },
-              ]}
-              cta="Create my first product"
-              onClick={() => navigate('/studio/products')}
-            />
-          </>
-        ) : (
-          <>
-            {paid.length > 0 && (
-              <div className="px-4">
-                <h2 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-gray-400">Digital products ({paid.length})</h2>
-                <ul className="divide-y divide-gray-100">{paid.map(productRow)}</ul>
-              </div>
-            )}
-            {free.length > 0 && (
-              <div className="mt-4 px-4">
-                <h2 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-gray-400">Free resources ({free.length})</h2>
-                <ul className="divide-y divide-gray-100">{free.map(productRow)}</ul>
-              </div>
-            )}
-            <FloatingPill label="New product" onClick={() => navigate('/studio/products')} />
-          </>
-        ))}
-
-      {tab === 'kit' &&
-        (!kitOn ? (
-          <PlanGate
-            icon={<Tag size={22} />}
-            feature="Shop my kit"
-            what="Show the products you use on your page, with your own affiliate links and promo codes."
-          />
-        ) : data.kit.length === 0 ? (
-          <>
-            <StarterCard
-              icon={<Tag size={26} />}
-              title="Share the products you swear by"
-              text="Show your lamp, your gels and your tools on your page, with your own links and promo codes. Clients and other techs shop them from there."
-              ideasLabel="Ideas to start with"
-              ideas={[
-                { icon: <Tag size={18} />, title: 'Your lamp', sub: 'With your affiliate link' },
-                { icon: <Tag size={18} />, title: 'Your builder gel', sub: 'Add your promo code' },
-                { icon: <Tag size={18} />, title: 'Cuticle oil', sub: 'What you send clients home with' },
-              ]}
-              cta="Add my first product"
-              onClick={() => navigate('/studio/kit')}
-            />
-          </>
-        ) : (
-          <>
-            <div className="px-4">
-              <h2 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-gray-400">Kit items ({data.kit.length})</h2>
+          {/* Everything else she offers, in the same list: no empty tabs */}
+          {productsOn && paid.length > 0 && (
+            <div className="mt-5 px-4">
+              <h2 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-gray-400">Digital products ({paid.length})</h2>
+              <ul className="divide-y divide-gray-100">{paid.map(productRow)}</ul>
+            </div>
+          )}
+          {productsOn && free.length > 0 && (
+            <div className="mt-5 px-4">
+              <h2 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-gray-400">Free resources ({free.length})</h2>
+              <ul className="divide-y divide-gray-100">{free.map(productRow)}</ul>
+            </div>
+          )}
+          {kitOn && data.kit.length > 0 && (
+            <div className="mt-5 px-4">
+              <h2 className="mb-1 text-[13px] font-bold uppercase tracking-wide text-gray-400">Shop my kit ({data.kit.length})</h2>
               <ul className="divide-y divide-gray-100">
                 {data.kit.map((k) => (
                   <li key={k.id} className={`flex min-h-[76px] items-center gap-3 py-2.5 ${k.is_active ? '' : 'opacity-50'}`}>
@@ -290,12 +199,38 @@ export default function Studio() {
                 ))}
               </ul>
             </div>
-            <FloatingPill label="Add item" onClick={() => navigate('/studio/kit')} />
-          </>
-        ))}
+          )}
+          <div className="h-24" />
+          <FloatingPill label="Add" onClick={() => setAddOpen(true)} />
+        </>
+      )}
 
       {/* The template gallery itself, not a doorway to it. */}
       {tab === 'design' && <Design embedded />}
+
+      {/* Same question as the website: what do you want to add? */}
+      <Sheet open={addOpen} onClose={() => setAddOpen(false)} title="What do you want to add?">
+        <div className="space-y-2 pb-1">
+          {ADD_CHOICES.filter((c) => (c.needs === 'products' ? productsOn : c.needs === 'kit' ? kitOn : true)).map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => {
+                setAddOpen(false);
+                navigate(c.to);
+              }}
+              className="flex min-h-[68px] w-full items-center gap-3 rounded-2xl border border-gray-100 px-3.5 text-left active:bg-gray-50"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0F7] text-[#F52B8C]">{c.icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-bold">{c.label}</span>
+                <span className="block text-[13px] leading-snug text-gray-500">{c.sub}</span>
+              </span>
+              <Plus size={18} className="shrink-0 text-gray-300" />
+            </button>
+          ))}
+        </div>
+      </Sheet>
 
       <Sheet open={!!menu} onClose={() => setMenu(null)} title={menu?.name}>
         {menu && (
@@ -344,7 +279,7 @@ export default function Studio() {
               label={isFreeResource(productMenu) ? 'See who downloaded it' : 'See orders'}
               onClick={() => {
                 setProductMenu(null);
-                if (isFreeResource(productMenu)) navigate('/audience', { state: { from: '/studio?tab=products', fromLabel: 'Studio' } });
+                if (isFreeResource(productMenu)) navigate('/audience', { state: { from: '/studio', fromLabel: 'Studio' } });
                 else navigate('/studio/products');
               }}
             />
