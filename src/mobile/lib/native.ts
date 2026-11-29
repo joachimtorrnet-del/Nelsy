@@ -54,15 +54,20 @@ export function routeForWebUrl(raw: string): string | null {
 /** Native chrome setup. No-op in the browser. */
 export async function initNativeShell(onBack: () => void, onDeepLink: (route: string) => void) {
   if (!isNative()) return;
-  try {
-    // Style.Light = dark status bar text, for the white screens.
-    await StatusBar.setStyle({ style: Style.Light });
-    if (platform() === 'android') {
-      await StatusBar.setOverlaysWebView({ overlay: true });
+  // The splash must never wait on another plugin: a status bar call that does not answer
+  // would leave the app stuck on the pink launch screen.
+  void SplashScreen.hide().catch(() => { /* splash plugin unavailable */ });
+  void (async () => {
+    try {
+      // Style.Light = dark status bar text, for the white screens.
+      await StatusBar.setStyle({ style: Style.Light });
+      if (platform() === 'android') {
+        await StatusBar.setOverlaysWebView({ overlay: true });
+      }
+    } catch {
+      /* status bar plugin unavailable */
     }
-  } catch {
-    /* status bar plugin unavailable */
-  }
+  })();
   void App.addListener('backButton', ({ canGoBack }) => {
     if (canGoBack) onBack();
     else void App.exitApp();
@@ -71,7 +76,6 @@ export async function initNativeShell(onBack: () => void, onDeepLink: (route: st
     const route = routeForWebUrl(url);
     if (route) onDeepLink(route);
   });
-  await SplashScreen.hide();
 }
 
 /** Small key/value store: Capacitor Preferences on device, localStorage in the browser. */
