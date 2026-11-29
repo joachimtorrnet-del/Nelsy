@@ -155,7 +155,7 @@ export default function Studio() {
               ))}
             </ul>
           </div>
-          <FloatingPill label="New service" onClick={() => openExternal(WEB.newService)} />
+          <FloatingPill label="New service" onClick={() => navigate('/studio/service/new')} />
         </>
       )}
 
@@ -266,7 +266,7 @@ export default function Studio() {
               icon={<SquarePen size={19} />}
               label="Edit service"
               onClick={() => {
-                openExternal(WEB.editService(menu.id));
+                navigate(`/studio/service/${menu.id}`);
                 setMenu(null);
               }}
             />

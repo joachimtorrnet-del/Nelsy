@@ -1,0 +1,319 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Loader2, Trash2 } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
+import { createService, deleteService, updateService } from '@/lib/supabase-queries';
+import { currencySymbol } from '@/lib/currency';
+import { track } from '@/lib/analytics';
+import { validatePrice } from '@/utils/validation';
+import { useProData } from '../hooks/useProData';
+import { Toggle } from '../components/ui';
+import { PINK } from '../lib/constants';
+
+type PaymentMode = 'on_arrival' | 'deposit' | 'full';
+
+const DURATIONS = [15, 30, 45, 60, 75, 90, 120, 150, 180, 240];
+const PAYMENT_MODES: { id: PaymentMode; label: string; hint: string }[] = [
+  { id: 'on_arrival', label: 'Pay at the studio', hint: 'Nothing to pay when booking.' },
+  { id: 'deposit', label: 'Deposit to book', hint: 'A deposit online, the rest at the studio.' },
+  { id: 'full', label: 'Pay in full online', hint: 'The whole price when booking.' },
+];
+
+const inputCls =
+  'h-14 w-full rounded-2xl border-2 border-gray-200 bg-white px-4 text-[16px] outline-none transition placeholder:text-gray-400 focus:border-[#F52B8C]';
+const labelCls = 'mb-1.5 block text-[13px] font-semibold text-gray-700';
+
+function durationLabel(min: number): string {
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+/**
+ * Create or edit a service without leaving the app: name, description, duration, price,
+ * how the client pays, and whether it shows on the page. Photo, card style and online
+ * sessions stay on the website editor; saving here never touches those fields.
+ */
+export default function ServiceEditor() {
+  const { serviceId } = useParams<{ serviceId: string }>();
+  const isNew = !serviceId || serviceId === 'new';
+  const navigate = useNavigate();
+  const { data, refresh } = useProData();
+  const demo = data?.mode === 'demo';
+  const cur = currencySymbol(data?.currency ?? 'EUR');
+
+  const [loading, setLoading] = useState(!isNew);
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [duration, setDuration] = useState(60);
+  const [price, setPrice] = useState('');
+  const [mode, setMode] = useState<PaymentMode>('on_arrival');
+  const [deposit, setDeposit] = useState('');
+  const [active, setActive] = useState(true);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (isNew || !data) return;
+    let cancelled = false;
+    const fill = (row: { name: string; description?: string | null; duration_minutes: number; price_total: number; deposit_amount?: number | null; payment_mode?: string | null; active?: boolean | null }) => {
+      setName(row.name);
+      setDescription(row.description ?? '');
+      setDuration(row.duration_minutes || 60);
+      setPrice(String(row.price_total ?? ''));
+      const dep = Number(row.deposit_amount) || 0;
+      const m = row.payment_mode === 'deposit' || row.payment_mode === 'full' || row.payment_mode === 'on_arrival' ? row.payment_mode : dep > 0 ? 'deposit' : 'on_arrival';
+      setMode(m);
+      setDeposit(dep > 0 ? String(dep) : '');
+      setActive(row.active !== false);
+    };
+    (async () => {
+      if (demo || !supabase) {
+        const s = data.services.find((x) => x.id === serviceId);
+        if (s) fill({ name: s.name, description: s.description, duration_minutes: s.duration, price_total: s.price, deposit_amount: s.deposit, active: s.active });
+        if (!cancelled) setLoading(false);
+        return;
+      }
+      const { data: row, error } = await supabase
+        .from('services')
+        .select('name, description, duration_minutes, price_total, deposit_amount, payment_mode, active')
+        .eq('id', serviceId)
+        .eq('profile_id', data.profileId)
+        .maybeSingle();
+      if (cancelled) return;
+      if (error || !row) {
+        navigate('/studio', { replace: true });
+        return;
+      }
+      fill(row);
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // Load once per service: later refreshes of the snapshot must not overwrite what she is typing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [serviceId, isNew, !!data]);
+
+  if (!data) return null;
+
+  const validate = (): boolean => {
+    const e: Record<string, string> = {};
+    if (!name.trim()) e.name = 'Give this service a name.';
+    const p = parseFloat(price.replace(',', '.'));
+    if (!price || Number.isNaN(p) || !validatePrice(p)) e.price = 'Enter a price above 0.';
+    const d = parseFloat(deposit.replace(',', '.'));
+    if (mode === 'deposit' && (Number.isNaN(d) || d <= 0 || d >= p)) e.deposit = 'Enter a deposit above 0 and below the price.';
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const save = async () => {
+    if (saving || !validate()) return;
+    setSaveError('');
+    if (demo) {
+      navigate('/studio');
+      return;
+    }
+    setSaving(true);
+    const p = parseFloat(price.replace(',', '.'));
+    // Only the fields this screen edits: photo, card style, location and pay-at-studio methods are left as they are.
+    const fields: Record<string, unknown> = {
+      name: name.trim(),
+      description: description.trim(),
+      duration_minutes: duration,
+      price_total: p,
+      payment_mode: mode,
+      deposit_amount: mode === 'deposit' ? parseFloat(deposit.replace(',', '.')) : 0,
+      active,
+    };
+    try {
+      if (isNew) {
+        const { error } = await createService({ ...fields, profile_id: data.profileId, category: 'Nails', on_arrival_methods: ['cash', 'card'] });
+        if (error) throw error;
+        if (data.services.length === 0) track('first_service_created', { source: 'app' });
+      } else {
+        const { error } = await updateService(serviceId!, fields);
+        if (error) throw error;
+      }
+      await refresh();
+      navigate('/studio');
+    } catch (err) {
+      console.error('Saving the service failed:', err);
+      setSaveError('We could not save this service. Check your connection and try again.');
+      setSaving(false);
+    }
+  };
+
+  const remove = async () => {
+    if (deleting || isNew) return;
+    if (demo) {
+      navigate('/studio');
+      return;
+    }
+    setDeleting(true);
+    try {
+      const { error } = await deleteService(serviceId!);
+      if (error) throw error;
+      await refresh();
+      navigate('/studio');
+    } catch (err) {
+      console.error('Deleting the service failed:', err);
+      // A service that already has bookings cannot be removed: hiding it keeps the history.
+      setSaveError('This service has bookings, so it cannot be deleted. Turn off "Show on my page" to hide it instead.');
+      setConfirmDelete(false);
+      setDeleting(false);
+    }
+  };
+
+  const onlinePay = mode !== 'on_arrival';
+
+  return (
+    <div className="min-h-[100dvh] bg-white px-safe pt-safe">
+      <div className="px-4 pb-36">
+        <button type="button" onClick={() => navigate('/studio')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
+          <ArrowLeft size={18} /> My Studio
+        </button>
+        <h1 className="mt-2 text-[26px] font-extrabold tracking-tight">{isNew ? 'New service' : 'Edit service'}</h1>
+
+        {loading ? (
+          <div className="flex justify-center pt-16 text-gray-400">
+            <Loader2 className="animate-spin" size={26} aria-label="Loading" />
+          </div>
+        ) : (
+          <>
+            <label className="mt-6 block">
+              <span className={labelCls}>Name</span>
+              <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Gel manicure" maxLength={80} aria-invalid={!!errors.name} />
+              {errors.name && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.name}</span>}
+            </label>
+
+            <label className="mt-4 block">
+              <span className={labelCls}>
+                Description <span className="font-normal text-gray-400">optional</span>
+              </span>
+              <textarea
+                className={`${inputCls} h-24 resize-none py-3 leading-snug`}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="What is included, in a sentence or two."
+                maxLength={400}
+              />
+            </label>
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <label className="block">
+                <span className={labelCls}>Duration</span>
+                <select className={`${inputCls} appearance-none`} value={duration} onChange={(e) => setDuration(Number(e.target.value))}>
+                  {(DURATIONS.includes(duration) ? DURATIONS : [...DURATIONS, duration].sort((a, b) => a - b)).map((d) => (
+                    <option key={d} value={d}>
+                      {durationLabel(d)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className={labelCls}>Price ({cur})</span>
+                <input className={inputCls} value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" placeholder="45" aria-invalid={!!errors.price} />
+              </label>
+            </div>
+            {errors.price && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.price}</span>}
+
+            <fieldset className="mt-6">
+              <legend className={labelCls}>How clients pay</legend>
+              <div className="space-y-2">
+                {PAYMENT_MODES.map((m) => {
+                  const on = mode === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setMode(m.id)}
+                      className={`flex min-h-[60px] w-full items-center gap-3 rounded-2xl border-2 px-4 py-2.5 text-left transition ${on ? 'border-[#F52B8C] bg-[#FFF0F7]' : 'border-gray-200 bg-white'}`}
+                    >
+                      <span className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-[#F52B8C]' : 'border-gray-300'}`}>
+                        {on && <span className="h-2.5 w-2.5 rounded-full bg-[#F52B8C]" />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-semibold text-[#1A1A1A]">{m.label}</span>
+                        <span className="block text-[13px] text-gray-500">{m.hint}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            {mode === 'deposit' && (
+              <label className="mt-4 block">
+                <span className={labelCls}>Deposit ({cur})</span>
+                <input className={inputCls} value={deposit} onChange={(e) => setDeposit(e.target.value)} inputMode="decimal" placeholder="15" aria-invalid={!!errors.deposit} />
+                {errors.deposit && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.deposit}</span>}
+              </label>
+            )}
+
+            {onlinePay && !data.stripeConnected && (
+              <p className="mt-3 rounded-2xl bg-[#FFF7E6] px-4 py-3 text-[13.5px] leading-relaxed text-[#8A5A00]">
+                Online payments need your Stripe account. Until it is connected (Settings, Payment methods), clients cannot pay online for this service.
+              </p>
+            )}
+
+            <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border-2 border-gray-200 px-4 py-3.5">
+              <div className="min-w-0">
+                <p className="text-[15px] font-semibold">Show on my page</p>
+                <p className="text-[13px] text-gray-500">{active ? 'Clients can book it.' : 'Hidden from clients.'}</p>
+              </div>
+              <Toggle checked={active} onChange={setActive} label="Show on my page" />
+            </div>
+
+            {!isNew && (
+              <div className="mt-6">
+                {confirmDelete ? (
+                  <div className="rounded-2xl bg-[#FDECEC] p-4">
+                    <p className="text-[14px] font-semibold text-[#B42318]">Delete this service for good?</p>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <button type="button" onClick={() => setConfirmDelete(false)} className="h-11 rounded-full bg-white text-[14px] font-bold text-[#1A1A1A]">
+                        Keep it
+                      </button>
+                      <button type="button" onClick={() => void remove()} disabled={deleting} className="h-11 rounded-full bg-[#B42318] text-[14px] font-bold text-white disabled:opacity-60">
+                        {deleting ? 'Deleting' : 'Delete'}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button type="button" onClick={() => setConfirmDelete(true)} className="flex h-11 items-center gap-2 text-[14px] font-semibold text-[#B42318]">
+                    <Trash2 size={17} /> Delete service
+                  </button>
+                )}
+              </div>
+            )}
+
+            <p className="mt-6 text-[12.5px] leading-relaxed text-gray-400">Photo, card style and online sessions are edited on getnelsy.com.</p>
+          </>
+        )}
+      </div>
+
+      {!loading && (
+        <div className="fixed inset-x-0 bottom-0 border-t border-gray-100 bg-white px-4 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
+          {saveError && <p className="mb-2 text-center text-[13px] font-medium text-[#B42318]" role="alert">{saveError}</p>}
+          <button
+            type="button"
+            onClick={() => void save()}
+            disabled={saving}
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[16px] font-bold text-white transition disabled:opacity-60"
+            style={{ backgroundColor: PINK }}
+          >
+            {saving && <Loader2 className="animate-spin" size={18} />}
+            {isNew ? 'Add service' : 'Save changes'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
