@@ -173,7 +173,7 @@ export default function ServiceEditor() {
   const onlinePay = mode !== 'on_arrival';
 
   return (
-    <div className="min-h-[100dvh] bg-white px-safe pt-safe">
+    <div className="min-h-[100dvh] animate-screen-in bg-white px-safe pt-safe">
       <div className="px-4 pb-36">
         <button type="button" onClick={() => navigate('/studio')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
           <ArrowLeft size={18} /> My Studio

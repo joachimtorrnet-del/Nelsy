@@ -19,6 +19,8 @@ import { INK, PINK, WEB } from '../lib/constants';
 import { openExternal } from '../lib/native';
 import { clearDemoFlag, readDemoFlag } from '../lib/demo';
 import { planLinksAllowed } from '../lib/storePolicy';
+import { iapPreview, previewOffers } from '../lib/iap';
+import type { IapInterval, IapOffer } from '../lib/iap';
 
 // Native signup, laid out like the Stan app onboarding:
 //   signup (username + email + password, account created here) → details (name + phone)
@@ -134,6 +136,10 @@ export default function Onboarding() {
   const [trialFailed, setTrialFailed] = useState(false);
   const viewed = useRef(new Set<number>());
   const planLinks = useMemo(() => planLinksAllowed(), []);
+  // Apple subscription version of the trial screen: preview only until the purchase is wired (lib/iap.ts).
+  const applePreview = useMemo(() => iapPreview(), []);
+  const [appleInterval, setAppleInterval] = useState<IapInterval>('monthly');
+  const [appleNote, setAppleNote] = useState('');
 
   const name: StepName = STEPS[step];
   const set = (patch: Partial<Form>) => {
@@ -432,8 +438,19 @@ export default function Onboarding() {
         busy={busy}
         failed={trialFailed}
         error={errorBox}
-        onStart={() => void onNext()}
+        onStart={() => (applePreview ? setAppleNote('Preview: the Apple payment sheet (Face ID) opens here. Nothing is charged in this preview.') : void onNext())}
         onLogout={() => void logout()}
+        apple={
+          applePreview
+            ? {
+                interval: appleInterval,
+                setInterval: setAppleInterval,
+                offers: previewOffers(),
+                note: appleNote,
+                onRestore: () => setAppleNote('Preview: Restore brings back a subscription already bought with this Apple ID.'),
+              }
+            : undefined
+        }
       />
     );
   }
@@ -797,7 +814,10 @@ function TrialScreen({
   error,
   onStart,
   onLogout,
+  apple,
 }: {
+  /** Apple in-app subscription version: charged by Apple after the trial, cancel anytime before. */
+  apple?: { interval: IapInterval; setInterval: (i: IapInterval) => void; offers: Record<IapInterval, IapOffer>; note: string; onRestore: () => void };
   planLinks: boolean;
   tiers: PlanTier[];
   tier: PlanTier;
@@ -809,6 +829,7 @@ function TrialScreen({
   onLogout: () => void;
 }) {
   const plan = PLANS[tier];
+  const offer = apple?.offers[apple.interval];
   // Store builds (storePolicy): no price and no website link, only the free trial facts.
   const steps: { icon: ReactNode; title: string; text: ReactNode }[] = [
     { icon: <LockKeyholeOpen size={17} strokeWidth={2.2} />, title: 'Today', text: 'Your booking page goes live from your link in bio.' },
@@ -816,7 +837,11 @@ function TrialScreen({
     {
       icon: <Star size={17} strokeWidth={2.2} />,
       title: `In ${TRIAL_DAYS} days`,
-      text: planLinks ? (
+      text: offer ? (
+        <>
+          You'll be charged {offer.price}, <b style={{ color: INK }}>cancel anytime</b> before.
+        </>
+      ) : planLinks ? (
         <>
           Add a card on{' '}
           <button type="button" className="underline underline-offset-2" onClick={() => openExternal(WEB.plan)}>
@@ -839,12 +864,30 @@ function TrialScreen({
           How your trial works
         </h1>
         <p className="mt-[8px] text-center text-[17px]" style={{ color: MUTED }}>
-          {planLinks ? `First ${TRIAL_DAYS} days free, then $${plan.monthly}/month` : `First ${TRIAL_DAYS} days free`}
+          {offer
+            ? `First ${TRIAL_DAYS} days free, then ${offer.price} / ${offer.per}`
+            : planLinks
+              ? `First ${TRIAL_DAYS} days free, then $${plan.monthly}/month`
+              : `First ${TRIAL_DAYS} days free`}
         </p>
 
         <div className="mt-[32px] flex justify-center">
           <div className="flex rounded-full p-[5px]" style={{ backgroundColor: TINT }} role="tablist" aria-label="Plan">
-            {tiers.map((t) => (
+            {apple &&
+              (['monthly', 'yearly'] as const).map((i) => (
+                <button
+                  key={i}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === apple.interval}
+                  onClick={() => apple.setInterval(i)}
+                  className="h-[34px] rounded-full px-[26px] text-[15px] font-semibold capitalize"
+                  style={i === apple.interval ? { backgroundColor: PINK, color: '#FFFFFF' } : { color: PINK }}
+                >
+                  {i}
+                </button>
+              ))}
+            {(apple ? [] : tiers).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -879,6 +922,11 @@ function TrialScreen({
           ))}
         </ol>
         {error}
+        {apple?.note && (
+          <p className="mx-auto mt-6 max-w-[320px] rounded-2xl bg-[#FFF0F7] px-4 py-3 text-center text-[13.5px] leading-snug" style={{ color: INK }} role="status">
+            {apple.note}
+          </p>
+        )}
       </div>
 
       <div className="sticky bottom-0 border-t border-[#EFEFEF] bg-white px-5 pb-safe pt-[20px]">
@@ -892,6 +940,11 @@ function TrialScreen({
           <button type="button" className="h-11 px-2 underline underline-offset-2" onClick={() => openExternal(WEB.privacy)}>
             Privacy Policy
           </button>
+          {apple && (
+            <button type="button" className="h-11 px-2 underline underline-offset-2" onClick={apple.onRestore}>
+              Restore
+            </button>
+          )}
           <button type="button" className="h-11 px-2 underline underline-offset-2" onClick={onLogout}>
             Logout
           </button>

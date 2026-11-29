@@ -46,7 +46,10 @@ function TabShell() {
             </button>
           </div>
         ) : (
-          <Outlet />
+          // A short fade on every tab change, so screens do not snap.
+          <div key={pathname} className="animate-screen-in">
+            <Outlet />
+          </div>
         )}
       </main>
       <MobileTabBar />

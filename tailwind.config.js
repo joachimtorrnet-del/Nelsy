@@ -108,6 +108,8 @@ export default {
         shimmer: { '0%': { backgroundPosition: '-200% center' }, '100%': { backgroundPosition: '200% center' } },
         'glow-pulse': { '0%, 100%': { boxShadow: '0 0 20px 4px rgba(233,30,99,0.35)' }, '50%': { boxShadow: '0 0 40px 12px rgba(233,30,99,0.55)' } },
         'marquee': { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+        // Opacity only: a transform here would trap the fixed bars and sheets of the app screens.
+        'screen-in': { from: { opacity: '0' }, to: { opacity: '1' } },
       },
       animation: {
         'fade-in': 'fade-in 0.5s ease-out forwards',
@@ -116,6 +118,7 @@ export default {
         shimmer: 'shimmer 2.5s linear infinite',
         'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
         'marquee': 'marquee 20s linear infinite',
+        'screen-in': 'screen-in 0.18s ease-out',
       },
     },
   },
