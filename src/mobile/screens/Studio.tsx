@@ -9,6 +9,7 @@ import { kitLinkHost } from '@/lib/kit';
 import type { Product } from '@/lib/products';
 import type { KitItem } from '@/lib/kit';
 import { STUDIO_TEMPLATES } from '@/lib/templateDemos';
+import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import { useProData } from '../hooks/useProData';
 import { Avatar, DemoBanner, EmptyState, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
 import { PlanGate } from '../components/PlanGate';
@@ -54,7 +55,7 @@ function MenuButton({ label, onClick }: { label: string; onClick: () => void }) 
 }
 
 export default function Studio() {
-  const { data, setServiceActive } = useProData();
+  const { data, setServiceActive, refresh } = useProData();
   const money = useMoney();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -63,6 +64,7 @@ export default function Studio() {
   const [menu, setMenu] = useState<ProService | null>(null);
   const [productMenu, setProductMenu] = useState<Product | null>(null);
   const [kitMenu, setKitMenu] = useState<KitItem | null>(null);
+  const [editProfile, setEditProfile] = useState(false);
 
   if (!data) return null;
   const m = data.merchant;
@@ -122,7 +124,7 @@ export default function Studio() {
             </div>
             <button
               type="button"
-              onClick={() => openExternal(WEB.settings)}
+              onClick={() => (data.mode === 'demo' ? openExternal(WEB.settings) : setEditProfile(true))}
               aria-label="Edit profile"
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100"
             >
@@ -168,8 +170,8 @@ export default function Studio() {
           />
         ) : data.products.length === 0 ? (
           <>
-            <EmptyState icon={<ShoppingBag size={24} />} title="No products yet" sub="Add a guide, a template or a free resource on getnelsy.com." />
-            <FloatingPill label="New product" onClick={() => openExternal(WEB.products)} />
+            <EmptyState icon={<ShoppingBag size={24} />} title="No products yet" sub="Add a guide, a template or a free resource." />
+            <FloatingPill label="New product" onClick={() => navigate('/studio/products')} />
           </>
         ) : (
           <>
@@ -185,7 +187,7 @@ export default function Studio() {
                 <ul className="divide-y divide-gray-100">{free.map(productRow)}</ul>
               </div>
             )}
-            <FloatingPill label="New product" onClick={() => openExternal(WEB.products)} />
+            <FloatingPill label="New product" onClick={() => navigate('/studio/products')} />
           </>
         ))}
 
@@ -198,8 +200,8 @@ export default function Studio() {
           />
         ) : data.kit.length === 0 ? (
           <>
-            <EmptyState icon={<Tag size={24} />} title="Your kit is empty" sub="Add the products you use with your affiliate links on getnelsy.com." />
-            <FloatingPill label="Add item" onClick={() => openExternal(WEB.kit)} />
+            <EmptyState icon={<Tag size={24} />} title="Your kit is empty" sub="Add the products you use with your affiliate links." />
+            <FloatingPill label="Add item" onClick={() => navigate('/studio/kit')} />
           </>
         ) : (
           <>
@@ -225,7 +227,7 @@ export default function Studio() {
                 ))}
               </ul>
             </div>
-            <FloatingPill label="Add item" onClick={() => openExternal(WEB.kit)} />
+            <FloatingPill label="Add item" onClick={() => navigate('/studio/kit')} />
           </>
         ))}
 
@@ -297,7 +299,7 @@ export default function Studio() {
               icon={<SquarePen size={19} />}
               label={isFreeResource(productMenu) ? 'Edit free resource' : 'Edit product'}
               onClick={() => {
-                openExternal(WEB.products);
+                navigate('/studio/products');
                 setProductMenu(null);
               }}
             />
@@ -307,7 +309,7 @@ export default function Studio() {
               onClick={() => {
                 setProductMenu(null);
                 if (isFreeResource(productMenu)) navigate('/audience', { state: { from: '/studio?tab=products', fromLabel: 'Studio' } });
-                else openExternal(WEB.products);
+                else navigate('/studio/products');
               }}
             />
             <SheetAction
@@ -329,7 +331,7 @@ export default function Studio() {
               icon={<SquarePen size={19} />}
               label="Edit item"
               onClick={() => {
-                openExternal(WEB.kit);
+                navigate('/studio/kit');
                 setKitMenu(null);
               }}
             />
@@ -344,6 +346,9 @@ export default function Studio() {
           </>
         )}
       </Sheet>
+
+      {/* Same profile form as the website settings (name, studio name, bio, phone, socials) */}
+      <EditProfileModal isOpen={editProfile} onClose={() => setEditProfile(false)} onSuccess={() => void refresh()} profile={data.rawProfile} />
     </div>
   );
 }

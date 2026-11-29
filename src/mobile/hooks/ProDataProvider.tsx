@@ -76,6 +76,7 @@ async function loadLive(userId: string, email: string): Promise<ProSnapshot> {
   return {
     mode: 'live',
     profileId: p.id,
+    rawProfile: p as unknown as Record<string, unknown>,
     email: p.email || email,
     fullName: p.full_name,
     salonName: p.salon_name,

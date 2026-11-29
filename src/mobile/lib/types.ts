@@ -39,6 +39,8 @@ export interface NotificationPrefs {
 export interface ProSnapshot {
   mode: 'live' | 'demo';
   profileId: string;
+  /** The profiles row as stored, for the website forms the app reuses (edit profile). Empty in demo mode. */
+  rawProfile: Record<string, unknown>;
   email: string;
   fullName: string;
   salonName: string;

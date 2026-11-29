@@ -193,6 +193,7 @@ export function buildDemoSnapshot(): ProSnapshot {
   return {
     mode: 'demo',
     profileId: merchant.id,
+    rawProfile: {},
     email: 'example@getnelsy.com',
     fullName: merchant.name,
     salonName: merchant.salon_name,
