@@ -9,6 +9,7 @@ import { validatePrice } from '@/utils/validation';
 import { useProData } from '../hooks/useProData';
 import { Toggle } from '../components/ui';
 import { PINK } from '../lib/constants';
+import { haptic } from '../lib/native';
 
 type PaymentMode = 'on_arrival' | 'deposit' | 'full';
 
@@ -140,6 +141,7 @@ export default function ServiceEditor() {
         const { error } = await updateService(serviceId!, fields);
         if (error) throw error;
       }
+      haptic('success');
       await refresh();
       navigate('/studio');
     } catch (err) {

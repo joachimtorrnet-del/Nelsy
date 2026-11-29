@@ -3,6 +3,7 @@ import { Search, Download, Mail, Phone, X, Users, CalendarDays, AlertCircle, Ref
 import { supabase } from '../../lib/supabase';
 import type { DbBookingRow } from '../../lib/supabase';
 import { getBookings } from '../../lib/supabase-queries';
+import { saveTextFile } from '../../lib/saveFile';
 
 interface CustomersProfile {
   id: string;
@@ -103,12 +104,8 @@ function exportCsv(customers: Customer[], currency: string) {
     c.firstVisit.slice(0, 10), c.lastVisit.slice(0, 10),
   ]);
   const csv = [header, ...rows].map((r) => r.map(esc).join(',')).join('\n');
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `nelsy-customers-${new Date().toISOString().slice(0, 10)}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
+  // A download in the browser, the share sheet inside the app.
+  void saveTextFile(`nelsy-customers-${new Date().toISOString().slice(0, 10)}.csv`, csv);
 }
 
 export default function Customers({ profile, initialQuery }: { profile: CustomersProfile | null; /** The app passes the client to land on (its router keeps the query in the hash). */ initialQuery?: string }) {

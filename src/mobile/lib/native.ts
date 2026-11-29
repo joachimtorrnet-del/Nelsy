@@ -3,8 +3,16 @@ import { App } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Preferences } from '@capacitor/preferences';
+import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 
 export const isNative = () => Capacitor.isNativePlatform();
+
+/** A light tap on navigation, a success buzz after a save. Silent in a browser and on any failure. */
+export function haptic(kind: 'tap' | 'success' = 'tap') {
+  if (!Capacitor.isNativePlatform()) return;
+  const done = kind === 'success' ? Haptics.notification({ type: NotificationType.Success }) : Haptics.impact({ style: ImpactStyle.Light });
+  done.catch(() => undefined);
+}
 export const platform = () => Capacitor.getPlatform();
 
 /**

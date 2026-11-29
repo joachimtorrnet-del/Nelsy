@@ -15,6 +15,11 @@ const config: CapacitorConfig = {
     PushNotifications: {
       presentationOptions: ['badge', 'sound', 'alert'],
     },
+    // The web view shrinks when the keyboard opens, so the fixed "Save" bars stay above it.
+    Keyboard: {
+      resize: 'native',
+      resizeOnFullScreen: true,
+    },
   },
   ios: {
     contentInset: 'never',

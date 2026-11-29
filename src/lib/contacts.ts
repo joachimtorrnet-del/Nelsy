@@ -2,6 +2,7 @@
 // (supabase/migrations/20261128_01_free_resources_contacts.sql). Pros can only SELECT
 // their own rows (RLS); every write goes through edge functions.
 import { supabase } from './supabase';
+import { saveTextFile } from './saveFile';
 
 export type ContactSource = 'free_resource' | 'product_purchase' | 'booking';
 
@@ -77,15 +78,8 @@ export function contactsToCsv(contacts: Contact[]): string {
 
 export function downloadContactsCsv(contacts: Contact[], fileName = 'nelsy-contacts.csv'): void {
   // BOM so Excel opens accented names correctly.
-  const blob = new Blob(['﻿' + contactsToCsv(contacts)], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // A download in the browser, the share sheet inside the app.
+  void saveTextFile(fileName, '﻿' + contactsToCsv(contacts));
 }
 
 // ── Unsubscribe (public page /u/:contactId?t=token) ──────────────────────────
