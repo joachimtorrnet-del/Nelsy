@@ -162,7 +162,7 @@ export default function Analytics({ profile }: { profile: Profile | null }) {
           <div className="flex-1 py-2.5 px-3 bg-gray-50 rounded-xl text-sm text-gray-600 text-center font-medium">
             {fmtDate(startDate)}
           </div>
-          <span className="text-gray-400 font-medium">—</span>
+          <span className="text-gray-400 font-medium">to</span>
           <div className="flex-1 py-2.5 px-3 bg-gray-50 rounded-xl text-sm text-gray-600 text-center font-medium">
             {fmtDate(endDate)}
           </div>
@@ -173,7 +173,7 @@ export default function Analytics({ profile }: { profile: Profile | null }) {
           {/* Visits */}
           <div className="flex-1 p-3.5 bg-gray-50 rounded-2xl">
             <p className="text-gray-400 text-xs mb-1.5">Visits</p>
-            <p className="text-2xl font-bold text-gray-900">{totalViews > 0 ? totalViews : '—'}</p>
+            <p className="text-2xl font-bold text-gray-900">{totalViews > 0 ? totalViews : '-'}</p>
           </div>
 
           {/* Revenue — highlighted */}

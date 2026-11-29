@@ -1,0 +1,88 @@
+import type { ReactNode } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, UserRound } from 'lucide-react';
+import Customers from '@/pages/dashboard/Customers';
+import Analytics from '@/pages/dashboard/Analytics';
+import AvailabilitySection from '@/components/dashboard/AvailabilitySection';
+import { useProData } from '../hooks/useProData';
+import { DemoBanner, EmptyState } from '../components/ui';
+
+/**
+ * Screens that reuse a website dashboard page as is, inside the app's pushed-screen shell
+ * (back button, safe areas). One source of truth: what works on getnelsy.com works here.
+ */
+function Shell({ title, back, backLabel, children }: { title?: string; back: string; backLabel: string; children: ReactNode }) {
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const from = (state as { from?: string; fromLabel?: string } | null) ?? null;
+  return (
+    <div className="min-h-[100dvh] bg-white px-safe pb-safe pt-safe">
+      <div className="px-4">
+        <button
+          type="button"
+          onClick={() => navigate(from?.from ?? back)}
+          className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600"
+        >
+          <ArrowLeft size={18} /> {from?.fromLabel ?? backLabel}
+        </button>
+        {title && <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">{title}</h1>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Demo mode has no account behind it, so the live pages have nothing to load. */
+function DemoOnly({ what }: { what: string }) {
+  return (
+    <div className="pt-4">
+      <DemoBanner />
+      <EmptyState icon={<UserRound size={24} />} title="Not in the demo" sub={`${what} with your own account.`} />
+    </div>
+  );
+}
+
+export function CustomersScreen() {
+  const { data } = useProData();
+  const [params] = useSearchParams();
+  if (!data) return null;
+  return (
+    <Shell title="Clients" back="/home" backLabel="Home">
+      {data.mode === 'demo' ? (
+        <DemoOnly what="Your clients, their visits and your private notes show here" />
+      ) : (
+        <Customers profile={{ id: data.profileId, business_currency: data.currency, timezone: data.timezone }} initialQuery={params.get('q') ?? ''} />
+      )}
+    </Shell>
+  );
+}
+
+export function HoursScreen() {
+  const { data } = useProData();
+  if (!data) return null;
+  return (
+    <Shell title="Hours and booking rules" back="/settings" backLabel="Settings">
+      {data.mode === 'demo' ? (
+        <DemoOnly what="Set your opening hours and booking rules" />
+      ) : (
+        <div className="px-4 pb-10 pt-5">
+          <AvailabilitySection profileId={data.profileId} />
+        </div>
+      )}
+    </Shell>
+  );
+}
+
+export function StatsScreen() {
+  const { data } = useProData();
+  if (!data) return null;
+  return (
+    <Shell title={data.mode === 'demo' ? 'Stats' : undefined} back="/home" backLabel="Home">
+      {data.mode === 'demo' ? (
+        <DemoOnly what="See your page views, bookings and where clients come from" />
+      ) : (
+        <Analytics profile={{ id: data.profileId, full_name: data.fullName, business_currency: data.currency }} />
+      )}
+    </Shell>
+  );
+}

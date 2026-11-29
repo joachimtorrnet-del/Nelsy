@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, ChevronDown, ChevronRight, CreditCard, ExternalLink, FileText, Globe, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
+import { Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Globe, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
 import { tierFromProfilePlan, PLANS, hasFeature } from '@/lib/plans';
 import { timezoneCity } from '@/lib/timezone';
 import { useProData } from '../hooks/useProData';
@@ -154,6 +154,8 @@ export default function Settings() {
             onClick={() => openExternal(WEB.payouts)}
             external
           />
+          <Row icon={<Clock size={18} />} label="Hours and booking rules" value="Opening hours, notice, time between clients" to="/settings/hours" />
+          <Row icon={<Contact size={18} />} label="Clients" value="Visits, contact details and your notes" to="/customers" />
           <Row icon={<Users size={18} />} label="Audience" value="Your contacts list" to="/audience" />
           <div className="flex min-h-[56px] items-center gap-3">
             <Globe size={18} className="text-gray-400" />

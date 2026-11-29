@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Check, ChevronRight, Copy, Sparkles, Users, X } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Check, ChevronRight, Contact, Copy, Sparkles, Users, X } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
 import { useProData } from '../hooks/useProData';
@@ -38,6 +38,7 @@ function last28(data: ProSnapshot) {
 
 export default function Home() {
   const { data } = useProData();
+  const navigate = useNavigate();
   const money = useMoney();
   const [copied, setCopied] = useState(false);
   const [promoHidden, setPromoHidden] = useState(true);
@@ -157,7 +158,7 @@ export default function Home() {
             <h2 className="text-[19px] font-extrabold">Stats</h2>
             <p className="text-[12px] text-gray-400">Last 28 days</p>
           </div>
-          <button type="button" onClick={() => openExternal(WEB.analytics)} className="flex h-11 items-center gap-0.5 text-[14px] font-semibold" style={{ color: PINK }}>
+          <button type="button" onClick={() => navigate('/stats')} className="flex h-11 items-center gap-0.5 text-[14px] font-semibold" style={{ color: PINK }}>
             View all <ChevronRight size={16} />
           </button>
         </div>
@@ -176,6 +177,16 @@ export default function Home() {
           <RevenueChart points={stats.days} labels={[first28Label(data.timezone), 'Today']} />
         </div>
       </section>
+
+      {/* Clients: visits, contact details and private notes */}
+      <Link to="/customers" state={{ from: '/home', fromLabel: 'Home' }} className="mx-4 mt-3 flex min-h-[56px] items-center gap-3 rounded-2xl border border-gray-100 px-3.5">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0F7] text-[#F52B8C]">
+          <Contact size={18} />
+        </span>
+        <span className="flex-1 text-[15px] font-bold">Clients</span>
+        <span className="text-[13px] text-gray-400">Visits and notes</span>
+        <ChevronRight size={18} className="text-gray-300" />
+      </Link>
 
       {/* Audience shortcut (Creator plan) */}
       {audience && (

@@ -111,7 +111,7 @@ function exportCsv(customers: Customer[], currency: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function Customers({ profile }: { profile: CustomersProfile | null }) {
+export default function Customers({ profile, initialQuery }: { profile: CustomersProfile | null; /** The app passes the client to land on (its router keeps the query in the hash). */ initialQuery?: string }) {
   const [bookings, setBookings] = useState<DbBookingRow[]>([]);
   const [serviceNames, setServiceNames] = useState<Record<string, string>>({});
   // Private notes: one per client (kept forever) and one per appointment (written from the agenda).
@@ -121,6 +121,7 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
   const [error, setError] = useState(false);
   // The agenda links here with ?q=<client name> to land on that client.
   const [query, setQuery] = useState(() => {
+    if (initialQuery != null) return initialQuery;
     try { return new URLSearchParams(window.location.search).get('q') ?? ''; } catch { return ''; }
   });
   const [sort, setSort] = useState<SortKey>('recent');
@@ -221,9 +222,9 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
           { label: 'Repeat clients', value: `${repeatRate}%` },
           { label: 'Avg. value', value: fmtMoney(avgValue, currency) },
         ].map((s) => (
-          <div key={s.label} className="bg-white border border-gray-100 rounded-2xl p-4">
+          <div key={s.label} className="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4">
             <p className="text-xs text-gray-400 mb-1">{s.label}</p>
-            <p className="text-xl lg:text-2xl font-bold text-[#1A1A1A] tracking-tight truncate">{s.value}</p>
+            <p className={`${s.value.length > 6 ? 'text-base' : 'text-xl'} sm:text-xl lg:text-2xl font-bold text-[#1A1A1A] tracking-tight truncate`}>{s.value}</p>
           </div>
         ))}
       </div>
@@ -250,7 +251,7 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
             <option value="recent">Most recent</option>
             <option value="visits">Most visits</option>
             <option value="total">Highest value</option>
-            <option value="name">Name A–Z</option>
+            <option value="name">Name A to Z</option>
           </select>
           <button
             onClick={() => exportCsv(visible, currency)}
@@ -281,7 +282,7 @@ export default function Customers({ profile }: { profile: CustomersProfile | nul
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#1A1A1A] truncate">{c.name}</p>
-                <p className="text-xs text-gray-400 truncate md:hidden">{c.visits} visit{c.visits === 1 ? '' : 's'} · {c.email || c.phone}</p>
+                <p className="text-xs text-gray-400 truncate md:hidden">{c.visits} visit{c.visits === 1 ? '' : 's'}{c.email || c.phone ? ` · ${c.email || c.phone}` : ''}</p>
                 {c.visits >= 2 && <span className="hidden md:inline text-[10px] font-semibold text-[#F52B8C]">Regular</span>}
               </div>
             </div>
@@ -364,7 +365,7 @@ function CustomerDrawer({ customer: c, currency, tz, serviceNames, note, booking
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={c.name}>
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <aside className="relative w-full max-w-md h-full bg-white shadow-2xl flex flex-col">
+      <aside className="relative w-full max-w-md h-full bg-white shadow-2xl flex flex-col pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]">
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 rounded-full bg-[#fde8f3] text-[#F52B8C] flex items-center justify-center font-bold flex-shrink-0">

@@ -19,6 +19,7 @@ import Preview from './screens/Preview';
 import Settings from './screens/Settings';
 import DeleteAccount from './screens/DeleteAccount';
 import ServiceEditor from './screens/ServiceEditor';
+import { CustomersScreen, HoursScreen, StatsScreen } from './screens/WebScreens';
 import Audience from './screens/Audience';
 
 function TabShell() {
@@ -84,6 +85,9 @@ function Routed() {
         <Route path="/signup" element={<Onboarding />} />
         <Route path="/settings/delete" element={gate(<DeleteAccount />)} />
         <Route path="/studio/service/:serviceId" element={gate(<ServiceEditor />)} />
+        <Route path="/customers" element={gate(<CustomersScreen />)} />
+        <Route path="/settings/hours" element={gate(<HoursScreen />)} />
+        <Route path="/stats" element={gate(<StatsScreen />)} />
         <Route element={gate(<TabShell />)}>
           <Route path="/home" element={<Home />} />
           <Route path="/bookings" element={<Bookings />} />

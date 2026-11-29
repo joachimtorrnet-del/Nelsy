@@ -149,8 +149,12 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
       {DAYS.map((day) => {
         const avail = availability[day.value];
         return (
-          <div key={day.value} className="flex items-center gap-3">
+          <div key={day.value} className="flex min-h-[44px] items-center gap-2 sm:gap-3">
             <button
+              type="button"
+              role="switch"
+              aria-checked={avail.active}
+              aria-label={`Open on ${day.label}`}
               onClick={() => update(day.value, { active: !avail.active })}
               className={`relative w-10 h-6 rounded-full transition-colors flex-shrink-0 ${
                 avail.active ? 'bg-[#F52B8C]' : 'bg-gray-200'
@@ -161,24 +165,24 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
               }`} />
             </button>
 
-            <span className={`w-24 text-sm font-medium flex-shrink-0 ${avail.active ? 'text-gray-900' : 'text-gray-400'}`}>
+            <span className={`w-20 sm:w-24 text-sm font-medium flex-shrink-0 ${avail.active ? 'text-gray-900' : 'text-gray-400'}`}>
               {day.label}
             </span>
 
             {avail.active ? (
-              <div className="flex items-center gap-2 flex-1">
+              <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
                 <input
                   type="time"
                   value={avail.start_time}
                   onChange={(e) => update(day.value, { start_time: e.target.value })}
-                  className="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-1.5 text-gray-900 focus:outline-none focus:border-[#F52B8C]"
+                  className="min-w-0 flex-1 text-sm border border-gray-200 rounded-lg px-2 py-2 text-gray-900 focus:outline-none focus:border-[#F52B8C]"
                 />
                 <span className="text-gray-400 text-xs">→</span>
                 <input
                   type="time"
                   value={avail.end_time}
                   onChange={(e) => update(day.value, { end_time: e.target.value })}
-                  className="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-1.5 text-gray-900 focus:outline-none focus:border-[#F52B8C]"
+                  className="min-w-0 flex-1 text-sm border border-gray-200 rounded-lg px-2 py-2 text-gray-900 focus:outline-none focus:border-[#F52B8C]"
                 />
               </div>
             ) : (
