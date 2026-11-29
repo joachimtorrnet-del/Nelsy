@@ -19,6 +19,7 @@ import Preview from './screens/Preview';
 import Settings from './screens/Settings';
 import DeleteAccount from './screens/DeleteAccount';
 import ServiceEditor from './screens/ServiceEditor';
+import { OfflineBanner, PullToRefresh } from './components/AppChrome';
 import { CustomersScreen, HoursScreen, KitScreen, ProductsScreen, StatsScreen } from './screens/WebScreens';
 import Audience from './screens/Audience';
 
@@ -47,9 +48,11 @@ function TabShell() {
           </div>
         ) : (
           // A short fade on every tab change, so screens do not snap.
-          <div key={pathname} className="animate-screen-in">
-            <Outlet />
-          </div>
+          <PullToRefresh onRefresh={refresh} disabled={pathname === '/bookings'}>
+            <div key={pathname} className="animate-screen-in">
+              <Outlet />
+            </div>
+          </PullToRefresh>
         )}
       </main>
       <MobileTabBar />
@@ -110,6 +113,7 @@ function Routed() {
 export default function App() {
   return (
     <HashRouter>
+      <OfflineBanner />
       <Routed />
     </HashRouter>
   );

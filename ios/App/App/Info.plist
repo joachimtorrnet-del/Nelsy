@@ -4,6 +4,12 @@
 <dict>
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Nelsy lets you pick photos and files from your library to add to your page, your products and your kit.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Nelsy lets you take a photo to add to your page, your products and your kit.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Nelsy uses the microphone only if you record a video to add to your products.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

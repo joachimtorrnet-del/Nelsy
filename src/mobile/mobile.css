@@ -45,6 +45,28 @@
   }
 }
 
+/* iOS zooms the page when a focused field is under 16px. The website forms reused in the app
+   use 14px, so every field is brought to 16px here (sheets and modals included). */
+input,
+select,
+textarea {
+  font-size: 16px !important;
+}
+
+/* Website dashboard pages mounted inside the app (screens/WebScreens.tsx): same titles and
+   same pill buttons as the app's own screens. */
+.web-screen h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.web-screen button.bg-\[\#F52B8C\],
+.web-screen a.bg-\[\#F52B8C\] {
+  border-radius: 9999px;
+  min-height: 44px;
+}
+
 @keyframes m-sheet-up {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }

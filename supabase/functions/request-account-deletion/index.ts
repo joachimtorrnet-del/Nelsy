@@ -11,7 +11,7 @@
 // docs/mobile/account-deletion.md (cancel the Stripe subscription, delete data and
 // the auth user) and sets completed_at.
 //
-// NOT DEPLOYED. Needs migration 20261129_02_account_deletion_requests.sql first.
+// Deployed 2026-11-29 with migration 20261129_02_account_deletion_requests.sql.
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail, esc, row, layout } from '../_shared/email.ts'
@@ -37,10 +37,10 @@ serve(async (req) => {
     const authHeader = req.headers.get('authorization')
     if (!authHeader) return json({ error: 'Unauthorized' }, 401)
 
-    const userClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
-      global: { headers: { authorization: authHeader } },
-    })
-    const { data: { user }, error: authError } = await userClient.auth.getUser()
+    // Same check as start-trial: verify the caller's token explicitly with the service client.
+    const token = authHeader.replace(/^Bearer\s+/i, '')
+    const authClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
+    const { data: { user }, error: authError } = await authClient.auth.getUser(token)
     if (authError || !user) return json({ error: 'Unauthorized' }, 401)
 
     const body = await req.json().catch(() => ({})) as { reason?: unknown; source?: unknown }

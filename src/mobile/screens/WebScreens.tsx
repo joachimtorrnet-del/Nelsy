@@ -21,7 +21,7 @@ function Shell({ title, back, backLabel, children }: { title?: string; back: str
   const { state } = useLocation();
   const from = (state as { from?: string; fromLabel?: string } | null) ?? null;
   return (
-    <div className="min-h-[100dvh] animate-screen-in bg-white px-safe pb-safe pt-safe">
+    <div className="web-screen min-h-[100dvh] animate-screen-in bg-white pb-safe pt-safe">
       <div className="px-4">
         <button
           type="button"
