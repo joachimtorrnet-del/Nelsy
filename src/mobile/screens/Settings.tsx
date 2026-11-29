@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Gift, Globe, KeyRound, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
+import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Gift, Globe, KeyRound, LifeBuoy, User, Users, Wallet } from 'lucide-react';
 import { tierFromProfilePlan, PLANS, hasFeature } from '@/lib/plans';
 import { timezoneCity } from '@/lib/timezone';
 import { useProData } from '../hooks/useProData';
@@ -13,6 +13,7 @@ import { fmtShortDate } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
 import { PUSH_PREF_KEY } from '../lib/push';
 import ChangePasswordModal from '@/components/dashboard/ChangePasswordModal';
+import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import type { PushKind } from '../lib/push';
 
 const PUSH_KINDS: { id: PushKind; label: string; sub: string; creator?: boolean }[] = [
@@ -82,9 +83,10 @@ function ToggleRow({ label, sub, checked, onChange }: { label: string; sub: stri
 }
 
 export default function Settings() {
-  const { data, signOut, setNotificationPref } = useProData();
+  const { data, signOut, setNotificationPref, refresh } = useProData();
   const [saveError, setSaveError] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [passwordSaved, setPasswordSaved] = useState(false);
 
   if (!data) return null;
@@ -149,16 +151,13 @@ export default function Settings() {
             )}
           </div>
           <Row icon={<Banknote size={18} />} label="Income" value="What you collected, balance and payouts" to="/income" />
-          <Row icon={<Wallet size={18} />} label="Payment methods" value="How you get paid: Stripe account and bank" onClick={() => openExternal(WEB.payouts)} external />
+          <Row icon={<Wallet size={18} />} label="Stripe payments" value={data.stripeConnected ? 'Connected: clients can pay online' : 'Not connected yet: set it up to take deposits'} onClick={() => openExternal(WEB.payouts)} external />
           {data.mode !== 'demo' && <Row icon={<KeyRound size={18} />} label="Password" value="Change your password" onClick={() => setPasswordOpen(true)} />}
-          <Row icon={<User size={18} />} label="Profile" value={`${data.fullName} · ${data.email}`} onClick={() => openExternal(WEB.settings)} external />
-          <Row
-            icon={<Plug size={18} />}
-            label="Integrations"
-            value={`Stripe payments: ${data.stripeConnected ? 'connected' : 'not connected'}`}
-            onClick={() => openExternal(WEB.payouts)}
-            external
-          />
+          {data.mode === 'demo' ? (
+            <Row icon={<User size={18} />} label="Profile" value={`${data.fullName} · ${data.email}`} onClick={() => openExternal(WEB.settings)} external />
+          ) : (
+            <Row icon={<User size={18} />} label="Profile" value={`${data.fullName} · ${data.email}`} onClick={() => setProfileOpen(true)} />
+          )}
           <Row icon={<Clock size={18} />} label="Hours and booking rules" value="Opening hours, notice, time between clients" to="/settings/hours" />
           <Row icon={<Contact size={18} />} label="Clients" value="Visits, contact details and your notes" to="/customers" />
           <Row icon={<Users size={18} />} label="Audience" value="Your contacts list" to="/audience" />
@@ -201,6 +200,9 @@ export default function Settings() {
           Nelsy for pros · Version {APP_VERSION} ({APP_BUILD})
         </p>
       </div>
+
+      {/* Same profile form as My Studio and the website */}
+      <EditProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} onSuccess={() => void refresh()} profile={data.rawProfile} />
 
       {/* Same password form as the website settings */}
       <ChangePasswordModal isOpen={passwordOpen} onClose={() => setPasswordOpen(false)} onSuccess={() => setPasswordSaved(true)} />
