@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CalendarPlus, Check, ChevronRight, Contact, Copy, Palette, Scissors, Sparkles, Users, X } from 'lucide-react';
+import { Check, ChevronRight, Contact, Copy, Sparkles, Users, X } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
 import { useProData } from '../hooks/useProData';
+import { useHomeMoney } from '../hooks/useHomeMoney';
 import { Avatar, DemoBanner } from '../components/ui';
 import { RevenueChart } from '../components/RevenueChart';
 import { BookingRow } from '../components/BookingRow';
@@ -40,6 +41,7 @@ export default function Home() {
   const { data } = useProData();
   const navigate = useNavigate();
   const money = useMoney();
+  const money$ = useHomeMoney(data);
   const [copied, setCopied] = useState(false);
   const [promoHidden, setPromoHidden] = useState(true);
 
@@ -97,30 +99,64 @@ export default function Home() {
       {data.mode === 'demo' && <DemoBanner />}
       <TimezoneBanner />
 
-      {/* Revenue */}
+      {/* Collected: money actually received, online and at the studio */}
       <div className="flex items-center gap-3 px-4 pt-2">
-        <Avatar src={data.avatarUrl} name={data.salonName} size={48} />
-        <div>
-          <p className="text-[13px] font-medium text-gray-500">Total booked</p>
-          <p className="text-[30px] font-extrabold leading-tight tracking-tight">{money(data.totalRevenue)}</p>
+        <Avatar src={data.avatarUrl} name={data.salonName} size={52} />
+        <div className="min-w-0">
+          <p className="text-[13px] font-medium text-gray-500">Total collected</p>
+          {money$.loading ? (
+            <div className="mt-1 h-9 w-32 animate-pulse rounded-lg bg-gray-100" />
+          ) : (
+            <p className="text-[32px] font-extrabold leading-tight tracking-tight">{money(money$.collectedTotal)}</p>
+          )}
+          {!money$.loading && (
+            <p className="text-[12.5px] text-gray-400">
+              {money(money$.collectedMonth)} this month{money$.collectedMonth > 0 ? ` · ${money(money$.onlineMonth)} online, ${money(money$.studioMonth)} at the studio` : ''}
+            </p>
+          )}
         </div>
       </div>
 
-      {/* Balance */}
-      <div className="mx-4 mt-4 flex items-center justify-between rounded-2xl bg-[#1A1A1A] p-4 text-white">
-        <div>
-          <p className="text-[12px] font-medium text-white/60">Completed appointments</p>
-          <p className="text-[22px] font-extrabold">{money(data.balance)}</p>
-          <p className="text-[11.5px] text-white/50">Online balance and payouts are in Income.</p>
+      {/* Balance: her Stripe balance when connected, the way to get paid online when not */}
+      {data.stripeConnected ? (
+        <div className="mx-4 mt-4 rounded-[22px] bg-[#1A1A1A] p-4 text-white">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[12.5px] font-medium text-white/60">Balance</p>
+              {money$.loading ? (
+                <div className="mt-1 h-8 w-28 animate-pulse rounded-lg bg-white/10" />
+              ) : (
+                <p className="text-[28px] font-extrabold leading-tight tracking-tight">{money$.stripe ? money(money$.stripe.available) : '-'}</p>
+              )}
+            </div>
+            <button type="button" onClick={() => navigate('/income')} className="flex h-11 shrink-0 items-center rounded-full bg-white px-5 text-[14px] font-bold text-[#1A1A1A] active:opacity-80">
+              Cash out
+            </button>
+          </div>
+          <p className="mt-2 text-[12px] text-white/55">
+            {money$.loading
+              ? 'Reading your Stripe balance'
+              : !money$.stripe
+                ? 'We could not read your Stripe balance right now. Open Cash out to see it.'
+                : money$.stripe.pending > 0
+                  ? `${money(money$.stripe.pending)} on its way: Stripe releases it a few days after each payment.`
+                  : 'Online payments from your clients land here.'}
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={() => navigate('/income')}
-          className="flex h-11 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#1A1A1A]"
-        >
-          Income
-        </button>
-      </div>
+      ) : (
+        <div className="mx-4 mt-4 rounded-[22px] bg-[#1A1A1A] p-4 text-white">
+          <p className="text-[17px] font-extrabold leading-snug">Get paid when clients book</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-white/65">Connect Stripe to take deposits or full payments online. They go straight to you, with 0% Nelsy commission.</p>
+          <div className="mt-3 flex items-center gap-2">
+            <button type="button" onClick={() => openExternal(WEB.payouts)} className="flex h-11 items-center rounded-full bg-white px-5 text-[14px] font-bold text-[#1A1A1A] active:opacity-80">
+              Connect Stripe
+            </button>
+            <button type="button" onClick={() => navigate('/income')} className="flex h-11 items-center px-3 text-[13.5px] font-semibold text-white/70">
+              See my income
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Today: the next client first, because that is what she opens the app for */}
       <Link to="/bookings" className="mx-4 mt-3 flex min-h-[72px] items-center gap-3 rounded-2xl border border-gray-100 bg-white px-4 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
@@ -148,21 +184,6 @@ export default function Home() {
         </span>
         <ChevronRight size={18} className="shrink-0 text-gray-300" />
       </Link>
-
-      {/* Quick actions */}
-      <div className="mx-4 mt-3 grid grid-cols-4 gap-2">
-        {[
-          { label: 'Booking', icon: <CalendarPlus size={20} />, onClick: () => navigate('/bookings') },
-          { label: 'Service', icon: <Scissors size={20} />, onClick: () => navigate('/studio/service/new') },
-          { label: copied ? 'Copied' : 'My link', icon: copied ? <Check size={20} /> : <Copy size={20} />, onClick: () => void copy() },
-          { label: 'Design', icon: <Palette size={20} />, onClick: () => navigate('/studio?tab=design') },
-        ].map((a) => (
-          <button key={a.label} type="button" onClick={a.onClick} className="flex h-[68px] flex-col items-center justify-center gap-1 rounded-2xl bg-gray-50 text-[12px] font-semibold text-[#1A1A1A] active:bg-gray-100">
-            <span className="text-[#F52B8C]">{a.icon}</span>
-            {a.label}
-          </button>
-        ))}
-      </div>
 
       {/* Promo / page status */}
       {!subscribed ? (
