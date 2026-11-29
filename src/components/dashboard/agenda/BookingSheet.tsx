@@ -31,7 +31,7 @@ interface BookingSheetProps {
   onViewClient?: (booking: AgendaBooking) => void;
 }
 
-type Mode = 'view' | 'reschedule' | 'cancel' | 'noshow';
+type Mode = 'view' | 'reschedule' | 'cancel' | 'noshow' | 'checkout';
 
 const FIELD = 'h-12 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-base text-[#1A1A1A] transition focus:border-[#1A1A1A] focus:outline-none focus:ring-1 focus:ring-[#1A1A1A]';
 const PRIMARY = 'flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1A1A] px-5 text-[15px] font-semibold text-white transition hover:opacity-90 active:scale-[0.99] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2';
@@ -195,17 +195,26 @@ export default function BookingSheet({
     <button type="button" className={PRIMARY} disabled={busy} onClick={() => void run(() => api.confirm(b.id), 'Booking confirmed')}>
       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Confirm booking
     </button>
+  ) : mode === 'checkout' ? (
+    <button type="button" className={SECONDARY} onClick={() => { setMode('view'); setError(null); }} disabled={busy}>Back</button>
   ) : active && started ? (
-    <button type="button" className={PRIMARY} disabled={busy} onClick={() => void run(() => api.complete(b.id), 'Marked as completed')}>
-      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Mark completed
-    </button>
+    payment.remaining > 0 ? (
+      // Finishing and getting paid are one gesture, so the money she collected is always recorded.
+      <button type="button" className={PRIMARY} disabled={busy} onClick={() => { setError(null); setMode('checkout'); }}>
+        <Check className="h-4 w-4" /> Checkout · {formatMoney(payment.remaining, currency)}
+      </button>
+    ) : (
+      <button type="button" className={PRIMARY} disabled={busy} onClick={() => void run(() => api.complete(b.id), 'Marked as completed')}>
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Mark completed
+      </button>
+    )
   ) : undefined;
 
   return (
     <Sheet
       open={!!booking}
       onClose={onClose}
-      title={mode === 'reschedule' ? 'Move this booking' : mode === 'cancel' ? 'Cancel this booking?' : mode === 'noshow' ? `${firstName === 'your client' ? 'Your client' : firstName} did not come?` : b.clientName || 'Client'}
+      title={mode === 'checkout' ? 'Checkout' : mode === 'reschedule' ? 'Move this booking' : mode === 'cancel' ? 'Cancel this booking?' : mode === 'noshow' ? `${firstName === 'your client' ? 'Your client' : firstName} did not come?` : b.clientName || 'Client'}
       eyebrow={mode === 'view' ? (
         <span className="inline-flex items-center gap-1.5">
           <span className={`h-2 w-2 rounded-full ${tone.dot}`} aria-hidden="true" />
@@ -256,6 +265,41 @@ export default function BookingSheet({
             {payment.paid > 0 && ` The ${formatMoney(payment.paid, currency)} already paid is not refunded automatically.`}
           </p>
           {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
+        </div>
+      )}
+
+      {mode === 'checkout' && (
+        <div className="space-y-4 pt-1">
+          <div className="rounded-2xl bg-gray-50 p-4 text-center">
+            <p className="text-sm text-gray-500">{payment.paid > 0 ? 'Left to pay' : 'To pay'}</p>
+            <p className="mt-0.5 text-[34px] font-bold leading-tight tracking-tight text-[#1A1A1A]">{formatMoney(payment.remaining, currency)}</p>
+            {payment.paid > 0 && <p className="mt-0.5 text-[13px] text-gray-500">{formatMoney(payment.paid, currency)} already paid</p>}
+          </div>
+          <p className="text-[15px] font-semibold text-[#1A1A1A]">How did {firstName === 'your client' ? 'your client' : firstName} pay?</p>
+          <div className="grid grid-cols-2 gap-3">
+            {([['cash', 'Cash'], ['card_external', 'Card']] as const).map(([method, label]) => (
+              <button
+                key={method}
+                type="button"
+                disabled={busy}
+                onClick={() => void run(() => api.checkout(profileId, b.id, payment.remaining, method), `Paid by ${label.toLowerCase()}. Booking completed`)}
+                className="flex h-16 items-center justify-center gap-2 rounded-2xl bg-[#1A1A1A] text-[16px] font-semibold text-white transition hover:opacity-90 active:scale-[0.99] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2"
+              >
+                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void run(() => api.checkout(profileId, b.id, 0, null), 'Booking completed. Payment still to record')}
+            className="flex h-12 w-full items-center justify-center rounded-2xl border border-gray-200 bg-white text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-gray-50 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2"
+          >
+            Not paid yet
+          </button>
+          <p className="text-[13px] leading-relaxed text-gray-500">
+            Cash and card payments taken at the studio count in your revenue. They are not added to your online balance. A different amount? Use "Record a payment" on the booking instead.
+          </p>
         </div>
       )}
 

@@ -49,6 +49,11 @@ export interface AgendaApi {
   confirm(id: string): Promise<void>;
   cancel(id: string): Promise<void>;
   complete(id: string): Promise<void>;
+  /**
+   * Checkout: finishes the appointment and, when she was paid at the studio, records that payment
+   * in the same gesture (the same row as "Record a payment"). method null = not paid yet.
+   */
+  checkout(profileId: string, id: string, amount: number, method: 'cash' | 'card_external' | null): Promise<void>;
   /** The client did not come. The slot no longer blocks the calendar. */
   noShow(id: string): Promise<void>;
   /** Undo a no-show. Resolves 'conflict' when another booking has taken the slot since. */
@@ -253,6 +258,16 @@ export const agendaApi: AgendaApi = {
   },
 
   async complete(id) {
+    const { error } = await completeBooking(id);
+    if (error) throw error;
+  },
+
+  async checkout(profileId, id, amount, method) {
+    // The payment first: if it cannot be saved, the appointment stays open and she can try again.
+    if (method && amount > 0) {
+      const { error: payError } = await client().from('booking_payments').insert({ booking_id: id, profile_id: profileId, amount, method });
+      if (payError) throw payError;
+    }
     const { error } = await completeBooking(id);
     if (error) throw error;
   },

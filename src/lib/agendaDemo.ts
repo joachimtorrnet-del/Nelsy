@@ -112,6 +112,11 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
     async confirm(id) { await wait(); setStatus(id, 'confirmed'); },
     async cancel(id) { await wait(); setStatus(id, 'cancelled'); },
     async complete(id) { await wait(); setStatus(id, 'completed'); },
+    async checkout(_profileId, id, amount, method) {
+      await wait();
+      if (method && amount > 0) bookings = bookings.map((b) => (b.id === id ? { ...b, paid: b.paid + amount } : b));
+      setStatus(id, 'completed');
+    },
     async noShow(id) { await wait(); setStatus(id, 'no_show'); },
     async undoNoShow(id) {
       await wait();
