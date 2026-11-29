@@ -53,18 +53,90 @@ textarea {
   font-size: 16px !important;
 }
 
-/* Website dashboard pages mounted inside the app (screens/WebScreens.tsx): same titles and
-   same pill buttons as the app's own screens. */
+/* ── One visual language ─────────────────────────────────────────────────────
+   The agenda, its sheets and the management pages come from the website dashboard. This
+   stylesheet is loaded by the app only, so the rules below dress those shared components in
+   the app's own style (pink pill buttons, soft fields, roomy touch targets) without changing
+   anything on getnelsy.com. */
+
+/* Titles of the reused pages */
 .web-screen h1 {
   font-size: 26px;
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.web-screen button.bg-\[\#F52B8C\],
-.web-screen a.bg-\[\#F52B8C\] {
+.web-screen h2.text-2xl {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Main action: pink pill, wherever the website draws a pink or an ink rounded button */
+button.bg-\[\#F52B8C\]:not(.rounded-full):not([role='switch']),
+a.bg-\[\#F52B8C\]:not(.rounded-full) {
   border-radius: 9999px;
-  min-height: 44px;
+  min-height: 48px;
+}
+button.bg-\[\#1A1A1A\].rounded-2xl,
+button.bg-\[\#1A1A1A\].rounded-xl {
+  background-color: #f52b8c;
+  border-radius: 9999px;
+  min-height: 52px;
+  font-weight: 700;
+}
+button.bg-\[\#1A1A1A\].rounded-2xl:hover,
+button.bg-\[\#1A1A1A\].rounded-xl:hover {
+  opacity: 1;
+}
+button.bg-\[\#1A1A1A\].rounded-2xl:active,
+button.bg-\[\#1A1A1A\].rounded-xl:active {
+  opacity: 0.85;
+}
+
+/* Secondary action: outlined pill */
+button.rounded-2xl.border.border-gray-200.bg-white,
+button.rounded-xl.border.border-gray-200,
+button.rounded-xl.border.border-gray-300 {
+  border-radius: 9999px;
+  border-width: 2px;
+  min-height: 48px;
+}
+
+/* Fields: same soft, thick-bordered fields as the app's own forms */
+input.rounded-xl:not([type='checkbox']):not([type='radio']):not([type='color']),
+input.rounded-lg:not([type='checkbox']):not([type='radio']):not([type='color']),
+select.rounded-xl,
+select.rounded-lg,
+textarea.rounded-xl,
+textarea.rounded-lg {
+  border-radius: 16px;
+  border-width: 2px;
+  border-color: #e5e7eb;
+  min-height: 48px;
+  box-shadow: none !important;
+}
+input.rounded-xl:focus,
+input.rounded-lg:focus,
+select.rounded-xl:focus,
+select.rounded-lg:focus,
+textarea.rounded-xl:focus,
+textarea.rounded-lg:focus {
+  border-color: #f52b8c;
+  outline: none;
+}
+
+/* The website's centred dialogs become bottom sheets with the app's corner radius */
+.fixed.inset-0 > .rounded-t-3xl {
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Small grey helper text is a notch larger on a phone */
+.web-screen .text-xs,
+[role='dialog'] .text-xs {
+  font-size: 13px;
 }
 
 @keyframes m-sheet-up {
