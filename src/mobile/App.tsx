@@ -22,7 +22,7 @@ import { track } from '@/lib/analytics';
 import ServiceEditor from './screens/ServiceEditor';
 import Design from './screens/Design';
 import { OfflineBanner, PullToRefresh } from './components/AppChrome';
-import { CustomersScreen, HoursScreen, KitScreen, ProductsScreen, StatsScreen } from './screens/WebScreens';
+import { CustomersScreen, HoursScreen, IncomeScreen, KitScreen, ProductsScreen, StatsScreen } from './screens/WebScreens';
 import Audience from './screens/Audience';
 
 function TabShell() {
@@ -107,6 +107,7 @@ function Routed() {
         <Route path="/customers" element={gate(<CustomersScreen />)} />
         <Route path="/settings/hours" element={gate(<HoursScreen />)} />
         <Route path="/stats" element={gate(<StatsScreen />)} />
+        <Route path="/income" element={gate(<IncomeScreen />)} />
         <Route element={gate(<TabShell />)}>
           <Route path="/home" element={<Home />} />
           <Route path="/bookings" element={<Bookings />} />

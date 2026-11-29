@@ -234,7 +234,7 @@ function CashOutModal({ currency, amount, onConfirm, onCancel, loading }: CashOu
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function Revenue() {
+export default function Revenue({ onSetupPayments }: { /** The app opens the Stripe setup in the browser instead of following the dashboard link. */ onSetupPayments?: () => void } = {}) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [balance, setBalance] = useState<StripeBalance | null>(null);
   const [balanceLoading, setBalanceLoading] = useState(true);
@@ -368,9 +368,15 @@ export default function Revenue() {
           <p className="text-gray-500 text-sm mb-5">
             Connect Stripe so clients can pay a deposit or the full price when they book. Your online balance and payouts will show here.
           </p>
-          <a href="/dashboard/stripe" className="inline-flex px-5 py-2.5 rounded-xl bg-[#F52B8C] text-white text-sm font-bold hover:opacity-90 transition">
-            Set up payments
-          </a>
+          {onSetupPayments ? (
+            <button type="button" onClick={onSetupPayments} className="inline-flex px-5 py-2.5 rounded-xl bg-[#F52B8C] text-white text-sm font-bold hover:opacity-90 transition">
+              Set up payments
+            </button>
+          ) : (
+            <a href="/dashboard/stripe" className="inline-flex px-5 py-2.5 rounded-xl bg-[#F52B8C] text-white text-sm font-bold hover:opacity-90 transition">
+              Set up payments
+            </a>
+          )}
         </div>
       </div>
     );

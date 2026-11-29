@@ -7,6 +7,7 @@ import Analytics from '@/pages/dashboard/Analytics';
 import AvailabilitySection from '@/components/dashboard/AvailabilitySection';
 import Products from '@/pages/dashboard/Products';
 import Kit from '@/pages/dashboard/Kit';
+import Revenue from '@/pages/dashboard/Revenue';
 import { openExternal } from '../lib/native';
 import { WEB } from '../lib/constants';
 import { useProData } from '../hooks/useProData';
@@ -127,6 +128,23 @@ export function KitScreen() {
         <DemoOnly what="Add the products you use, with your links and promo codes" />
       ) : (
         <Kit profile={{ id: data.profileId, slug: data.slug, plan: data.plan }} />
+      )}
+    </Shell>
+  );
+}
+
+export function IncomeScreen() {
+  const { data } = useProData();
+  if (!data) return null;
+  return (
+    <Shell back="/home" backLabel="Home">
+      {data.mode === 'demo' ? (
+        <DemoOnly what="See what you collected, your Stripe balance and your payouts" />
+      ) : (
+        <div className="px-4 pb-10 pt-3">
+          {/* Connecting Stripe happens on the website: Stripe requires its own hosted form. */}
+          <Revenue onSetupPayments={() => openExternal(WEB.payouts)} />
+        </div>
       )}
     </Shell>
   );

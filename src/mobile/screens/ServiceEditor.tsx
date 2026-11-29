@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Loader2, Trash2 } from 'lucide-react';
+import { ArrowLeft, Camera, Loader2, Trash2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import { createService, deleteService, updateService } from '@/lib/supabase-queries';
+import { createService, deleteService, updateService, uploadImage } from '@/lib/supabase-queries';
 import { currencySymbol } from '@/lib/currency';
 import { track } from '@/lib/analytics';
 import { validatePrice } from '@/utils/validation';
@@ -33,7 +33,7 @@ function durationLabel(min: number): string {
 
 /**
  * Create or edit a service without leaving the app: name, description, duration, price,
- * how the client pays, and whether it shows on the page. Photo, card style and online
+ * how the client pays, the photo, and whether it shows on the page. Card style and online
  * sessions stay on the website editor; saving here never touches those fields.
  */
 export default function ServiceEditor() {
@@ -52,6 +52,9 @@ export default function ServiceEditor() {
   const [mode, setMode] = useState<PaymentMode>('on_arrival');
   const [deposit, setDeposit] = useState('');
   const [active, setActive] = useState(true);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageChanged, setImageChanged] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
@@ -61,7 +64,8 @@ export default function ServiceEditor() {
   useEffect(() => {
     if (isNew || !data) return;
     let cancelled = false;
-    const fill = (row: { name: string; description?: string | null; duration_minutes: number; price_total: number; deposit_amount?: number | null; payment_mode?: string | null; active?: boolean | null }) => {
+    const fill = (row: { name: string; description?: string | null; duration_minutes: number; price_total: number; deposit_amount?: number | null; payment_mode?: string | null; active?: boolean | null; image_url?: string | null }) => {
+      setImageUrl(row.image_url ?? null);
       setName(row.name);
       setDescription(row.description ?? '');
       setDuration(row.duration_minutes || 60);
@@ -75,13 +79,13 @@ export default function ServiceEditor() {
     (async () => {
       if (demo || !supabase) {
         const s = data.services.find((x) => x.id === serviceId);
-        if (s) fill({ name: s.name, description: s.description, duration_minutes: s.duration, price_total: s.price, deposit_amount: s.deposit, active: s.active });
+        if (s) fill({ name: s.name, description: s.description, duration_minutes: s.duration, price_total: s.price, deposit_amount: s.deposit, active: s.active, image_url: s.image_url ?? null });
         if (!cancelled) setLoading(false);
         return;
       }
       const { data: row, error } = await supabase
         .from('services')
-        .select('name, description, duration_minutes, price_total, deposit_amount, payment_mode, active')
+        .select('name, description, duration_minutes, price_total, deposit_amount, payment_mode, active, image_url')
         .eq('id', serviceId)
         .eq('profile_id', data.profileId)
         .maybeSingle();
@@ -114,7 +118,7 @@ export default function ServiceEditor() {
   };
 
   const save = async () => {
-    if (saving || !validate()) return;
+    if (saving || uploading || !validate()) return;
     setSaveError('');
     if (demo) {
       navigate('/studio');
@@ -132,6 +136,8 @@ export default function ServiceEditor() {
       deposit_amount: mode === 'deposit' ? parseFloat(deposit.replace(',', '.')) : 0,
       active,
     };
+    // The photo is sent only when she changed it here, so a save never wipes a photo set on the website.
+    if (imageChanged) fields.image_url = imageUrl;
     try {
       if (isNew) {
         const { error } = await createService({ ...fields, profile_id: data.profileId, category: 'Nails', on_arrival_methods: ['cash', 'card'] });
@@ -172,6 +178,30 @@ export default function ServiceEditor() {
     }
   };
 
+  const pickPhoto = async (file: File | undefined) => {
+    if (!file || uploading) return;
+    setSaveError('');
+    if (file.size > 8 * 1024 * 1024) {
+      setSaveError('This photo is over 8 MB. Pick a smaller one.');
+      return;
+    }
+    if (demo) {
+      setImageUrl(URL.createObjectURL(file));
+      setImageChanged(true);
+      return;
+    }
+    setUploading(true);
+    try {
+      setImageUrl(await uploadImage(file, 'services'));
+      setImageChanged(true);
+    } catch (err) {
+      console.error('Uploading the service photo failed:', err);
+      setSaveError('We could not upload this photo. Check your connection and try again.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const onlinePay = mode !== 'on_arrival';
 
   return (
@@ -188,7 +218,28 @@ export default function ServiceEditor() {
           </div>
         ) : (
           <>
-            <label className="mt-6 block">
+            <div className="mt-6 flex items-center gap-4">
+              <label className="relative flex h-[84px] w-[84px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-gray-400">
+                {imageUrl ? <img src={imageUrl} alt="" className="h-full w-full object-cover" /> : <Camera size={24} aria-hidden="true" />}
+                {uploading && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-white/70">
+                    <Loader2 className="animate-spin text-[#F52B8C]" size={22} aria-label="Uploading" />
+                  </span>
+                )}
+                <input type="file" accept="image/*" className="sr-only" aria-label="Service photo" onChange={(e) => { void pickPhoto(e.target.files?.[0]); e.target.value = ''; }} />
+              </label>
+              <div className="min-w-0">
+                <p className="text-[15px] font-semibold">Photo</p>
+                <p className="text-[13px] text-gray-500">{imageUrl ? 'Tap the photo to change it.' : 'Optional. Shown on your page.'}</p>
+                {imageUrl && (
+                  <button type="button" onClick={() => { setImageUrl(null); setImageChanged(true); }} className="mt-0.5 h-9 text-[13px] font-semibold text-[#B42318]">
+                    Remove photo
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <label className="mt-5 block">
               <span className={labelCls}>Name</span>
               <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Gel manicure" maxLength={80} aria-invalid={!!errors.name} />
               {errors.name && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.name}</span>}
@@ -296,7 +347,7 @@ export default function ServiceEditor() {
               </div>
             )}
 
-            <p className="mt-6 text-[12.5px] leading-relaxed text-gray-400">Photo, card style and online sessions are edited on getnelsy.com.</p>
+            <p className="mt-6 text-[12.5px] leading-relaxed text-gray-400">Card style and online sessions are edited on getnelsy.com.</p>
           </>
         )}
       </div>
@@ -307,7 +358,7 @@ export default function ServiceEditor() {
           <button
             type="button"
             onClick={() => void save()}
-            disabled={saving}
+            disabled={saving || uploading}
             className="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[16px] font-bold text-white transition disabled:opacity-60"
             style={{ backgroundColor: PINK }}
           >

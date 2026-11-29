@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Globe, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
+import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Globe, KeyRound, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
 import { tierFromProfilePlan, PLANS, hasFeature } from '@/lib/plans';
 import { timezoneCity } from '@/lib/timezone';
 import { useProData } from '../hooks/useProData';
@@ -12,6 +12,7 @@ import { isNative, openExternal } from '../lib/native';
 import { fmtShortDate } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
 import { PUSH_PREF_KEY } from '../lib/push';
+import ChangePasswordModal from '@/components/dashboard/ChangePasswordModal';
 import type { PushKind } from '../lib/push';
 
 const PUSH_KINDS: { id: PushKind; label: string; sub: string; creator?: boolean }[] = [
@@ -83,6 +84,8 @@ function ToggleRow({ label, sub, checked, onChange }: { label: string; sub: stri
 export default function Settings() {
   const { data, signOut, setNotificationPref } = useProData();
   const [saveError, setSaveError] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const [passwordSaved, setPasswordSaved] = useState(false);
 
   if (!data) return null;
   const prefs = data.notificationPrefs;
@@ -145,7 +148,9 @@ export default function Settings() {
               </button>
             )}
           </div>
+          <Row icon={<Banknote size={18} />} label="Income" value="What you collected, balance and payouts" to="/income" />
           <Row icon={<Wallet size={18} />} label="Payment methods" value="How you get paid: Stripe account and bank" onClick={() => openExternal(WEB.payouts)} external />
+          {data.mode !== 'demo' && <Row icon={<KeyRound size={18} />} label="Password" value="Change your password" onClick={() => setPasswordOpen(true)} />}
           <Row icon={<User size={18} />} label="Profile" value={`${data.fullName} · ${data.email}`} onClick={() => openExternal(WEB.settings)} external />
           <Row
             icon={<Plug size={18} />}
@@ -195,6 +200,14 @@ export default function Settings() {
           Nelsy for pros · Version {APP_VERSION} ({APP_BUILD})
         </p>
       </div>
+
+      {/* Same password form as the website settings */}
+      <ChangePasswordModal isOpen={passwordOpen} onClose={() => setPasswordOpen(false)} onSuccess={() => setPasswordSaved(true)} />
+      {passwordSaved && (
+        <p role="status" className="fixed inset-x-4 z-[150] rounded-2xl bg-[#1A1A1A] px-4 py-3 text-center text-[14px] font-semibold text-white" style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 76px)' }} onClick={() => setPasswordSaved(false)}>
+          Password changed
+        </p>
+      )}
     </div>
   );
 }

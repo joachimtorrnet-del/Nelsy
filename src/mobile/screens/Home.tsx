@@ -105,7 +105,7 @@ export default function Home() {
         </div>
         <button
           type="button"
-          onClick={() => openExternal(WEB.payouts)}
+          onClick={() => navigate('/income')}
           className="flex h-11 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#1A1A1A]"
         >
           Payouts
