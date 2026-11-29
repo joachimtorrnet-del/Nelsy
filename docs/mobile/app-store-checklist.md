@@ -42,11 +42,11 @@ Android: Google Play's payments policy also restricts steering to outside paymen
 | Field | Value |
 |---|---|
 | Name | Nelsy |
-| Subtitle (30) | Bookings for beauty pros |
+| Subtitle (30) | Booking link for nail techs |
 | Primary category | Business |
 | Secondary category | Productivity |
 | Price | Free |
-| In-app purchases | None |
+| In-app purchases | To decide: None (companion app, trial without card) or the Nelsy subscription sold through Apple (monthly, yearly, 14-day free trial). See src/mobile/lib/iap.ts: the Apple screen exists in preview, the purchase is not wired. |
 | Age rating | 4+ (no objectionable content; answer "No" to all) |
 | Copyright | 2026 Nelsy |
 | Support URL | https://getnelsy.com/contact |
@@ -56,17 +56,22 @@ Android: Google Play's payments policy also restricts steering to outside paymen
 | Export compliance | Uses only standard HTTPS: `ITSAppUsesNonExemptEncryption = NO` is set in Info.plist |
 | Content rights | Does not contain third-party content requiring rights |
 
-Promotional text (170): "See your bookings, revenue and page at a glance. Get notified when a client books or pays."
+Promotional text (170): "Run your nail business from your phone: bookings, clients, services and your booking page, all in one place."
 
 Description (draft, no claims we cannot prove):
 
-> Nelsy is the companion app for beauty pros who use Nelsy for their booking page.
-> - See today's and upcoming bookings, with client contact and video call links
-> - Track revenue, balance and page views for the last 28 days
-> - Preview your booking page and copy your link for your bio
-> - Show or hide services, see your products, kit and contacts
-> - Get notified about new bookings, payments, cancellations and leads
-> A Nelsy account is required.
+> Nelsy is the all-in-one link for nail techs: a booking page for your Instagram bio, managed from your phone.
+> - Calendar: day, week and list views. Add a booking, move it, cancel it, mark a no-show, block time off
+> - Clients: visit history, contact details and your private notes
+> - Services: create and edit them with price, duration, photo and how clients pay (at the studio, deposit, in full)
+> - Opening hours and booking rules: time between clients, minimum notice, how late a client can cancel or move
+> - Your page: pick a template and an accent colour, preview it, copy your link for your bio
+> - Digital products, free resources and Shop my kit
+> - Revenue, page views and where your clients come from
+> Create your account in the app or log in with your Nelsy account.
+
+(Updated 2026-11-29 after the app became a full management app. Push notifications are built but off:
+add the notification line back only once they are switched on.)
 
 Keywords (100): `booking,appointments,nail tech,lash,beauty,salon,clients,deposits,link in bio,schedule`
 
