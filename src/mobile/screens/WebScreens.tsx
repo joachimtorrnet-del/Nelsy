@@ -8,8 +8,9 @@ import AvailabilitySection from '@/components/dashboard/AvailabilitySection';
 import Products from '@/pages/dashboard/Products';
 import Kit from '@/pages/dashboard/Kit';
 import Revenue from '@/pages/dashboard/Revenue';
+import Referrals from '@/pages/dashboard/Referrals';
 import { openExternal } from '../lib/native';
-import { WEB } from '../lib/constants';
+import { WEB, WEB_ORIGIN } from '../lib/constants';
 import { useProData } from '../hooks/useProData';
 import { DemoBanner, EmptyState } from '../components/ui';
 
@@ -145,6 +146,20 @@ export function IncomeScreen() {
           {/* Connecting Stripe happens on the website: Stripe requires its own hosted form. */}
           <Revenue onSetupPayments={() => openExternal(WEB.payouts)} />
         </div>
+      )}
+    </Shell>
+  );
+}
+
+export function ReferralsScreen() {
+  const { data } = useProData();
+  if (!data) return null;
+  return (
+    <Shell back="/settings" backLabel="Settings">
+      {data.mode === 'demo' ? (
+        <DemoOnly what="Share your link and follow your referrals" />
+      ) : (
+        <Referrals profile={{ id: data.profileId, slug: data.slug }} onOpenTerms={() => openExternal(`${WEB_ORIGIN}/affiliates#terms`)} />
       )}
     </Shell>
   );

@@ -23,13 +23,15 @@ interface Props {
   profile: ReferralsProfile | null;
   /** Sandbox only: swap the API for an in-memory one. */
   api?: ReferralsApi;
+  /** The app opens the program terms in the browser: its own router has no /affiliates page. */
+  onOpenTerms?: () => void;
 }
 
 const MIN = formatUsd(REFERRAL_TERMS.minPayoutCents);
 const SHARE_TEXT = 'I use Nelsy for my bookings and deposits. Try it free for 14 days with my link:';
 const fmtDate = (iso: string) => new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
 
-export default function Referrals({ profile, api = referralsApi }: Props) {
+export default function Referrals({ profile, api = referralsApi, onOpenTerms }: Props) {
   const [data, setData] = useState<ReferralOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -111,7 +113,11 @@ export default function Referrals({ profile, api = referralsApi }: Props) {
         <h2 className="text-2xl font-bold text-[#1A1A1A] tracking-tight">Referrals</h2>
         <p className="text-sm text-gray-500 mt-1">
           Earn {COMMISSION_PERCENT}% of every subscription payment from the pros you bring to Nelsy, for as long as they stay subscribed.{' '}
-          <Link to="/affiliates#terms" className="font-semibold text-[#C2186F] hover:underline">Program terms</Link>
+          {onOpenTerms ? (
+            <button type="button" onClick={onOpenTerms} className="font-semibold text-[#C2186F] hover:underline">Program terms</button>
+          ) : (
+            <Link to="/affiliates#terms" className="font-semibold text-[#C2186F] hover:underline">Program terms</Link>
+          )}
         </p>
       </div>
 
@@ -259,7 +265,11 @@ export default function Referrals({ profile, api = referralsApi }: Props) {
           <p className="text-[13px] text-gray-500 mt-6">
             When you share your link, say clearly that you earn a commission if someone subscribes (for example "affiliate link" or "#ad").
             Paid ads on the Nelsy brand name and referring yourself are not allowed.{' '}
+            {onOpenTerms ? (
+            <button type="button" onClick={onOpenTerms} className="font-semibold text-[#C2186F] hover:underline">Read the rules</button>
+          ) : (
             <Link to="/affiliates#terms" className="font-semibold text-[#C2186F] hover:underline">Read the rules</Link>
+          )}
           </p>
         </>
       )}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Globe, KeyRound, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
+import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Gift, Globe, KeyRound, LifeBuoy, Plug, User, Users, Wallet } from 'lucide-react';
 import { tierFromProfilePlan, PLANS, hasFeature } from '@/lib/plans';
 import { timezoneCity } from '@/lib/timezone';
 import { useProData } from '../hooks/useProData';
@@ -162,6 +162,7 @@ export default function Settings() {
           <Row icon={<Clock size={18} />} label="Hours and booking rules" value="Opening hours, notice, time between clients" to="/settings/hours" />
           <Row icon={<Contact size={18} />} label="Clients" value="Visits, contact details and your notes" to="/customers" />
           <Row icon={<Users size={18} />} label="Audience" value="Your contacts list" to="/audience" />
+          <Row icon={<Gift size={18} />} label="Refer a nail tech" value="Share your link and follow your referrals" to="/referrals" />
           <div className="flex min-h-[56px] items-center gap-3">
             <Globe size={18} className="text-gray-400" />
             <div className="flex-1">
