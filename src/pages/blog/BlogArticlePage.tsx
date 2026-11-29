@@ -1,7 +1,7 @@
 import { useParams, Link, useLocation } from 'react-router-dom';
 import NotFound from '@/pages/NotFound';
 import { useEffect } from 'react';
-import { getArticle, getRelatedArticles, getMoreInCategory, isProArticle, PRO_GUIDES, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articleRegistry';
+import { getArticle, getRelatedArticles, getMoreInCategory, isProArticle, PRO_GUIDES, INSPO_PRO_GUIDES, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articleRegistry';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -232,6 +232,23 @@ export default function BlogArticlePage() {
                     <p className="font-serif text-xl font-bold text-[#1A1A1A] mb-4">Guides for nail techs</p>
                     <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3.5 sm:gap-y-2.5">
                       {PRO_GUIDES.map((g) => (
+                        <li key={g.path}>
+                          <Link to={g.path} className="text-[15px] sm:text-sm font-medium text-[#1A1A1A] hover:text-[#F52B8C] transition">
+                            {g.label} →
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+
+                {/* Inspiration articles: a short pointer for the nail techs reading them */}
+                {article.category === 'nail-inspo' && (
+                  <nav aria-label="For nail techs" className="not-prose mt-8 rounded-3xl border border-[#1A1A1A]/10 p-5 sm:p-8">
+                    <p className="font-serif text-xl font-bold text-[#1A1A1A] mb-1">Are you a nail tech?</p>
+                    <p className="text-[15px] sm:text-sm text-gray-600 mb-4">Turn the sets you post into booked appointments.</p>
+                    <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3.5 sm:gap-y-2.5">
+                      {INSPO_PRO_GUIDES.map((g) => (
                         <li key={g.path}>
                           <Link to={g.path} className="text-[15px] sm:text-sm font-medium text-[#1A1A1A] hover:text-[#F52B8C] transition">
                             {g.label} →

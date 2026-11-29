@@ -80,8 +80,9 @@ registerArticle({
 
       <section id="verdict">
         <h2 className="font-serif text-2xl font-bold mb-4">Verdict</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Booksy is worth it in markets where its client marketplace is active and you can realistically expect discovery-driven bookings. It's less clearly worth it when you're paying a monthly subscription primarily for tools that free alternatives (Fresha, Nelsy) also provide.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Booksy is worth it in markets where its client marketplace is active and you can realistically expect discovery-driven bookings. It's less clearly worth it when you're paying a monthly subscription primarily for tools that other booking apps also provide.</p>
         <p className="text-gray-700 leading-relaxed">The honest question is: will the Booksy marketplace generate enough new clients to justify the subscription? Research whether Booksy has strong client presence in your specific city/area before committing. For UK nail techs: <Link to="/blog/fresha-vs-booksy-for-nail-techs" className="underline text-[#F52B8C]">Fresha vs Booksy comparison</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">If the marketplace is not what you are paying for, compare a direct booking page in our <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy alternative for nail techs</Link> guide, or see all the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>
     </div>
   ),

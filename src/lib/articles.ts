@@ -231,6 +231,11 @@ export const PRO_GUIDES: { path: string; label: string }[] = [
   { path: '/tools/nail-tech-appointment-reminder-templates', label: 'Appointment reminder templates' },
 ];
 
+/** The short version shown under inspiration articles, for the nail techs who read them. */
+export const INSPO_PRO_GUIDES = PRO_GUIDES.filter((g) =>
+  ['/best-booking-app-for-nail-techs', '/instagram-booking-for-nail-techs', '/nail-tech-deposits', '/tools/nail-tech-pricing-calculator'].includes(g.path),
+);
+
 /** Client-facing inspiration content doesn't get the pro guides block. */
 export function isProArticle(article: Article): boolean {
   return article.category !== 'nail-inspo' && getAudiences(article).includes('pros');

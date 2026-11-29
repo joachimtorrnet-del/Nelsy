@@ -63,9 +63,10 @@ registerArticle({
 
       <section id="top-picks">
         <h2 className="font-serif text-2xl font-bold mb-4">Best options for beginners</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Fresha</strong>: Independent plan from €14.95/month, 7-day trial; easy to set up; marketplace gives you a chance of being found by new local clients even with zero existing audience. The combination of free entry and marketplace visibility makes it a strong starting point for most beginners.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Nelsy</strong>: Built for nail techs; quick to set up with a professional booking page; includes deposit collection from day one. Good for beginners who want nail-specific tools without complexity. <Link to="/" className="underline text-[#F52B8C]">Start free on Nelsy →</Link></p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Fresha</strong>: Independent plan from €14.95/month, 7-day trial; easy to set up; marketplace gives you a chance of being found by new local clients even with zero existing audience. The low entry price and marketplace visibility make it a strong starting point for most beginners.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Nelsy</strong>: Built for nail techs; quick to set up with a professional booking page; includes deposit collection from day one. Good for beginners who want nail-specific tools without complexity. <Link to="/" className="underline text-[#F52B8C]">Start your free trial on Nelsy →</Link></p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Marketplace visibility; well-known client-side app. Monthly subscription is a cost to consider before bookings are established.</p>
+        <p className="text-gray-700 leading-relaxed">For the full side-by-side on deposits, branding and pricing, see our comparison of the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>
 
       <section id="starting-simple">

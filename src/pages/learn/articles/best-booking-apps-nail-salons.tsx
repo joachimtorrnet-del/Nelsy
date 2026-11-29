@@ -57,6 +57,7 @@ registerArticle({
         <ArticleCallout variant="info" title="For booth-rental models">
           If your salon runs a booth-rental model (techs paying to rent space and operating independently), the booking software model is different: each tech typically manages their own booking independently rather than through a central salon account. Read: <Link to="/blog/booth-rental-vs-commission-nail-techs" className="underline text-[#F52B8C]">booth rental vs commission for nail techs</Link>.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Working solo rather than running a team? See the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link> instead.</p>
       </section>
 
       <section id="comparison">

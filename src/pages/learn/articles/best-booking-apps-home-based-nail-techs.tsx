@@ -55,6 +55,7 @@ registerArticle({
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>GlossGenius (US)</strong>: Clean, simple booking experience for solo techs. Not a marketplace, so no address exposed publicly. US only.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Marketplace with privacy options; strong automated reminders. Subscription required.</p>
         <ArticleTip>For home-based nail techs, the most critical booking app feature isn't aesthetics or reporting: it's deposit collection and automatic reminders. Prioritise those over any other feature.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">These picks are specific to working from home. For the general comparison on deposits, branding and pricing, see the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>
 
       <section id="deposit-priority">

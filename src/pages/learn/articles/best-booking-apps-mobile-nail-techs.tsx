@@ -56,6 +56,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Mobile marketplace visibility">
           Some clients specifically search for mobile nail techs. Marketplace platforms (Fresha, Booksy) allow you to appear in those searches. If new client discovery is a priority, a platform with marketplace visibility has an advantage for mobile nail techs.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">These picks are specific to home visits. For the general comparison on deposits, branding and pricing, see the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>
 
       <section id="travel-time">
