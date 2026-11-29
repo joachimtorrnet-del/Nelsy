@@ -101,7 +101,7 @@ export default function Home() {
       <div className="flex items-center gap-3 px-4 pt-2">
         <Avatar src={data.avatarUrl} name={data.salonName} size={48} />
         <div>
-          <p className="text-[13px] font-medium text-gray-500">Total revenue</p>
+          <p className="text-[13px] font-medium text-gray-500">Total booked</p>
           <p className="text-[30px] font-extrabold leading-tight tracking-tight">{money(data.totalRevenue)}</p>
         </div>
       </div>
@@ -109,16 +109,16 @@ export default function Home() {
       {/* Balance */}
       <div className="mx-4 mt-4 flex items-center justify-between rounded-2xl bg-[#1A1A1A] p-4 text-white">
         <div>
-          <p className="text-[12px] font-medium text-white/60">Balance</p>
+          <p className="text-[12px] font-medium text-white/60">Completed appointments</p>
           <p className="text-[22px] font-extrabold">{money(data.balance)}</p>
-          <p className="text-[11.5px] text-white/50">From completed bookings. Payouts by Stripe.</p>
+          <p className="text-[11.5px] text-white/50">Online balance and payouts are in Income.</p>
         </div>
         <button
           type="button"
           onClick={() => navigate('/income')}
           className="flex h-11 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#1A1A1A]"
         >
-          Payouts
+          Income
         </button>
       </div>
 

@@ -97,7 +97,14 @@ Notes: the app displays the pro's clients (names, emails, phones) that clients e
 
 > Nelsy is a free companion app for beauty professionals who run their booking page on getnelsy.com. Clients book and pay the professional on the website (services consumed in person, guideline 3.1.3(e)); the app lets the professional follow bookings, revenue and their page.
 > The app does not sell anything and contains no purchase links (3.1.3(f)).
-> Demo account: email `appreview@getnelsy.com`, password: (in the password field).
+> Demo account: email `hello+review@getnelsy.com`, password: (in the password field).
+
+Demo account created on 2026-11-29 (page `getnelsy.com/reviewstudio`, studio "Review Studio"): 3 services, opening
+hours every day, 9 example bookings around that date and one client note. Its password is in the git-ignored
+`.env.local` as `E2E_REVIEW_PASSWORD`. Before submitting: (1) its free trial ends on 2026-12-13, so make sure the
+account still has an active plan when Apple reviews; (2) the example bookings are dated around 2026-11-29, add
+fresh ones for the review week; (3) the first sentence of these notes describes a companion app, rewrite it if
+the Apple subscription ships (see docs/mobile/apple-subscription.md).
 > The account has example services, bookings, products and contacts so every screen has content.
 > Account deletion: Settings > Delete account (type DELETE).
 > Push notifications are optional and only announce bookings, payments, cancellations and leads.
