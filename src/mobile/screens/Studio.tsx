@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Download, Eye, EyeOff, FileText, Gift, ImageIcon, MoreVertical, Palette, Pencil, Plus, ShoppingBag, SquarePen, Tag } from 'lucide-react';
+import { Download, Eye, EyeOff, FileText, Gift, ImageIcon, MoreVertical, Pencil, Plus, ShoppingBag, SquarePen, Tag } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
 import { formatProductPrice, isFreeResource } from '@/lib/products';
 import { kitLinkHost } from '@/lib/kit';
 import type { Product } from '@/lib/products';
 import type { KitItem } from '@/lib/kit';
-import { STUDIO_TEMPLATES } from '@/lib/templateDemos';
 import EditProfileModal from '@/components/dashboard/EditProfileModal';
+import Design from './Design';
 import { useProData } from '../hooks/useProData';
 import { Avatar, DemoBanner, EmptyState, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
 import { PlanGate } from '../components/PlanGate';
@@ -68,7 +68,6 @@ export default function Studio() {
 
   if (!data) return null;
   const m = data.merchant;
-  const template = STUDIO_TEMPLATES.find((t) => t.themeId === m.theme_preset);
   const productsOn = hasFeature(data.plan, 'digital_products');
   const kitOn = hasFeature(data.plan, 'affiliates');
   const paid = data.products.filter((p) => !isFreeResource(p));
@@ -231,34 +230,8 @@ export default function Studio() {
           </>
         ))}
 
-      {tab === 'design' && (
-        <div className="mx-4 mt-2 space-y-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-gray-100 p-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl" style={{ backgroundColor: m.color_accent ?? PINK }}>
-              <Palette size={20} className="text-white" />
-            </div>
-            <div className="flex-1">
-              <p className="text-[13px] text-gray-500">Current template</p>
-              <p className="text-[16px] font-bold">{template?.name ?? 'Custom'}</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate('/preview')}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#1A1A1A] text-[15px] font-bold"
-          >
-            <Eye size={18} /> Preview my page
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/studio/design')}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold text-white"
-            style={{ backgroundColor: PINK }}
-          >
-            <SquarePen size={18} /> Change template and colours
-          </button>
-        </div>
-      )}
+      {/* The template gallery itself, not a doorway to it. */}
+      {tab === 'design' && <Design embedded />}
 
       <Sheet open={!!menu} onClose={() => setMenu(null)} title={menu?.name}>
         {menu && (

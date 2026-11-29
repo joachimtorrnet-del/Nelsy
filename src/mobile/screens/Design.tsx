@@ -21,9 +21,9 @@ const INNER_H = 750;
 const GAP = 14;
 
 /** Card width that leaves room for the title above and the colours and button below. */
-function fitCardWidth(): number {
+function fitCardWidth(embedded: boolean): number {
   const byWidth = Math.round(window.innerWidth * 0.62);
-  const byHeight = Math.round(((window.innerHeight - 450) * INNER_W) / INNER_H);
+  const byHeight = Math.round(((window.innerHeight - (embedded ? 570 : 450)) * INNER_W) / INNER_H);
   return Math.max(150, Math.min(250, byWidth, byHeight));
 }
 
@@ -33,7 +33,7 @@ function fitCardWidth(): number {
  * Saves profiles.theme_preset and color_accent; a new template resets the custom background
  * and font, as the website does. Background colour and fonts stay on the website.
  */
-export default function Design() {
+export default function Design({ embedded = false }: { /** Shown inside the Studio tab: no back header, and the button sits above the tab bar. */ embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { data, refresh } = useProData();
   const m = data?.merchant;
@@ -44,11 +44,11 @@ export default function Design() {
   const [accents, setAccents] = useState<Record<string, string>>(() => (m?.color_accent && currentTheme ? { [currentTheme]: m.color_accent } : {}));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [cardW, setCardW] = useState(() => fitCardWidth());
+  const [cardW, setCardW] = useState(() => fitCardWidth(embedded));
   const strip = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onResize = () => setCardW(fitCardWidth());
+    const onResize = () => setCardW(fitCardWidth(embedded));
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -115,12 +115,16 @@ export default function Design() {
   const sidePad = `calc(50vw - ${cardW / 2}px)`;
 
   return (
-    <div className="min-h-[100dvh] animate-screen-in bg-[#F6F4F5] pt-safe">
+    <div className={embedded ? 'bg-[#F6F4F5] pt-3' : 'min-h-[100dvh] animate-screen-in bg-[#F6F4F5] pt-safe'}>
       <div className="px-4">
-        <button type="button" onClick={() => navigate('/studio?tab=design')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
-          <ArrowLeft size={18} /> My Studio
-        </button>
-        <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">Templates</h1>
+        {!embedded && (
+          <>
+            <button type="button" onClick={() => navigate('/studio?tab=design')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
+              <ArrowLeft size={18} /> My Studio
+            </button>
+            <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">Templates</h1>
+          </>
+        )}
         <p className="mt-1 text-[14px] text-gray-500">Swipe to browse. Your services, photos and prices stay the same.</p>
       </div>
 
@@ -216,7 +220,10 @@ export default function Design() {
         <p className="mt-3 px-4 text-[12.5px] leading-relaxed text-gray-400">Background colour and fonts are edited on getnelsy.com.</p>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-gray-100 bg-white px-4 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
+      <div
+        className="fixed inset-x-0 z-30 border-t border-gray-100 bg-white px-4 pt-3"
+        style={embedded ? { bottom: 'calc(env(safe-area-inset-bottom, 0px) + 60px)', paddingBottom: 12 } : { bottom: 0, paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
+      >
         {error && <p className="mb-2 text-center text-[13px] font-medium text-[#B42318]" role="alert">{error}</p>}
         <button
           type="button"

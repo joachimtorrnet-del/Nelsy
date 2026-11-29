@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, ChevronRight, Contact, Copy, Sparkles, Users, X } from 'lucide-react';
+import { CalendarPlus, Check, ChevronRight, Contact, Copy, Palette, Scissors, Sparkles, Users, X } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
 import { useProData } from '../hooks/useProData';
@@ -11,7 +11,7 @@ import { TimezoneBanner } from '../components/TimezoneBanner';
 import { Logo } from '../components/Logo';
 import { PINK, WEB, WEB_ORIGIN, pageUrl } from '../lib/constants';
 import { copyText, openExternal, prefs } from '../lib/native';
-import { first28Label, last28Index } from '../lib/format';
+import { dayKey, first28Label, fmtTime, last28Index } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
 import type { ProSnapshot } from '../lib/types';
 
@@ -54,6 +54,16 @@ export default function Home() {
   const subscribed = ACTIVE_SUBS.has(data.subscriptionStatus ?? '');
   const audience = hasFeature(data.plan, 'digital_products');
   const { recent } = stats;
+
+  // Today at a glance: what is left of the day, and the very next client.
+  const tz = data.timezone;
+  const todayKey = dayKey(new Date(), tz);
+  const LIVE = new Set(['pending', 'confirmed', 'paid']);
+  const todays = data.bookings
+    .filter((b) => LIVE.has(b.status) && dayKey(b.datetime, tz) === todayKey)
+    .sort((a, b) => +new Date(a.datetime) - +new Date(b.datetime));
+  const next = todays.find((b) => +new Date(b.datetime) + b.duration * 60_000 > Date.now()) ?? null;
+  const leftToday = todays.filter((b) => +new Date(b.datetime) > Date.now()).length;
 
   const copy = async () => {
     if (await copyText(`https://${link}`)) {
@@ -110,6 +120,48 @@ export default function Home() {
         >
           Payouts
         </button>
+      </div>
+
+      {/* Today: the next client first, because that is what she opens the app for */}
+      <Link to="/bookings" className="mx-4 mt-3 flex min-h-[72px] items-center gap-3 rounded-2xl border border-gray-100 bg-white px-4 py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+        <span className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-[#FFF0F7] text-[#F52B8C]">
+          <span className="text-[10px] font-bold uppercase leading-none">Today</span>
+          <span className="text-[17px] font-extrabold leading-tight">{todays.length}</span>
+        </span>
+        <span className="min-w-0 flex-1">
+          {next ? (
+            <>
+              <span className="block truncate text-[15px] font-bold">
+                {+new Date(next.datetime) > Date.now() ? 'Next' : 'Now'}: {next.clientName}
+              </span>
+              <span className="block truncate text-[13px] text-gray-500">
+                {fmtTime(next.datetime, tz)} · {next.serviceName}
+                {leftToday > 1 ? ` · ${leftToday - 1} more after` : ''}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="block text-[15px] font-bold">{todays.length ? 'All done for today' : 'No bookings today'}</span>
+              <span className="block text-[13px] text-gray-500">Open your calendar</span>
+            </>
+          )}
+        </span>
+        <ChevronRight size={18} className="shrink-0 text-gray-300" />
+      </Link>
+
+      {/* Quick actions */}
+      <div className="mx-4 mt-3 grid grid-cols-4 gap-2">
+        {[
+          { label: 'Booking', icon: <CalendarPlus size={20} />, onClick: () => navigate('/bookings') },
+          { label: 'Service', icon: <Scissors size={20} />, onClick: () => navigate('/studio/service/new') },
+          { label: copied ? 'Copied' : 'My link', icon: copied ? <Check size={20} /> : <Copy size={20} />, onClick: () => void copy() },
+          { label: 'Design', icon: <Palette size={20} />, onClick: () => navigate('/studio?tab=design') },
+        ].map((a) => (
+          <button key={a.label} type="button" onClick={a.onClick} className="flex h-[68px] flex-col items-center justify-center gap-1 rounded-2xl bg-gray-50 text-[12px] font-semibold text-[#1A1A1A] active:bg-gray-100">
+            <span className="text-[#F52B8C]">{a.icon}</span>
+            {a.label}
+          </button>
+        ))}
       </div>
 
       {/* Promo / page status */}
