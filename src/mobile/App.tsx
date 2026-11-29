@@ -18,7 +18,9 @@ import Studio from './screens/Studio';
 import Preview from './screens/Preview';
 import Settings from './screens/Settings';
 import DeleteAccount from './screens/DeleteAccount';
+import { track } from '@/lib/analytics';
 import ServiceEditor from './screens/ServiceEditor';
+import Design from './screens/Design';
 import { OfflineBanner, PullToRefresh } from './components/AppChrome';
 import { CustomersScreen, HoursScreen, KitScreen, ProductsScreen, StatsScreen } from './screens/WebScreens';
 import Audience from './screens/Audience';
@@ -70,6 +72,14 @@ function Routed() {
     void initNativeShell(() => navigate(-1), (route) => navigate(route));
   }, [navigate]);
 
+  // One PostHog event per screen, so usage of each part of the app can be measured.
+  // Ids are removed from the path (/studio/service/<id> becomes /studio/service/:id).
+  const { pathname: screenPath } = useLocation();
+  useEffect(() => {
+    const screen = screenPath.replace(/\/service\/(?!new$)[^/]+$/, '/service/:id');
+    track('app_screen_viewed', { screen, demo });
+  }, [screenPath, demo]);
+
   const onSignedOut = useMemo(
     () => () => {
       setDemo(false);
@@ -91,6 +101,7 @@ function Routed() {
         <Route path="/signup" element={<Onboarding />} />
         <Route path="/settings/delete" element={gate(<DeleteAccount />)} />
         <Route path="/studio/service/:serviceId" element={gate(<ServiceEditor />)} />
+        <Route path="/studio/design" element={gate(<Design />)} />
         <Route path="/studio/products" element={gate(<ProductsScreen />)} />
         <Route path="/studio/kit" element={gate(<KitScreen />)} />
         <Route path="/customers" element={gate(<CustomersScreen />)} />

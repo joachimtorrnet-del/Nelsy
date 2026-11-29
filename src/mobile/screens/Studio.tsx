@@ -251,13 +251,12 @@ export default function Studio() {
           </button>
           <button
             type="button"
-            onClick={() => openExternal(WEB.design)}
+            onClick={() => navigate('/studio/design')}
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold text-white"
             style={{ backgroundColor: PINK }}
           >
-            <SquarePen size={18} /> Edit design on getnelsy.com
+            <SquarePen size={18} /> Change template and colours
           </button>
-          <p className="px-2 text-center text-[12.5px] text-gray-400">Templates, colors and fonts are edited on the website.</p>
         </div>
       )}
 
