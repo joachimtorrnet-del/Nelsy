@@ -172,8 +172,11 @@ serve(async (req) => {
 
       let account
       try {
+        // Express, not Custom: Stripe collects the identity details itself. A platform based in
+        // France cannot create Custom accounts without account tokens, so 'custom' was refused
+        // by Stripe for every pro (Oct 31 to Nov 29, 2026). Charges stay direct charges.
         account = await stripe.accounts.create({
-          type: 'custom',
+          type: 'express',
           country: resolvedCountry,
           email: profile.email,
           capabilities: {

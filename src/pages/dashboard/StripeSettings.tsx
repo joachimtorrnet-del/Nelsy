@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { DbProfileRow } from '@/lib/supabase';
+import { track } from '@/lib/analytics';
 import { STRIPE_COUNTRIES, STRIPE_COUNTRIES_VERIFIED, STRIPE_COUNTRIES_PREVIEW } from '@/lib/stripe-countries';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -126,12 +127,27 @@ export default function StripeSettings() {
         body.timezone = selectedTimezone.trim();
         if (selectedCurrency) body.currency = selectedCurrency;
       }
+      track('stripe_setup_started', { source: 'dashboard', link_type: linkType, country: selectedCountry || undefined });
       const { data, error } = await supabase.functions.invoke('create-connect-account', { body });
-      if (error) throw new Error(error.message);
-      const { url } = data as { url: string };
+      if (error) {
+        // The function's own message is in the response body; error.message is only a generic status line
+        let msg = error.message;
+        const ctx = (error as unknown as { context?: Response }).context;
+        if (ctx) {
+          const text = await ctx.clone().text().catch(() => '');
+          if (text) {
+            try { msg = (JSON.parse(text) as { error?: string }).error ?? text; } catch { msg = text; }
+          }
+        }
+        throw new Error(msg);
+      }
+      const url = (data as { url?: string } | null)?.url;
+      if (!url) throw new Error('Stripe did not return a link');
       window.location.href = url;
     } catch (e) {
-      setConnectError(e instanceof Error ? e.message : 'Something went wrong');
+      const detail = e instanceof Error ? e.message : 'unknown';
+      track('stripe_setup_failed', { source: 'dashboard', link_type: linkType, country: selectedCountry || undefined, error_type: 'backend_error', detail: detail.slice(0, 200) });
+      setConnectError('We could not open Stripe right now. Please try again in a moment, or write to hello@getnelsy.com and we will set it up with you.');
     } finally {
       setConnectLoading(false);
     }
