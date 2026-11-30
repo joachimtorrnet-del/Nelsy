@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
 import { BarChart3, CalendarDays, Home, Settings, Store } from 'lucide-react';
-import { PINK } from '../lib/constants';
 import { haptic } from '../lib/native';
 
 const TABS = [
@@ -14,8 +13,7 @@ const TABS = [
 export function MobileTabBar() {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 pb-safe"
-      style={{ backgroundColor: PINK }}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ECECEF] bg-white pb-safe"
       aria-label="Main"
     >
       <ul className="flex h-[60px] items-stretch px-1">
@@ -25,8 +23,8 @@ export function MobileTabBar() {
               to={to}
               onClick={() => haptic('tap')}
               className={({ isActive }) =>
-                `flex h-full min-h-[44px] flex-col items-center justify-center gap-1 text-white transition-opacity ${
-                  isActive ? 'opacity-100' : 'opacity-65'
+                `flex h-full min-h-[44px] flex-col items-center justify-center gap-1 transition-colors ${
+                  isActive ? 'text-[#F52B8C]' : 'text-[#8E8E99]'
                 }`
               }
             >
