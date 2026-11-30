@@ -49,7 +49,7 @@ export function routeForWebUrl(raw: string): string | null {
   const map: Record<string, string> = {
     '/dashboard': '/home',
     '/dashboard/calendar': '/bookings',
-    '/dashboard/preview': '/preview',
+    '/dashboard/preview': '/studio?tab=preview',
     '/dashboard/settings': '/settings',
     '/dashboard/products': '/studio/products',
     '/dashboard/kit': '/studio/kit',

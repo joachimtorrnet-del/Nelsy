@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { CalendarDays, Eye, Home, Settings, Store } from 'lucide-react';
+import { CalendarDays, Home, Settings, Store } from 'lucide-react';
 import { PINK } from '../lib/constants';
 import { haptic } from '../lib/native';
 
@@ -7,7 +7,6 @@ const TABS = [
   { to: '/home', label: 'Home', Icon: Home },
   { to: '/bookings', label: 'Bookings', Icon: CalendarDays },
   { to: '/studio', label: 'Studio', Icon: Store },
-  { to: '/preview', label: 'Preview', Icon: Eye },
   { to: '/settings', label: 'Settings', Icon: Settings },
 ];
 

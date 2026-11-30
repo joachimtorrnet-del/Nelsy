@@ -104,7 +104,7 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
       haptic('success');
       await refresh();
       // Straight to her own page, so she sees the result.
-      navigate('/preview');
+      navigate('/studio?tab=preview');
     } catch (err) {
       console.error('Saving the design failed:', err);
       setError('We could not save your design. Check your connection and try again.');

@@ -15,7 +15,6 @@ import Onboarding from './screens/Onboarding';
 import Home from './screens/Home';
 import Bookings from './screens/Bookings';
 import Studio from './screens/Studio';
-import Preview from './screens/Preview';
 import Settings from './screens/Settings';
 import DeleteAccount from './screens/DeleteAccount';
 import { track } from '@/lib/analytics';
@@ -113,7 +112,8 @@ function Routed() {
           <Route path="/home" element={<Home />} />
           <Route path="/bookings" element={<Bookings />} />
           <Route path="/studio" element={<Studio />} />
-          <Route path="/preview" element={<Preview />} />
+          {/* Preview is a tab of My Studio now; old links and deep links still land on it */}
+          <Route path="/preview" element={<Navigate to="/studio?tab=preview" replace />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/audience" element={<Audience />} />
         </Route>

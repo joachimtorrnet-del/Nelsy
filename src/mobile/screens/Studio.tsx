@@ -10,16 +10,18 @@ import type { Product } from '@/lib/products';
 import type { KitItem } from '@/lib/kit';
 import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import Design from './Design';
+import Preview from './Preview';
 import { useProData } from '../hooks/useProData';
 import { Avatar, DemoBanner, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
 import { PINK, WEB, pageUrl } from '../lib/constants';
 import { openExternal } from '../lib/native';
 import type { ProService } from '../lib/types';
 
-type Tab = 'services' | 'design';
+type Tab = 'services' | 'design' | 'preview';
 const TABS: [Tab, string][] = [
   ['services', 'My page'],
   ['design', 'Edit design'],
+  ['preview', 'Preview'],
 ];
 
 /** What she can add to her page from the app. Same live types as the website's offer picker. */
@@ -208,6 +210,9 @@ export default function Studio() {
       {/* The template gallery itself, not a doorway to it. */}
       {tab === 'design' && <Design embedded />}
 
+      {/* Her live page, as her clients see it. Lives here instead of its own bottom tab. */}
+      {tab === 'preview' && <Preview embedded />}
+
       {/* Same question as the website: what do you want to add? */}
       <Sheet open={addOpen} onClose={() => setAddOpen(false)} title="What do you want to add?">
         <div className="space-y-2 pb-1">
@@ -256,7 +261,7 @@ export default function Studio() {
               label="Preview my page"
               onClick={() => {
                 setMenu(null);
-                navigate('/preview');
+                setTab('preview');
               }}
             />
           </>
@@ -288,7 +293,7 @@ export default function Studio() {
               label="Preview my page"
               onClick={() => {
                 setProductMenu(null);
-                navigate('/preview');
+                setTab('preview');
               }}
             />
           </>

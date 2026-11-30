@@ -7,7 +7,7 @@ import { DemoBanner, ScreenTitle } from '../components/ui';
 import { pageUrl } from '../lib/constants';
 
 /** The live public page (same PublicStudioView as the website) in a phone frame. Read-only. */
-export default function Preview() {
+export default function Preview({ embedded = false }: { /** Shown as a tab of My Studio: no screen title. */ embedded?: boolean } = {}) {
   const { data } = useProData();
   const [width, setWidth] = useState(() => Math.min(300, window.innerWidth - 72));
 
@@ -26,11 +26,13 @@ export default function Preview() {
   };
 
   return (
-    <div className="min-h-full bg-[#F2F2F2] pb-6">
-      <ScreenTitle right={<span className="truncate pl-3 text-[13px] font-semibold text-gray-500">{pageUrl(data.slug)}</span>}>
-        Preview
-      </ScreenTitle>
-      {data.mode === 'demo' && <DemoBanner />}
+    <div className={embedded ? 'bg-[#F2F2F2] pb-6 pt-4' : 'min-h-full bg-[#F2F2F2] pb-6'}>
+      {!embedded && (
+        <ScreenTitle right={<span className="truncate pl-3 text-[13px] font-semibold text-gray-500">{pageUrl(data.slug)}</span>}>
+          Preview
+        </ScreenTitle>
+      )}
+      {!embedded && data.mode === 'demo' && <DemoBanner />}
       <div className="mx-4 flex items-center gap-2 rounded-xl bg-[#1A1A1A] px-3 py-2.5 text-white">
         <Info size={16} className="shrink-0" />
         <p className="text-[13px] font-medium">
