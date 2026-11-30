@@ -12,7 +12,7 @@ import { TimezoneBanner } from '../components/TimezoneBanner';
 import { Logo } from '../components/Logo';
 import { PINK, WEB, WEB_ORIGIN, pageUrl } from '../lib/constants';
 import { copyText, openExternal, prefs } from '../lib/native';
-import { dayKey, first28Label, fmtDay, fmtTime } from '../lib/format';
+import { dayKey, fmtDay, fmtTime } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
 import type { ProSnapshot } from '../lib/types';
 
@@ -94,7 +94,6 @@ export default function Home() {
           ) : (
             <p className="text-[38px] font-extrabold leading-[1.05] tracking-tight">{money(money$.collectedTotal)}</p>
           )}
-          {!money$.loading && <p className="mt-0.5 text-[13px] text-gray-400">{money(money$.collectedMonth)} this month</p>}
         </div>
       </div>
 
@@ -103,17 +102,24 @@ export default function Home() {
         <div className={`mx-4 mt-4 p-5 ${card}`}>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[14px] text-gray-500">Stripe balance</p>
+              <p className="text-[14px] text-gray-500">Account balance</p>
               {money$.loading ? (
                 <div className="mt-1 h-8 w-28 animate-pulse rounded-lg bg-gray-100" />
               ) : (
                 <p className="mt-0.5 text-[28px] font-extrabold leading-tight tracking-tight">{money$.stripe ? money(money$.stripe.available) : '-'}</p>
               )}
             </div>
-            {!money$.loading && money$.stripe && (
-              <p className="pt-0.5 text-right text-[13px] text-gray-500">
-                On its way: <span className="font-bold text-[#1A1A1A]">{money(money$.stripe.pending)}</span>
-              </p>
+            {!money$.loading && (
+              <div className="space-y-1 pt-0.5 text-right text-[13px] text-gray-500">
+                <p>
+                  This month: <span className="font-bold text-[#1A1A1A]">{money(money$.collectedMonth)}</span>
+                </p>
+                {money$.stripe && (
+                  <p>
+                    Pending: <span className="font-bold text-[#1A1A1A]">{money(money$.stripe.pending)}</span>
+                  </p>
+                )}
+              </div>
             )}
           </div>
           {!money$.loading && !money$.stripe && <p className="mt-1 text-[12.5px] text-gray-400">We could not read your Stripe balance right now. Open Cash out to see it.</p>}
@@ -133,33 +139,6 @@ export default function Home() {
           </button>
         </div>
       )}
-
-      {/* Today: the next client first, because that is what she opens the app for */}
-      <Link to="/bookings" className={`mx-4 mt-3 flex min-h-[76px] items-center gap-3 px-4 py-3 ${card}`}>
-        <span className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#FFF0F7] text-[#F52B8C]">
-          <span className="text-[10px] font-bold uppercase leading-none">Today</span>
-          <span className="text-[18px] font-extrabold leading-tight">{todays.length}</span>
-        </span>
-        <span className="min-w-0 flex-1">
-          {next ? (
-            <>
-              <span className="block truncate text-[15px] font-bold">
-                {+new Date(next.datetime) > Date.now() ? 'Next' : 'Now'}: {next.clientName}
-              </span>
-              <span className="block truncate text-[13px] text-gray-500">
-                {fmtTime(next.datetime, tz)} · {next.serviceName}
-                {leftToday > 1 ? ` · ${leftToday - 1} more after` : ''}
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="block text-[15px] font-bold">{todays.length ? 'All done for today' : 'No bookings today'}</span>
-              <span className="block text-[13px] text-gray-500">Open your calendar</span>
-            </>
-          )}
-        </span>
-        <ChevronRight size={18} className="shrink-0 text-gray-300" />
-      </Link>
 
       {/* Page status, only when her page is not live */}
       {!subscribed &&
@@ -211,7 +190,7 @@ export default function Home() {
           <p className="text-[13px] text-gray-500">Collected</p>
           <p className={`text-[26px] font-extrabold leading-tight tracking-tight ${a.loading ? 'text-gray-300' : ''}`}>{a.loading ? '...' : money(a.totals.collected)}</p>
           <div className="mt-3">
-            <RevenueChart points={a.series.collected} labels={[first28Label(data.timezone), 'Today']} />
+            <RevenueChart points={a.series.collected} labels={[0, 7, 14, 21, 27].map((i) => new Date(`${a.days[i]}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }))} format={money} />
           </div>
           {!a.loading && a.totals.collected === 0 && <p className="mt-2 text-[12.5px] text-gray-400">No payment in the last 28 days yet.</p>}
         </div>
@@ -239,6 +218,32 @@ export default function Home() {
             View all <ArrowRight size={16} />
           </Link>
         </div>
+        {/* Today first: the next client is what she opens the app for */}
+        <Link to="/bookings" className={`mt-3 flex min-h-[76px] items-center gap-3 px-4 py-3 ${card}`}>
+          <span className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#FFF0F7] text-[#F52B8C]">
+            <span className="text-[10px] font-bold uppercase leading-none">Today</span>
+            <span className="text-[18px] font-extrabold leading-tight">{todays.length}</span>
+          </span>
+          <span className="min-w-0 flex-1">
+            {next ? (
+              <>
+                <span className="block truncate text-[15px] font-bold">
+                  {+new Date(next.datetime) > Date.now() ? 'Next' : 'Now'}: {next.clientName}
+                </span>
+                <span className="block truncate text-[13px] text-gray-500">
+                  {fmtTime(next.datetime, tz)} · {next.serviceName}
+                  {leftToday > 1 ? ` · ${leftToday - 1} more after` : ''}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="block text-[15px] font-bold">{todays.length ? 'All done for today' : 'No bookings today'}</span>
+                <span className="block text-[13px] text-gray-500">Open your calendar</span>
+              </>
+            )}
+          </span>
+          <ChevronRight size={18} className="shrink-0 text-gray-300" />
+        </Link>
         {recent.length === 0 ? (
           <p className={`mt-3 p-5 text-[14px] text-gray-500 ${card}`}>No bookings yet. Share your link to get your first one.</p>
         ) : (
