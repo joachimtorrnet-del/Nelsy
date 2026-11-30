@@ -15,13 +15,14 @@ import Onboarding from './screens/Onboarding';
 import Home from './screens/Home';
 import Bookings from './screens/Bookings';
 import Studio from './screens/Studio';
+import Analytics from './screens/Analytics';
 import Settings from './screens/Settings';
 import DeleteAccount from './screens/DeleteAccount';
 import { track } from '@/lib/analytics';
 import ServiceEditor from './screens/ServiceEditor';
 import Design from './screens/Design';
 import { OfflineBanner, PullToRefresh } from './components/AppChrome';
-import { CustomersScreen, HoursScreen, IncomeScreen, KitScreen, ProductsScreen, ReferralsScreen, StatsScreen } from './screens/WebScreens';
+import { CustomersScreen, HoursScreen, IncomeScreen, KitScreen, ProductsScreen, ReferralsScreen } from './screens/WebScreens';
 import Audience from './screens/Audience';
 
 function TabShell() {
@@ -105,13 +106,15 @@ function Routed() {
         <Route path="/studio/kit" element={gate(<KitScreen />)} />
         <Route path="/customers" element={gate(<CustomersScreen />)} />
         <Route path="/settings/hours" element={gate(<HoursScreen />)} />
-        <Route path="/stats" element={gate(<StatsScreen />)} />
+        {/* The old Stats page is the Analytics tab now */}
+        <Route path="/stats" element={<Navigate to="/analytics" replace />} />
         <Route path="/income" element={gate(<IncomeScreen />)} />
         <Route path="/referrals" element={gate(<ReferralsScreen />)} />
         <Route element={gate(<TabShell />)}>
           <Route path="/home" element={<Home />} />
           <Route path="/bookings" element={<Bookings />} />
           <Route path="/studio" element={<Studio />} />
+          <Route path="/analytics" element={<Analytics />} />
           {/* Preview is a tab of My Studio now; old links and deep links still land on it */}
           <Route path="/preview" element={<Navigate to="/studio?tab=preview" replace />} />
           <Route path="/settings" element={<Settings />} />

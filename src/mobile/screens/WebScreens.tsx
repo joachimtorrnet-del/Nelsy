@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, UserRound } from 'lucide-react';
 import Customers from '@/pages/dashboard/Customers';
-import Analytics from '@/pages/dashboard/Analytics';
 import AvailabilitySection from '@/components/dashboard/AvailabilitySection';
 import Products from '@/pages/dashboard/Products';
 import Kit from '@/pages/dashboard/Kit';
@@ -75,20 +74,6 @@ export function HoursScreen() {
         <div className="px-4 pb-10 pt-5">
           <AvailabilitySection profileId={data.profileId} />
         </div>
-      )}
-    </Shell>
-  );
-}
-
-export function StatsScreen() {
-  const { data } = useProData();
-  if (!data) return null;
-  return (
-    <Shell title={data.mode === 'demo' ? 'Stats' : undefined} back="/home" backLabel="Home">
-      {data.mode === 'demo' ? (
-        <DemoOnly what="See your page views, bookings and where clients come from" />
-      ) : (
-        <Analytics profile={{ id: data.profileId, full_name: data.fullName, business_currency: data.currency }} />
       )}
     </Shell>
   );

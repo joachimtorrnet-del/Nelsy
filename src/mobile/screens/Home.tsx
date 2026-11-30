@@ -231,7 +231,7 @@ export default function Home() {
             <h2 className="text-[19px] font-extrabold">Stats</h2>
             <p className="text-[12px] text-gray-400">Last 28 days</p>
           </div>
-          <button type="button" onClick={() => navigate('/stats')} className="flex h-11 items-center gap-0.5 text-[14px] font-semibold" style={{ color: PINK }}>
+          <button type="button" onClick={() => navigate('/analytics')} className="flex h-11 items-center gap-0.5 text-[14px] font-semibold" style={{ color: PINK }}>
             View all <ChevronRight size={16} />
           </button>
         </div>
