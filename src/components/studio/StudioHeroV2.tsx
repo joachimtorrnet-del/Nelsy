@@ -88,9 +88,11 @@ interface Props {
   isPreview?: boolean;
   ctaRef?: RefObject<HTMLDivElement | null>;
   heroPhotoUrl?: string;
+  /** Opens the booking for a service. Used when the page has a single service: nothing to scroll to. */
+  onBook?: (serviceId: string) => void;
 }
 
-export function StudioHeroV2({ merchant, theme, isPreview = false, ctaRef, heroPhotoUrl }: Props) {
+export function StudioHeroV2({ merchant, theme, isPreview = false, ctaRef, heroPhotoUrl, onBook }: Props) {
   const accent = theme.defaultAccent;
   const accentText = theme.accentText;
   const tiktokHandle = merchant.tiktok ? parseTikTok(merchant.tiktok) : undefined;
@@ -112,6 +114,7 @@ export function StudioHeroV2({ merchant, theme, isPreview = false, ctaRef, heroP
 
   const scrollToServices = () => {
     if (isPreview) return;
+    if (onBook && merchant.services.length === 1) { onBook(merchant.services[0].id); return; }
     document.getElementById('nelsy-services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 

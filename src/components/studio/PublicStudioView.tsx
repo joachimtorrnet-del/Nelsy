@@ -213,6 +213,7 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
         isPreview={isPreview}
         ctaRef={heroCTARef}
         heroPhotoUrl={heroPhotoUrl}
+        onBook={onBook}
       />
 
       {/* ── Gallery — StudioGallery manages its own insets ─────────── */}

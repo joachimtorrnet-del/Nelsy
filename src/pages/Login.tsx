@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { track } from '../lib/analytics';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -21,6 +22,7 @@ export default function Login() {
 
       if (error) throw error;
       if (data.user) {
+        track('login_succeeded');
         // ?next= lets the mobile app send a pro back to the trial step after signing in.
         // Only same-site paths are accepted (no "//host" or absolute URLs).
         const next = new URLSearchParams(window.location.search).get('next') ?? '';
@@ -28,6 +30,12 @@ export default function Login() {
       }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Invalid credentials';
+      // No email or password is sent: only the kind of failure
+      track('login_failed', {
+        error_type: /invalid login credentials/i.test(message) ? 'wrong_credentials'
+          : /not confirmed/i.test(message) ? 'email_not_confirmed'
+          : /fetch|network/i.test(message) ? 'network' : 'other',
+      });
       setError(message);
     } finally {
       setLoading(false);

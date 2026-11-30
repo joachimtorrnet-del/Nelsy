@@ -81,6 +81,7 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   const [week, setWeek] = useState<Week>(defaultWeek);
   const [savedRows, setSavedRows] = useState<AvailabilityRowLike[] | null>(null);
   const [hoursSaved, setHoursSaved] = useState(false);
+  const [lastEditedDay, setLastEditedDay] = useState<number | null>(null);
 
   // Share
   const [copied, setCopied] = useState(false);
@@ -190,8 +191,23 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   };
 
   // ── Hours ──
-  const setDay = (day: number, patch: Partial<Week[number]>) =>
+  const setDay = (day: number, patch: Partial<Week[number]>) => {
+    if (patch.start !== undefined || patch.end !== undefined) setLastEditedDay(day);
     setWeek((w) => ({ ...w, [day]: { ...w[day], ...patch } }));
+  };
+  // One tap to copy the hours she just set to every open day, instead of two pickers per day
+  const copySource = lastEditedDay !== null && week[lastEditedDay].active ? week[lastEditedDay] : null;
+  const canCopyHours = copySource !== null
+    && WEEK_DAYS.some((d) => week[d.value].active && (week[d.value].start !== copySource.start || week[d.value].end !== copySource.end));
+  const copyHoursToOpenDays = () => {
+    if (!copySource) return;
+    setWeek((w) => {
+      const next = { ...w };
+      for (const d of WEEK_DAYS) if (next[d.value].active) next[d.value] = { ...next[d.value], start: copySource.start, end: copySource.end };
+      return next;
+    });
+    track('setup_hours_copied_to_all');
+  };
 
   const saveHours = async () => {
     const problem = validateWeek(week);
@@ -381,6 +397,12 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
                       );
                     })}
                   </ul>
+                  {canCopyHours && copySource && (
+                    <button type="button" onClick={copyHoursToOpenDays}
+                      className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-full border-2 border-[#F52B8C] px-4 text-[15px] font-bold text-[#F52B8C] active:scale-[0.98]">
+                      Use {displayTime(copySource.start, HOUR12)} to {displayTime(copySource.end, HOUR12)} for all open days
+                    </button>
+                  )}
                 </>
               )}
 
