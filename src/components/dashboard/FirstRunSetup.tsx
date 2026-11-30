@@ -82,6 +82,8 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   const [savedRows, setSavedRows] = useState<AvailabilityRowLike[] | null>(null);
   const [hoursSaved, setHoursSaved] = useState(false);
   const [lastEditedDay, setLastEditedDay] = useState<number | null>(null);
+  // Skip pressed once with ticked services that have no price yet: the next press skips without them
+  const [skipArmed, setSkipArmed] = useState(false);
 
   // Share
   const [copied, setCopied] = useState(false);
@@ -150,6 +152,7 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   const setPick = (key: string, patch: Partial<PresetPick>) => {
     setPicks((p) => ({ ...p, [key]: { ...p[key], ...patch } }));
     clearRowError(key);
+    setSkipArmed(false);
   };
   const setCustom = (key: string, patch: Partial<ServiceDraft>) => {
     setCustoms((list) => list.map((c) => (c.key === key ? { ...c, ...patch } : c)));
@@ -233,7 +236,18 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   };
 
   const skip = () => {
-    track('setup_skipped', { step: name });
+    if (name === 'services' && drafts.length > 0 && !skipArmed) {
+      const errors = validateDrafts(drafts);
+      // Everything she ticked is complete: keep it instead of throwing it away
+      if (Object.keys(errors).length === 0) { void saveServices(); return; }
+      setRowErrors(errors);
+      setError(drafts.length === 1 ? 'Add a price to keep this service, or skip without it.' : 'Add a price to keep these services, or skip without them.');
+      setSkipArmed(true);
+      track('setup_skip_warned', { step: 'services', ticked: drafts.length });
+      return;
+    }
+    track('setup_skipped', { step: name, ...(name === 'services' ? { ticked_unsaved: drafts.length } : {}) });
+    setSkipArmed(false);
     go(step + 1);
   };
 
@@ -250,10 +264,14 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
     }
   };
 
+  // Last screen with nothing to book: adding a service comes before sharing the link
+  const emptyPage = name === 'share' && created.length === 0;
+
   const onNext = () => {
     if (busy) return;
     if (name === 'services') void saveServices();
     else if (name === 'hours') void saveHours();
+    else if (emptyPage && !copied) { track('setup_add_first_service_clicked'); go(0); }
     else if (!copied) void copyLink();
     else onDone();
   };
@@ -261,7 +279,7 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   const nextLabel = busy
     ? 'Saving...'
     : name === 'share'
-      ? (copied ? 'Go to my dashboard' : 'Copy my link')
+      ? (copied ? 'Go to my dashboard' : emptyPage ? 'Add my first service' : 'Copy my link')
       : 'Next';
   const nextDisabled = busy || (name === 'services' && drafts.length === 0 && created.length === 0);
 
@@ -319,7 +337,7 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
                           {open && (
                             <div className="px-4 pb-4">
                               <div className="grid grid-cols-2 gap-2.5">
-                                <PriceInput symbol={symbol} value={pick.price} label={`Price for ${p.name}`}
+                                <PriceInput symbol={symbol} value={pick.price} label={`Price for ${p.name}`} autoFocus
                                   invalid={!!rowErrors[p.key]} onChange={(v) => setPick(p.key, { price: v })} />
                                 <DurationSelect value={pick.duration} label={`Duration of ${p.name}`}
                                   onChange={(v) => setPick(p.key, { duration: v })} />
@@ -440,10 +458,6 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
                             <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
                             You have not added a service yet, so clients cannot book you. It takes one minute.
                           </p>
-                          <button type="button" onClick={() => go(0)}
-                            className="mt-3 h-11 rounded-full bg-[#1A1A1A] px-5 text-[14px] font-bold text-white hover:opacity-90 transition">
-                            Add a service
-                          </button>
                         </div>
                       ) : (
                         <SummaryRow label={created.length === 1 ? '1 service' : `${created.length} services`}
@@ -489,13 +503,24 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
             </button>
             {name === 'share' ? (
               !copied && (
-                <button type="button" onClick={onDone} className="mt-1 h-11 w-full text-[15px] font-semibold text-gray-500">
-                  Go to my dashboard
-                </button>
+                emptyPage ? (
+                  <div className="mt-1 flex">
+                    <button type="button" onClick={() => void copyLink()} className="h-11 flex-1 text-[15px] font-semibold text-gray-500">
+                      Copy my link
+                    </button>
+                    <button type="button" onClick={onDone} className="h-11 flex-1 text-[15px] font-semibold text-gray-500">
+                      Go to my dashboard
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" onClick={onDone} className="mt-1 h-11 w-full text-[15px] font-semibold text-gray-500">
+                    Go to my dashboard
+                  </button>
+                )
               )
             ) : (
               <button type="button" onClick={skip} disabled={busy} className="mt-1 h-11 w-full text-[15px] font-semibold text-gray-500 disabled:opacity-50">
-                Skip for now
+                {skipArmed && name === 'services' ? 'Skip without saving' : 'Skip for now'}
               </button>
             )}
           </div>
@@ -525,12 +550,12 @@ function Tick({ on }: { on: boolean }) {
   );
 }
 
-function PriceInput({ symbol, value, label, invalid, onChange }: { symbol: string; value: string; label: string; invalid: boolean; onChange: (v: string) => void }) {
+function PriceInput({ symbol, value, label, invalid, onChange, autoFocus }: { symbol: string; value: string; label: string; invalid: boolean; onChange: (v: string) => void; /** Opens the keyboard on the price as soon as the row appears. */ autoFocus?: boolean }) {
   return (
     <label className="relative block">
       <span className="sr-only">{label}</span>
       <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[16px] font-semibold text-gray-500">{symbol}</span>
-      <input type="text" inputMode="decimal" autoComplete="off" value={value} placeholder="Your price"
+      <input type="text" inputMode="decimal" autoComplete="off" value={value} placeholder="Your price" autoFocus={autoFocus}
         onChange={(e) => onChange(e.target.value.replace(/[^\d.,]/g, '').slice(0, 8))}
         className={`${inputCls} ${invalid ? 'border-red-400' : ''}`}
         style={{ paddingLeft: `${1.25 + symbol.length * 0.65}rem` }} />
