@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, TrendingDown, TrendingUp } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { useProData } from '../hooks/useProData';
 import { useAnalytics } from '../hooks/useAnalytics';
 import type { AnalyticsMetric, AnalyticsRange } from '../hooks/useAnalytics';
 import { DemoBanner, ScreenTitle } from '../components/ui';
+import { Trend } from '../components/Trend';
 import { PINK, pageUrl } from '../lib/constants';
 import { copyText, haptic } from '../lib/native';
 
@@ -23,19 +24,6 @@ const METRICS: [AnalyticsMetric, string][] = [
 
 const shortDay = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const longDay = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-
-/** Change against the period before, or nothing when there is no earlier figure to compare with. */
-function Trend({ now, before }: { now: number; before: number }) {
-  if (before <= 0 || now === before) return null;
-  const pct = Math.round(((now - before) / before) * 100);
-  const up = pct > 0;
-  const Icon = up ? TrendingUp : TrendingDown;
-  return (
-    <span className={`inline-flex items-center gap-0.5 text-[11px] font-bold ${up ? 'text-emerald-600' : 'text-gray-400'}`}>
-      <Icon size={12} /> {Math.abs(pct)}%
-    </span>
-  );
-}
 
 /** One bar per day, or per week on the 90-day view. */
 function Bars({ values, days, format }: { values: number[]; days: string[]; format: (n: number) => string }) {

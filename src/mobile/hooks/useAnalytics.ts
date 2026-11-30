@@ -105,8 +105,13 @@ export function useAnalytics(data: ProSnapshot | null, range: AnalyticsRange): A
       const wave = (i: number, seed: number) => Math.abs(Math.sin((i + 1) * seed) * 10000) % 1;
       days.forEach((_, i) => {
         series.visits[i] = 6 + Math.round(wave(i, 12.9898) * 14);
-        series.collected[i] = series.bookings[i] > 0 || wave(i, 78.233) > 0.55 ? 35 + Math.round(wave(i, 39.425) * 110) : 0;
       });
+      // Collected follows the example appointments that were paid, so it agrees with the rest of the demo.
+      for (const b of data.bookings) {
+        if (b.status !== 'paid' && b.status !== 'completed') continue;
+        const i = index.get(dayKey(b.datetime, tz));
+        if (i !== undefined && +new Date(b.datetime) <= now) series.collected[i] += b.price;
+      }
       previous.visits = Math.round(sum(series.visits) * 0.82);
       previous.collected = Math.round(sum(series.collected) * 0.9);
       const v = sum(series.visits);
