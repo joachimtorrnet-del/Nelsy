@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Check, ChevronDown, ChevronRight, Copy, Link2, Mail, MessageCircle, Send, ShieldCheck, UserPlus, Wallet } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import SEOMeta from '@/components/SEOMeta';
@@ -225,20 +225,20 @@ function StepPayoutArt() {
 const STEPS: { icon: typeof Link2; title: string; text: string; art: () => ReactNode }[] = [
   {
     icon: UserPlus,
-    title: 'Get your link',
-    text: 'Create your Nelsy account, then open Referrals in your dashboard. Your personal link is ready, no application needed.',
+    title: 'Create your Nelsy account',
+    text: 'It takes two minutes and no paid plan. Your personal link is ready in your dashboard.',
     art: StepLinkArt,
   },
   {
     icon: Send,
-    title: 'Share it',
-    text: 'Send it to the nail techs you know, put it in your bio or add it to your tutorials. The "Made with Nelsy" badge on your booking page counts too.',
+    title: 'Share your link',
+    text: 'With the nail techs you know, in your bio, or in your tutorials.',
     art: StepShareArt,
   },
   {
     icon: Wallet,
-    title: 'Get paid every month',
-    text: `You earn ${COMMISSION_PERCENT}% of each payment your referrals make, for as long as they stay subscribed. Ask for a payout once you reach ${MIN_PAYOUT}.`,
+    title: 'Earn every month',
+    text: `Get ${COMMISSION_PERCENT}% of every payment your referrals make, for as long as they stay subscribed. No cap.`,
     art: StepPayoutArt,
   },
 ];
@@ -304,10 +304,6 @@ const FAQ = [
     a: `You earn ${COMMISSION_PERCENT}% of every subscription payment made by a pro you referred. On the Independent plan that is ${PER_PRO_MONTH} a month for each pro billed monthly ($${PRICE}), or ${PER_PRO_YEARLY_PLAN} for each yearly payment ($${YEARLY_TOTAL}). There is no limit on the number of pros you can refer. What you actually earn depends on how many of them subscribe and stay.`,
   },
   {
-    q: 'Do I need a paid Nelsy plan to be an affiliate?',
-    a: 'No. You need a Nelsy account to get your link and follow your referrals, but you do not need a paid plan to earn commissions.',
-  },
-  {
     q: 'How long do I keep earning on a referral?',
     a: `For as long as the pro you referred stays subscribed. Every payment she makes, monthly or yearly, gives you ${COMMISSION_PERCENT}%.`,
   },
@@ -316,20 +312,16 @@ const FAQ = [
     a: `Each commission is approved ${HOLD} days after the payment it comes from. Once your approved balance reaches ${MIN_PAYOUT}, you can request a payout from your dashboard. Payouts are reviewed by our team and sent once a month.`,
   },
   {
-    q: 'Do I earn anything while my referral is on her free trial?',
-    a: `No. The ${TRIAL_DAYS}-day free trial is free for her, so there is nothing to share yet. Your commission starts with her first payment.`,
-  },
-  {
-    q: 'What happens if my referral cancels or gets a refund?',
-    a: 'When she cancels, commissions stop with her last payment. If a payment is refunded or disputed, the commission on that payment is reversed.',
-  },
-  {
     q: 'How does Nelsy know a pro came from me?',
     a: `Your link carries your code. When someone clicks it, we remember it for ${COOKIE} days, and the account she creates in that time is attached to you. Signups from the "Made with Nelsy" badge on your booking page and pros who enter your handle in the app are attached to you as well.`,
   },
   {
     q: 'Can I run ads with my affiliate link?',
     a: 'Yes, as long as you do not bid on the Nelsy brand name or make your ad look like it comes from Nelsy, and you say that the link is an affiliate link.',
+  },
+  {
+    q: 'Any other questions?',
+    a: 'Write to us at hello@getnelsy.com. Every rule of the program, in plain words, is on the program terms page.',
   },
 ];
 
@@ -453,7 +445,11 @@ const ACCORDION_ROW = 'flex min-h-[64px] items-center justify-between gap-4 py-4
 
 export default function Affiliates() {
   const signedIn = useSignedIn();
-  const [termsOpen, setTermsOpen] = useState(() => typeof window !== 'undefined' && window.location.hash === '#terms');
+  // Old links pointed at the terms inside this page
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (window.location.hash === '#terms') navigate('/affiliates/terms', { replace: true });
+  }, [navigate]);
 
   useEffect(() => {
     document.dispatchEvent(new Event('render-complete'));
@@ -493,7 +489,7 @@ export default function Affiliates() {
               Earn {COMMISSION_PERCENT}% on every nail tech you bring to Nelsy
             </h1>
             <p className="mx-auto mt-5 max-w-[560px] text-[16px] lg:text-lg leading-relaxed text-gray-600">
-              One link. {COMMISSION_PERCENT}% of every payment she makes, every month, for as long as she stays subscribed.
+              One link. No cap. Recurring income every month.
             </p>
             <div className="mt-7 flex flex-col items-center gap-1">
               <JoinButton signedIn={signedIn} position="hero" className="w-full sm:w-auto" />
@@ -524,7 +520,7 @@ export default function Affiliates() {
               <Eyebrow>How it works</Eyebrow>
               <h2 className={`${H2} mt-4`} style={H2_STYLE}>Become an affiliate in 3 steps</h2>
               <p className="mx-auto mt-4 max-w-[440px] text-[16px] lg:text-[17px] leading-relaxed text-gray-600">
-                Get your link, share it, and earn {COMMISSION_PERCENT}% on every payment your referrals make.
+                Create your account. Share your link. Earn {COMMISSION_PERCENT}% on every payment, every month.
               </p>
               <ol className="mt-10 lg:mt-14 grid gap-5 lg:grid-cols-3 text-left">
                 {STEPS.map((s, i) => (
@@ -557,6 +553,9 @@ export default function Affiliates() {
                   Can't find your answer? Write to us at{' '}
                   <a href="mailto:hello@getnelsy.com" className="inline-block py-3 underline underline-offset-4 hover:text-gray-900">hello@getnelsy.com</a>
                 </p>
+                <Link to="/affiliates/terms" className="inline-block py-2 text-[15px] font-semibold underline underline-offset-4 decoration-gray-400 hover:decoration-gray-900" style={{ color: INK }}>
+                  Read the program terms
+                </Link>
               </div>
               <div className="divide-y divide-gray-200 border-y border-gray-200">
                 {FAQ.map((f) => (
@@ -572,50 +571,6 @@ export default function Affiliates() {
             </div>
           </section>
 
-          {/* 4. Program terms: the short version is on the page, the eleven rules unfold on demand
-              (already open when she arrives from the "program terms" link of her dashboard) */}
-          <section id="terms" className="scroll-mt-24 pt-14 lg:pt-20 pb-16 lg:pb-24">
-            <div className={`${WRAP} grid lg:grid-cols-[minmax(0,1fr)_minmax(0,582px)] gap-8 lg:gap-24`}>
-              <div className={COL_HEAD}>
-                <Eyebrow>Terms</Eyebrow>
-                <h2 className={`${H2} mt-4 max-w-[480px]`} style={H2_STYLE}>Program terms</h2>
-                <p className="mt-4 text-[16px] leading-relaxed text-gray-600">
-                  The short version is here. Every rule, in plain words, is one tap away.
-                </p>
-                <dl className="mt-6 max-w-[440px] divide-y divide-gray-200 border-y border-gray-200">
-                  {AT_A_GLANCE.map((f) => (
-                    <div key={f.label} className="flex items-baseline gap-4 py-3">
-                      <dd className="w-[92px] flex-shrink-0 text-[20px] font-bold tracking-tight tabular-nums" style={{ color: INK }}>{f.value}</dd>
-                      <dt className="text-[15px] leading-snug text-gray-600">{f.label}</dt>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-4 text-sm text-gray-500">Last updated {TERMS_UPDATED}</p>
-              </div>
-              <details className="group" open={termsOpen} onToggle={(e) => setTermsOpen((e.currentTarget as HTMLDetailsElement).open)}>
-                <summary className={`${ACCORDION_ROW} border-y border-gray-200`} style={{ color: INK }}>
-                  Read the {RULES.length} program rules
-                  <ChevronDown className="w-5 h-5 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
-                </summary>
-                <ol className="divide-y divide-gray-200 border-b border-gray-200">
-                  {RULES.map((r, i) => (
-                    <li key={r.title} className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-2 py-5">
-                      <span className="text-[16px] font-bold tabular-nums" style={{ color: PINK }}>{i + 1}.</span>
-                      <div>
-                        <h3 className="flex items-center gap-2 text-[16px] lg:text-[17px] font-semibold" style={{ color: INK }}>{r.title}</h3>
-                        <p className="mt-1 text-[15px] leading-relaxed text-gray-600">{r.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-6 text-sm leading-relaxed text-gray-500">
-                  These rules add to the Nelsy{' '}
-                  <Link to="/terms" className="inline-block py-3 underline underline-offset-2 hover:text-gray-900">Terms of Service</Link>. Questions:{' '}
-                  <a href="mailto:hello@getnelsy.com" className="inline-block py-3 underline underline-offset-2 hover:text-gray-900">hello@getnelsy.com</a>
-                </p>
-              </details>
-            </div>
-          </section>
         </div>
 
         {/* 5. Final CTA with a product preview */}
@@ -642,6 +597,69 @@ export default function Affiliates() {
             <DashboardPreview />
           </div>
         </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+/** The rules of the affiliate program, on their own page (linked from the FAQ and from the dashboard). */
+export function AffiliateTerms() {
+  useEffect(() => {
+    document.dispatchEvent(new Event('render-complete'));
+  }, []);
+  return (
+    <div className="font-sans min-h-screen antialiased bg-white">
+      <SEOMeta
+        title="Nelsy Affiliate Program Terms"
+        description={`The rules of the Nelsy affiliate program in plain words: ${COMMISSION_PERCENT}% recurring commission, ${COOKIE}-day attribution, ${HOLD}-day hold, ${MIN_PAYOUT} minimum payout.`}
+        canonical="/affiliates/terms"
+      />
+      <SiteNav />
+      <main className="pt-16">
+          <section id="terms" className="scroll-mt-24 pt-14 lg:pt-20 pb-16 lg:pb-24">
+            <div className={`${WRAP} grid lg:grid-cols-[minmax(0,1fr)_minmax(0,582px)] gap-8 lg:gap-24`}>
+              <div className={COL_HEAD}>
+                <Eyebrow>Terms</Eyebrow>
+                <h1 className={`${H2} mt-4 max-w-[480px]`} style={H2_STYLE}>Affiliate program terms</h1>
+                <p className="mt-4 text-[16px] leading-relaxed text-gray-600">
+                  The short version first, then every rule in plain words.
+                </p>
+                <dl className="mt-6 max-w-[440px] divide-y divide-gray-200 border-y border-gray-200">
+                  {AT_A_GLANCE.map((f) => (
+                    <div key={f.label} className="flex items-baseline gap-4 py-3">
+                      <dd className="w-[92px] flex-shrink-0 text-[20px] font-bold tracking-tight tabular-nums" style={{ color: INK }}>{f.value}</dd>
+                      <dt className="text-[15px] leading-snug text-gray-600">{f.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 text-sm text-gray-500">Last updated {TERMS_UPDATED}</p>
+              </div>
+              <div>
+                <ol className="divide-y divide-gray-200 border-y border-gray-200">
+                  {RULES.map((r, i) => (
+                    <li key={r.title} className="grid grid-cols-[32px_minmax(0,1fr)] gap-x-2 py-5">
+                      <span className="text-[16px] font-bold tabular-nums" style={{ color: PINK }}>{i + 1}.</span>
+                      <div>
+                        <h3 className="flex items-center gap-2 text-[16px] lg:text-[17px] font-semibold" style={{ color: INK }}>{r.title}</h3>
+                        <p className="mt-1 text-[15px] leading-relaxed text-gray-600">{r.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 text-sm leading-relaxed text-gray-500">
+                  These rules add to the Nelsy{' '}
+                  <Link to="/terms" className="inline-block py-3 underline underline-offset-2 hover:text-gray-900">Terms of Service</Link>. Questions:{' '}
+                  <a href="mailto:hello@getnelsy.com" className="inline-block py-3 underline underline-offset-2 hover:text-gray-900">hello@getnelsy.com</a>
+                </p>
+              </div>
+            </div>
+          </section>
+        <p className={`${WRAP} pb-16`}>
+          <Link to="/affiliates" className="inline-flex min-h-[44px] items-center text-[15px] font-semibold underline underline-offset-4" style={{ color: INK }}>
+            Back to the affiliate program
+          </Link>
+        </p>
       </main>
       <SiteFooter />
     </div>

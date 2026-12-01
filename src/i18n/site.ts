@@ -31,6 +31,8 @@ export interface SiteCopy {
   landing: {
     eyebrow: string;
     hero: Record<'A' | 'B', { title: string; sub: string }>;
+    /** Words of the hero title that must stay together on one line ("all-in-one"). */
+    heroKeepTogether: string[];
     commission: string;
     commissionAccent: string;
     continue: string;
@@ -105,6 +107,7 @@ const en: SiteCopy = {
       A: { title: 'Meet your all-in-one nail tech link.', sub: 'Nelsy is the easiest way to get booked and paid from your bio.' },
       B: { title: 'Your talent deserves more than DMs.', sub: 'Take bookings with deposits and get paid from one link made for nail techs.' },
     },
+    heroKeepTogether: ['all-in-one'],
     commission: 'Nelsy commission,',
     commissionAccent: 'always.',
     continue: 'Continue',
@@ -205,9 +208,10 @@ const fr: SiteCopy = {
   landing: {
     eyebrow: 'Ton lien tout-en-un de prothésiste ongulaire',
     hero: {
-      A: { title: 'Voici ton lien tout-en-un de prothésiste ongulaire.', sub: 'Nelsy est le moyen le plus simple d’être réservée et payée depuis ta bio.' },
+      A: { title: 'Le lien tout-en-un des prothésistes ongulaires.', sub: 'Le moyen le plus simple de recevoir tes réservations et tes paiements depuis ta bio.' },
       B: { title: 'Ton talent mérite mieux que des DM.', sub: 'Prends des réservations avec acompte et fais-toi payer depuis un seul lien, conçu pour les prothésistes ongulaires.' },
     },
+    heroKeepTogether: ['tout-en-un'],
     commission: 'de commission Nelsy,',
     commissionAccent: 'pour toujours.',
     continue: 'Continuer',
@@ -308,9 +312,10 @@ const es: SiteCopy = {
   landing: {
     eyebrow: 'Tu link todo en uno para técnicas de uñas',
     hero: {
-      A: { title: 'Conoce tu link todo en uno para técnicas de uñas.', sub: 'Nelsy es la forma más fácil de recibir reservas y cobrar desde tu bio.' },
+      A: { title: 'El link todo en uno para técnicas de uñas.', sub: 'La forma más fácil de recibir reservas y cobrar desde tu bio.' },
       B: { title: 'Tu talento merece más que mensajes directos.', sub: 'Recibe reservas con anticipo y cobra desde un solo link, hecho para técnicas de uñas.' },
     },
+    heroKeepTogether: ['todo en uno'],
     commission: 'de comisión de Nelsy,',
     commissionAccent: 'siempre.',
     continue: 'Continuar',
@@ -411,9 +416,10 @@ const pt: SiteCopy = {
   landing: {
     eyebrow: 'Seu link completo de nail designer',
     hero: {
-      A: { title: 'Conheça seu link completo de nail designer.', sub: 'A Nelsy é o jeito mais fácil de receber agendamentos e pagamentos pela sua bio.' },
+      A: { title: 'O link tudo em um para nail designers.', sub: 'O jeito mais fácil de receber agendamentos e pagamentos pela sua bio.' },
       B: { title: 'Seu talento merece mais do que DMs.', sub: 'Receba agendamentos com sinal e seja paga por um só link, feito para nail designers.' },
     },
+    heroKeepTogether: ['tudo em um'],
     commission: 'de comissão da Nelsy,',
     commissionAccent: 'sempre.',
     continue: 'Continuar',
@@ -514,9 +520,10 @@ const de: SiteCopy = {
   landing: {
     eyebrow: 'Dein All-in-one-Link als Nageldesignerin',
     hero: {
-      A: { title: 'Dein All-in-one-Link als Nageldesignerin.', sub: 'Nelsy ist der einfachste Weg, über deine Bio gebucht und bezahlt zu werden.' },
+      A: { title: 'Der All-in-one-Link für dein Nagelstudio.', sub: 'Der einfachste Weg, Buchungen und Zahlungen über deine Bio zu erhalten.' },
       B: { title: 'Dein Talent verdient mehr als DMs.', sub: 'Nimm Buchungen mit Anzahlung an und lass dich über einen Link bezahlen, gemacht für Nageldesignerinnen.' },
     },
+    heroKeepTogether: ['All-in-one-Link'],
     commission: 'Nelsy-Provision,',
     commissionAccent: 'für immer.',
     continue: 'Weiter',

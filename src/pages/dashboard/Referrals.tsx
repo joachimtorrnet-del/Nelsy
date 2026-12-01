@@ -116,7 +116,7 @@ export default function Referrals({ profile, api = referralsApi, onOpenTerms }: 
           {onOpenTerms ? (
             <button type="button" onClick={onOpenTerms} className="font-semibold text-[#C2186F] hover:underline">Program terms</button>
           ) : (
-            <Link to="/affiliates#terms" className="font-semibold text-[#C2186F] hover:underline">Program terms</Link>
+            <Link to="/affiliates/terms" className="font-semibold text-[#C2186F] hover:underline">Program terms</Link>
           )}
         </p>
       </div>
@@ -268,7 +268,7 @@ export default function Referrals({ profile, api = referralsApi, onOpenTerms }: 
             {onOpenTerms ? (
             <button type="button" onClick={onOpenTerms} className="font-semibold text-[#C2186F] hover:underline">Read the rules</button>
           ) : (
-            <Link to="/affiliates#terms" className="font-semibold text-[#C2186F] hover:underline">Read the rules</Link>
+            <Link to="/affiliates/terms" className="font-semibold text-[#C2186F] hover:underline">Read the rules</Link>
           )}
           </p>
         </>

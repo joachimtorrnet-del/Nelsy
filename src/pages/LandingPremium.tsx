@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import posthog from 'posthog-js';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, CalendarCheck, Check, CreditCard } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -67,6 +68,14 @@ function useHeroVariant(): Variant {
 
 // The two hero titles and their sub lines live in src/i18n/site.ts (landing.hero), one pair per language.
 
+/** The title with the given words wrapped so a line break never falls inside them ("all-in-one"). */
+function keepTogether(title: string, phrases: string[]): ReactNode {
+  const phrase = phrases.find((p) => title.includes(p));
+  if (!phrase) return title;
+  const [before, after] = title.split(phrase);
+  return <>{before}<span className="whitespace-nowrap">{phrase}</span>{after}</>;
+}
+
 function scrollToPricing(position: string, variant: Variant) {
   track('landing_cta_clicked', { position, variant, action: 'scroll_to_pricing' });
   document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -87,7 +96,7 @@ function Hero({ variant }: { variant: Variant }) {
         <div>
           {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
           <h1 className="font-bold tracking-tight leading-[1.1] mb-5 text-[36px] sm:text-[48px] lg:text-[60px]" style={{ color: INK, letterSpacing: '-0.03em' }}>
-            {copy.title}
+            {keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
           <p className="text-[15px] lg:text-lg text-gray-600 leading-relaxed mb-7 max-w-[430px]">{copy.sub}</p>
 

@@ -54,7 +54,7 @@ import GiftCardsPage from './pages/features/GiftCards';
 import PackagesPage from './pages/features/Packages';
 import CustomProductsPage from './pages/features/CustomProducts';
 import Pricing from './pages/Pricing';
-import Affiliates from './pages/Affiliates';
+import Affiliates, { AffiliateTerms } from './pages/Affiliates';
 import Contact from './pages/Contact';
 import Demo from './pages/Demo';
 import NotFound from './pages/NotFound';
@@ -223,6 +223,7 @@ export default function App() {
             {/* ── Use case pages ─────────────────────────────────────────── */}
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/affiliates" element={<Affiliates />} />
+            <Route path="/affiliates/terms" element={<AffiliateTerms />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/use-cases/nail-techs" element={<NailTechsPage />} />

@@ -148,7 +148,7 @@ export function ReferralsScreen() {
       {data.mode === 'demo' ? (
         <DemoOnly what="Share your link and follow your referrals" />
       ) : (
-        <Referrals profile={{ id: data.profileId, slug: data.slug }} onOpenTerms={() => openExternal(`${WEB_ORIGIN}/affiliates#terms`)} />
+        <Referrals profile={{ id: data.profileId, slug: data.slug }} onOpenTerms={() => openExternal(`${WEB_ORIGIN}/affiliates/terms`)} />
       )}
     </Shell>
   );
