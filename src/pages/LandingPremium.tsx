@@ -46,6 +46,9 @@ function useHeroVariant(): Variant {
   const [variant] = useState<Variant>(() => {
     try {
       if (navigator.webdriver) return 'A';
+      // Preview a given title without changing the test: getnelsy.com/?hero=A or ?hero=B
+      const forced = new URLSearchParams(window.location.search).get('hero');
+      if (forced === 'A' || forced === 'B') return forced;
       const saved = localStorage.getItem(VARIANT_KEY);
       if (saved === 'A' || saved === 'B') return saved;
       const picked: Variant = Math.random() < 0.5 ? 'A' : 'B';

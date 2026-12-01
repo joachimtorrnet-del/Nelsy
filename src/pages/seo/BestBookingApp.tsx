@@ -17,14 +17,105 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.45, delay },
 } as const);
 
+// One list for the page and for the structured data, so the two can never disagree.
+// Prices: official pricing pages. Nelsy, Fresha, Booksy, GlossGenius checked 23 November 2026;
+// Square Appointments, Acuity Scheduling, StyleSeat, Vagaro checked 1 December 2026 (see OTHER_APPS).
+const FAQ: { q: string; a: string }[] = [
+  {
+    q: 'What is the best booking app for nail techs?',
+    a: 'It depends on where your clients come from. If they find you on Instagram or TikTok, a direct booking page you put in your bio fits best: Nelsy is built for that, and GlossGenius and StyleSeat also serve independent beauty pros. If you need new clients to discover you, a marketplace such as Fresha or Booksy helps. If you only need a calendar, Acuity Scheduling and Square Appointments are general tools that work for any service business.',
+  },
+  {
+    q: 'How much do nail tech booking apps cost?',
+    a: 'On their official pricing pages: Nelsy costs $29/month or $25/month billed yearly with 0% commission; Fresha starts at €14.95/month plus a one-time fee on new marketplace clients; Booksy is $29.99/month in the US (£40 in the UK) plus 30% of a Boost client\'s first visit; GlossGenius starts at $24/month billed annually (all four checked 23 November 2026). Checked 1 December 2026: Acuity Scheduling is $20/month, or $16/month billed annually, for one calendar; StyleSeat is $19/month after its free trial, plus growth fees on the revenue it generates for you; Square Appointments has a $0 plan and a Plus plan at $49/month per location; Vagaro lists £30/month for one bookable calendar on its UK page. Card processing fees apply on all of them.',
+  },
+  {
+    q: 'Which booking apps are free for nail techs?',
+    a: 'Of the eight compared here, Square Appointments is the only one with a $0 plan (checked 1 December 2026). You still pay card fees on each payment: 2.6% + 15 cents in person and 3.3% + 30 cents online on that plan. The others are paid with a free trial: 7 days on Fresha and Acuity Scheduling, 14 days on Nelsy without a card, 30 days on Vagaro and on Square\'s paid plans.',
+  },
+  {
+    q: 'Do nail tech booking apps charge commission?',
+    a: 'Some do, on new clients they bring you. Nelsy charges 0% commission and has no marketplace. Booksy takes 30% of a new client\'s first visit when the client comes through Boost. Fresha charges a one-time fee on new marketplace clients. StyleSeat charges growth fees on the revenue it generates for you. Vagaro states that it takes $0 from online bookings and marketplace revenue. Always check the current terms on each provider\'s own site.',
+  },
+  {
+    q: 'Can I take deposits with these booking apps?',
+    a: 'Yes on all eight, in different ways. Nelsy, Fresha, Booksy and GlossGenius collect a deposit in the booking flow. Acuity Scheduling takes payments and deposits through Stripe, Square, PayPal or Venmo on every plan. StyleSeat includes deposits and no-show protection in its $19 plan. Square Appointments lists appointment deposits and prepayments among its features.',
+  },
+  {
+    q: 'Do I need a booking app with a marketplace?',
+    a: 'Only if marketplace discovery matters for your growth. If you already have a social media audience, a direct booking tool is more valuable, and avoids having clients associate your brand with another platform.',
+  },
+  {
+    q: 'Does the booking app show on my clients\' side?',
+    a: 'It depends on the platform. With a marketplace tool like Fresha or Booksy, clients are booking on that platform\'s website or app. With a direct-booking tool like Nelsy or GlossGenius, clients see your branded page and may not see the underlying tool at all.',
+  },
+  {
+    q: 'Can I switch booking apps later?',
+    a: 'Yes, though the transition involves moving your client list, re-uploading services and updating your booking links wherever you\'ve shared them. It\'s easier to choose the right tool at the start, but switching is manageable. Export your client data before you close your account anywhere.',
+  },
+];
+
+// Four more apps nail techs compare. Every figure is quoted from the vendor's own page, checked 1 December 2026.
+const OTHER_APPS: { id: string; name: string; price: string; trial: string; deposits: string; newClientFee: string; source: string; sourceLabel: string; forWho: string; text: string }[] = [
+  {
+    id: 'square',
+    name: 'Square Appointments',
+    price: '$0 (Free), $49/month (Plus), per location',
+    trial: '$0 plan; 30-day free trial on Plus',
+    deposits: 'Appointment deposits and prepayments listed as features',
+    newClientFee: 'Not stated on the pricing page',
+    source: 'https://squareup.com/us/en/appointments/pricing',
+    sourceLabel: 'squareup.com',
+    forWho: 'Nail techs who want a free calendar and already take card payments with Square',
+    text: 'Square Appointments is a general scheduling tool attached to Square\'s card readers and checkout. Its Free plan costs $0 a month per location, and you pay on each payment instead: 2.6% + 15 cents in person and 3.3% + 30 cents online. The Plus plan is $49 a month with online payments at 2.9% + 30 cents. It suits a nail tech who wants to start without a subscription. It is not built around a link-in-bio page or a nail-specific workflow.',
+  },
+  {
+    id: 'acuity',
+    name: 'Acuity Scheduling',
+    price: '$20/month, or $16/month billed annually (Starter, 1 calendar)',
+    trial: 'No free plan; 7-day trial, no credit card',
+    deposits: 'Payments and deposits through Stripe, Square, PayPal or Venmo, on every plan',
+    newClientFee: 'None: no marketplace',
+    source: 'https://acuityscheduling.com/pricing',
+    sourceLabel: 'acuityscheduling.com',
+    forWho: 'Nail techs who want a flexible calendar and already have a website',
+    text: 'Acuity Scheduling, part of Squarespace, is a calendar and scheduling tool used across many industries. The Starter plan covers one calendar at $20 a month, or $16 a month billed annually, and every plan accepts payments and deposits through Stripe, Square, PayPal or Venmo. There is no marketplace and no fee on new clients. You get a scheduling page rather than a full branded page for your nail business, so it works best next to a website you already have.',
+  },
+  {
+    id: 'styleseat',
+    name: 'StyleSeat',
+    price: '$19/month after the free trial',
+    trial: 'Free trial, no credit card (length not stated)',
+    deposits: 'Deposits and no-show protection included',
+    newClientFee: 'Growth fees on revenue StyleSeat generates for you (rate not published)',
+    source: 'https://www.styleseat.com/pro',
+    sourceLabel: 'styleseat.com',
+    forWho: 'US beauty pros who want a marketplace to bring them new clients',
+    text: 'StyleSeat is a marketplace for hair and beauty professionals. The subscription is $19 a month after a free trial, and it includes payments, deposits and no-show protection. On top of it, StyleSeat charges growth fees, which it describes as charged only against the revenue it generates for you; the rate is not published on its pricing page. It can help if you need new clients to find you. If your clients already come from Instagram, check how those fees apply to you before you commit.',
+  },
+  {
+    id: 'vagaro',
+    name: 'Vagaro',
+    price: '£30/month for one bookable calendar (UK page; £20 for the first 6 months)',
+    trial: 'No free plan; 30-day free trial',
+    deposits: 'Not stated on the pricing page',
+    newClientFee: 'States it takes $0 from online bookings and marketplace revenue',
+    source: 'https://www.vagaro.com/pro/pricing',
+    sourceLabel: 'vagaro.com',
+    forWho: 'Salons and studios that want one system for booking, checkout and marketing',
+    text: 'Vagaro is salon software with a marketplace, used by salons, spas and fitness studios. Its pricing depends on your country and on the number of bookable calendars: the UK page lists £30 a month for one calendar, with £20 a month for the first six months, and a 30-day free trial. Vagaro states that it takes $0 from your online bookings and that marketplace revenue is yours. It is a broad system with many add-ons, which is more than most independent nail techs need on day one.',
+  },
+];
+
 const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Best Booking Apps for Nail Techs in 2026: Compared',
-    description: 'A detailed comparison of the best booking apps for nail techs in 2026. Compare Nelsy, Fresha, Booksy and GlossGenius on deposits, branding, Instagram workflow and pricing model.',
+    headline: 'Best Booking Apps for Nail Techs in 2027: 8 Compared',
+    description: 'The eight booking apps nail techs compare most, side by side: Nelsy, Fresha, Booksy, GlossGenius, Square Appointments, Acuity Scheduling, StyleSeat and Vagaro, with prices taken from each official pricing page.',
     url: 'https://getnelsy.com/best-booking-app-for-nail-techs',
     datePublished: '2026-10-20',
+    dateModified: '2026-12-01',
     author: { '@type': 'Organization', name: 'Nelsy', url: 'https://getnelsy.com' },
     publisher: { '@type': 'Organization', name: 'Nelsy', url: 'https://getnelsy.com' },
     isPartOf: { '@type': 'WebSite', url: 'https://getnelsy.com' },
@@ -40,24 +131,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What is the best booking app for nail techs?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The best booking app depends on your situation. Nelsy is designed specifically for independent nail techs who build their client base on social media. Fresha and Booksy offer marketplace discovery. GlossGenius focuses on independent beauty professionals with strong branding tools.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Do nail tech booking apps charge commission?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Commission structures vary by platform. Nelsy charges 0% booking commission with a flat monthly subscription. Other platforms may charge per-booking fees, take a percentage, or offer tiered plans with different commission structures. Always verify current pricing directly with each provider.',
-        },
-      },
-    ],
+    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 
@@ -68,6 +142,7 @@ const TOC_ITEMS = [
   { id: 'fresha', label: 'Fresha' },
   { id: 'booksy', label: 'Booksy' },
   { id: 'glossgenius', label: 'GlossGenius' },
+  { id: 'more-apps', label: 'Square Appointments, Acuity, StyleSeat and Vagaro' },
   { id: 'best-fit', label: 'Best fit by nail tech type' },
   { id: 'faq', label: 'FAQ' },
 ];
@@ -179,8 +254,8 @@ export default function BestBookingApp() {
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
       <SEOMeta
-        title="Best Booking Apps for Nail Techs in 2026: Compared | Nelsy"
-        description="Best booking apps for nail techs compared: Nelsy, Fresha, Booksy and GlossGenius on deposits, branding, Instagram workflow, pricing and best fit."
+        title="Best Booking Apps for Nail Techs in 2027: 8 Compared | Nelsy"
+        description="The 8 booking apps nail techs compare most: Nelsy, Fresha, Booksy, GlossGenius, Square, Acuity, StyleSeat and Vagaro. Prices from official pages."
         canonical="/best-booking-app-for-nail-techs"
         jsonLd={JSON_LD}
       />
@@ -191,7 +266,7 @@ export default function BestBookingApp() {
         {/* ── Disclosure ── */}
         <div className="bg-amber-50 border-b border-amber-200 px-4 py-3">
           <p className="max-w-6xl mx-auto text-xs text-amber-800 text-center">
-            <strong>Transparency:</strong> This comparison is published by Nelsy. We've done our best to represent each platform fairly based on publicly available information as of October 2026. Features and pricing change, always verify with each provider before making a decision.
+            <strong>Transparency:</strong> This comparison is published by Nelsy. We've done our best to represent each platform fairly based on publicly available information as of December 2026. Features and pricing change, always verify with each provider before making a decision.
           </p>
         </div>
 
@@ -200,15 +275,15 @@ export default function BestBookingApp() {
           <div className="max-w-3xl mx-auto">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: PINK, marginBottom: 12, textTransform: 'uppercase' }}>
-              2026 COMPARISON
+              2027 COMPARISON · UPDATED 1 DECEMBER 2026
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              Best Booking Apps for Nail Techs in 2026
+              Best Booking Apps for Nail Techs in 2027
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">
-              Choosing the right booking software changes how your business runs. This guide covers what to look for, how the main platforms compare, and which is the best fit depending on how you work and where you find your clients.
+              Choosing the right booking software changes how your business runs. This guide covers what to look for, how eight platforms compare on price, deposits and fees, and which is the best fit depending on how you work and where you find your clients.
             </motion.p>
           </div>
         </section>
@@ -259,34 +334,36 @@ export default function BestBookingApp() {
                 <div className="overflow-x-auto -mx-4 sm:mx-0">
                   <div className="min-w-[560px] sm:min-w-0 px-4 sm:px-0">
                     <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-                      {/* Header */}
-                      <div className="grid grid-cols-5 bg-gray-50 border-b border-gray-200">
-                        <div className="col-span-2 px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wide">Feature</div>
-                        {['Nelsy', 'Fresha', 'Booksy', 'GlossGenius'].map((n, i) => (
-                          <div key={n} className="px-2 py-3 text-center text-xs font-bold uppercase tracking-wide"
-                            style={i === 0 ? { backgroundColor: '#FFF0F8', color: PINK } : { color: '#6B7280' }}>
-                            {n}
-                          </div>
-                        ))}
-                      </div>
-                      {COMPARISON_ROWS.map((row, i) => (
-                        <div key={row.feature}>
-                          <div className={`grid grid-cols-5 items-center border-b border-gray-50 last:border-0 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}`}>
-                            <div className="col-span-2 px-4 py-3.5 text-xs sm:text-sm text-gray-700 font-medium leading-snug">{row.feature}</div>
-                            {[row.nelsy, row.fresha, row.booksy, row.glossgenius].map((val, j) => (
-                              <div key={j} className="px-2 py-3.5 text-center flex items-center justify-center"
-                                style={j === 0 ? { backgroundColor: 'rgba(245,43,140,0.03)' } : {}}>
-                                <CompCell value={val} />
-                              </div>
+                      {/* A real table, so search engines and screen readers read it as one */}
+                      <table className="w-full border-collapse text-left">
+                        <caption className="sr-only">Nelsy, Fresha, Booksy and GlossGenius compared for independent nail techs</caption>
+                        <thead>
+                          <tr className="bg-gray-50 border-b border-gray-200">
+                            <th scope="col" className="w-2/5 px-4 py-3 text-xs font-bold text-gray-500 uppercase tracking-wide">Feature</th>
+                            {['Nelsy', 'Fresha', 'Booksy', 'GlossGenius'].map((n, i) => (
+                              <th key={n} scope="col" className="px-2 py-3 text-center text-xs font-bold uppercase tracking-wide"
+                                style={i === 0 ? { backgroundColor: '#FFF0F8', color: PINK } : { color: '#6B7280' }}>
+                                {n}
+                              </th>
                             ))}
-                          </div>
-                          {row.note && (
-                            <div className="px-4 py-2 bg-gray-50 border-b border-gray-100">
-                              <p className="text-xs text-gray-400 italic">{row.note}</p>
-                            </div>
-                          )}
-                        </div>
-                      ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {COMPARISON_ROWS.map((row, i) => (
+                            <tr key={row.feature} className={`border-b border-gray-100 last:border-0 align-top ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}`}>
+                              <th scope="row" className="px-4 py-3.5 text-xs sm:text-sm text-gray-700 font-medium leading-snug">
+                                {row.feature}
+                                {row.note && <span className="mt-1 block text-xs font-normal italic text-gray-400">{row.note}</span>}
+                              </th>
+                              {[row.nelsy, row.fresha, row.booksy, row.glossgenius].map((val, j) => (
+                                <td key={j} className="px-2 py-3.5 text-center" style={j === 0 ? { backgroundColor: 'rgba(245,43,140,0.03)' } : {}}>
+                                  <CompCell value={val} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </div>
                 </div>
@@ -386,6 +463,55 @@ export default function BestBookingApp() {
               </PlatformSection>
             </motion.div>
 
+            {/* Four more apps: general schedulers and marketplaces nail techs also compare */}
+            <div id="more-apps" className="scroll-mt-20">
+              <motion.div {...fadeUp()}>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Square Appointments, Acuity, StyleSeat and Vagaro</h2>
+                <p className="text-gray-500 text-sm mb-5">
+                  Four more tools nail techs often weigh up. They are general schedulers or marketplaces, not built for nail techs specifically. Every figure below is quoted from the vendor's own page, checked 1 December 2026.
+                </p>
+                <div className="overflow-x-auto -mx-4 sm:mx-0">
+                  <div className="min-w-[640px] sm:min-w-0 px-4 sm:px-0">
+                    <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+                      <table className="w-full border-collapse text-left">
+                        <caption className="sr-only">Price, free trial, deposits and new client fees of Square Appointments, Acuity Scheduling, StyleSeat and Vagaro</caption>
+                        <thead>
+                          <tr className="bg-gray-50 border-b border-gray-200">
+                            {['App', 'Price for one person', 'Free plan or trial', 'Deposits', 'Fee on new clients'].map((h) => (
+                              <th key={h} scope="col" className="px-3 py-3 text-xs font-bold text-gray-500 uppercase tracking-wide">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {OTHER_APPS.map((app, i) => (
+                            <tr key={app.id} className={`border-b border-gray-100 last:border-0 align-top ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}`}>
+                              <th scope="row" className="px-3 py-3.5 text-sm font-bold text-gray-900">
+                                {app.name}
+                                <a href={app.source} target="_blank" rel="nofollow noopener noreferrer" className="mt-1 block text-xs font-normal text-gray-400 underline underline-offset-2">Source: {app.sourceLabel}</a>
+                              </th>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{app.price}</td>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{app.trial}</td>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{app.deposits}</td>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{app.newClientFee}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-8 space-y-7">
+                  {OTHER_APPS.map((app) => (
+                    <div key={app.id} id={app.id} className="scroll-mt-20">
+                      <h3 className="text-lg font-bold text-gray-900">{app.name}</h3>
+                      <p className="mt-1 text-sm font-semibold text-gray-500">Best for: {app.forWho}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-gray-600">{app.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+
             {/* Best fit */}
             <div id="best-fit" className="scroll-mt-20">
               <motion.div {...fadeUp()}>
@@ -406,6 +532,11 @@ export default function BestBookingApp() {
                       type: 'Independent nail tech focused on premium client experience',
                       recommendation: 'GlossGenius or Nelsy',
                       reason: 'Both are built for independent professionals who care about how their brand looks. GlossGenius is stronger on marketing automation; Nelsy is stronger on the Instagram-to-booking-to-deposit pipeline.',
+                    },
+                    {
+                      type: 'Nail tech who wants to start without a monthly subscription',
+                      recommendation: 'Square Appointments',
+                      reason: 'Its Free plan costs $0 a month and you pay per card payment instead (3.3% + 30 cents online on that plan). It is a general calendar rather than a page for your nail business, so many nail techs move to a dedicated tool once bookings are regular.',
                     },
                     {
                       type: 'Nail tech in a salon or shared studio with multiple staff',
@@ -429,24 +560,7 @@ export default function BestBookingApp() {
               <motion.div {...fadeUp()}>
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-5">FAQ</h2>
                 <div className="space-y-4">
-                  {[
-                    {
-                      q: 'Can I switch booking apps later?',
-                      a: 'Yes, though the transition involves moving your client list, re-uploading services and updating your booking links wherever you\'ve shared them. It\'s easier to choose the right tool at the start, but switching is manageable. Export your client data before you close your account anywhere.',
-                    },
-                    {
-                      q: 'Do I need a booking app with a marketplace?',
-                      a: 'Only if marketplace discovery matters for your growth. If you already have a social media audience, a direct booking tool is more valuable, and avoids having clients associate your brand with another platform.',
-                    },
-                    {
-                      q: 'How much do nail tech booking apps cost?',
-                      a: 'On their official pricing pages (checked 23 November 2026): Nelsy costs $29/month or $25/month billed yearly with 0% commission; Fresha starts at €14.95/month plus a one-time fee on new marketplace clients; Booksy is $29.99/month in the US (£40 in the UK) plus 30% of a Boost client\'s first visit; GlossGenius starts at $24/month billed annually. Card processing fees apply on all of them.',
-                    },
-                    {
-                      q: 'Does the booking app show on my clients\' side?',
-                      a: 'It depends on the platform. With a marketplace tool like Fresha or Booksy, clients are booking on that platform\'s website or app. With a direct-booking tool like Nelsy or GlossGenius, clients see your branded page and may not see the underlying tool at all.',
-                    },
-                  ].map((item) => (
+                  {FAQ.map((item) => (
                     <div key={item.q} className="bg-white rounded-xl p-5 border border-gray-200">
                       <p className="font-bold text-gray-900 mb-2 text-sm">{item.q}</p>
                       <p className="text-sm text-gray-500 leading-relaxed">{item.a}</p>
