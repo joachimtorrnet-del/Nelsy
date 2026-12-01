@@ -600,6 +600,12 @@ export default function BestBookingApp() {
               {[
                 { to: '/fresha-alternative-nail-techs', label: 'Fresha vs Nelsy: Full Comparison' },
                 { to: '/booksy-alternative-nail-techs', label: 'Booksy vs Nelsy: Full Comparison' },
+                { to: '/glossgenius-alternative-nail-techs', label: 'GlossGenius alternative' },
+                { to: '/square-appointments-alternative-nail-techs', label: 'Square Appointments alternative' },
+                { to: '/acuity-alternative-nail-techs', label: 'Acuity alternative' },
+                { to: '/styleseat-alternative-nail-techs', label: 'StyleSeat alternative' },
+                { to: '/vagaro-alternative-nail-techs', label: 'Vagaro alternative' },
+                { to: '/free-booking-app-for-nail-techs', label: 'Free booking apps' },
                 { to: '/nail-tech-deposits', label: 'How to Collect Deposits' },
                 { to: '/instagram-booking-for-nail-techs', label: 'Instagram Booking for Nail Techs' },
               ].map((link) => (

@@ -9,6 +9,7 @@ import {
   liveFeatures, liveCrafts, isLive,
 } from '@/lib/navData';
 import type { NavLink } from '@/lib/navData';
+import { SEO_PAGES } from '@/pages/seo/seoPages';
 
 const PINK = '#F52B8C';
 
@@ -53,7 +54,16 @@ const COLUMNS: { title: string; links: (NavLink & { subheading?: string })[] }[]
       { label: 'Is GlossGenius worth it?', to: '/blog/is-glossgenius-worth-it-nail-techs' },
       { label: 'Fresha alternative', to: '/fresha-alternative-nail-techs' },
       { label: 'Booksy alternative', to: '/booksy-alternative-nail-techs' },
+      ...SEO_PAGES.filter((p) => p.group === 'compare').map((p) => ({ label: p.label, to: p.path })),
     ],
+  },
+  {
+    title: 'Guides',
+    links: SEO_PAGES.filter((p) => p.group === 'guides').map((p) => ({ label: p.label, to: p.path })),
+  },
+  {
+    title: 'By country',
+    links: SEO_PAGES.filter((p) => p.group === 'countries').map((p) => ({ label: p.label, to: p.path })),
   },
   {
     title: 'Resources',
@@ -196,7 +206,7 @@ export default function SiteFooter() {
             </span>
             <span aria-hidden="true" className="text-lg leading-none transition-transform group-open:rotate-45">+</span>
           </summary>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 pb-2 pt-4 sm:grid-cols-3 lg:grid-cols-6" lang="en">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 pb-2 pt-4 sm:grid-cols-3 lg:grid-cols-4" lang="en">
             {COLUMNS.map((col) => (
               <nav key={col.title} aria-label={`All pages: ${col.title}`}>
                 <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-500">{col.title}</p>

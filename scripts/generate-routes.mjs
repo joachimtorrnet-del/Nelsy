@@ -36,7 +36,9 @@ function loadEnv() {
 const RESERVED = new Set(['about', 'admin', 'affiliate', 'affiliates', 'alternatives', 'api', 'app', 'assets', 'blog', 'booking-confirmed',
   'compare', 'contact', 'dashboard', 'demo', 'features', 'for', 'forgot-password', 'glossary', 'help', 'learn', 'login', 'nelsy',
   'onboarding', 'onboarding-stripe', 'pricing', 'privacy', 'reset-password', 'settings', 'signup', 'stripe', 'studio',
-  'support', 'terms', 'tools', 'use-cases', 'www', 'en', 'fr', 'es', 'pt', 'de']); // keep in sync with src/lib/reservedSlugs.ts
+  'support', 'terms', 'tools', 'use-cases', 'www', 'en', 'fr', 'es', 'pt', 'de',
+  // commercial pages (src/pages/seo/seoPages.ts)
+  'glossgenius-alternative-nail-techs', 'vagaro-alternative-nail-techs', 'square-appointments-alternative-nail-techs', 'acuity-alternative-nail-techs', 'styleseat-alternative-nail-techs', 'setmore-alternative-nail-techs', 'calendly-alternative-nail-techs', 'online-booking-system-for-nail-techs', 'nail-tech-scheduling-app', 'no-show-protection-for-nail-techs', 'appointment-reminders-for-nail-techs', 'card-payments-for-nail-techs', 'no-commission-booking-app-nail-techs', 'free-booking-app-for-nail-techs', 'link-in-bio-for-nail-techs', 'tiktok-booking-link-for-nail-techs', 'nail-tech-website', 'nail-service-menu-online', 'client-management-for-nail-techs', 'nail-salon-booking-software', 'booking-app-for-nail-techs-uk', 'booking-app-for-nail-techs-canada', 'booking-app-for-nail-techs-australia', 'booking-app-for-nail-techs-ireland', 'booking-app-for-nail-techs-south-africa']); // keep in sync with src/lib/reservedSlugs.ts
 
 // Keep in sync with isStudioIndexable() in src/lib/studioSeo.ts
 const STUDIO_MIN_BIO = 40;
@@ -83,7 +85,37 @@ const GLOSSARY_ROUTES = [...readFileSync(GLOSSARY_FILE, 'utf8').matchAll(/^\s*sl
 // These don't need to be article files — they're standalone pages.
 // lastmod for static pages: use a known stable date so rebuilds don't
 // falsely signal to Google that these pages were updated.
+// Commercial pages: keep in sync with src/pages/seo/seoPages.ts
+const COMMERCIAL_ROUTES = [
+  '/glossgenius-alternative-nail-techs',
+  '/vagaro-alternative-nail-techs',
+  '/square-appointments-alternative-nail-techs',
+  '/acuity-alternative-nail-techs',
+  '/styleseat-alternative-nail-techs',
+  '/setmore-alternative-nail-techs',
+  '/calendly-alternative-nail-techs',
+  '/online-booking-system-for-nail-techs',
+  '/nail-tech-scheduling-app',
+  '/no-show-protection-for-nail-techs',
+  '/appointment-reminders-for-nail-techs',
+  '/card-payments-for-nail-techs',
+  '/no-commission-booking-app-nail-techs',
+  '/free-booking-app-for-nail-techs',
+  '/link-in-bio-for-nail-techs',
+  '/tiktok-booking-link-for-nail-techs',
+  '/nail-tech-website',
+  '/nail-service-menu-online',
+  '/client-management-for-nail-techs',
+  '/nail-salon-booking-software',
+  '/booking-app-for-nail-techs-uk',
+  '/booking-app-for-nail-techs-canada',
+  '/booking-app-for-nail-techs-australia',
+  '/booking-app-for-nail-techs-ireland',
+  '/booking-app-for-nail-techs-south-africa',
+];
+
 const STATIC_SEO_ROUTES = [
+  ...COMMERCIAL_ROUTES.map((path) => ({ path, priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-02' })),
   { path: '/blog',                                           priority: '0.9', changefreq: 'weekly',  lastmod: TODAY },
   { path: '/tools/instagram-engagement-calculator', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-24' },
   { path: '/tools/creator-rate-calculator', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-24' },

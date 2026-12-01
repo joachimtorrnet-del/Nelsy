@@ -68,12 +68,14 @@ function useHeroVariant(): Variant {
 
 // The two hero titles and their sub lines live in src/i18n/site.ts (landing.hero), one pair per language.
 
-/** The title with the given words wrapped so a line break never falls inside them ("all-in-one"). */
+/** The title with the given groups of words wrapped, so a line break never falls inside one of them ("all-in-one", "nail tech"). */
 function keepTogether(title: string, phrases: string[]): ReactNode {
-  const phrase = phrases.find((p) => title.includes(p));
-  if (!phrase) return title;
-  const [before, after] = title.split(phrase);
-  return <>{before}<span className="whitespace-nowrap">{phrase}</span>{after}</>;
+  const found = phrases.filter((p) => title.includes(p));
+  if (!found.length) return title;
+  const escaped = found.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return title.split(new RegExp(`(${escaped.join('|')})`)).map((part, i) =>
+    found.includes(part) ? <span key={i} className="whitespace-nowrap">{part}</span> : part,
+  );
 }
 
 function scrollToPricing(position: string, variant: Variant) {
@@ -95,7 +97,7 @@ function Hero({ variant }: { variant: Variant }) {
       <div className={`relative ${WRAP} pt-24 lg:pt-32 pb-11 lg:pb-16 grid lg:grid-cols-[minmax(0,545px)_1fr] gap-10 lg:gap-0 items-center`}>
         <div>
           {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
-          <h1 className="font-bold tracking-tight leading-[1.1] mb-5 text-[36px] sm:text-[48px] lg:text-[60px]" style={{ color: INK, letterSpacing: '-0.03em' }}>
+          <h1 className="font-bold tracking-tight leading-[1.1] mb-5 text-[clamp(28px,8.8vw,36px)] sm:text-[48px] lg:text-[60px] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.03em' }}>
             {keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
           <p className="text-[15px] lg:text-lg text-gray-600 leading-relaxed mb-7 max-w-[430px]">{copy.sub}</p>

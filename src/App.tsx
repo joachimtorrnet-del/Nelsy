@@ -19,6 +19,7 @@ import InstagramBooking from './pages/seo/InstagramBooking';
 import FreshaAlternative from './pages/seo/FreshaAlternative';
 import BookcyAlternative from './pages/seo/BookcyAlternative';
 import BestBookingApp from './pages/seo/BestBookingApp';
+import { SEO_PAGES } from './pages/seo/seoPages';
 import PricingCalculator from './pages/tools/PricingCalculator';
 import InstagramEngagementCalculator from './pages/tools/InstagramEngagementCalculator';
 import CreatorRateCalculator from './pages/tools/CreatorRateCalculator';
@@ -187,6 +188,7 @@ export default function App() {
 
             {/* ── SEO content pages (Wave 2) ─────────────────────────────── */}
             <Route path="/best-booking-app-for-nail-techs" element={<BestBookingApp />} />
+            {SEO_PAGES.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
             <Route path="/tools" element={<ToolsIndex />} />
             <Route path="/tools/nail-tech-pricing-calculator" element={<PricingCalculator />} />
             <Route path="/tools/instagram-engagement-calculator" element={<InstagramEngagementCalculator />} />
