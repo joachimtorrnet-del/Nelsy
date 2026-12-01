@@ -11,6 +11,8 @@ import { APP_BUILD, APP_VERSION, SUPPORT_EMAIL, WEB } from '../lib/constants';
 import { isNative, openExternal } from '../lib/native';
 import { fmtShortDate } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
+import { manageIap } from '../lib/iap';
+import { platform } from '../lib/native';
 import { PUSH_PREF_KEY } from '../lib/push';
 import ChangePasswordModal from '@/components/dashboard/ChangePasswordModal';
 import EditProfileModal from '@/components/dashboard/EditProfileModal';
@@ -139,7 +141,19 @@ export default function Settings() {
                 </p>
               </div>
             </div>
-            {/* Store builds show plan status only: no purchase, upgrade or plan link (Guideline 3.1.3(f)). */}
+            {/* Plan bought in the app: it is changed or cancelled in her Apple subscriptions. */}
+            {data.billingProvider === 'apple' && (
+              <button type="button" onClick={() => void manageIap()} className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-gray-100 text-[14px] font-bold">
+                Manage in Apple subscriptions
+              </button>
+            )}
+            {/* iPhone, no live plan: the plan screen (Apple purchase or restore). */}
+            {platform() === 'ios' && data.billingProvider !== 'apple' && !['active', 'trialing', 'trial', 'past_due'].includes(data.subscriptionStatus ?? '') && (
+              <Link to="/plan" className="mt-3 flex h-11 w-full items-center justify-center rounded-full text-[14px] font-bold text-white" style={{ backgroundColor: '#F52B8C' }}>
+                See my plan
+              </Link>
+            )}
+            {/* Other store builds show plan status only: no purchase, upgrade or plan link (Guideline 3.1.3(f)). */}
             {planLinksAllowed() && (
               <button
                 type="button"

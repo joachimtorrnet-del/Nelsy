@@ -20,7 +20,7 @@ import { INK, PINK, WEB } from '../lib/constants';
 import { openExternal } from '../lib/native';
 import { clearDemoFlag, readDemoFlag } from '../lib/demo';
 import { planLinksAllowed } from '../lib/storePolicy';
-import { iapPreview, previewOffers } from '../lib/iap';
+import { iapPreview, loadIapOffers, previewOffers, purchaseIap, restoreIap } from '../lib/iap';
 import type { IapInterval, IapOffer } from '../lib/iap';
 
 // Native signup, laid out like the Stan app onboarding:
@@ -141,6 +141,39 @@ export default function Onboarding() {
   const applePreview = useMemo(() => iapPreview(), []);
   const [appleInterval, setAppleInterval] = useState<IapInterval>('monthly');
   const [appleNote, setAppleNote] = useState('');
+  // On an iPhone build with the App Store products available: Apple's real offers. Null = no purchase
+  // possible in this build, the screen keeps the free trial without a card.
+  const [appleOffers, setAppleOffers] = useState<Record<IapInterval, IapOffer> | null>(null);
+  const [appleBusy, setAppleBusy] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void loadIapOffers().then((o) => { if (alive) setAppleOffers(o); });
+    return () => { alive = false; };
+  }, []);
+  const afterApple = async (result: Awaited<ReturnType<typeof purchaseIap>>, source: 'purchase' | 'restore') => {
+    if (result.ok) {
+      track('app_iap_confirmed', { source, status: result.status, interval: appleInterval });
+      await refresh().catch(() => undefined);
+      navigate('/home', { replace: true });
+      return;
+    }
+    if (result.cancelled) { track('app_iap_cancelled', { source }); return; }
+    track('app_iap_failed', { source });
+    setAppleNote(result.message);
+  };
+  const buyWithApple = async () => {
+    if (appleBusy || !userId) return;
+    setAppleBusy(true);
+    setAppleNote('');
+    track('app_iap_started', { interval: appleInterval });
+    try { await afterApple(await purchaseIap(appleInterval, userId), 'purchase'); } finally { setAppleBusy(false); }
+  };
+  const restoreWithApple = async () => {
+    if (appleBusy) return;
+    setAppleBusy(true);
+    setAppleNote('');
+    try { await afterApple(await restoreIap(), 'restore'); } finally { setAppleBusy(false); }
+  };
 
   const name: StepName = STEPS[step];
   const set = (patch: Partial<Form>) => {
@@ -438,21 +471,23 @@ export default function Onboarding() {
         tiers={tiers}
         tier={tier}
         setTier={setTier}
-        busy={busy}
+        busy={busy || appleBusy}
         failed={trialFailed}
         error={errorBox}
-        onStart={() => (applePreview ? setAppleNote('Preview: the Apple payment sheet (Face ID) opens here. Nothing is charged in this preview.') : void onNext())}
+        onStart={() => (appleOffers ? void buyWithApple() : applePreview ? setAppleNote('Preview: the Apple payment sheet (Face ID) opens here. Nothing is charged in this preview.') : void onNext())}
         onLogout={() => void logout()}
         apple={
-          applePreview
-            ? {
-                interval: appleInterval,
-                setInterval: setAppleInterval,
-                offers: previewOffers(),
-                note: appleNote,
-                onRestore: () => setAppleNote('Preview: Restore brings back a subscription already bought with this Apple ID.'),
-              }
-            : undefined
+          appleOffers
+            ? { interval: appleInterval, setInterval: setAppleInterval, offers: appleOffers, note: appleNote, onRestore: () => void restoreWithApple() }
+            : applePreview
+              ? {
+                  interval: appleInterval,
+                  setInterval: setAppleInterval,
+                  offers: previewOffers(),
+                  note: appleNote,
+                  onRestore: () => setAppleNote('Preview: Restore brings back a subscription already bought with this Apple ID.'),
+                }
+              : undefined
         }
       />
     );
@@ -925,6 +960,11 @@ function TrialScreen({
           ))}
         </ol>
         {error}
+        {offer && (
+          <p className="mx-auto mt-6 max-w-[330px] text-center text-[12.5px] leading-relaxed" style={{ color: MUTED }}>
+            After the free trial the plan renews automatically at {offer.price} per {offer.per} until you cancel. Manage or cancel it in your Apple subscriptions.
+          </p>
+        )}
         {apple?.note && (
           <p className="mx-auto mt-6 max-w-[320px] rounded-2xl bg-[#FFF0F7] px-4 py-3 text-center text-[13.5px] leading-snug" style={{ color: INK }} role="status">
             {apple.note}

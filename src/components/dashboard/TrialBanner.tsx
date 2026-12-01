@@ -192,7 +192,7 @@ export function TrialBanner({ subscriptionStatus, trialEndsAt, plan, activeTab }
 }
 
 /** Home, plan or trial ended: full-width paused state with the reactivate action. */
-export function PausedPanel({ subscriptionStatus, plan }: { subscriptionStatus?: string; plan?: string | null }) {
+export function PausedPanel({ subscriptionStatus, plan, appleBilled = false }: { subscriptionStatus?: string; plan?: string | null; appleBilled?: boolean }) {
   const details = useTrialCard(subscriptionStatus);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -209,6 +209,17 @@ export function PausedPanel({ subscriptionStatus, plan }: { subscriptionStatus?:
     return () => { alive = false; };
   }, [paused, plan]);
   if (!paused) return null;
+  // Plan bought in the iOS app: it is reactivated there, not with a card on the website.
+  if (appleBilled) {
+    return (
+      <div className="px-4 lg:px-8 pt-5">
+        <div className="rounded-3xl bg-[#1A1A1A] text-white p-6 lg:p-8">
+          <h2 className="text-[22px] font-extrabold leading-tight">Your page is paused.</h2>
+          <p className="mt-2 text-[15px] text-white/80 leading-snug">Your plan was bought in the Nelsy iPhone app. Open the app to reactivate it with Apple.</p>
+        </div>
+      </div>
+    );
+  }
 
   // Default wording is the trial one (the common case); a paid plan that ended says so.
   const trialEnded = details ? details.trialEnded !== false : true;

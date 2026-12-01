@@ -11,7 +11,7 @@ import { RevenueChart } from '../components/RevenueChart';
 import { TimezoneBanner } from '../components/TimezoneBanner';
 import { Logo } from '../components/Logo';
 import { PINK, WEB, WEB_ORIGIN, pageUrl } from '../lib/constants';
-import { copyText, openExternal, prefs } from '../lib/native';
+import { copyText, openExternal, platform, prefs } from '../lib/native';
 import { dayKey, fmtDay, fmtTime } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
 import type { ProSnapshot } from '../lib/types';
@@ -162,6 +162,11 @@ export default function Home() {
           <div className={`mx-4 mt-3 p-5 ${card}`}>
             <p className="text-[15px] font-bold">Your page is not live yet</p>
             <p className="mt-1 text-[13px] text-gray-500">Clients can book you once your plan is active. You can check its status in Settings.</p>
+            {platform() === 'ios' && (
+              <Link to="/plan" className="mt-3 inline-flex h-11 items-center rounded-full px-5 text-[14px] font-bold text-white" style={{ backgroundColor: PINK }}>
+                See my plan
+              </Link>
+            )}
           </div>
         ))}
 

@@ -203,6 +203,7 @@ export function buildDemoSnapshot(): ProSnapshot {
     plan,
     subscriptionStatus: 'trialing',
     planRenewsAt: new Date(Date.now() + 9 * DAY).toISOString(),
+    billingProvider: null,
     stripeConnected: true,
     timezone,
     notificationPrefs: {},

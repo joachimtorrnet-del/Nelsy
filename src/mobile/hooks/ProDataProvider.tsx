@@ -85,6 +85,7 @@ async function loadLive(userId: string, email: string): Promise<ProSnapshot> {
     currency: (p.business_currency ?? 'EUR').toUpperCase(),
     plan: p.plan,
     subscriptionStatus: p.subscription_status,
+    billingProvider: ((p as { billing_provider?: string | null }).billing_provider as 'apple' | 'stripe' | null) ?? null,
     planRenewsAt: (p.subscription_status === 'trialing' || p.subscription_status === 'trial' ? p.trial_ends_at : p.current_period_end) ?? null,
     stripeConnected: !!p.stripe_onboarding_complete,
     timezone: p.timezone || DEFAULT_TZ,

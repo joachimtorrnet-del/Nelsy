@@ -49,6 +49,8 @@ export interface ProSnapshot {
   currency: string;
   plan: string | null;
   subscriptionStatus: string | null;
+  /** Where the plan is paid: 'apple' (bought in the iOS app), 'stripe' or null (getnelsy.com). */
+  billingProvider: 'apple' | 'stripe' | null;
   /** End of the trial or of the current billing period, when known. */
   planRenewsAt: string | null;
   stripeConnected: boolean;

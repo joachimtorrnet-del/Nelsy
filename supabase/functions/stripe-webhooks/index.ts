@@ -357,11 +357,13 @@ serve(async (req) => {
 
         const { data: profile } = await supabase
           .from('profiles')
-          .select('id, email, full_name, slug, stripe_subscription_id')
+          .select('id, email, full_name, slug, stripe_subscription_id, billing_provider')
           .eq('stripe_customer_id', customerId)
           .single()
 
         if (!profile) break
+        // The plan is now paid through Apple (the Stripe free trial was replaced): Stripe has no say on this page.
+        if (profile.billing_provider === 'apple') break
         // A replaced subscription (e.g. an abandoned card-step one canceled by start-trial) must not unpublish the page.
         if (profile.stripe_subscription_id && profile.stripe_subscription_id !== subscription.id) break
 

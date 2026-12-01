@@ -1,8 +1,24 @@
 # Apple subscription in the app (plan, not built)
 
-Status on 2026-11-29: the trial screen has an Apple version in preview (`?iap=preview`, see
-`src/mobile/lib/iap.ts`). No purchase is wired, nothing below is applied or deployed.
-Store builds still start the free trial without a card.
+Status on 2026-12-02: the code is written, nothing has been tested with Apple yet (no paid developer
+account, no products). What exists:
+
+- App: `@capgo/native-purchases` (StoreKit 2), `src/mobile/lib/iap.ts`, the signup trial screen with
+  Apple's real offers, the plan screen `/plan` (subscribe or restore), "Manage in Apple subscriptions"
+  in Settings. When the products do not load, the app keeps the free trial without a card.
+- Server: `supabase/functions/_shared/apple.ts`, `apple-subscription` (links a purchase to the account),
+  `apple-notifications` (renewals, cancellations, refunds). Both read the subscription state back from
+  Apple and need the secrets APPLE_ISSUER_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY (and APPLE_BUNDLE_ID).
+  Without them they answer 503.
+- Database: `supabase/migrations/20261202_01_apple_billing.sql` (billing_provider,
+  apple_original_transaction_id). NOT applied on 2026-12-02: the Supabase CLI did not answer that day.
+  The two functions, and the small Apple guards added to `stripe-webhooks` and `send-lifecycle-emails`,
+  are NOT deployed either. Apply the migration first, then deploy `apple-subscription`,
+  `apple-notifications` (with `--no-verify-jwt`: Apple cannot send our auth header), `stripe-webhooks`
+  and `send-lifecycle-emails`.
+- Product ids expected by the app: `nelsy_independent_monthly` and `nelsy_independent_yearly`, same
+  price as getnelsy.com (founder decision, 2 December 2026), each with a 14-day free introductory offer.
+- Tests: `src/lib/__tests__/apple.test.ts` (state mapping). No sandbox purchase has been made.
 
 ## Decisions taken
 

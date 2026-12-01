@@ -20,6 +20,7 @@ interface Profile {
   subscription_status?: string;
   timezone?: string | null;
   business_currency?: string | null;
+  billing_provider?: string | null;
   plan?: string | null;
   trial_ends_at?: string | null;
 }
@@ -113,7 +114,7 @@ export default function DashboardLayout({ profile, activeTab, setActiveTab, pend
             </a>
           </div>
         )}
-        <TrialBanner subscriptionStatus={profile?.subscription_status} trialEndsAt={profile?.trial_ends_at} plan={profile?.plan} activeTab={activeTab} />
+        <TrialBanner subscriptionStatus={profile?.billing_provider === 'apple' ? undefined : profile?.subscription_status} trialEndsAt={profile?.trial_ends_at} plan={profile?.plan} activeTab={activeTab} />
 
         <header className="h-16 flex-shrink-0 bg-white/90 backdrop-blur border-b border-black/[0.06] flex items-center px-4 lg:px-8 gap-3">
           <button onClick={() => setMobileOpen(true)} className="lg:hidden flex h-11 w-11 items-center justify-center -ml-2.5 rounded-lg hover:bg-gray-100 text-gray-600" aria-label="Open menu">
@@ -148,7 +149,7 @@ export default function DashboardLayout({ profile, activeTab, setActiveTab, pend
         </header>
 
         <main className="flex-1 overflow-y-auto pb-20 lg:pb-0">
-          {activeTab === 'home' && <PausedPanel subscriptionStatus={profile?.subscription_status} plan={profile?.plan} />}
+          {activeTab === 'home' && <PausedPanel subscriptionStatus={profile?.subscription_status} plan={profile?.plan} appleBilled={profile?.billing_provider === 'apple'} />}
           {profile?.id && <TimezoneBanner userId={profile.id} profileTimezone={profile.timezone} />}
           {profile?.id && <CurrencyBanner profileCurrency={profile.business_currency} />}
           <AnimatePresence mode="wait" initial={false}>

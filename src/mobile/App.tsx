@@ -16,6 +16,7 @@ import Home from './screens/Home';
 import Bookings from './screens/Bookings';
 import Studio from './screens/Studio';
 import Analytics from './screens/Analytics';
+import ApplePlan from './screens/ApplePlan';
 import Settings from './screens/Settings';
 import DeleteAccount from './screens/DeleteAccount';
 import { track } from '@/lib/analytics';
@@ -109,6 +110,7 @@ function Routed() {
         {/* The old Stats page is the Analytics tab now */}
         <Route path="/stats" element={<Navigate to="/analytics" replace />} />
         <Route path="/income" element={gate(<IncomeScreen />)} />
+        <Route path="/plan" element={gate(<ApplePlan />)} />
         <Route path="/referrals" element={gate(<ReferralsScreen />)} />
         <Route element={gate(<TabShell />)}>
           <Route path="/home" element={<Home />} />

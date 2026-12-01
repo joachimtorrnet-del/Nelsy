@@ -195,7 +195,7 @@ serve(async (req) => {
 
   const { data: profs, error } = await supabase
     .from('profiles')
-    .select('id, email, full_name, slug, timezone, subscription_status, trial_ends_at, notification_preferences, stripe_account_id, stripe_onboarding_complete, stripe_customer_id, stripe_subscription_id')
+    .select('id, email, full_name, slug, timezone, subscription_status, trial_ends_at, notification_preferences, stripe_account_id, stripe_onboarding_complete, stripe_customer_id, stripe_subscription_id, billing_provider')
     .eq('subscription_status', 'trialing')
     .gt('trial_ends_at', now.toISOString())
     .order('trial_ends_at', { ascending: true })
@@ -238,6 +238,8 @@ serve(async (req) => {
     if (!stage.send) { skip(stage.reason); continue }
 
     try {
+      // Plan bought in the iOS app: Apple renews it, so the recap that asks for a card does not apply.
+      if (stage.key === 'day10_recap' && (p as { billing_provider?: string | null }).billing_provider === 'apple') { skip('apple_billing'); continue }
       // She cancelled her trial: no more setup emails, and never a request for a card.
       if (await cancelScheduled(p)) { skip('cancel_scheduled'); continue }
       // "Connect Stripe" is pointless where Stripe does not operate. Unknown country: sent as before.
