@@ -13,7 +13,8 @@ import { PLANS, TRIAL_DAYS, planKey } from '@/lib/plans';
 import { trackSeoCTAClicked, track } from '@/lib/analytics';
 import type { Merchant } from '@/types';
 import { SITE_COPY } from '@/i18n/site';
-import { localizePath, useLocale } from '@/i18n/locales';
+import { DEFAULT_LOCALE, localizePath, useLocale } from '@/i18n/locales';
+import { rememberLocale } from '@/i18n/preference';
 
 /** The landing copy in the language of the address being shown. */
 function useCopy() {
@@ -515,6 +516,10 @@ export default function LandingPremium() {
   useEffect(() => {
     document.dispatchEvent(new Event('render-complete'));
   }, []);
+  // Signup and the dashboard have one address: they open in the language of the page she came from.
+  useEffect(() => {
+    if (locale !== DEFAULT_LOCALE) rememberLocale(locale);
+  }, [locale]);
 
   return (
     <div className="font-sans min-h-screen bg-white antialiased">

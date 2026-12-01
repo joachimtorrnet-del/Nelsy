@@ -9,6 +9,10 @@ import { PLANS, TRIAL_DAYS, parsePlanParam, planKey } from '@/lib/plans';
 import type { BillingInterval } from '@/lib/plans';
 import { saveProfileTimezone } from '@/lib/timezone';
 import { deviceCountry, saveProfileCurrency } from '@/lib/region';
+import { SIGNUP_COPY } from '@/i18n/signup';
+import type { SignupCopy } from '@/i18n/signup';
+import { SITE_COPY } from '@/i18n/site';
+import { usePreferredLocale } from '@/i18n/preference';
 import { checkTrialEligibility, startTrial } from '@/lib/trial';
 import { claimStoredReferral } from '@/lib/referrals';
 
@@ -100,6 +104,10 @@ export default function Onboarding() {
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ReactNode>('');
+  // The language she chose on the site (or ?lang=fr): the whole signup follows it
+  const locale = usePreferredLocale();
+  const t = SIGNUP_COPY[locale];
+  const money = SITE_COPY[locale].plans.money;
   const [accountCreated, setAccountCreated] = useState(false);
   // Signed in when the page opened (mobile app ?resume=1, dashboard "Start free trial", reactivation)
   const [resumed, setResumed] = useState(false);
@@ -201,7 +209,7 @@ export default function Onboarding() {
 
   // ── Screen 3: account creation (slug and name already validated) ──────────
   const createAccount = async (): Promise<boolean> => {
-    if (!supabase) { setError('Configuration error. Please contact support.'); return false; }
+    if (!supabase) { setError(t.errors.config); return false; }
     try {
       // Existing session (e.g. went back and forth): the account exists, nothing to create.
       const { data: { session: existingSession } } = await supabase.auth.getSession();
@@ -244,7 +252,7 @@ export default function Onboarding() {
           track('onboarding_validation_error', { step: 'credentials', field: 'username', error_type: 'already_taken' });
           setSlugState('taken');
           setStep(0);
-          setError('Someone just claimed this link. Please choose another one.');
+          setError(t.errors.linkClaimed);
           return false;
         }
       }
@@ -270,6 +278,8 @@ export default function Onboarding() {
 
       // Store the device timezone: slots, reminders and calendar times all follow profiles.timezone
       await saveProfileTimezone(user.id);
+      // The language she signed up in: her dashboard and her emails will follow it
+      void supabase.from('profiles').update({ language: locale }).eq('id', user.id).then(() => undefined, () => undefined);
       // And the currency of her country, so her prices are not shown in euros by default (never blocks signup)
       void saveProfileCurrency();
 
@@ -318,7 +328,7 @@ export default function Onboarding() {
         step: 'start_trial', operation, error_type,
         ...(http_status !== undefined ? { http_status } : {}),
       });
-      setError(`We could not start your trial: ${displayError(msg)}`);
+      setError(t.errors.trialFailed(displayError(msg)));
     }
   };
 
@@ -326,19 +336,22 @@ export default function Onboarding() {
     if (busy) return;
     switch (name) {
       case 'claim_link':
-        if (formData.username.length < 3) return fail('username', 'too_short', 'Your link needs at least 3 characters.');
-        if (slugState === 'reserved') return fail('username', 'reserved', 'This name is reserved, please choose another one.');
-        if (slugState === 'taken') return fail('username', 'already_taken', 'This link is already taken.');
+        if (formData.username.length < 3) return fail('username', 'too_short', t.errors.linkShort);
+        if (slugState === 'reserved') return fail('username', 'reserved', t.errors.reserved);
+        if (slugState === 'taken') return fail('username', 'already_taken', t.errors.taken);
         if (slugState === 'checking') return;
         return advance();
       case 'name':
-        if (formData.fullName.trim().length < 2) return fail('full_name', 'too_short', 'Please enter your full name.');
+        if (formData.fullName.trim().length < 2) return fail('full_name', 'too_short', t.errors.nameShort);
         return advance();
       case 'credentials': {
-        if (!formData.email) return fail('email', 'required', 'Email is required.');
-        if (!emailOk(formData.email)) return fail('email', 'invalid_format', 'Please enter a valid email address.');
+        if (!formData.email) return fail('email', 'required', t.errors.emailRequired);
+        if (!emailOk(formData.email)) return fail('email', 'invalid_format', t.errors.emailInvalid);
         const pw = validatePassword(formData.password);
-        if (!pw.valid) return fail('password', passwordErrorType(formData.password), pw.errors[0]);
+        if (!pw.valid) {
+          const kind = passwordErrorType(formData.password);
+          return fail('password', kind, (t.errors.password as Record<string, string>)[kind] ?? pw.errors[0]);
+        }
         setBusy(true);
         try {
           if (await createAccount()) advance();
@@ -350,7 +363,7 @@ export default function Onboarding() {
       case 'phone': {
         const digits = nationalDigits(formData.phone);
         if (!digits) return skipPhone();
-        if (digits.length < 6) return fail('phone', 'too_short', 'This number looks too short. Enter it without the country code.');
+        if (digits.length < 6) return fail('phone', 'too_short', t.errors.phoneShort);
         setBusy(true);
         try {
           // Same place as before (auth user metadata.phone), written now that the account exists.
@@ -372,9 +385,9 @@ export default function Onboarding() {
   const skipPhone = () => advance({ skipped: true });
 
   const nextLabel =
-    name === 'credentials' ? (busy ? 'Creating your account...' : 'Create my account')
-    : name === 'start_trial' ? (busy ? 'Starting...' : trialEligible ? 'Start my free trial' : 'Continue to payment')
-    : busy ? 'Saving...' : 'Next';
+    name === 'credentials' ? (busy ? t.creatingAccount : t.createAccount)
+    : name === 'start_trial' ? (busy ? t.starting : trialEligible ? t.startTrial : t.continueToPayment)
+    : busy ? t.saving : t.next;
   const nextDisabled =
     busy ||
     (name === 'claim_link' && (formData.username.length < 3 || slugState === 'checking' || slugState === 'taken' || slugState === 'reserved'));
@@ -397,11 +410,11 @@ export default function Onboarding() {
           <div className="flex h-11 items-center">
             {showBack && (
               <button type="button" onClick={back} className="-ml-2 flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600 hover:text-gray-900">
-                <span aria-hidden="true">←</span> Back
+                <span aria-hidden="true">←</span> {t.back}
               </button>
             )}
           </div>
-          <div className="mt-1 flex gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label={`Step ${step + 1} of ${STEPS.length}`}>
+          <div className="mt-1 flex gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label={t.stepAria(step + 1, STEPS.length)}>
             {STEPS.map((s, i) => (
               <span key={s} className="h-1 flex-1 rounded-full transition-colors duration-300" style={{ backgroundColor: i <= step ? PINK : '#EDEDED' }} />
             ))}
@@ -414,12 +427,12 @@ export default function Onboarding() {
           noValidate
         >
           <div className="flex-1 pt-8 pb-6">
-            {name === 'claim_link' && <StepLink formData={formData} set={set} state={slugState} />}
-            {name === 'name' && <StepFullName formData={formData} set={set} />}
-            {name === 'credentials' && <StepCredentials formData={formData} set={set} />}
-            {name === 'phone' && <StepPhone formData={formData} set={set} />}
+            {name === 'claim_link' && <StepLink formData={formData} set={set} state={slugState} t={t} />}
+            {name === 'name' && <StepFullName formData={formData} set={set} t={t} />}
+            {name === 'credentials' && <StepCredentials formData={formData} set={set} t={t} />}
+            {name === 'phone' && <StepPhone formData={formData} set={set} t={t} />}
             {name === 'start_trial' && (
-              <StepTrial formData={formData} set={set} eligible={trialEligible} />
+              <StepTrial formData={formData} set={set} eligible={trialEligible} t={t} money={money} />
             )}
             {error && (
               <p role="alert" className="mt-4 rounded-xl bg-[#FDECEC] px-3 py-2.5 text-[13px] font-medium text-[#B42318]">
@@ -439,25 +452,25 @@ export default function Onboarding() {
             </button>
             {name === 'phone' && (
               <button type="button" onClick={skipPhone} disabled={busy} className="mt-1 h-11 w-full text-[15px] font-semibold disabled:opacity-50" style={{ color: PINK }}>
-                Skip
+                {t.skip}
               </button>
             )}
             {name === 'start_trial' && (
               <p className="mt-3 text-center text-[12px] leading-relaxed text-gray-500">
-                By {trialEligible ? 'starting' : 'continuing'}, you agree to the{' '}
-                <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline">Terms</a> and{' '}
-                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline">Privacy Policy</a>.
+                {trialEligible ? t.agree.starting : t.agree.continuing}{' '}
+                <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline">{t.agree.terms}</a> {t.agree.and}{' '}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline">{t.agree.privacy}</a>{t.agree.end}
               </p>
             )}
             {name === 'start_trial' && resumed && (
               <button type="button" onClick={() => navigate('/dashboard')} disabled={busy} className="mt-1 h-11 w-full text-[15px] font-semibold text-gray-500 disabled:opacity-50">
-                Not now
+                {t.notNow}
               </button>
             )}
             {name === 'claim_link' && (
               <p className="mt-3 text-center text-[13px] text-gray-600">
-                Have an account?{' '}
-                <Link to="/login" className="font-semibold text-[#F52B8C]">Log in</Link>
+                {t.haveAccount}{' '}
+                <Link to="/login" className="font-semibold text-[#F52B8C]">{t.logIn}</Link>
               </p>
             )}
           </div>
@@ -494,6 +507,7 @@ const inputCls =
   'h-14 w-full rounded-2xl border-2 border-gray-200 bg-white px-4 text-[16px] text-[#1A1A1A] outline-none transition placeholder:text-gray-400 focus:border-[#F52B8C]';
 
 interface StepProps {
+  t: SignupCopy;
   formData: FormData;
   set: (patch: Partial<FormData>) => void;
 }
@@ -506,22 +520,22 @@ const CheckIcon = ({ className = 'h-4 w-4' }: { className?: string }) => (
 
 // ─── Screen 1: claim your link ────────────────────────────────────────────────
 
-function StepLink({ formData, set, state }: StepProps & { state: SlugState }) {
+function StepLink({ formData, set, state, t }: StepProps & { state: SlugState }) {
   const msg =
-    state === 'checking' ? { t: 'Checking...', c: 'text-gray-500' }
-    : state === 'free' ? { t: `Available: getnelsy.com/${formData.username}`, c: 'text-[#11733F]' }
-    : state === 'taken' ? { t: 'Already taken, try another one', c: 'text-[#B42318]' }
-    : state === 'reserved' ? { t: 'This name is reserved, please choose another one', c: 'text-[#B42318]' }
+    state === 'checking' ? { t: t.link.checking, c: 'text-gray-500' }
+    : state === 'free' ? { t: t.link.available(`getnelsy.com/${formData.username}`), c: 'text-[#11733F]' }
+    : state === 'taken' ? { t: t.link.taken, c: 'text-[#B42318]' }
+    : state === 'reserved' ? { t: t.link.reserved, c: 'text-[#B42318]' }
     : null;
   const border = state === 'free' ? 'border-green-500' : state === 'taken' || state === 'reserved' ? 'border-red-500' : 'border-gray-200 focus-within:border-[#F52B8C]';
   return (
     <>
-      <Heading title="Claim your link" sub="This is the link you put in your bio. Clients book you here." />
+      <Heading title={t.link.title} sub={t.link.sub} />
       {/* A label, so tapping anywhere in the box (the grey "getnelsy.com/" included) opens the keyboard */}
       <label className={`flex h-14 cursor-text items-center rounded-2xl border-2 bg-white pl-4 pr-3 transition ${border}`}>
         <span className="shrink-0 text-[16px] font-medium text-gray-400 select-none">getnelsy.com/</span>
         <input
-          aria-label="Your link"
+          aria-label={t.link.aria}
           autoFocus
           autoCapitalize="none"
           autoCorrect="off"
@@ -529,7 +543,7 @@ function StepLink({ formData, set, state }: StepProps & { state: SlugState }) {
           spellCheck={false}
           value={formData.username}
           onChange={(e) => set({ username: e.target.value.toLowerCase().replace(/\s/g, '-').replace(/[^a-z0-9-_]/g, '') })}
-          placeholder="yourname"
+          placeholder={t.link.placeholder}
           className="min-w-0 flex-1 bg-transparent text-[16px] font-semibold text-[#1A1A1A] outline-none placeholder:font-normal placeholder:text-gray-400"
         />
         {state === 'checking' && (
@@ -547,18 +561,18 @@ function StepLink({ formData, set, state }: StepProps & { state: SlugState }) {
 
 // ─── Screen 2: name ───────────────────────────────────────────────────────────
 
-function StepFullName({ formData, set }: StepProps) {
+function StepFullName({ formData, set, t }: StepProps) {
   return (
     <>
-      <Heading title="What's your name?" sub="It shows on your page so clients know who they book." />
-      <Field label="Full name">
+      <Heading title={t.name.title} sub={t.name.sub} />
+      <Field label={t.name.label}>
         <input
           className={inputCls}
           autoFocus
           autoComplete="name"
           value={formData.fullName}
           onChange={(e) => set({ fullName: e.target.value })}
-          placeholder="Your name"
+          placeholder={t.name.placeholder}
         />
       </Field>
     </>
@@ -567,12 +581,12 @@ function StepFullName({ formData, set }: StepProps) {
 
 // ─── Screen 3: email + password (creates the account) ─────────────────────────
 
-function StepCredentials({ formData, set }: StepProps) {
+function StepCredentials({ formData, set, t }: StepProps) {
   const [show, setShow] = useState(false);
   return (
     <>
-      <Heading title="Create your login" sub="You will use it on getnelsy.com and in the app." />
-      <Field label="Email">
+      <Heading title={t.login.title} sub={t.login.sub} />
+      <Field label={t.login.email}>
         <input
           className={inputCls}
           type="email"
@@ -586,17 +600,17 @@ function StepCredentials({ formData, set }: StepProps) {
         />
       </Field>
       <Field
-        label="Password"
+        label={t.login.password}
         hint={
           <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5" aria-live="polite">
-            {PASSWORD_RULES.map((r) => {
+            {PASSWORD_RULES.map((r, i) => {
               const ok = r.test(formData.password);
               return (
                 <li key={r.label} className={`flex items-center gap-1.5 text-[12.5px] ${ok ? 'text-[#11733F]' : 'text-gray-400'}`}>
                   <span className={`flex h-4 w-4 items-center justify-center rounded-full ${ok ? 'bg-[#11733F] text-white' : 'border border-gray-300'}`}>
                     {ok && <CheckIcon className="h-3 w-3" />}
                   </span>
-                  {r.label}
+                  {t.login.rules[i] ?? r.label}
                 </li>
               );
             })}
@@ -610,23 +624,23 @@ function StepCredentials({ formData, set }: StepProps) {
             autoComplete="new-password"
             value={formData.password}
             onChange={(e) => set({ password: e.target.value })}
-            placeholder="Create a password"
+            placeholder={t.login.passwordPlaceholder}
           />
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
             className="absolute right-1 top-1/2 flex h-11 -translate-y-1/2 items-center px-3 text-[13px] font-semibold text-gray-500 hover:text-gray-800"
-            aria-label={show ? 'Hide password' : 'Show password'}
+            aria-label={show ? t.login.hideAria : t.login.showAria}
           >
-            {show ? 'Hide' : 'Show'}
+            {show ? t.login.hide : t.login.show}
           </button>
         </div>
       </Field>
       <p className="mt-2 text-[12px] leading-relaxed text-gray-500">
-        By continuing, you agree to our{' '}
-        <a href="/terms" className="underline" style={{ color: PINK }}>Terms</a> and{' '}
-        <a href="/privacy" className="underline" style={{ color: PINK }}>Privacy Policy</a>.
-        Protected under <span className="font-semibold">GDPR</span>.
+        {t.agree.ours}{' '}
+        <a href="/terms" className="underline" style={{ color: PINK }}>{t.agree.terms}</a> {t.agree.and}{' '}
+        <a href="/privacy" className="underline" style={{ color: PINK }}>{t.agree.privacy}</a>{t.agree.end}{' '}
+        {t.agree.gdpr} <span className="font-semibold">{t.gdprName}</span>.
       </p>
     </>
   );
@@ -634,15 +648,16 @@ function StepCredentials({ formData, set }: StepProps) {
 
 // ─── Screen 4: phone (optional) ───────────────────────────────────────────────
 
-function StepPhone({ formData, set }: StepProps) {
+function StepPhone({ formData, set, t }: StepProps) {
   const [countryCode, setCountryCode] = useState(() => formData.phone.match(/^\+\d+/)?.[0] ?? defaultDialCode());
   const digits = formData.phone.replace(/^\+\d+\s?/, '');
   return (
     <>
-      <Heading title="Add your phone number" sub="Optional. We only use it for account security, never on your page." />
-      <Field label="Phone">
+      <Heading title={t.phone.title} sub={t.phone.sub} />
+      <Field label={t.phone.label}>
         <div className="flex gap-2">
           <CountryCodePicker
+            searchLabel={t.phone.search}
             value={countryCode}
             onChange={(code) => {
               setCountryCode(code);
@@ -660,7 +675,7 @@ function StepPhone({ formData, set }: StepProps) {
               const d = e.target.value.replace(/\D/g, '');
               set({ phone: d ? `${countryCode} ${d}` : '' });
             }}
-            placeholder="Phone number"
+            placeholder={t.phone.placeholder}
           />
         </div>
       </Field>
@@ -670,29 +685,29 @@ function StepPhone({ formData, set }: StepProps) {
 
 // ─── Screen 5: start the free trial (no card) ─────────────────────────────────
 
-function StepTrial({ formData, set, eligible }: StepProps & { eligible: boolean }) {
+function StepTrial({ formData, set, eligible, t, money }: StepProps & { eligible: boolean; money: (n: number) => string }) {
   const [endLabel] = useState(() => {
     const d = new Date();
     d.setDate(d.getDate() + TRIAL_DAYS);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return d.toLocaleDateString(t.dateLocale, { month: 'short', day: 'numeric' });
   });
   const yearly = formData.plan === 'yearly';
-  const price = yearly ? `$${SELECTED_PLAN.yearlyTotal}/year` : `$${SELECTED_PLAN.monthly}/month`;
+  const price = yearly ? t.trial.perYear(money(SELECTED_PLAN.yearlyTotal)) : t.trial.perMonth(money(SELECTED_PLAN.monthly));
 
   // Free trial: nothing to pay and no card, so this is not a checkout. One promise, what she gets,
   // and the price after the trial stated once.
   if (eligible) {
     return (
       <>
-        <Heading title="Start your free trial" sub={<>{TRIAL_DAYS} days free. No card needed.</>} />
+        <Heading title={t.trial.title} sub={t.trial.sub(TRIAL_DAYS)} />
 
         <div className="rounded-3xl bg-[#FFF5FA] p-5">
           <p className="text-[15px] font-semibold text-gray-600">
-            <span className="mr-2 text-[34px] font-extrabold leading-none tracking-tight text-[#1A1A1A]">$0</span>
-            today
+            <span className="mr-2 text-[34px] font-extrabold leading-none tracking-tight text-[#1A1A1A]">{money(0)}</span>
+            {t.trial.today}
           </p>
           <ul className="mt-4 space-y-2.5">
-            {SELECTED_PLAN.highlights.map((h) => (
+            {t.trial.highlights.map((h) => (
               <li key={h} className="flex items-start gap-2.5 text-[15px] text-[#1A1A1A]">
                 <span className="mt-0.5 shrink-0" style={{ color: PINK }}><CheckIcon /></span>
                 {h}
@@ -702,7 +717,7 @@ function StepTrial({ formData, set, eligible }: StepProps & { eligible: boolean 
         </div>
 
         <p className="mt-4 text-[13px] leading-relaxed text-gray-500">
-          Your page goes live today. After {endLabel} it is {price}, only if you add a card. Without a card, your page simply pauses.
+          {t.trial.after(endLabel, price)}
         </p>
         <button
           type="button"
@@ -710,7 +725,7 @@ function StepTrial({ formData, set, eligible }: StepProps & { eligible: boolean 
           className="mt-1 min-h-[44px] text-left text-[13px] font-semibold underline underline-offset-2"
           style={{ color: PINK }}
         >
-          {yearly ? `Switch to monthly ($${SELECTED_PLAN.monthly}/month)` : `Prefer yearly? Save ${YEARLY_SAVING_PCT}% ($${SELECTED_PLAN.yearly}/month, billed yearly)`}
+          {yearly ? t.trial.switchMonthly(t.trial.perMonth(money(SELECTED_PLAN.monthly))) : t.trial.preferYearly(YEARLY_SAVING_PCT, t.trial.perMonth(money(SELECTED_PLAN.yearly)))}
         </button>
       </>
     );
@@ -719,16 +734,16 @@ function StepTrial({ formData, set, eligible }: StepProps & { eligible: boolean 
   return (
     <>
       <Heading
-        title="Reactivate your page"
-        sub={<>Your free trial was already used on this account. {price}, starting today. Cancel anytime.</>}
+        title={t.reactivate.title}
+        sub={t.reactivate.sub(price)}
       />
 
       <div className="rounded-3xl border-2 p-5" style={{ borderColor: PINK, boxShadow: '0 10px 30px rgba(245,43,140,0.12)' }}>
-        <p className="text-[18px] font-extrabold text-[#1A1A1A]">{SELECTED_PLAN.name}</p>
-        <p className="mt-0.5 text-[13px] text-gray-500">{SELECTED_PLAN.tagline}</p>
+        <p className="text-[18px] font-extrabold text-[#1A1A1A]">{t.reactivate.planName}</p>
+        <p className="mt-0.5 text-[13px] text-gray-500">{t.reactivate.tagline}</p>
 
         {/* Billing interval */}
-        <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-gray-100 p-1" role="radiogroup" aria-label="Billing">
+        <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-gray-100 p-1" role="radiogroup" aria-label={t.reactivate.billingAria}>
           {(['monthly', 'yearly'] as const).map((p) => (
             <button
               key={p}
@@ -738,16 +753,16 @@ function StepTrial({ formData, set, eligible }: StepProps & { eligible: boolean 
               onClick={() => set({ plan: p })}
               className={`h-11 rounded-full text-[13px] font-bold transition ${formData.plan === p ? 'bg-white text-[#1A1A1A] shadow-sm' : 'text-gray-500'}`}
             >
-              {p === 'monthly' ? 'Monthly' : `Yearly, save ${YEARLY_SAVING_PCT}%`}
+              {p === 'monthly' ? t.reactivate.monthly : t.reactivate.yearlySave(YEARLY_SAVING_PCT)}
             </button>
           ))}
         </div>
 
         <p className="mt-4 text-[14px] text-gray-600">
-          <span className="text-[26px] font-extrabold text-[#1A1A1A]">${yearly ? SELECTED_PLAN.yearlyTotal : SELECTED_PLAN.monthly}</span> {yearly ? 'per year' : 'per month'}
+          <span className="text-[26px] font-extrabold text-[#1A1A1A]">{money(yearly ? SELECTED_PLAN.yearlyTotal : SELECTED_PLAN.monthly)}</span> {yearly ? t.reactivate.perYearLong : t.reactivate.perMonthLong}
         </p>
         <ul className="mt-4 space-y-2">
-          {SELECTED_PLAN.highlights.map((h) => (
+          {t.trial.highlights.map((h) => (
             <li key={h} className="flex items-start gap-2 text-[14px] text-[#1A1A1A]">
               <span className="mt-0.5 shrink-0" style={{ color: PINK }}><CheckIcon /></span>
               {h}
@@ -934,7 +949,7 @@ const COUNTRY_CODES = [
   { code: '+263', flag: '🇿🇼', name: 'Zimbabwe' },
 ];
 
-function CountryCodePicker({ value, onChange }: { value: string; onChange: (code: string) => void }) {
+function CountryCodePicker({ value, onChange, searchLabel }: { value: string; onChange: (code: string) => void; searchLabel: string }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const ref = useRef<HTMLDivElement>(null);
@@ -980,7 +995,7 @@ function CountryCodePicker({ value, onChange }: { value: string; onChange: (code
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search country..."
+              placeholder={searchLabel}
               className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#F52B8C] transition"
             />
           </div>

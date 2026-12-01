@@ -3,6 +3,7 @@ import { track } from '@/lib/analytics';
 import { SITE_COPY } from '@/i18n/site';
 import type { SiteCopy } from '@/i18n/site';
 import { LOCALES, LOCALE_INFO, localeOfPath, localizePath, switchLocalePath } from '@/i18n/locales';
+import { rememberLocale } from '@/i18n/preference';
 import {
   NAV_PRODUCT_GROUPS, NAV_AUDIENCES, NAV_CTA, USE_CASE_GOALS, TOOLS,
   liveFeatures, liveCrafts, isLive,
@@ -188,7 +189,7 @@ export default function SiteFooter() {
                 hrefLang={LOCALE_INFO[l].htmlLang}
                 lang={LOCALE_INFO[l].htmlLang}
                 aria-current={active ? 'true' : undefined}
-                onClick={() => track('language_switched', { from: locale, to: l, path: pathname })}
+                onClick={() => { rememberLocale(l); track('language_switched', { from: locale, to: l, path: pathname }); }}
                 className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C] ${active ? 'bg-white/10 font-semibold text-white' : 'text-gray-400 hover:text-white'}`}
               >
                 <span aria-hidden="true">{LOCALE_INFO[l].flag}</span>
