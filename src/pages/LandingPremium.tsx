@@ -13,8 +13,9 @@ import { PLANS, TRIAL_DAYS, planKey } from '@/lib/plans';
 import { trackSeoCTAClicked, track } from '@/lib/analytics';
 import type { Merchant } from '@/types';
 import { SITE_COPY } from '@/i18n/site';
-import { DEFAULT_LOCALE, localizePath, useLocale } from '@/i18n/locales';
-import { rememberLocale } from '@/i18n/preference';
+import { DEFAULT_LOCALE, LOCALES, localizePath, useLocale } from '@/i18n/locales';
+import type { Locale } from '@/i18n/locales';
+import { hasChosenLocale, rememberLocale } from '@/i18n/preference';
 
 /** The landing copy in the language of the address being shown. */
 function useCopy() {
@@ -81,7 +82,7 @@ function Hero({ variant }: { variant: Variant }) {
     >
       <div className={`relative ${WRAP} pt-24 lg:pt-32 pb-11 lg:pb-16 grid lg:grid-cols-[minmax(0,545px)_1fr] gap-10 lg:gap-0 items-center`}>
         <div>
-          <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>
+          {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
           <h1 className="font-bold tracking-tight leading-[1.1] mb-5 text-[36px] sm:text-[48px] lg:text-[60px]" style={{ color: INK, letterSpacing: '-0.03em' }}>
             {copy.title}
           </h1>
@@ -520,6 +521,19 @@ export default function LandingPremium() {
   useEffect(() => {
     if (locale !== DEFAULT_LOCALE) rememberLocale(locale);
   }, [locale]);
+  // First visit on the English address with a phone set to one of our other languages: open that
+  // language instead. Never for search engines or the prerender (they must see English at "/"),
+  // and never again once she has picked a language herself in the footer.
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (locale !== DEFAULT_LOCALE || navigator.webdriver || hasChosenLocale()) return;
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse/i.test(navigator.userAgent)) return;
+    const device = (navigator.languages?.[0] ?? navigator.language ?? '').slice(0, 2).toLowerCase() as Locale;
+    if (device === DEFAULT_LOCALE || !(LOCALES as readonly string[]).includes(device)) return;
+    rememberLocale(device);
+    track('language_auto_selected', { to: device });
+    navigate(`/${device}${window.location.search}`, { replace: true });
+  }, [locale, navigate]);
 
   return (
     <div className="font-sans min-h-screen bg-white antialiased">

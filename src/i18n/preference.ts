@@ -15,6 +15,11 @@ export function rememberLocale(locale: Locale): void {
   try { localStorage.setItem(KEY, locale); } catch { /* private browsing: the language stays per page */ }
 }
 
+/** True once a language was chosen or detected on this device (so it is not guessed again). */
+export function hasChosenLocale(): boolean {
+  try { return valid(localStorage.getItem(KEY)); } catch { return true; }
+}
+
 export function preferredLocale(): Locale {
   try {
     const forced = new URLSearchParams(window.location.search).get('lang');
