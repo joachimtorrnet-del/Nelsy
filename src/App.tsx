@@ -173,6 +173,8 @@ export default function App() {
           <Routes>
             {/* ── Public indexable routes ────────────────────────────────── */}
             <Route path="/" element={<LandingPremium />} />
+            {/* The same landing page in each language (src/i18n/locales.ts). Longer than a studio slug can be short: slugs need 3 characters. */}
+            {['/fr', '/es', '/pt', '/de'].map((p) => <Route key={p} path={p} element={<LandingPremium />} />)}
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/studio/:slug" element={<Studio />} />

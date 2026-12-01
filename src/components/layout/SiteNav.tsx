@@ -2,6 +2,8 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { trackSeoCTAClicked } from '@/lib/analytics';
 import { NAV_CTA } from '@/lib/navData';
+import { SITE_COPY } from '@/i18n/site';
+import { localeOfPath, localizePath, stripLocale } from '@/i18n/locales';
 
 const PINK = '#F52B8C';
 
@@ -12,11 +14,11 @@ const matches = (pathname: string, route: string) => pathname === route || pathn
 // ─── Mobile menu ──────────────────────────────────────────────────────────────
 
 const MOBILE_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Pricing', to: '/pricing' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'Affiliates', to: '/affiliates' },
-];
+  { key: 'home', to: '/' },
+  { key: 'pricing', to: '/pricing' },
+  { key: 'blog', to: '/blog' },
+  { key: 'affiliates', to: '/affiliates' },
+] as const;
 
 function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => void; onCta: () => void; drawerRef: React.RefObject<HTMLDivElement | null>; pathname: string }) {
   // Lock page scroll while the menu is open.
@@ -25,6 +27,9 @@ function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => vo
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = prev; };
   }, []);
+  const locale = localeOfPath(pathname);
+  const t = SITE_COPY[locale].nav;
+  const page = stripLocale(pathname);
 
   return (
     <div ref={drawerRef} id="mobile-menu" className="lg:hidden fixed inset-0 z-40 px-4 pt-3">
@@ -37,16 +42,16 @@ function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => vo
         <nav aria-label="Mobile" className="nav-sheet-body px-2 pt-2 pb-4">
           <ul>
             {MOBILE_LINKS.map((l) => {
-              const current = l.to === '/' ? pathname === '/' : matches(pathname, l.to);
+              const current = l.to === '/' ? page === '/' : matches(page, l.to);
               return (
                 <li key={l.to}>
                   <Link
-                    to={l.to}
+                    to={localizePath(l.to, locale)}
                     onClick={onClose}
                     aria-current={current ? 'page' : undefined}
                     className={`flex min-h-[44px] items-center px-3 rounded-xl text-[17px] transition-colors ${FOCUS} ${current ? 'font-semibold text-[#1A1A1A]' : 'font-medium text-gray-600 hover:text-[#1A1A1A]'}`}
                   >
-                    {l.label}
+                    {t[l.key]}
                   </Link>
                 </li>
               );
@@ -59,7 +64,7 @@ function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => vo
               onClick={onClose}
               className={`flex min-h-[48px] items-center justify-center rounded-xl border border-[#1A1A1A]/20 text-[15px] font-semibold text-[#1A1A1A] hover:border-[#1A1A1A]/40 transition-colors ${FOCUS}`}
             >
-              Log in
+              {t.login}
             </Link>
             <Link
               to={NAV_CTA.to}
@@ -67,7 +72,7 @@ function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => vo
               className={`flex min-h-[48px] items-center justify-center rounded-xl text-[15px] font-bold text-white transition hover:opacity-90 ${FOCUS}`}
               style={{ background: PINK }}
             >
-              {NAV_CTA.label}
+              {t.cta}
             </Link>
           </div>
         </nav>
@@ -125,13 +130,16 @@ export default function SiteNav() {
     return () => mq.removeEventListener('change', onChange);
   }, [mobileOpen]);
 
-  const pricingActive = matches(pathname, '/pricing');
+  const locale = localeOfPath(pathname);
+  const t = SITE_COPY[locale].nav;
+  const page = stripLocale(pathname);
+  const pricingActive = matches(page, '/pricing');
 
   return (
     <>
       <nav
         ref={navRef}
-        aria-label="Main navigation"
+        aria-label={t.mainAria}
         className="fixed top-0 w-full z-50 px-4 pt-3 pointer-events-none"
       >
         {/* Pill: position:relative anchors the wide menus so left-1/2 centers them on the pill */}
@@ -139,7 +147,7 @@ export default function SiteNav() {
           className={`relative max-w-6xl mx-auto pl-5 pr-2 lg:pr-3 h-[52px] flex items-center gap-4 pointer-events-auto rounded-2xl ${mobileOpen ? 'bg-white' : 'bg-white/95 backdrop-blur-md'}`}
           style={{ boxShadow: mobileOpen ? 'none' : '0 1px 2px rgba(0,0,0,0.04), 0 4px 20px rgba(0,0,0,0.08)' }}
         >
-          <Link to="/" aria-label="Nelsy home" className={`flex items-center gap-2 shrink-0 rounded ${FOCUS}`}>
+          <Link to={localizePath('/', locale)} aria-label={t.homeAria} className={`flex items-center gap-2 shrink-0 rounded ${FOCUS}`}>
             <span className="w-5 h-5 rounded" style={{ backgroundColor: PINK }} aria-hidden="true" />
             <span className="text-[15px] font-extrabold text-gray-900 tracking-tight">Nelsy</span>
           </Link>
@@ -147,12 +155,12 @@ export default function SiteNav() {
           {/* Desktop */}
           <div className="hidden lg:flex items-center gap-0.5 flex-1">
             {/* Stan-style: a few plain links. The full map of pages lives in the footer. */}
-            {[{ label: 'Home', to: '/' }, { label: 'Blog', to: '/blog' }].map((l) => (
+            {[{ label: t.home, to: '/' }, { label: t.blog, to: '/blog' }].map((l) => (
               <Link
                 key={l.to}
-                to={l.to}
-                aria-current={pathname === l.to ? 'page' : undefined}
-                className={`rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${FOCUS} ${pathname === l.to ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+                to={localizePath(l.to, locale)}
+                aria-current={page === l.to ? 'page' : undefined}
+                className={`rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${FOCUS} ${page === l.to ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
               >
                 {l.label}
               </Link>
@@ -162,14 +170,14 @@ export default function SiteNav() {
               aria-current={pricingActive ? 'page' : undefined}
               className={`rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${FOCUS} ${pricingActive ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
             >
-              Pricing
+              {t.pricing}
             </Link>
             <Link
               to="/affiliates"
               aria-current={pathname === '/affiliates' ? 'page' : undefined}
               className={`rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${FOCUS} ${pathname === '/affiliates' ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
             >
-              Affiliates
+              {t.affiliates}
             </Link>
           </div>
 
@@ -178,7 +186,7 @@ export default function SiteNav() {
               to="/login"
               className={`text-[13px] font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 px-4 py-[7px] rounded-xl transition-colors duration-150 ${FOCUS}`}
             >
-              Log in
+              {t.login}
             </Link>
             <Link
               to={NAV_CTA.to}
@@ -186,7 +194,7 @@ export default function SiteNav() {
               className={`text-[13px] font-bold text-white px-4 py-[7px] rounded-xl transition hover:opacity-90 ${FOCUS}`}
               style={{ backgroundColor: PINK }}
             >
-              {NAV_CTA.label}
+              {t.cta}
             </Link>
           </div>
 
@@ -198,12 +206,12 @@ export default function SiteNav() {
               className={`${mobileOpen ? 'hidden' : 'inline-flex'} min-h-[40px] items-center text-[13px] font-bold text-white px-3.5 rounded-xl transition hover:opacity-90 ${FOCUS}`}
               style={{ backgroundColor: PINK }}
             >
-              {NAV_CTA.label}
+              {t.cta}
             </Link>
             <button
               ref={burgerRef}
               type="button"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileOpen ? t.closeMenu : t.openMenu}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => { setMobileOpen((v) => !v); }}

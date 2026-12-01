@@ -5,6 +5,11 @@ import { ArrowRight, BellRing, BookOpen, Check, CreditCard, Globe, Handshake, Ma
 import type { LucideIcon } from 'lucide-react';
 import { PLANS, PLAN_ORDER, TRIAL_DAYS, planKey } from '@/lib/plans';
 import type { BillingInterval, Plan, PlanTier } from '@/lib/plans';
+import { SITE_COPY } from '@/i18n/site';
+import type { SiteCopy } from '@/i18n/site';
+import { localizePath, useLocale } from '@/i18n/locales';
+
+type PlansCopy = SiteCopy['plans'];
 
 const PINK = '#F52B8C';
 const INK = '#1A1A1A';
@@ -32,7 +37,7 @@ const HIGHLIGHT_DETAILS: { match: string; icon: LucideIcon; title: string; detai
 ];
 
 /** The features a plan adds on top of the previous one. */
-function ownFeatures(plan: Plan): { key: string; icon: LucideIcon; title: string; detail: string }[] {
+function ownFeatures(plan: Plan, c?: PlansCopy): { key: string; icon: LucideIcon; title: string; detail: string }[] {
   return plan.highlights
     .filter((h) => !h.startsWith('Everything in'))
     .map((h) => {
@@ -42,7 +47,9 @@ function ownFeatures(plan: Plan): { key: string; icon: LucideIcon; title: string
         plan.includedStaff && h.toLowerCase().includes('team member')
           ? `${plan.includedStaff} team members included, +$${plan.extraStaffMonthly}/month per extra member`
           : d?.detail ?? '';
-      return { key: h, icon: d?.icon ?? Check, title: d?.title ?? h, detail };
+      // Words in the language of the page when this feature has them (the plan on sale does).
+      const words = d && c ? (c.features as Record<string, { title: string; detail: string } | undefined>)[d.match] : undefined;
+      return { key: h, icon: d?.icon ?? Check, title: words?.title ?? d?.title ?? h, detail: words?.detail ?? detail };
     });
 }
 
@@ -92,12 +99,13 @@ interface PlanCardProps {
   /** Only one plan on the page: a plain card, not a radio option. */
   single?: boolean;
   onSelect: () => void;
+  c: PlansCopy;
 }
 
-function PlanCard({ plan, interval, selected, single, onSelect }: PlanCardProps) {
+function PlanCard({ plan, interval, selected, single, onSelect, c }: PlanCardProps) {
   const price = interval === 'yearly' ? plan.yearly : plan.monthly;
   const inherited = inheritedFeatures(plan.tier);
-  const own = ownFeatures(plan);
+  const own = ownFeatures(plan, c);
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
@@ -119,7 +127,7 @@ function PlanCard({ plan, interval, selected, single, onSelect }: PlanCardProps)
     >
       {plan.available ? (
         <span className="absolute -top-[15px] right-[18px] rounded-full px-3 py-1 text-sm font-bold leading-5 text-white" style={{ background: PINK }}>
-          {single ? `${TRIAL_DAYS} days free` : 'Available today'}
+          {single ? c.daysFree(TRIAL_DAYS) : 'Available today'}
         </span>
       ) : (
         <span className="absolute -top-[13px] right-[18px] rounded-full border bg-white px-2.5 py-0.5 text-xs font-bold leading-5" style={{ borderColor: BORDER, color: MUTED }}>
@@ -129,7 +137,7 @@ function PlanCard({ plan, interval, selected, single, onSelect }: PlanCardProps)
 
       <div className="flex items-start justify-between gap-3">
         <p className="text-[34px] font-bold leading-[1.15] tracking-tight" style={{ color: plan.available ? INK : PINK, letterSpacing: '-0.02em' }}>
-          {plan.name}
+          {plan.tier === 'independent' ? c.planName : plan.name}
         </p>
         {!single && <span
           className="mt-2.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 bg-white"
@@ -141,12 +149,12 @@ function PlanCard({ plan, interval, selected, single, onSelect }: PlanCardProps)
       </div>
 
       <p className="mt-2 leading-none" style={{ color: INK }}>
-        <span className="text-[34px] font-bold tracking-tight">${price}</span>
-        <span className="text-[34px] font-normal tracking-tight">/mo</span>
+        <span className="text-[34px] font-bold tracking-tight">{c.money(price)}</span>
+        <span className="text-[34px] font-normal tracking-tight">{c.perMonth}</span>
       </p>
-      <p className="mt-2 text-sm leading-[23px]" style={{ color: MUTED }}>After {TRIAL_DAYS}-day free trial</p>
+      <p className="mt-2 text-sm leading-[23px]" style={{ color: MUTED }}>{c.afterTrial(TRIAL_DAYS)}</p>
       <p className="text-sm leading-[23px]" style={{ color: MUTED }}>
-        {interval === 'yearly' ? `Billed yearly ($${plan.yearlyTotal.toLocaleString('en-US')})` : 'Billed monthly'}
+        {interval === 'yearly' ? c.billedYearly(c.money(plan.yearlyTotal)) : c.billedMonthly}
       </p>
 
       {inherited.length > 0 && (
@@ -186,6 +194,8 @@ export default function PlanPicker({
   onWaitlist,
 }: PlanPickerProps) {
   const navigate = useNavigate();
+  const locale = useLocale();
+  const c = SITE_COPY[locale].plans;
   const [interval, setBilling] = useState<BillingInterval>(defaultInterval);
   // Only plans that can be bought today are shown. Plans in preparation stay off the page
   // until they open: one clear offer converts better than a waitlist nobody understands.
@@ -197,7 +207,7 @@ export default function PlanPicker({
   const start = () => {
     const key = planKey(plan.tier, interval);
     onStartTrial?.(key, plan.tier, interval);
-    navigate(`/onboarding?plan=${key}`);
+    navigate(localizePath(`/onboarding?plan=${key}`, locale));
   };
 
   const ctaClass =
@@ -207,9 +217,9 @@ export default function PlanPicker({
     <div>
       <div className="text-center">
         <h2 className="text-[26px] lg:text-[28px] font-bold leading-[1.2] tracking-tight" style={{ color: INK, letterSpacing: '-0.02em' }}>{title}</h2>
-        <p className="mt-4 text-[15px]" style={{ color: MUTED }}>{single ? `One plan, everything included. Free for ${TRIAL_DAYS} days, no card needed.` : `Try Independent free for ${TRIAL_DAYS} days.`}</p>
+        <p className="mt-4 text-[15px]" style={{ color: MUTED }}>{single ? c.subSingle(TRIAL_DAYS) : `Try Independent free for ${TRIAL_DAYS} days.`}</p>
 
-        <div className="mt-11 mb-12 inline-flex rounded-full bg-gray-100 p-[5px]" role="radiogroup" aria-label="Billing period">
+        <div className="mt-11 mb-12 inline-flex rounded-full bg-gray-100 p-[5px]" role="radiogroup" aria-label={c.billingAria}>
           {(['monthly', 'yearly'] as const).map((b) => (
             <button
               key={b}
@@ -220,7 +230,7 @@ export default function PlanPicker({
               className={`h-11 min-w-[100px] rounded-full px-6 text-[15px] transition ${interval === b ? 'bg-white font-bold shadow-[0_1px_3px_rgba(0,0,0,0.12)]' : 'font-medium hover:text-gray-900'}`}
               style={{ color: interval === b ? INK : '#4B4550' }}
             >
-              {b === 'monthly' ? 'Monthly' : 'Yearly'}
+              {b === 'monthly' ? c.monthly : c.yearly}
             </button>
           ))}
         </div>
@@ -232,22 +242,22 @@ export default function PlanPicker({
         aria-label={single ? undefined : 'Plans'}
       >
         {visible.map((tier) => (
-          <PlanCard key={tier} plan={PLANS[tier]} interval={interval} selected={tier === selected} single={single} onSelect={() => setSelected(tier)} />
+          <PlanCard key={tier} plan={PLANS[tier]} interval={interval} selected={tier === selected} single={single} onSelect={() => setSelected(tier)} c={c} />
         ))}
       </div>
 
       <div className="mx-auto mt-10 max-w-[650px] text-center">
-        <p className="mb-3 text-[15px]" style={{ color: INK }}>Due today: <strong>$0</strong></p>
+        <p className="mb-3 text-[15px]" style={{ color: INK }}>{c.dueToday} <strong>{c.money(0)}</strong></p>
         {plan.available ? (
           <button type="button" onClick={start} className={ctaClass} style={{ background: PINK }}>
-            {single ? 'Start my free trial' : `Continue with ${plan.name}`} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            {single ? c.startTrial : `Continue with ${plan.name}`} <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
         ) : (
           <a href={waitlistHref(plan)} onClick={() => onWaitlist?.(plan.tier, interval)} className={ctaClass} style={{ background: PINK }}>
             Join the {plan.name} waitlist <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </a>
         )}
-        <p className="mt-8 text-xs" style={{ color: MUTED }}>Prices shown in USD. Standard payment processing fees apply. 0% Nelsy commission.</p>
+        <p className="mt-8 text-xs" style={{ color: MUTED }}>{c.fineprint}</p>
       </div>
     </div>
   );

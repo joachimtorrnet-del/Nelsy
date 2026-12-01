@@ -8,6 +8,8 @@ export const RESERVED_SLUGS = new Set([
   'contact', 'dashboard', 'demo', 'features', 'for', 'forgot-password', 'glossary', 'help', 'learn', 'login', 'nelsy',
   'onboarding', 'onboarding-stripe', 'pricing', 'privacy', 'reset-password', 'settings', 'signup', 'stripe',
   'studio', 'support', 'terms', 'tools', 'use-cases', 'www',
+  // language prefixes of the site (src/i18n/locales.ts)
+  'en', 'fr', 'es', 'pt', 'de',
 ]);
 
 export function isReservedSlug(slug: string): boolean {

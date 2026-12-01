@@ -36,7 +36,7 @@ function loadEnv() {
 const RESERVED = new Set(['about', 'admin', 'affiliate', 'affiliates', 'alternatives', 'api', 'app', 'assets', 'blog', 'booking-confirmed',
   'compare', 'contact', 'dashboard', 'demo', 'features', 'for', 'forgot-password', 'glossary', 'help', 'learn', 'login', 'nelsy',
   'onboarding', 'onboarding-stripe', 'pricing', 'privacy', 'reset-password', 'settings', 'signup', 'stripe', 'studio',
-  'support', 'terms', 'tools', 'use-cases', 'www']); // keep in sync with src/lib/reservedSlugs.ts
+  'support', 'terms', 'tools', 'use-cases', 'www', 'en', 'fr', 'es', 'pt', 'de']); // keep in sync with src/lib/reservedSlugs.ts
 
 // Keep in sync with isStudioIndexable() in src/lib/studioSeo.ts
 const STUDIO_MIN_BIO = 40;
@@ -160,16 +160,21 @@ const articleRoutes = articleFiles.map((f) => {
   };
 });
 
+// Keep in sync with LOCALES and LOCALIZED_PATHS in src/i18n/locales.ts
+const LOCALE_HOMES = ['/fr', '/es', '/pt', '/de'];
+
 const manifest = {
   // '/' is included here for prerender ordering but not sitemap (listed separately)
   prerender: [
     ...STATIC_SEO_ROUTES.map((r) => r.path),
     ...articleRoutes.map((r) => r.path),
     ...studioRoutes.map((r) => r.path),
+    ...LOCALE_HOMES, // the landing page in each language (src/i18n/locales.ts)
     '/', // must be last — overwrites dist/index.html used as SPA fallback
   ],
   sitemap: [
     { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: TODAY },
+    ...LOCALE_HOMES.map((path) => ({ path, priority: '0.9', changefreq: 'weekly', lastmod: TODAY })),
     ...STATIC_SEO_ROUTES,
     ...articleRoutes,
     ...studioRoutes,

@@ -12,6 +12,14 @@ import { STUDIO_TEMPLATES, TEMPLATE_DEMOS } from '@/lib/templateDemos';
 import { PLANS, TRIAL_DAYS, planKey } from '@/lib/plans';
 import { trackSeoCTAClicked, track } from '@/lib/analytics';
 import type { Merchant } from '@/types';
+import { SITE_COPY } from '@/i18n/site';
+import { localizePath, useLocale } from '@/i18n/locales';
+
+/** The landing copy in the language of the address being shown. */
+function useCopy() {
+  const locale = useLocale();
+  return { locale, t: SITE_COPY[locale].landing };
+}
 
 const PINK = '#F52B8C';
 const INK = '#1A1A1A';
@@ -52,16 +60,7 @@ function useHeroVariant(): Variant {
   return variant;
 }
 
-const HERO: Record<Variant, { title: string; sub: string }> = {
-  A: {
-    title: 'Get booked and paid from your link in bio.',
-    sub: 'Bookings, deposits and payments on one link built for nail techs.',
-  },
-  B: {
-    title: 'Your talent deserves more than DMs.',
-    sub: 'Take bookings with deposits and get paid from one link made for nail techs.',
-  },
-};
+// The two hero titles and their sub lines live in src/i18n/site.ts (landing.hero), one pair per language.
 
 function scrollToPricing(position: string, variant: Variant) {
   track('landing_cta_clicked', { position, variant, action: 'scroll_to_pricing' });
@@ -71,7 +70,8 @@ function scrollToPricing(position: string, variant: Variant) {
 // ─── 1. Hero ─────────────────────────────────────────────────────────────────
 
 function Hero({ variant }: { variant: Variant }) {
-  const copy = HERO[variant];
+  const { t } = useCopy();
+  const copy = t.hero[variant];
   return (
     <section
       className="relative overflow-hidden"
@@ -80,7 +80,7 @@ function Hero({ variant }: { variant: Variant }) {
     >
       <div className={`relative ${WRAP} pt-24 lg:pt-32 pb-11 lg:pb-16 grid lg:grid-cols-[minmax(0,545px)_1fr] gap-10 lg:gap-0 items-center`}>
         <div>
-          <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>Your all-in-one link for nail techs</p>
+          <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>
           <h1 className="font-bold tracking-tight leading-[1.1] mb-5 text-[36px] sm:text-[48px] lg:text-[60px]" style={{ color: INK, letterSpacing: '-0.03em' }}>
             {copy.title}
           </h1>
@@ -93,7 +93,7 @@ function Hero({ variant }: { variant: Variant }) {
               </svg>
               0%
             </span>
-            <p className="text-base sm:text-lg font-semibold text-gray-800">Nelsy commission, <span style={{ color: PINK }}>always.</span></p>
+            <p className="text-base sm:text-lg font-semibold text-gray-800">{t.commission} <span style={{ color: PINK }}>{t.commissionAccent}</span></p>
           </div>
 
           {/* Goes straight to signup (one click less than scrolling to pricing first) */}
@@ -103,9 +103,9 @@ function Hero({ variant }: { variant: Variant }) {
             className={`${BTN} w-full sm:w-auto h-[60px] lg:h-[69px] px-[30px] text-base lg:text-[19px] text-white`}
             style={{ background: PINK, boxShadow: '0 10px 30px -8px rgba(245,43,140,0.55)' }}
           >
-            Continue <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            {t.continue} <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </Link>
-          <p className="mt-3 text-sm text-gray-500 text-center sm:text-left">{TRIAL_DAYS}-day free trial · $0 today · Cancel anytime</p>
+          <p className="mt-3 text-sm text-gray-500 text-center sm:text-left">{t.trialLine(TRIAL_DAYS)}</p>
         </div>
 
         <div className="flex justify-center lg:justify-end lg:-mr-12">
@@ -116,7 +116,7 @@ function Hero({ variant }: { variant: Variant }) {
             width={900}
             height={962}
             fetchPriority="high"
-            alt="A Nelsy beauty creator page with bookings, a coaching session and a downloadable guide"
+            alt={t.heroAlt}
             className="w-[calc(100%+3rem)] max-w-none -mx-6 sm:mx-0 sm:w-full sm:max-w-[480px] lg:w-[min(680px,50vw)] lg:max-w-none h-auto"
           />
         </div>
@@ -136,18 +136,13 @@ const unsplash = (id: string, w: number, h?: number) =>
 const unsplashSet = (id: string, widths: number[]) => widths.map((w) => `${unsplash(id, w)} ${w}w`).join(', ');
 
 interface Persona {
-  key: string;
-  label: string;
+  key: 'pro' | 'creator' | 'salon';
   photo: string;
-  photoAlt: string;
   photoSize: [number, number];
   /** object-position of the photo, so the face stays in frame at every card size. */
   focus: string;
   thumb: 'photo' | 'guide' | 'team';
   thumbPhoto?: string;
-  thumbAlt?: string;
-  offerType: string;
-  offer: string;
   href: string;
   /** Size and position of the card in the desktop collage (measured on stan.store at 1440). */
   desktop: string;
@@ -156,43 +151,30 @@ interface Persona {
 const PERSONAS: Persona[] = [
   {
     key: 'pro',
-    label: 'Nail tech · Bookings',
     photo: '1666226399043-bbb245d216d0',
-    photoAlt: 'Smiling nail tech with mint nails at her station, next to a UV nail lamp',
     photoSize: [1200, 1800],
     focus: '50% 18%',
     thumb: 'photo',
     thumbPhoto: '1610992015762-45dca7fa3a85',
-    thumbAlt: 'Nude gel nail set',
-    offerType: 'Booking · Deposit',
-    offer: 'Gel-X full set',
     href: '/use-cases/nail-techs',
     desktop: 'xl:left-0 xl:top-[45px] xl:w-[324px] xl:h-[476px]',
   },
   {
     key: 'creator',
-    label: 'Nail tech · Creator',
     photo: '1642449687759-afab6f0ebc1c',
-    photoAlt: 'Smiling nail tech framing her face with her nail art for the camera',
     photoSize: [1200, 1500],
     focus: '50% 22%',
     thumb: 'guide',
     thumbPhoto: '1772322586785-3a34772cbc61',
-    offerType: 'Digital guide',
-    offer: 'Gel-X at home: the full guide',
     href: '/use-cases/beauty-creators',
     desktop: 'xl:left-[340px] xl:top-0 xl:w-[296px] xl:h-[270px]',
   },
   {
     key: 'salon',
-    label: 'Nail salon · Team',
     photo: '1666226398826-5b7ae0111e9a',
-    photoAlt: 'Pink nail salon where a nail tech works while a client smiles',
     photoSize: [1800, 1200],
     focus: '45% 30%',
     thumb: 'team',
-    offerType: 'Team booking',
-    offer: 'Book with your nail tech',
     href: '/use-cases/nail-salons',
     desktop: 'xl:left-[352px] xl:top-[286px] xl:w-[296px] xl:h-[270px]',
   },
@@ -205,6 +187,7 @@ const TEAM = [
 ];
 
 function PersonaThumb({ p }: { p: Persona }) {
+  const { t } = useCopy();
   if (p.thumb === 'team') {
     return (
       <span className="relative h-[46px] w-[46px] shrink-0 rounded-md" style={{ background: '#FDE8F3' }} aria-hidden="true">
@@ -226,12 +209,12 @@ function PersonaThumb({ p }: { p: Persona }) {
           height={70}
           loading="lazy"
           decoding="async"
-          alt="Gel-X at home guide cover"
+          alt={t.skills.guideCoverAlt}
           className="h-[30px] w-full object-cover"
         />
         <span className="flex flex-1 flex-col justify-center px-[3px] leading-none text-white" style={{ background: PINK }}>
-          <span className="block text-[6px] font-black uppercase tracking-tight">Gel-X</span>
-          <span className="block text-[5px] font-bold uppercase">at home</span>
+          <span className="block text-[6px] font-black uppercase tracking-tight">{t.skills.guideCover[0]}</span>
+          <span className="block text-[5px] font-bold uppercase">{t.skills.guideCover[1]}</span>
         </span>
       </span>
     );
@@ -245,18 +228,20 @@ function PersonaThumb({ p }: { p: Persona }) {
       height={100}
       loading="lazy"
       decoding="async"
-      alt={p.thumbAlt ?? ''}
+      alt={t.skills.thumbAlt}
       className="h-[46px] w-[46px] shrink-0 rounded-md object-cover"
     />
   );
 }
 
 function PersonaCard({ p }: { p: Persona }) {
+  const { locale, t } = useCopy();
+  const words = t.skills.personas[p.key];
   return (
     <Link
-      to={p.href}
+      to={localizePath(p.href, locale)}
       onClick={() => track('landing_cta_clicked', { position: 'personas', persona: p.key, action: 'use_case' })}
-      aria-label={`${p.label}: ${p.offer}. See how it works`}
+      aria-label={`${words.label}: ${words.offer}. ${t.skills.seeHow}`}
       className={`group relative block shrink-0 snap-start overflow-hidden rounded-xl bg-gray-200 w-[282px] h-[380px] xl:absolute ${p.desktop} transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-24px_rgba(26,26,26,0.55)]`}
     >
       <img
@@ -267,20 +252,20 @@ function PersonaCard({ p }: { p: Persona }) {
         height={p.photoSize[1]}
         loading="lazy"
         decoding="async"
-        alt={p.photoAlt}
+        alt={words.photoAlt}
         className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
         style={{ objectPosition: p.focus }}
       />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(20,14,22,0.78) 0%, rgba(20,14,22,0.35) 32%, rgba(20,14,22,0) 55%)' }} aria-hidden="true" />
-      <span className="absolute left-2.5 top-2.5 rounded bg-black/20 px-1.5 py-0.5 text-[10px] font-medium text-white/70">Example</span>
+      <span className="absolute left-2.5 top-2.5 rounded bg-black/20 px-1.5 py-0.5 text-[10px] font-medium text-white/70">{t.skills.example}</span>
 
       <div className="absolute inset-x-3 bottom-4">
-        <p className="mb-2 text-[11px] font-semibold text-white" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>{p.label}</p>
+        <p className="mb-2 text-[11px] font-semibold text-white" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>{words.label}</p>
         <div className="relative flex items-center gap-3 rounded-lg bg-white py-2.5 pl-2.5 pr-8 min-h-[84px]">
           <PersonaThumb p={p} />
           <div className="min-w-0">
-            <span className="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold" style={{ background: '#FDE8F3', color: PINK }}>{p.offerType}</span>
-            <p className="mt-1.5 text-[13px] font-bold leading-[1.35]" style={{ color: INK }}>{p.offer}</p>
+            <span className="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold" style={{ background: '#FDE8F3', color: PINK }}>{words.offerType}</span>
+            <p className="mt-1.5 text-[13px] font-bold leading-[1.35]" style={{ color: INK }}>{words.offer}</p>
           </div>
           <ArrowUpRight className="absolute bottom-3 right-3 h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" style={{ color: PINK }} aria-hidden="true" />
         </div>
@@ -290,16 +275,17 @@ function PersonaCard({ p }: { p: Persona }) {
 }
 
 function SkillsSection({ variant }: { variant: Variant }) {
+  const { t } = useCopy();
   return (
     <section className="pt-[60px] pb-16 lg:py-[100px] bg-white overflow-hidden">
       <div className={`${WRAP} grid xl:grid-cols-[minmax(0,1fr)_648px] gap-10 xl:gap-12 items-center`}>
         <div className="max-w-[520px] xl:max-w-[440px]">
           <h2 className="font-bold tracking-tight leading-[1.08] mb-6 text-[36px] lg:text-[48px]" style={{ color: INK, letterSpacing: '-0.035em' }}>
-            Turn your skills<br /> into income.
+            {t.skills.title[0]}<br /> {t.skills.title[1]}
           </h2>
-          <p className="text-[17px] lg:text-lg text-gray-500 leading-[1.7] mb-6 max-w-[340px] lg:max-w-[360px]">Your services, your know-how and your team, ready to book or buy.</p>
+          <p className="text-[17px] lg:text-lg text-gray-500 leading-[1.7] mb-6 max-w-[340px] lg:max-w-[360px]">{t.skills.sub}</p>
           <p className="text-[17px] font-semibold leading-[1.9] mb-8" style={{ color: INK }}>
-            A gel set with a deposit.<br />A nail guide your followers buy.<br />A whole nail salon on one link.
+            {t.skills.lines[0]}<br />{t.skills.lines[1]}<br />{t.skills.lines[2]}
           </p>
           <button
             type="button"
@@ -307,7 +293,7 @@ function SkillsSection({ variant }: { variant: Variant }) {
             className={`${BTN} h-[62px] pl-7 pr-6 gap-8 text-base text-white`}
             style={{ background: INK }}
           >
-            Start your page <ArrowDown className="w-5 h-5" aria-hidden="true" />
+            {t.skills.cta} <ArrowDown className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -321,17 +307,11 @@ function SkillsSection({ variant }: { variant: Variant }) {
 
 // ─── 3. A place to sell ──────────────────────────────────────────────────────
 
-const STEPS = [
-  { title: 'Make it yours.', text: 'Pick a template, add your photos and colors, and put your services and products front and center.' },
-  { title: 'Share it everywhere.', text: 'Put your link in your Instagram and TikTok bio, your stories, your DMs and your emails.' },
-  { title: 'Nelsy handles the rest.', text: 'Booking, deposits or pay on arrival, checkout and delivery in one place, so you can spend more time on your craft.' },
-];
-
 // Illustrative notifications floating around the phone (the page itself is labeled as an example).
-const CHIPS: { icon: LucideIcon; tint: string; color: string; title: string; text: string; pos: string }[] = [
-  { icon: CalendarCheck, tint: '#FDE8F3', color: PINK, title: 'New booking', text: 'Signature set · Sat 10:30', pos: 'left-0 top-[24%] lg:-left-2 lg:top-[13%] -rotate-2' },
-  { icon: CreditCard, tint: '#DDF5E8', color: '#16A34A', title: 'Deposit received', text: '$15 for Signature set', pos: 'right-0 top-[50%] lg:-right-4 lg:top-[45%] rotate-2' },
-  { icon: BookOpen, tint: '#EDE7FE', color: '#7C3AED', title: 'Guide sold', text: 'Nail care at home', pos: 'left-1 bottom-[9%] lg:left-0 lg:bottom-[10%] -rotate-1' },
+const CHIPS: { icon: LucideIcon; tint: string; color: string; pos: string }[] = [
+  { icon: CalendarCheck, tint: '#FDE8F3', color: PINK, pos: 'left-0 top-[24%] lg:-left-2 lg:top-[13%] -rotate-2' },
+  { icon: CreditCard, tint: '#DDF5E8', color: '#16A34A', pos: 'right-0 top-[50%] lg:-right-4 lg:top-[45%] rotate-2' },
+  { icon: BookOpen, tint: '#EDE7FE', color: '#7C3AED', pos: 'left-1 bottom-[9%] lg:left-0 lg:bottom-[10%] -rotate-1' },
 ];
 
 function PhoneMockup({ merchant }: { merchant: Merchant }) {
@@ -374,6 +354,7 @@ function PhoneMockup({ merchant }: { merchant: Merchant }) {
 }
 
 function PlaceToSellSection({ variant }: { variant: Variant }) {
+  const { locale, t } = useCopy();
   const template = STUDIO_TEMPLATES.find((t) => t.id === 'classic') ?? STUDIO_TEMPLATES[0];
   const demo: Merchant = { ...TEMPLATE_DEMOS[template.id], theme_preset: template.themeId, color_accent: template.accentColor };
   return (
@@ -381,11 +362,11 @@ function PlaceToSellSection({ variant }: { variant: Variant }) {
       <div className={`${WRAP} grid lg:grid-cols-2 gap-12 lg:gap-14 items-center`}>
         <div className="lg:max-w-[535px]">
           <h2 className={`${H2} mb-5`} style={H2_STYLE}>
-            Now give it<br /> a place to sell.
+            {t.sell.title[0]}<br /> {t.sell.title[1]}
           </h2>
-          <p className="text-base lg:text-lg text-gray-600 leading-relaxed mb-8">Your own beauty store. One link. Everything you offer.</p>
+          <p className="text-base lg:text-lg text-gray-600 leading-relaxed mb-8">{t.sell.sub}</p>
           <ul className="space-y-6 mb-10">
-            {STEPS.map((s) => (
+            {t.sell.steps.map((s) => (
               <li key={s.title} className="flex gap-3">
                 <Check className="w-5 h-5 mt-0.5 shrink-0" style={{ color: PINK }} strokeWidth={3} aria-hidden="true" />
                 <div>
@@ -401,15 +382,15 @@ function PlaceToSellSection({ variant }: { variant: Variant }) {
             className={`${BTN} h-[61px] px-7 text-[15px] text-white`}
             style={{ background: PINK, boxShadow: '0 10px 30px -10px rgba(245,43,140,0.55)' }}
           >
-            Show me the plans
+            {t.sell.cta}
           </button>
         </div>
 
         <div className="flex flex-col items-center">
           <Link
-            to="/demo"
+            to={localizePath('/demo', locale)}
             onClick={() => track('landing_cta_clicked', { position: 'place_to_sell_phone', variant, action: 'demo' })}
-            aria-label="Open the live demo page"
+            aria-label={t.sell.demoAria}
             className="group relative w-full max-w-[400px] lg:max-w-[540px] h-[600px] lg:h-[690px] flex items-center justify-center"
           >
             {/* Pink disc behind the phone */}
@@ -419,11 +400,12 @@ function PlaceToSellSection({ variant }: { variant: Variant }) {
               aria-hidden="true"
             />
             <PhoneMockup merchant={demo} />
-            {CHIPS.map((c) => {
+            {CHIPS.map((c, i) => {
               const Icon = c.icon;
+              const words = t.sell.chips[i];
               return (
                 <div
-                  key={c.title}
+                  key={c.pos}
                   className={`absolute ${c.pos} flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-14px_rgba(26,26,26,0.3)] ring-1 ring-black/5 scale-[0.88] lg:scale-100 origin-center`}
                   aria-hidden="true"
                 >
@@ -431,16 +413,16 @@ function PlaceToSellSection({ variant }: { variant: Variant }) {
                     <Icon className="h-[18px] w-[18px]" style={{ color: c.color }} />
                   </span>
                   <span className="leading-tight">
-                    <span className="block text-[13px] font-bold" style={{ color: INK }}>{c.title}</span>
-                    <span className="block text-xs text-gray-500">{c.text}</span>
+                    <span className="block text-[13px] font-bold" style={{ color: INK }}>{words.title}</span>
+                    <span className="block text-xs text-gray-500">{words.text}</span>
                   </span>
                 </div>
               );
             })}
           </Link>
-          <Link to="/demo" onClick={() => track('landing_cta_clicked', { position: 'place_to_sell_demo', variant, action: 'demo' })} className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 min-h-[52px] bg-white rounded-2xl px-6 py-3 shadow-[0_6px_20px_-10px_rgba(26,26,26,0.2)] text-sm hover:shadow-[0_10px_26px_-10px_rgba(26,26,26,0.3)] transition">
-            <span className="font-bold" style={{ color: INK }}>{demo.salon_name}, example page</span>
-            <span className="font-semibold inline-flex items-center gap-1" style={{ color: PINK }}>See the live demo <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
+          <Link to={localizePath('/demo', locale)} onClick={() => track('landing_cta_clicked', { position: 'place_to_sell_demo', variant, action: 'demo' })} className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 min-h-[52px] bg-white rounded-2xl px-6 py-3 shadow-[0_6px_20px_-10px_rgba(26,26,26,0.2)] text-sm hover:shadow-[0_10px_26px_-10px_rgba(26,26,26,0.3)] transition">
+            <span className="font-bold" style={{ color: INK }}>{t.sell.examplePage(demo.salon_name)}</span>
+            <span className="font-semibold inline-flex items-center gap-1" style={{ color: PINK }}>{t.sell.seeDemo} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
           </Link>
         </div>
       </div>
@@ -451,10 +433,12 @@ function PlaceToSellSection({ variant }: { variant: Variant }) {
 // ─── 4. Pricing ──────────────────────────────────────────────────────────────
 
 function PricingSection({ variant }: { variant: Variant }) {
+  const { t } = useCopy();
   return (
     <section id="pricing" className="py-[72px] lg:py-28 bg-white scroll-mt-20">
       <div className="max-w-[1180px] mx-auto px-6 sm:px-8 lg:px-12">
         <PlanPicker
+          title={t.plansTitle}
           onStartTrial={(key) => {
             track('landing_cta_clicked', { position: 'pricing', variant, plan: key, action: 'trial' });
             trackSeoCTAClicked('/', 'inline', 'Continue with Independent');
@@ -470,27 +454,16 @@ function PricingSection({ variant }: { variant: Variant }) {
 
 // ─── 5. FAQ ──────────────────────────────────────────────────────────────────
 
-const FAQ = [
-  { q: 'What can I sell with Nelsy?', a: 'Your nail services, with online booking, deposits and payments, all from one link you share in your bio. Selling guides and coaching is not available yet.' },
-  { q: 'Do I need a website or technical skills?', a: 'No. Pick a template, add your services and photos, and your page is ready to share. No code, no website needed.' },
-  { q: 'Does Nelsy take a cut of my sales?', a: 'No. Nelsy charges 0% commission on your bookings and sales. You pay your plan, and standard payment processing fees apply to online payments.' },
-  { q: 'How does the free trial work?', a: 'You get 14 days free and pay $0 today. No card is needed to start. Add a card before the trial ends to keep your page live, or cancel anytime.' },
-  {
-    q: 'How much does Nelsy cost?',
-    a: 'One plan: $29 a month, or $25 a month billed yearly. It includes your booking page, deposits, online payments and email reminders, with 0% Nelsy commission. The first 14 days are free and you do not need a card to start.',
-  },
-  { q: 'Can clients pay at the appointment instead of online?', a: 'Yes. For each service you choose pay on arrival, a deposit, or full payment upfront, and you can record cash or card payments taken at the studio.' },
-];
-
 function FaqSection() {
+  const { t } = useCopy();
   return (
     <section className="py-[60px] lg:py-[86px]" style={{ background: '#F7F3F5' }}>
       <div className={`${WRAP} grid lg:grid-cols-[minmax(0,1fr)_570px] gap-8 lg:gap-24`}>
         <h2 className="font-bold tracking-tight leading-[1.2] text-[32px] lg:text-[38px]" style={H2_STYLE}>
-          Your questions, answered
+          {t.faqTitle}
         </h2>
         <div className="divide-y divide-gray-300 border-b border-gray-300">
-          {FAQ.map((f) => (
+          {t.faq.map((f) => (
             <details key={f.q} className="group">
               <summary className="flex min-h-[71px] lg:min-h-[75px] items-center justify-between gap-4 py-3 cursor-pointer list-none text-[15px] font-bold" style={{ color: INK }}>
                 {f.q}
@@ -509,11 +482,12 @@ function FaqSection() {
 
 function FinalCTA({ variant }: { variant: Variant }) {
   const navigate = useNavigate();
+  const { t } = useCopy();
   return (
     <section className="py-[65px] lg:py-[85px] text-center text-white" style={{ background: PINK }}>
       <div className="max-w-3xl mx-auto px-6">
-        <h2 className="font-bold tracking-tight leading-[1.15] mb-4 text-[39px] lg:text-[64px]" style={{ letterSpacing: '-0.03em' }}>Start your free trial</h2>
-        <p className="text-sm lg:text-base text-white/90 mb-8">Your bookings, deposits and payments. One link.</p>
+        <h2 className="font-bold tracking-tight leading-[1.15] mb-4 text-[39px] lg:text-[64px]" style={{ letterSpacing: '-0.03em' }}>{t.final.title}</h2>
+        <p className="text-sm lg:text-base text-white/90 mb-8">{t.final.sub}</p>
         <button
           type="button"
           onClick={() => {
@@ -524,9 +498,9 @@ function FinalCTA({ variant }: { variant: Variant }) {
           className={`${BTN} h-16 lg:h-[69px] px-[30px] text-base lg:text-[19px]`}
           style={{ background: '#FFFFFF', color: INK }}
         >
-          Get started <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          {t.final.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
         </button>
-        <p className="mt-4 text-sm text-white/80">{TRIAL_DAYS}-day free trial · $0 today · Cancel anytime</p>
+        <p className="mt-4 text-sm text-white/80">{t.trialLine(TRIAL_DAYS)}</p>
       </div>
     </section>
   );
@@ -536,6 +510,7 @@ function FinalCTA({ variant }: { variant: Variant }) {
 
 export default function LandingPremium() {
   const variant = useHeroVariant();
+  const { locale, t } = useCopy();
 
   useEffect(() => {
     document.dispatchEvent(new Event('render-complete'));
@@ -544,9 +519,11 @@ export default function LandingPremium() {
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
       <SEOMeta
-        title="Nelsy: The All-in-One Booking Link for Nail Techs"
-        description="Take bookings with deposits and get paid from your link in bio. 0% Nelsy commission. Try free for 14 days, no card needed."
+        title={t.seo.title}
+        description={t.seo.description}
         canonical="/"
+        locale={locale}
+        localized
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -569,7 +546,8 @@ export default function LandingPremium() {
             url: 'https://getnelsy.com',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
-            description: 'The all-in-one booking link for nail techs: online bookings with deposits or pay on arrival, email reminders and payments, with 0% Nelsy commission.',
+            description: t.seo.appDescription,
+            inLanguage: locale,
             offers: {
               '@type': 'Offer',
               price: String(PLANS.independent.monthly),
@@ -585,7 +563,7 @@ export default function LandingPremium() {
           {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+            mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
           },
         ]}
       />

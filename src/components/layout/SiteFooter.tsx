@@ -1,4 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { track } from '@/lib/analytics';
+import { SITE_COPY } from '@/i18n/site';
+import type { SiteCopy } from '@/i18n/site';
+import { LOCALES, LOCALE_INFO, localeOfPath, localizePath, switchLocalePath } from '@/i18n/locales';
 import {
   NAV_PRODUCT_GROUPS, NAV_AUDIENCES, NAV_CTA, USE_CASE_GOALS, TOOLS,
   liveFeatures, liveCrafts, isLive,
@@ -75,42 +79,132 @@ const COLUMNS: { title: string; links: (NavLink & { subheading?: string })[] }[]
   },
 ];
 
+// What a visitor actually looks for, in three short columns. Everything else stays one tap away
+// in "All pages" below: the links are still in the HTML of every page, so no page loses its
+// internal links, but the footer no longer reads as a wall of fifty links.
+function mainColumns(c: SiteCopy['footer'], cta: string): { title: string; links: NavLink[] }[] {
+  return [
+    {
+      title: c.product,
+      links: [
+        { label: c.links.bookings, to: '/features/bookings' },
+        { label: c.links.deposits, to: '/features/deposits' },
+        { label: c.links.payments, to: '/features/payments' },
+        { label: c.links.linkInBio, to: '/features/link-in-bio' },
+        { label: c.links.pricing, to: '/pricing' },
+        { label: c.links.demo, to: '/demo' },
+      ],
+    },
+    {
+      title: c.resources,
+      links: [
+        { label: c.links.blog, to: '/blog' },
+        { label: c.links.tools, to: '/tools' },
+        { label: c.links.bestApps, to: '/best-booking-app-for-nail-techs' },
+        { label: c.links.glossary, to: '/glossary' },
+      ],
+    },
+    {
+      title: c.company,
+      links: [
+        { label: c.links.affiliates, to: '/affiliates' },
+        { label: c.links.contact, to: '/contact' },
+        { label: c.links.login, to: '/login' },
+        { label: cta, to: NAV_CTA.to },
+      ],
+    },
+  ];
+}
+
 const LINK = 'inline-block py-1 rounded hover:text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C]';
 
 export default function SiteFooter() {
+  const { pathname } = useLocation();
+  const locale = localeOfPath(pathname);
+  const copy = SITE_COPY[locale];
+  const c = copy.footer;
+  const to = (path: string) => localizePath(path, locale);
   return (
-    <footer className="bg-gray-950 border-t border-gray-800 py-14 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-10 mb-12">
-          {COLUMNS.map((col) => (
-            <nav key={col.title} aria-label={`Footer: ${col.title}`}>
-              <p className="text-xs font-bold tracking-widest text-gray-500 uppercase mb-2">{col.title}</p>
-              <ul className="space-y-0.5 text-sm text-gray-400">
-                {col.links.map((l) => (
-                  <li key={l.to}>
-                    {l.subheading && (
-                      <p className="mt-4 mb-1 text-[10px] font-bold tracking-widest text-gray-500 uppercase">{l.subheading}</p>
-                    )}
-                    <Link to={l.to} className={LINK}>{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+    <footer className="bg-gray-950 border-t border-gray-800 px-4 pt-12 pb-8">
+      <div className="max-w-5xl mx-auto">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
+          <div>
+            <Link to={to('/')} className={`flex items-center gap-2 ${LINK}`}>
+              <span className="w-7 h-7 rounded-lg" style={{ backgroundColor: PINK }} aria-hidden="true" />
+              <span className="text-lg font-bold text-white">Nelsy</span>
+            </Link>
+            <p className="mt-3 max-w-[240px] text-sm leading-relaxed text-gray-400">{c.tagline}</p>
+          </div>
+          <div className="grid grid-cols-3 gap-6 md:contents">
+            {mainColumns(c, copy.nav.cta).map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-500">{col.title}</p>
+                <ul className="space-y-0.5 text-sm text-gray-400">
+                  {col.links.map((l) => (
+                    <li key={l.to}><Link to={to(l.to)} className={LINK}>{l.label}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <Link to="/" className={`flex items-center gap-2 ${LINK}`}>
-            <span className="w-6 h-6 rounded-md" style={{ backgroundColor: PINK }} aria-hidden="true" />
-            <span className="font-bold text-white">Nelsy</span>
-            <span className="text-xs text-gray-500 ml-2 hidden sm:inline">Your all-in-one link for nail techs</span>
-          </Link>
+        {/* The full list, folded. Still plain links in the page, for visitors and for search engines. */}
+        <details className="group mt-10 border-t border-gray-800 pt-4">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-semibold text-gray-400 hover:text-white [&::-webkit-details-marker]:hidden">
+            <span>
+              {c.allPages}
+              {c.allPagesNote && <span className="ml-2 font-normal text-gray-500">({c.allPagesNote})</span>}
+            </span>
+            <span aria-hidden="true" className="text-lg leading-none transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 pb-2 pt-4 sm:grid-cols-3 lg:grid-cols-6" lang="en">
+            {COLUMNS.map((col) => (
+              <nav key={col.title} aria-label={`All pages: ${col.title}`}>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-500">{col.title}</p>
+                <ul className="space-y-0.5 text-[13px] text-gray-400">
+                  {col.links.map((l) => (
+                    <li key={l.to}>
+                      {l.subheading && (
+                        <p className="mb-1 mt-4 text-[10px] font-bold uppercase tracking-widest text-gray-500">{l.subheading}</p>
+                      )}
+                      <Link to={l.to} className={LINK}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        </details>
+
+        {/* Languages: one address per language, so plain links (no script needed, and search engines follow them) */}
+        <nav aria-label={c.language} className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-gray-800 pt-5">
+          {LOCALES.map((l) => {
+            const active = l === locale;
+            return (
+              <Link
+                key={l}
+                to={switchLocalePath(pathname, l)}
+                hrefLang={LOCALE_INFO[l].htmlLang}
+                lang={LOCALE_INFO[l].htmlLang}
+                aria-current={active ? 'true' : undefined}
+                onClick={() => track('language_switched', { from: locale, to: l, path: pathname })}
+                className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C] ${active ? 'bg-white/10 font-semibold text-white' : 'text-gray-400 hover:text-white'}`}
+              >
+                <span aria-hidden="true">{LOCALE_INFO[l].flag}</span>
+                {LOCALE_INFO[l].name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 sm:flex-row">
+          <p className="text-xs text-gray-500">© {new Date().getFullYear()} Nelsy</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-5 text-sm text-gray-500">
-            <Link to="/privacy" className={LINK}>Privacy</Link>
-            <Link to="/terms" className={LINK}>Terms</Link>
+            <Link to="/privacy" className={LINK}>{c.privacy}</Link>
+            <Link to="/terms" className={LINK}>{c.terms}</Link>
             <a href="mailto:support@getnelsy.com" className={LINK}>support@getnelsy.com</a>
           </nav>
-          <p className="text-xs text-gray-500">© {new Date().getFullYear()} Nelsy</p>
         </div>
       </div>
     </footer>
