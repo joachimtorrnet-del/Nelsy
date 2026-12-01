@@ -1,3 +1,4 @@
+import { deviceCountry } from '@/lib/region';
 // Copied from src/pages/Onboarding.tsx, where these are not exported (that file belongs to the website flow).
 // Keep both copies in sync, or move them to a shared module next time Onboarding.tsx can be edited.
 
@@ -181,6 +182,14 @@ const DIAL_BY_REGION: Record<string, string> = {
 
 export function defaultDialCode(): string {
   try {
+    // The device's country (from its time zone) is more reliable than the phone language
+    const country = deviceCountry();
+    if (country) {
+      if (DIAL_BY_REGION[country]) return DIAL_BY_REGION[country];
+      const name = new Intl.DisplayNames(['en'], { type: 'region' }).of(country);
+      const hit = COUNTRY_CODES.find((c) => c.name === name);
+      if (hit) return hit.code;
+    }
     for (const lang of navigator.languages ?? [navigator.language]) {
       const region = lang.split('-')[1]?.toUpperCase();
       if (region && DIAL_BY_REGION[region]) return DIAL_BY_REGION[region];

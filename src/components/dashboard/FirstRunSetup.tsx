@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { createServices } from '../../lib/supabase-queries';
 import { track } from '../../lib/analytics';
 import { currencySymbol, formatMoney } from '../../lib/currency';
+import { CURRENCY_CHOICES, deviceCurrency, saveProfileCurrency } from '../../lib/region';
 import { buildLiveMerchant } from '../../lib/liveMerchant';
 import { StudioPhonePreview } from './StudioPhonePreview';
 import {
@@ -40,6 +41,8 @@ interface Props {
   profile: SetupProfile;
   /** Leaves setup and opens the dashboard. */
   onDone: () => void;
+  /** Her currency was stored or changed (code in upper case): lets the dashboard show it without a reload. */
+  onCurrencySaved?: (currency: string) => void;
 }
 
 interface PresetPick {
@@ -61,7 +64,7 @@ function readableError(err: unknown): string {
 
 const HOUR12 = deviceUses12h();
 
-export default function FirstRunSetup({ profile, onDone }: Props) {
+export default function FirstRunSetup({ profile, onDone, onCurrencySaved }: Props) {
   const [step, setStep] = useState(0);
   const name: StepName = STEPS[step];
   const [busy, setBusy] = useState(false);
@@ -89,8 +92,27 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   const [copied, setCopied] = useState(false);
   const finished = useRef(false);
 
-  const currency = (profile.business_currency ?? 'EUR').toUpperCase();
+  // Prices are typed and shown in her currency. When none is stored yet (accounts created before
+  // the currency was saved at signup), the one of her country is used and saved right away.
+  const [currency, setCurrency] = useState(() => (profile.business_currency ?? deviceCurrency() ?? 'EUR').toUpperCase());
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const currencyStored = useRef(!!profile.business_currency);
+  useEffect(() => {
+    if (currencyStored.current) return;
+    currencyStored.current = true;
+    const guess = deviceCurrency();
+    if (guess) void saveProfileCurrency(guess).then((saved) => { if (saved) onCurrencySaved?.(saved); });
+  }, [onCurrencySaved]);
+  const changeCurrency = async (code: string) => {
+    const before = currency;
+    setCurrency(code);
+    setCurrencyOpen(false);
+    const saved = await saveProfileCurrency(code);
+    if (saved) { onCurrencySaved?.(saved); track('setup_currency_changed', { from: before, to: saved }); }
+    else { setCurrency(before); setError('We could not change the currency. Please try again.'); }
+  };
   const symbol = currencySymbol(currency);
+  const currencyChoices = CURRENCY_CHOICES.some((c) => c.code === currency) ? CURRENCY_CHOICES : [{ code: currency, name: currency }, ...CURRENCY_CHOICES];
   const slug = profile.slug ?? '';
   const displayUrl = `getnelsy.com/${slug}`;
   const isLive = ['trial', 'trialing', 'active', 'past_due'].includes(profile.subscription_status ?? '');
@@ -284,8 +306,8 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
   const nextDisabled = busy || (name === 'services' && drafts.length === 0 && created.length === 0);
 
   const merchant = useMemo(
-    () => buildLiveMerchant(profile, created.map((s) => ({ ...s, payment_mode: 'on_arrival' as const, active: true, category: 'Nails' }))),
-    [profile, created],
+    () => buildLiveMerchant({ ...profile, business_currency: currency.toLowerCase() }, created.map((s) => ({ ...s, payment_mode: 'on_arrival' as const, active: true, category: 'Nails' }))),
+    [profile, created, currency],
   );
   // What clients can book right now: the week she saved, or what was already there.
   const liveWeek = hoursSaved ? week : savedRows && savedRows.length > 0 ? weekFromRows(savedRows) : null;
@@ -319,6 +341,22 @@ export default function FirstRunSetup({ profile, onDone }: Props) {
               {name === 'services' && (
                 <>
                   <Title title="What do you offer?" sub="Tick your services and add your price. You can change everything later." />
+                  <div className="-mt-3 mb-4 flex min-h-[44px] flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-gray-600">
+                    <span>Prices in <strong className="text-[#1A1A1A]">{currency} ({symbol})</strong></span>
+                    {currencyOpen ? (
+                      <label className="block">
+                        <span className="sr-only">Currency of your prices</span>
+                        <select value={currency} autoFocus onChange={(e) => void changeCurrency(e.target.value)} onBlur={() => setCurrencyOpen(false)}
+                          className="h-11 rounded-xl border-2 border-gray-200 bg-white px-2 text-[16px] text-[#1A1A1A] outline-none focus:border-[#F52B8C]">
+                          {currencyChoices.map((c) => <option key={c.code} value={c.code}>{c.code} · {c.name}</option>)}
+                        </select>
+                      </label>
+                    ) : (
+                      <button type="button" onClick={() => setCurrencyOpen(true)} className="h-11 px-1 font-semibold underline" style={{ color: PINK }}>
+                        Change
+                      </button>
+                    )}
+                  </div>
                   <ul className="space-y-2.5">
                     {SERVICE_PRESETS.map((p) => {
                       const pick = picks[p.key];

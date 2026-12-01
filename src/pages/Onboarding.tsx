@@ -8,6 +8,7 @@ import { track, identify } from '../lib/analytics';
 import { PLANS, TRIAL_DAYS, parsePlanParam, planKey } from '@/lib/plans';
 import type { BillingInterval } from '@/lib/plans';
 import { saveProfileTimezone } from '@/lib/timezone';
+import { deviceCountry, saveProfileCurrency } from '@/lib/region';
 import { checkTrialEligibility, startTrial } from '@/lib/trial';
 import { claimStoredReferral } from '@/lib/referrals';
 
@@ -269,6 +270,8 @@ export default function Onboarding() {
 
       // Store the device timezone: slots, reminders and calendar times all follow profiles.timezone
       await saveProfileTimezone(user.id);
+      // And the currency of her country, so her prices are not shown in euros by default (never blocks signup)
+      void saveProfileCurrency();
 
       // Referral program: attach this new account to the pro whose link she clicked (never blocks signup)
       if (await claimStoredReferral()) track('referral_claimed', { source: 'link' });
@@ -1013,6 +1016,14 @@ const DIAL_BY_REGION: Record<string, string> = {
 
 function defaultDialCode(): string {
   try {
+    // The device's country (from its time zone) is more reliable than the phone language
+    const country = deviceCountry();
+    if (country) {
+      if (DIAL_BY_REGION[country]) return DIAL_BY_REGION[country];
+      const name = new Intl.DisplayNames(['en'], { type: 'region' }).of(country);
+      const hit = COUNTRY_CODES.find((c) => c.name === name);
+      if (hit) return hit.code;
+    }
     for (const lang of navigator.languages ?? [navigator.language]) {
       const region = lang.split('-')[1]?.toUpperCase();
       if (region && DIAL_BY_REGION[region]) return DIAL_BY_REGION[region];

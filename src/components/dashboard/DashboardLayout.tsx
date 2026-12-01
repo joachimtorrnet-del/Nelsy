@@ -5,6 +5,7 @@ import { Copy, CheckCheck, Menu, Plus, Link2, ExternalLink } from 'lucide-react'
 import { Sidebar, MAIN_NAV, GROW_NAV, BOTTOM_NAV } from './Sidebar';
 import BottomNav from './BottomNav';
 import { TimezoneBanner } from './TimezoneBanner';
+import { CurrencyBanner } from './CurrencyBanner';
 import { PausedPanel, TrialBanner } from './TrialBanner';
 import { CommandPalette } from './CommandPalette';
 import type { PaletteItem } from './CommandPalette';
@@ -18,6 +19,7 @@ interface Profile {
   slug?: string;
   subscription_status?: string;
   timezone?: string | null;
+  business_currency?: string | null;
   plan?: string | null;
   trial_ends_at?: string | null;
 }
@@ -148,6 +150,7 @@ export default function DashboardLayout({ profile, activeTab, setActiveTab, pend
         <main className="flex-1 overflow-y-auto pb-20 lg:pb-0">
           {activeTab === 'home' && <PausedPanel subscriptionStatus={profile?.subscription_status} plan={profile?.plan} />}
           {profile?.id && <TimezoneBanner userId={profile.id} profileTimezone={profile.timezone} />}
+          {profile?.id && <CurrencyBanner profileCurrency={profile.business_currency} />}
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTab}

@@ -3,6 +3,7 @@ import { useBookingStore } from '@/store/bookingStore';
 import type { Merchant } from '@/types';
 import { getTheme } from '@/lib/themes';
 import { bookingAccent } from './booking/accent';
+import { bookNow } from './bookNow';
 
 interface Props {
   merchant: Merchant;
@@ -16,11 +17,7 @@ export function StickyBookCTA({ merchant, show }: Props) {
   const { fill: accent, onFill } = bookingAccent(getTheme(merchant.theme_preset, merchant.color_accent, { background: merchant.color_background }));
   const visible = show && !isOpen;
 
-  const scrollToServices = () => {
-    const list = document.getElementById('nelsy-services');
-    if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else if (merchant.services[0]) openModal(merchant.services[0]);
-  };
+  const scrollToServices = () => bookNow(merchant, openModal, accent);
 
   return (
     <AnimatePresence>

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useProData } from '../hooks/useProData';
 import { ArrowLeft, Bell, Check, ChevronDown, LockKeyhole, LockKeyholeOpen, Mail, Search, Star, User, X } from 'lucide-react';
 import { saveProfileTimezone } from '@/lib/timezone';
+import { saveProfileCurrency } from '@/lib/region';
 import { supabase } from '@/lib/supabase';
 import { isReservedSlug } from '@/lib/reservedSlugs';
 import { track, identify } from '@/lib/analytics';
@@ -260,6 +261,8 @@ export default function Onboarding() {
       setCreatedSlug(form.username);
       // Device timezone: slots, reminders and calendar times all follow profiles.timezone
       await saveProfileTimezone(user.id);
+      // And the currency of her country, so her prices are not shown in euros by default (never blocks signup)
+      void saveProfileCurrency();
       return true;
     } catch (e) {
       backendError('unknown', e);

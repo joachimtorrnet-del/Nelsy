@@ -139,6 +139,7 @@ export default function Dashboard() {
       <FirstRunSetup
         profile={profile}
         onDone={() => { setShowSetup(false); navigate('/dashboard'); }}
+        onCurrencySaved={(code) => setProfile((p) => (p ? { ...p, business_currency: code.toLowerCase() } : p))}
       />
     );
   }

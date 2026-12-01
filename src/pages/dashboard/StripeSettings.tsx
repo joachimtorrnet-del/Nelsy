@@ -7,6 +7,7 @@ import {
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { DbProfileRow } from '@/lib/supabase';
 import { track } from '@/lib/analytics';
+import { deviceCountry } from '@/lib/region';
 import { STRIPE_COUNTRIES, STRIPE_COUNTRIES_VERIFIED, STRIPE_COUNTRIES_PREVIEW } from '@/lib/stripe-countries';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -64,7 +65,15 @@ export default function StripeSettings() {
   const [statusError, setStatusError] = useState<string | null>(null);
 
   // Creation flow state
-  const [selectedCountry, setSelectedCountry] = useState('');
+  // Her country, guessed from the device: preselected when Stripe covers it, explained when it does not
+  const guessedCountry = deviceCountry();
+  const [selectedCountry, setSelectedCountry] = useState(() => (guessedCountry && STRIPE_COUNTRIES[guessedCountry] ? guessedCountry : ''));
+  const [notListedOpen, setNotListedOpen] = useState(false);
+  const unsupported = !!guessedCountry && !STRIPE_COUNTRIES[guessedCountry];
+  const unsupportedName = unsupported ? (new Intl.DisplayNames(['en'], { type: 'region' }).of(guessedCountry!) ?? 'your country') : 'your country';
+  useEffect(() => {
+    if (unsupported) track('stripe_country_unavailable_shown', { country: guessedCountry });
+  }, [unsupported, guessedCountry]);
   const [selectedTimezone, setSelectedTimezone] = useState('');
   const [selectedCurrency, setSelectedCurrency] = useState('');
   const [connectLoading, setConnectLoading] = useState(false);
@@ -215,6 +224,16 @@ export default function StripeSettings() {
             Your identity and bank details are verified securely by Stripe. Nelsy never stores them.
           </p>
 
+          {(unsupported || notListedOpen) && (
+            <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4" role="status">
+              <p className="text-sm font-bold text-amber-900">Stripe is not available in {unsupported ? unsupportedName : 'your country'} yet</p>
+              <p className="mt-1 text-sm leading-relaxed text-amber-900">
+                You can still take bookings: your clients book on your page and pay you at the studio, in cash or by card.
+                Online deposits will open for you as soon as Stripe supports your country.
+              </p>
+            </div>
+          )}
+
           <div className="mb-4">
             <label className="block text-sm font-semibold text-gray-700 mb-1.5">Country of your business</label>
             <select
@@ -234,6 +253,11 @@ export default function StripeSettings() {
                 ))}
               </optgroup>
             </select>
+            {!unsupported && !notListedOpen && (
+              <button type="button" onClick={() => { setNotListedOpen(true); track('stripe_country_not_listed_clicked'); }} className="mt-2 min-h-[44px] text-sm font-semibold text-gray-500 underline">
+                My country is not in the list
+              </button>
+            )}
             <p className="text-xs text-gray-400 mt-1">Cannot be changed after creating your Stripe account.</p>
           </div>
 

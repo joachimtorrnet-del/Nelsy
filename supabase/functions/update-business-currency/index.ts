@@ -31,13 +31,23 @@ serve(async (req) => {
 
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('business_country')
+      .select('business_country, stripe_account_id')
       .eq('id', user.id)
       .single()
     if (profileError || !profile) return json({ error: 'Profile not found' }, 404)
 
-    if (!isAllowedCurrency(profile.business_country, currency)) {
-      return json({ error: 'This currency is not available for your business country.' }, 400)
+    if (profile.stripe_account_id) {
+      // Online payments exist: the currency must be one her Stripe country can charge in.
+      if (!isAllowedCurrency(profile.business_country, currency)) {
+        return json({ error: 'This currency is not available for your business country.' }, 400)
+      }
+    } else {
+      // No Stripe account yet: the currency only labels her prices (on her page and in her dashboard),
+      // so any real currency is accepted. Connecting Stripe later sets one her country can charge in.
+      const code = typeof currency === 'string' ? currency.toUpperCase() : ''
+      if (!/^[A-Z]{3}$/.test(code) || !Intl.supportedValuesOf('currency').includes(code)) {
+        return json({ error: 'Unknown currency.' }, 400)
+      }
     }
 
     const value = currency!.toLowerCase()

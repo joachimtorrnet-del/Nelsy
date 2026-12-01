@@ -92,6 +92,8 @@ interface Props {
   onBook?: (serviceId: string) => void;
 }
 
+import { bookNow } from './bookNow';
+
 export function StudioHeroV2({ merchant, theme, isPreview = false, ctaRef, heroPhotoUrl, onBook }: Props) {
   const accent = theme.defaultAccent;
   const accentText = theme.accentText;
@@ -114,8 +116,7 @@ export function StudioHeroV2({ merchant, theme, isPreview = false, ctaRef, heroP
 
   const scrollToServices = () => {
     if (isPreview) return;
-    if (onBook && merchant.services.length === 1) { onBook(merchant.services[0].id); return; }
-    document.getElementById('nelsy-services')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    bookNow(merchant, (service) => onBook?.(service.id), accent);
   };
 
   const initials = merchant.salon_name.split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2);
