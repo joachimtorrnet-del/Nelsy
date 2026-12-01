@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronDown, ChevronRight, Copy, Link2, Mail, MessageCircle, Send, ShieldCheck, UserPlus, Wallet } from 'lucide-react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -76,94 +76,6 @@ function JoinButton({ signedIn, position, className = '' }: { signedIn: boolean;
     </Link>
   );
 }
-
-// Earnings simulator: the centre of the hero.
-
-const SLIDER_MIN = 0;
-const SLIDER_MAX = 500;
-const THUMB = 28;
-
-function Simulator() {
-  const [pros, setPros] = useState(20);
-  const { monthly, yearly } = simulateEarnings(pros, PRICE);
-  const ratio = (pros - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN);
-  const fill = ratio * 100;
-  // Centre of the thumb: it travels the track width minus its own width.
-  const thumbCenter = `calc(${fill}% + ${THUMB / 2 - ratio * THUMB}px)`;
-  const prosLabel = `${pros} ${pros === 1 ? 'pro' : 'pros'}`;
-
-  return (
-    <div
-      className="relative w-full max-w-[590px] rounded-[32px] border border-white bg-white/90 p-6 sm:p-8 text-left backdrop-blur"
-      style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 30px 70px -24px rgba(245,43,140,0.45)' }}
-    >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[17px] font-bold" style={{ color: INK }}>Earnings simulator</h2>
-        <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gray-500">Example</span>
-      </div>
-      <label htmlFor="sim-pros" className="mt-1 block text-sm text-gray-500">Pros you refer who stay subscribed</label>
-
-      <div className="relative mt-5 h-9" aria-hidden="true">
-        <output
-          htmlFor="sim-pros"
-          className="absolute top-0 -translate-x-1/2 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[15px] font-bold leading-none tabular-nums shadow-sm"
-          style={{ left: thumbCenter, color: INK }}
-        >
-          {pros}
-        </output>
-      </div>
-      <input
-        id="sim-pros"
-        type="range"
-        min={SLIDER_MIN}
-        max={SLIDER_MAX}
-        step={1}
-        value={pros}
-        onChange={(e) => setPros(Number(e.target.value))}
-        onPointerUp={() => track('affiliates_simulator_used', { pros })}
-        aria-valuetext={`${prosLabel}, ${usd(monthly)} per month`}
-        className="block w-full h-11 cursor-pointer appearance-none bg-transparent focus-visible:outline-none
-          [&::-webkit-slider-runnable-track]:h-2.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[image:var(--track)]
-          [&::-moz-range-track]:h-2.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-[image:var(--track)]
-          [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:-mt-[9px] [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#F52B8C] [&::-webkit-slider-thumb]:shadow-md
-          [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[#F52B8C] [&::-moz-range-thumb]:shadow-md
-          focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-[#F52B8C]/30"
-        style={{ '--track': `linear-gradient(to right, ${PINK} ${fill}%, #F1E4EA ${fill}%)` } as CSSProperties}
-      />
-      <div className="flex justify-between text-sm text-gray-400 tabular-nums" aria-hidden="true">
-        <span>{SLIDER_MIN}</span>
-        <span>{SLIDER_MAX}</span>
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3" aria-live="polite">
-        <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-gray-500">
-          You earn
-          <strong className="text-[34px] sm:text-[40px] font-bold leading-none tracking-tight tabular-nums" style={{ color: INK, letterSpacing: '-0.03em' }}>{usd(monthly)}</strong>
-          /month
-        </p>
-        <span className="rounded-lg px-2.5 py-1.5 text-sm font-bold tabular-nums" style={{ background: '#FFE5F1', color: '#C2186F' }}>{prosLabel}</span>
-      </div>
-
-      <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-gray-100 pt-5 text-sm">
-        <div>
-          <dt className="text-gray-500">Per year</dt>
-          <dd className="mt-0.5 text-[20px] font-bold tabular-nums" style={{ color: PINK }}>{usd(yearly)}</dd>
-        </div>
-        <div>
-          <dt className="text-gray-500">How it is calculated</dt>
-          <dd className="mt-0.5 font-semibold tabular-nums leading-7" style={{ color: INK }}>
-            {prosLabel} × ${PRICE} × {COMMISSION_PERCENT}% = {usd(monthly)}
-          </dd>
-        </div>
-      </dl>
-      <p className="mt-4 text-[13px] leading-relaxed text-gray-500">
-        Example, not a promise of income. It assumes every pro stays subscribed to the Independent monthly plan (${PRICE} a month). Yearly figure: 12 months at that rate.
-      </p>
-    </div>
-  );
-}
-
-// Steps: each card carries a small product illustration, like the real Referrals tab.
 
 function StepLinkArt() {
   return (
@@ -481,7 +393,7 @@ export default function Affiliates() {
       />
       <SiteNav />
       <main>
-        {/* 1. Hero: centered headline and CTA, then the simulator as the centrepiece */}
+        {/* 1. Hero: centered headline and CTA */}
         <section className="relative overflow-hidden" style={{ background: PAGE_BG }}>
           <div className={`relative ${WRAP} pt-28 lg:pt-32 pb-14 lg:pb-20 text-center`}>
             <Eyebrow>Affiliate</Eyebrow>
@@ -507,11 +419,11 @@ export default function Affiliates() {
               )}
             </div>
 
-            <div className="relative mt-8 lg:mt-9 flex items-stretch justify-center gap-5">
-              <div className="hidden lg:block flex-1 self-end h-[230px] rounded-[32px] border border-white bg-white/55" style={{ maskImage: 'linear-gradient(to left, #000, transparent 85%)', WebkitMaskImage: 'linear-gradient(to left, #000, transparent 85%)' }} aria-hidden="true" />
-              <Simulator />
-              <div className="hidden lg:block flex-1 self-end h-[230px] rounded-[32px] border border-white bg-white/55" style={{ maskImage: 'linear-gradient(to right, #000, transparent 85%)', WebkitMaskImage: 'linear-gradient(to right, #000, transparent 85%)' }} aria-hidden="true" />
-            </div>
+            {/* One plain figure instead of a calculator: what one referral is worth */}
+            <p className="mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full bg-white px-5 py-3 text-[15px] shadow-[0_10px_30px_-18px_rgba(26,26,26,0.35)]" style={{ color: INK }}>
+              <span className="font-bold" style={{ color: PINK }}>{PER_PRO_MONTH} a month</span>
+              <span className="text-gray-600">for each nail tech on the monthly plan</span>
+            </p>
           </div>
         </section>
 

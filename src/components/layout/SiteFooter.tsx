@@ -135,6 +135,43 @@ export default function SiteFooter() {
               <span className="text-lg font-bold text-white">Nelsy</span>
             </Link>
             <p className="mt-3 max-w-[240px] text-sm leading-relaxed text-gray-400">{c.tagline}</p>
+
+            {/* Languages: a small menu under the logo. Plain links inside, one address per language. */}
+            <details className="group/lang relative mt-5 inline-block">
+              <summary
+                aria-label={c.language}
+                className="flex h-11 cursor-pointer list-none items-center gap-2.5 rounded-xl border border-gray-800 bg-white/5 pl-3 pr-2.5 text-sm font-medium text-gray-200 hover:bg-white/10 [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C]"
+              >
+                <span aria-hidden="true">{LOCALE_INFO[locale].flag}</span>
+                {LOCALE_INFO[locale].name}
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ml-1 text-gray-400 transition-transform group-open/lang:rotate-180">
+                  <path d="M3 5.5 7 9.5l4-4" />
+                </svg>
+              </summary>
+              <nav aria-label={c.language} className="absolute bottom-full left-0 z-10 mb-2 w-[200px] overflow-hidden rounded-xl border border-gray-800 bg-gray-900 py-1 shadow-xl">
+                {LOCALES.map((l) => {
+                  const active = l === locale;
+                  return (
+                    <Link
+                      key={l}
+                      to={switchLocalePath(pathname, l)}
+                      hrefLang={LOCALE_INFO[l].htmlLang}
+                      lang={LOCALE_INFO[l].htmlLang}
+                      aria-current={active ? 'true' : undefined}
+                      onClick={(e) => {
+                        rememberLocale(l);
+                        track('language_switched', { from: locale, to: l, path: pathname });
+                        (e.currentTarget.closest('details') as HTMLDetailsElement | null)?.removeAttribute('open');
+                      }}
+                      className={`flex min-h-[44px] items-center gap-2.5 px-3 text-sm transition ${active ? 'font-semibold text-white' : 'text-gray-300 hover:bg-white/10 hover:text-white'}`}
+                    >
+                      <span aria-hidden="true">{LOCALE_INFO[l].flag}</span>
+                      {LOCALE_INFO[l].name}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </details>
           </div>
           <div className="grid grid-cols-3 gap-6 md:contents">
             {mainColumns(c, copy.nav.cta).map((col) => (
@@ -178,28 +215,7 @@ export default function SiteFooter() {
           </div>
         </details>
 
-        {/* Languages: one address per language, so plain links (no script needed, and search engines follow them) */}
-        <nav aria-label={c.language} className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-gray-800 pt-5">
-          {LOCALES.map((l) => {
-            const active = l === locale;
-            return (
-              <Link
-                key={l}
-                to={switchLocalePath(pathname, l)}
-                hrefLang={LOCALE_INFO[l].htmlLang}
-                lang={LOCALE_INFO[l].htmlLang}
-                aria-current={active ? 'true' : undefined}
-                onClick={() => { rememberLocale(l); track('language_switched', { from: locale, to: l, path: pathname }); }}
-                className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C] ${active ? 'bg-white/10 font-semibold text-white' : 'text-gray-400 hover:text-white'}`}
-              >
-                <span aria-hidden="true">{LOCALE_INFO[l].flag}</span>
-                {LOCALE_INFO[l].name}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 sm:flex-row">
+        <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 sm:flex-row">
           <p className="text-xs text-gray-500">© {new Date().getFullYear()} Nelsy</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-5 text-sm text-gray-500">
             <Link to="/privacy" className={LINK}>{c.privacy}</Link>
