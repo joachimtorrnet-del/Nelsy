@@ -24,6 +24,8 @@ import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'npm:stripe@13.11.0'
 import { sendEmail } from '../_shared/email.ts'
+import { countryOfTimezone } from '../_shared/region.ts'
+import { COUNTRY_ALLOWED_CURRENCIES } from '../_shared/currencies.ts'
 import {
   COUNTED_BOOKING_STATUSES, LIFECYCLE_KEYS, REPLY_TO, SITE_URL,
   buildLifecycleEmail, decideLifecycleEmail, lifecycleStage, lifecycleUnsubscribeToken,
@@ -65,6 +67,19 @@ async function countRows(table: string, profileId: string, filter?: (q: Query) =
   const { count, error } = await q
   if (error) throw new Error(`${table} count failed: ${error.message}`)
   return count ?? 0
+}
+
+/** True when she already asked to stop at the end of the trial. null = could not be checked. */
+async function cancelScheduled(p: ProfileRow): Promise<boolean | null> {
+  const key = Deno.env.get('STRIPE_SECRET_KEY')
+  if (!key || !p.stripe_subscription_id) return null
+  try {
+    const stripe = new Stripe(key, { apiVersion: '2023-10-16', httpClient: Stripe.createFetchHttpClient() })
+    return (await stripe.subscriptions.retrieve(p.stripe_subscription_id)).cancel_at_period_end === true
+  } catch (e) {
+    console.error(`[lifecycle] stripe read failed for profile ${p.id}`, e instanceof Error ? e.message : e)
+    return null
+  }
 }
 
 /** Card state and price, read the same way as trial-card (action 'status'). Read only. */
@@ -223,6 +238,13 @@ serve(async (req) => {
     if (!stage.send) { skip(stage.reason); continue }
 
     try {
+      // She cancelled her trial: no more setup emails, and never a request for a card.
+      if (await cancelScheduled(p)) { skip('cancel_scheduled'); continue }
+      // "Connect Stripe" is pointless where Stripe does not operate. Unknown country: sent as before.
+      if (stage.key === 'day5_deposits') {
+        const country = countryOfTimezone(p.timezone)
+        if (country && !(country in COUNTRY_ALLOWED_CURRENCIES)) { skip('stripe_unavailable'); continue }
+      }
       const { facts, priceLabel } = await loadFacts(p, stage.key)
       const decision = decideLifecycleEmail(p, sentKeys, facts, now)
       if (!decision.send) { skip(decision.reason); continue }

@@ -505,6 +505,8 @@ serve(async (req) => {
           .eq('stripe_customer_id', subscription.customer as string)
           .single()
         if (!profile?.email || !subscription.trial_end) break
+        // She already cancelled: the trial simply ends, no reminder and no request for a card.
+        if (subscription.cancel_at_period_end) break
 
         const price = subscription.items?.data?.[0]?.price
         const amount = price?.unit_amount != null

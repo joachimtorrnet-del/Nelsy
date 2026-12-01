@@ -5,6 +5,7 @@ import { track } from '../../lib/analytics';
 import { PLANS, tierFromProfilePlan } from '../../lib/plans';
 import {
   formatPlanPrice, formatTrialEnd, getTrialCardStatus, openAddCard, openBillingPortal, reactivatePage, useTrialCard,
+  checkTrialEligibility,
 } from '../../lib/trial';
 import type { TrialCardStatus } from '../../lib/trial';
 import { trialBannerState } from '../../lib/trialBanner';
@@ -195,7 +196,19 @@ export function PausedPanel({ subscriptionStatus, plan }: { subscriptionStatus?:
   const details = useTrialCard(subscriptionStatus);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  if (subscriptionStatus !== 'cancelled' && subscriptionStatus !== 'canceled') return null;
+  // An account that left at the old card step never had a trial: it can still start one, without a card.
+  // null while unknown, so nothing is promised before the answer is in.
+  const [canTrial, setCanTrial] = useState<boolean | null>(null);
+  const paused = subscriptionStatus === 'cancelled' || subscriptionStatus === 'canceled';
+  useEffect(() => {
+    if (!paused) return;
+    let alive = true;
+    checkTrialEligibility(plan || 'independent_monthly')
+      .then((r) => { if (alive) setCanTrial(r.eligible); })
+      .catch(() => { if (alive) setCanTrial(false); });
+    return () => { alive = false; };
+  }, [paused, plan]);
+  if (!paused) return null;
 
   // Default wording is the trial one (the common case); a paid plan that ended says so.
   const trialEnded = details ? details.trialEnded !== false : true;
@@ -204,7 +217,7 @@ export function PausedPanel({ subscriptionStatus, plan }: { subscriptionStatus?:
   const reactivate = async () => {
     setBusy(true);
     setError('');
-    track('reactivate_clicked', { source: 'home' });
+    track('reactivate_clicked', { source: 'home', free_trial: canTrial === true });
     try {
       if ((await reactivatePage(plan)) === 'live') window.location.reload();
     } catch {
@@ -218,13 +231,15 @@ export function PausedPanel({ subscriptionStatus, plan }: { subscriptionStatus?:
       <div className="rounded-3xl bg-[#1A1A1A] text-white p-6 lg:p-8 lg:flex lg:items-center lg:gap-8">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-white/60">
-            <PauseCircle className="w-4 h-4" /> Page paused
+            <PauseCircle className="w-4 h-4" /> {canTrial ? 'Page not live' : 'Page paused'}
           </div>
           <h2 className="mt-3 text-[24px] lg:text-[28px] font-extrabold leading-tight">
-            {trialEnded ? 'Your free trial has ended.' : 'Your plan has ended.'}
+            {canTrial ? 'Start your 14-day free trial.' : trialEnded ? 'Your free trial has ended.' : 'Your plan has ended.'}
           </h2>
           <p className="mt-2 text-[15px] text-white/80 leading-snug">
-            Your page is paused and clients can't book you right now.
+            {canTrial
+              ? 'Your page is not live yet. Start your free trial to put it online, no card needed.'
+              : "Your page is paused and clients can't book you right now."}
           </p>
           <p className="mt-4 text-[13px] text-white/60 leading-relaxed">
             Everything is kept: your services, clients, bookings history and settings. It all comes back as soon as you reactivate.
@@ -236,9 +251,11 @@ export function PausedPanel({ subscriptionStatus, plan }: { subscriptionStatus?:
             disabled={busy}
             className="h-14 w-full rounded-full bg-[#F52B8C] hover:bg-[#E0167A] text-white text-[16px] font-bold transition active:scale-[0.98] disabled:opacity-60"
           >
-            {busy ? 'Opening...' : 'Reactivate my page'}
+            {busy ? 'Opening...' : canTrial ? 'Start my free trial' : 'Reactivate my page'}
           </button>
-          <p className="mt-2 text-center text-[12px] text-white/60">{price}, starting today. Cancel anytime.</p>
+          <p className="mt-2 text-center text-[12px] text-white/60">
+            {canTrial === null ? '' : canTrial ? 'No card needed. Free for 14 days.' : `${price}, starting today. Cancel anytime.`}
+          </p>
           {error && <p className="mt-2 text-center text-[12px] text-red-300">{error}</p>}
         </div>
       </div>

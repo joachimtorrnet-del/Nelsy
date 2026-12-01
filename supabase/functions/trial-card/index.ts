@@ -91,8 +91,20 @@ serve(async (req) => {
       }
       const origin = req.headers.get('origin') ?? Deno.env.get('APP_URL') ?? 'https://getnelsy.com'
       const meta = { purpose: 'trial_card', supabase_user_id: user.id, subscription_id: sub.id }
+      // Stripe's card page says nothing about dates or amounts in setup mode: say it under the button.
+      const p0 = sub.items.data[0]?.price
+      const priceText = p0?.unit_amount != null
+        ? `${new Intl.NumberFormat('en-US', { style: 'currency', currency: (p0.currency ?? 'usd').toUpperCase(), minimumFractionDigits: Number.isInteger(p0.unit_amount / 100) ? 0 : 2 }).format(p0.unit_amount / 100)} per ${p0.recurring?.interval === 'year' ? 'year' : 'month'}`
+        : null
+      const startText = sub.status === 'trialing' && sub.trial_end
+        ? new Date(sub.trial_end * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
+        : null
+      const note = startText
+        ? `You will not be charged today. Your plan starts on ${startText}${priceText ? ` at ${priceText}` : ''}. You can cancel anytime before.`
+        : null
       const session = await stripe.checkout.sessions.create({
         mode: 'setup',
+        ...(note ? { custom_text: { submit: { message: note } } } : {}),
         payment_method_types: ['card'],
         customer: profile.stripe_customer_id,
         client_reference_id: user.id,
