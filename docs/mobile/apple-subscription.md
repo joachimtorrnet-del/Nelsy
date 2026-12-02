@@ -11,11 +11,11 @@ account, no products). What exists:
   Apple and need the secrets APPLE_ISSUER_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY (and APPLE_BUNDLE_ID).
   Without them they answer 503.
 - Database: `supabase/migrations/20261202_01_apple_billing.sql` (billing_provider,
-  apple_original_transaction_id). NOT applied on 2026-12-02: the Supabase CLI did not answer that day.
-  The two functions, and the small Apple guards added to `stripe-webhooks` and `send-lifecycle-emails`,
-  are NOT deployed either. Apply the migration first, then deploy `apple-subscription`,
-  `apple-notifications` (with `--no-verify-jwt`: Apple cannot send our auth header), `stripe-webhooks`
-  and `send-lifecycle-emails`.
+  apple_original_transaction_id, and a trigger so a pro cannot change them herself). Applied on
+  2026-12-02. The four functions are deployed (`apple-notifications` with `--no-verify-jwt`: Apple
+  cannot send our auth header). Checked that day with the test account: both Apple functions answer
+  "not configured" until the secrets exist, a normal profile update still works, and an attempt to
+  set the billing source from the browser is ignored.
 - Product ids expected by the app: `nelsy_independent_monthly` and `nelsy_independent_yearly`, same
   price as getnelsy.com (founder decision, 2 December 2026), each with a 14-day free introductory offer.
 - Tests: `src/lib/__tests__/apple.test.ts` (state mapping). No sandbox purchase has been made.
