@@ -54,8 +54,7 @@ function Bars({ values, days, format }: { values: number[]; days: string[]; form
               className="w-full rounded-t-[5px] transition-all duration-300"
               style={{
                 height: max > 0 && b.value > 0 ? `${Math.max(4, (b.value / max) * 100)}%` : 3,
-                backgroundColor: b.value > 0 ? PINK : '#EEEEEE',
-                opacity: picked === null || picked === i ? 1 : 0.35,
+                backgroundColor: b.value > 0 ? (picked === i ? PINK : '#F8A9CF') : '#EEEEEE',
               }}
             />
           </button>

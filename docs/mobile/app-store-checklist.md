@@ -6,6 +6,18 @@ Related: [push-notifications.md](push-notifications.md) · [account-deletion.md]
 
 ## 1. In-app purchase rule (read first)
 
+**Update, 2 December 2026 (founder decision):** the Nelsy plan will be sold in the iOS app through
+Apple in-app purchase (monthly and yearly, same price as getnelsy.com, 14-day free trial). The code
+is written and untested with Apple: see [apple-subscription.md](apple-subscription.md). Once the two
+products exist in App Store Connect, the iOS build shows Apple's prices, "Start my free trial" opens
+the Apple sheet, and a "Restore" button is shown, so the companion-app rules below (3.1.3(f): no
+price, no purchase) no longer describe the iOS build. They still describe it for as long as the
+products do not load (the app then keeps the free trial without a card), and they still apply to
+Android. Never show a link to pay on the web in the iOS build either way.
+
+Screenshots: `node scripts/mobile/store-screenshots.cjs` regenerates the six 1290 x 2796 images in
+`docs/mobile/screenshots/` from the demo data (last run 2 December 2026).
+
 Current Apple wording (App Review Guidelines, checked 2026-11-27):
 
 - **3.1.1**: unlocking features or functionality in the app (subscriptions included) must use in-app purchase.

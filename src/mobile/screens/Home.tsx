@@ -16,6 +16,8 @@ import { dayKey, fmtDay, fmtTime } from '../lib/format';
 import { planLinksAllowed } from '../lib/storePolicy';
 import type { ProSnapshot } from '../lib/types';
 
+// Brand pink is for buttons and large marks; small text links use the deeper shade, which stays readable.
+const LINK_PINK = '#E0167A';
 const ACTIVE_SUBS = new Set(['active', 'trialing', 'trial', 'past_due']);
 
 /** The four latest appointments that already took place or started. */
@@ -76,8 +78,8 @@ export default function Home() {
       <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-2">
         <Logo size={34} textSize={24} />
         <button type="button" onClick={copy} className="flex h-11 min-w-0 items-center gap-2" aria-label="Copy your page link">
-          <span className="min-w-0 truncate text-[14px] font-semibold" style={{ color: PINK }}>{copied ? 'Link copied' : link}</span>
-          {copied ? <Check size={18} className="shrink-0 text-[#11733F]" /> : <Copy size={18} className="shrink-0" style={{ color: PINK }} />}
+          <span className="min-w-0 truncate text-[14px] font-semibold" style={{ color: LINK_PINK }}>{copied ? 'Link copied' : link}</span>
+          {copied ? <Check size={18} className="shrink-0 text-[#11733F]" /> : <Copy size={18} className="shrink-0" style={{ color: LINK_PINK }} />}
         </button>
       </div>
 
@@ -176,7 +178,7 @@ export default function Home() {
           <h2 className="text-[22px] font-extrabold tracking-tight">
             Stats <span className="text-[13px] font-medium tracking-normal text-gray-400">(Last 28 days)</span>
           </h2>
-          <button type="button" onClick={() => navigate('/analytics')} className="-mb-2 flex h-11 items-center gap-0.5 text-[15px] font-semibold" style={{ color: PINK }}>
+          <button type="button" onClick={() => navigate('/analytics')} className="-mb-2 flex h-11 items-center gap-0.5 text-[15px] font-semibold" style={{ color: LINK_PINK }}>
             View all <ArrowRight size={16} />
           </button>
         </div>
@@ -219,7 +221,7 @@ export default function Home() {
       <section className="mx-4 mt-7">
         <div className="flex items-end justify-between">
           <h2 className="text-[22px] font-extrabold tracking-tight">My bookings</h2>
-          <Link to="/bookings" className="-mb-2 flex h-11 items-center gap-0.5 text-[15px] font-semibold" style={{ color: PINK }}>
+          <Link to="/bookings" className="-mb-2 flex h-11 items-center gap-0.5 text-[15px] font-semibold" style={{ color: LINK_PINK }}>
             View all <ArrowRight size={16} />
           </Link>
         </div>

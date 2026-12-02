@@ -37,7 +37,7 @@ function FloatingPill({ label, onClick }: { label: string; onClick: () => void }
     <button
       type="button"
       onClick={onClick}
-      className="fixed left-1/2 z-30 flex h-12 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#1A1A1A] px-6 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] active:scale-[0.98]"
+      className="fixed left-1/2 z-30 flex h-12 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#F52B8C] px-6 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(245,43,140,0.35)] active:scale-[0.98]"
       style={{ bottom: 'calc(60px + env(safe-area-inset-bottom, 0px) + 16px)' }}
     >
       {label} <Plus size={18} strokeWidth={2.5} />
