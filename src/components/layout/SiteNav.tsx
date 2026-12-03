@@ -60,6 +60,16 @@ function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => vo
                 </li>
               );
             })}
+            <li>
+              <Link
+                to="/tools"
+                onClick={onClose}
+                aria-current={matches(page, '/tools') ? 'page' : undefined}
+                className={`flex min-h-[44px] items-center px-3 rounded-xl text-[17px] transition-colors ${FOCUS} ${matches(page, '/tools') ? 'font-semibold text-[#1A1A1A]' : 'font-medium text-gray-600 hover:text-[#1A1A1A]'}`}
+              >
+                {SITE_COPY[locale].footer.links.tools}
+              </Link>
+            </li>
           </ul>
 
           <p className="mt-4 px-3 text-[12px] font-bold uppercase tracking-wide text-gray-400">{t.useCases}</p>
@@ -172,6 +182,8 @@ export default function SiteNav() {
   const t = SITE_COPY[locale].nav;
   const page = stripLocale(pathname);
   const pricingActive = matches(page, '/pricing');
+  const toolsActive = matches(page, '/tools');
+  const toolsLabel = SITE_COPY[locale].footer.links.tools;
 
   return (
     <>
@@ -259,6 +271,13 @@ export default function SiteNav() {
                 </ul>
               </div>
             </div>
+            <Link
+              to="/tools"
+              aria-current={toolsActive ? 'page' : undefined}
+              className={`${NAV_LINK} ${FOCUS} ${toolsActive ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900'}`}
+            >
+              {toolsLabel}
+            </Link>
             <Link
               to="/pricing"
               aria-current={pricingActive ? 'page' : undefined}
