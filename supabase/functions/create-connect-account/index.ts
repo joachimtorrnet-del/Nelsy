@@ -110,6 +110,7 @@ serve(async (req) => {
       timezone: clientTimezone,
       currency: clientCurrency,
       link_type = 'account_onboarding',
+      business_type: clientBusinessType,
     } = await req.json() as {
       refresh_url: string
       return_url: string
@@ -117,6 +118,7 @@ serve(async (req) => {
       timezone?: string
       currency?: string
       link_type?: 'account_onboarding' | 'account_update'
+      business_type?: string
     }
     if (!refresh_url || !return_url) return jsonError('Missing refresh_url or return_url')
     if (link_type !== 'account_onboarding' && link_type !== 'account_update') {
@@ -138,6 +140,19 @@ serve(async (req) => {
     if (profileError || !profile) return jsonError('Profile not found', 404)
 
     let accountId = profile.stripe_account_id
+
+    // Answers Nelsy already knows, sent ahead so Stripe does not ask a solo nail tech for an
+    // industry or a website she does not have. Her Nelsy page is her business website.
+    // Names, date of birth, address, tax number and bank details are never prefilled: Stripe
+    // collects and checks them itself.
+    const businessProfile = {
+      mcc: '7230', // Barber and Beauty Shops (docs.stripe.com/connect/setting-mcc)
+      product_description: 'Nail and beauty services booked online by clients, with deposits or payment at booking.',
+      ...(profile.slug ? { url: `https://getnelsy.com/${profile.slug}` } : {}),
+    }
+    // "I work on my own" (default) or "I have a registered company", chosen on the Nelsy screen.
+    // Fixed once the Stripe form is opened, so it is only sent when she made the choice there.
+    const businessType = clientBusinessType === 'company' ? 'company' : clientBusinessType === 'individual' ? 'individual' : null
 
     // account_update: generate a management link for an existing account only.
     // Use this to update bank account details, KYC documents, or personal info.
@@ -175,8 +190,8 @@ serve(async (req) => {
         // Express, not Custom: Stripe collects the identity details itself. A platform based in
         // France cannot create Custom accounts without account tokens, so 'custom' was refused
         // by Stripe for every pro (Oct 31 to Nov 29, 2026). Charges stay direct charges.
-        account = await stripe.accounts.create({
-          type: 'express',
+        const base = {
+          type: 'express' as const,
           country: resolvedCountry,
           email: profile.email,
           capabilities: {
@@ -190,10 +205,21 @@ serve(async (req) => {
           // approaching that limit.
           settings: {
             payouts: {
-              schedule: { interval: 'manual' },
+              schedule: { interval: 'manual' as const },
             },
           },
-        })
+        }
+        try {
+          account = await stripe.accounts.create({
+            ...base,
+            business_profile: businessProfile,
+            ...(businessType ? { business_type: businessType } : {}),
+          })
+        } catch (prefillErr) {
+          // A prefilled answer Stripe refuses must never block the connection: open a plain account.
+          console.error('[create-connect-account] prefill refused, retrying without:', prefillErr instanceof Error ? prefillErr.message : prefillErr)
+          account = await stripe.accounts.create(base)
+        }
       } catch (stripeErr: unknown) {
         const msg = stripeErr instanceof Error ? stripeErr.message : 'Stripe account creation failed'
         console.error('Stripe error:', msg)

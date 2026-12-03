@@ -203,7 +203,7 @@ export interface LifecycleEmailInput {
 }
 
 export interface LifecycleEmailContent {
-  key: LifecycleKey | typeof SIGNUP_NUDGE_KEY
+  key: LifecycleKey | typeof SIGNUP_NUDGE_KEY | typeof STRIPE_UNFINISHED_KEY
   subject: string
   /** Inbox preview line. */
   preheader: string
@@ -383,6 +383,47 @@ export function signupNudgeContent(input: { fullName?: string | null; slug?: str
       `One step is left: start your ${TRIAL_LENGTH_DAYS}-day free trial. It is free and you do not need a card.`,
     ],
     cta: { label: 'Start my free trial', url: `${SITE_URL}/onboarding?resume=1` },
+  }
+}
+
+// ── Stripe connection started, not finished ──────────────────────────────────
+
+export const STRIPE_UNFINISHED_KEY = 'stripe_unfinished'
+/** Sent once, between 20 hours and 4 days after signup, in daytime. */
+export const STRIPE_UNFINISHED_FROM_HOURS = 20
+export const STRIPE_UNFINISHED_TO_HOURS = 96
+
+export interface StripeUnfinishedProfile extends SignupNudgeProfile {
+  stripe_account_id?: string | null
+  stripe_onboarding_complete?: boolean | null
+  timezone?: string | null
+}
+
+export function stripeUnfinishedDue(p: StripeUnfinishedProfile, alreadySent: boolean, now: Date): boolean {
+  if (alreadySent) return false
+  if (p.subscription_status !== 'trialing') return false
+  if (!p.stripe_account_id || p.stripe_onboarding_complete === true) return false
+  if (!lifecycleEmailsEnabled(p.notification_preferences)) return false
+  if (!p.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) return false
+  const created = p.created_at ? Date.parse(p.created_at) : NaN
+  if (!Number.isFinite(created)) return false
+  const age = now.getTime() - created
+  if (age < STRIPE_UNFINISHED_FROM_HOURS * HOUR || age >= STRIPE_UNFINISHED_TO_HOURS * HOUR) return false
+  return isDaytime(now, p.timezone)
+}
+
+export function stripeUnfinishedContent(input: { fullName?: string | null }): LifecycleEmailContent {
+  const name = firstName(input.fullName)
+  return {
+    key: STRIPE_UNFINISHED_KEY,
+    subject: 'One step left to take deposits',
+    preheader: 'Your Stripe connection is started. Finish it to get paid on your page.',
+    greeting: name ? `Hi ${name},` : 'Hi,',
+    paragraphs: [
+      'You started connecting Stripe on Nelsy, and one step is left. Once it is done, clients can pay a deposit or the full price when they book.',
+      'You do not need a company. Have your ID and your bank details ready. Stripe saved what you already entered, so you pick up where you stopped.',
+    ],
+    cta: { label: 'Finish connecting Stripe', url: `${SITE_URL}/dashboard/stripe` },
   }
 }
 

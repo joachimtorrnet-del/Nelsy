@@ -117,6 +117,8 @@ export default function StripeSettings() {
 
   useEffect(() => { void fetchAll(); }, [fetchAll]);
 
+  const [businessType, setBusinessType] = useState<'individual' | 'company'>('individual');
+
   const handleConnectStripe = async (linkType: 'account_onboarding' | 'account_update' = 'account_onboarding') => {
     if (!isSupabaseConfigured || !supabase) return;
     if (linkType === 'account_onboarding') {
@@ -135,8 +137,9 @@ export default function StripeSettings() {
         body.country = selectedCountry;
         body.timezone = selectedTimezone.trim();
         if (selectedCurrency) body.currency = selectedCurrency;
+        body.business_type = businessType;
       }
-      track('stripe_setup_started', { source: 'dashboard', link_type: linkType, country: selectedCountry || undefined });
+      track('stripe_setup_started', { source: 'dashboard', link_type: linkType, country: selectedCountry || undefined, business_type: businessType });
       const { data, error } = await supabase.functions.invoke('create-connect-account', { body });
       if (error) {
         // The function's own message is in the response body; error.message is only a generic status line
@@ -301,13 +304,31 @@ export default function StripeSettings() {
             </>
           )}
 
-          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-5 text-sm text-blue-700">
-            <p className="font-semibold mb-1">You'll need:</p>
-            <ul className="space-y-0.5 text-xs">
-              <li>· Government-issued ID (passport or national ID)</li>
-              <li>· Bank account details (IBAN or account/routing number)</li>
-              <li>· Business registration number (if applicable)</li>
+          {!accountStatus?.connected && (
+            <fieldset className="mb-4">
+              <legend className="block text-sm font-semibold text-gray-700 mb-1.5">How do you work?</legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {([['individual', 'I work on my own', 'No company needed'], ['company', 'I have a registered company', 'LLC, Ltd, SARL...']] as const).map(([value, label, hint]) => (
+                  <label key={value} className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-2.5 transition-colors ${businessType === value ? 'border-[#F52B8C] bg-[#FFF5FA]' : 'border-gray-200'}`}>
+                    <input type="radio" name="business-type" value={value} checked={businessType === value} onChange={() => setBusinessType(value)} className="h-4 w-4 accent-[#F52B8C]" />
+                    <span>
+                      <span className="block text-sm font-semibold text-gray-900">{label}</span>
+                      <span className="block text-xs text-gray-500">{hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          <div className="bg-[#FFF5FA] border border-[#FBD0E3] rounded-2xl p-4 mb-5 text-sm text-gray-700">
+            <p className="font-semibold text-gray-900 mb-1">{businessType === 'company' ? 'Have these ready:' : 'You do not need a company. Have these ready:'}</p>
+            <ul className="space-y-0.5 text-[13px]">
+              <li>· Your ID (passport, driving licence or national ID)</li>
+              <li>· Your bank details, to receive your money</li>
+              <li>· {businessType === 'company' ? 'Your company registration number' : 'A tax or registration number, if Stripe asks for one in your country'}</li>
             </ul>
+            <p className="mt-2 text-xs text-gray-500">Stripe asks for these to confirm who receives the money. Nelsy already tells Stripe what you do and uses your Nelsy page as your website, so you can skip those questions.</p>
           </div>
 
           {connectError && (
@@ -327,7 +348,7 @@ export default function StripeSettings() {
             {connectLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
             {connectLoading ? 'Redirecting to Stripe...' : 'Connect your Stripe account'}
           </motion.button>
-          <p className="text-xs text-gray-400 mt-3 text-center">Setup takes ~5 minutes. You'll be redirected to Stripe.</p>
+          <p className="text-xs text-gray-400 mt-3 text-center">It takes about 5 minutes on Stripe's secure page. You can stop and finish later.</p>
         </motion.div>
 
         <FeeCard />

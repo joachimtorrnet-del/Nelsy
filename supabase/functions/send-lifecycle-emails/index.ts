@@ -30,8 +30,9 @@ import {
   COUNTED_BOOKING_STATUSES, LIFECYCLE_KEYS, REPLY_TO, SITE_URL, SIGNUP_NUDGE_KEY, SIGNUP_NUDGE_TO_HOURS,
   buildLifecycleEmail, decideLifecycleEmail, lifecycleStage, lifecycleUnsubscribeToken,
   renderLifecycleEmail, signupNudgeContent, signupNudgeDue,
+  STRIPE_UNFINISHED_KEY, STRIPE_UNFINISHED_TO_HOURS, stripeUnfinishedContent, stripeUnfinishedDue,
 } from '../_shared/lifecycle-emails.ts'
-import type { LifecycleFacts, LifecycleKey, LifecycleProfile, SignupNudgeProfile } from '../_shared/lifecycle-emails.ts'
+import type { LifecycleFacts, LifecycleKey, LifecycleProfile, SignupNudgeProfile, StripeUnfinishedProfile } from '../_shared/lifecycle-emails.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -342,6 +343,53 @@ serve(async (req) => {
   } catch (e) {
     console.error('[lifecycle] signup nudge failed', e instanceof Error ? e.message : e)
     skip('nudge_error')
+  }
+
+  // ── Stripe connection started but not finished: one reminder the next day ──
+  try {
+    const { data: half, error: halfErr } = await supabase
+      .from('profiles')
+      .select('id, email, full_name, subscription_status, created_at, notification_preferences, stripe_account_id, stripe_onboarding_complete, timezone')
+      .eq('subscription_status', 'trialing')
+      .not('stripe_account_id', 'is', null)
+      .or('stripe_onboarding_complete.is.null,stripe_onboarding_complete.eq.false')
+      .gte('created_at', new Date(now.getTime() - STRIPE_UNFINISHED_TO_HOURS * 3_600_000).toISOString())
+      .limit(BATCH_LIMIT)
+    if (halfErr) throw halfErr
+    const halfRows = (half ?? []) as unknown as (StripeUnfinishedProfile & { id: string; full_name?: string | null })[]
+    const reminded = new Set<string>()
+    if (halfRows.length) {
+      const { data: rows } = await supabase
+        .from('lifecycle_emails_sent').select('profile_id')
+        .eq('email_key', STRIPE_UNFINISHED_KEY).in('profile_id', halfRows.map((p) => p.id))
+      for (const r of rows ?? []) reminded.add(r.profile_id)
+    }
+    for (const p of halfRows) {
+      if (!stripeUnfinishedDue(p, reminded.has(p.id), now)) { skip('stripe_reminder_not_due'); continue }
+      const unsub = await unsubscribeFor(p.id)
+      const content = stripeUnfinishedContent({ fullName: p.full_name })
+      const html = renderLifecycleEmail(content, { unsubscribeUrl: unsub.pageUrl })
+      if (dryRun) { summary.would_send.push({ profile_id: p.id, email_key: STRIPE_UNFINISHED_KEY, subject: content.subject }); continue }
+      const claimedAt = new Date().toISOString()
+      const { error: claimErr } = await supabase
+        .from('lifecycle_emails_sent').insert({ profile_id: p.id, email_key: STRIPE_UNFINISHED_KEY, sent_at: claimedAt })
+      if (claimErr) { skip(claimErr.code === '23505' ? 'claimed_elsewhere' : 'claim_failed'); continue }
+      let ok = false
+      try {
+        ok = await sendEmail(String(p.email).trim(), content.subject, html, { headers: unsub.headers, replyTo: REPLY_TO })
+      } catch (e) {
+        console.error(`[lifecycle] stripe reminder send threw for profile ${p.id}`, e)
+      }
+      if (ok) summary.sent++
+      else {
+        summary.failed++
+        await supabase.from('lifecycle_emails_sent').delete()
+          .eq('profile_id', p.id).eq('email_key', STRIPE_UNFINISHED_KEY).eq('sent_at', claimedAt)
+      }
+    }
+  } catch (e) {
+    console.error('[lifecycle] stripe reminder failed', e instanceof Error ? e.message : e)
+    skip('stripe_reminder_error')
   }
 
   console.log('[lifecycle]', JSON.stringify({ ...summary, would_send: summary.would_send.length }))

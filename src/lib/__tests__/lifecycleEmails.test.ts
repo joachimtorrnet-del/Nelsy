@@ -17,6 +17,8 @@ import {
   renderLifecycleEmail,
   signupNudgeContent,
   signupNudgeDue,
+  stripeUnfinishedContent,
+  stripeUnfinishedDue,
   localHour,
   recapNumbers,
   stageAt,
@@ -398,5 +400,34 @@ describe('signup reminder (account created, trial never started)', () => {
     expect(c.cta.url).toBe('https://getnelsy.com/onboarding?resume=1');
     expect(text).not.toContain('\u2014');
     expect(renderLifecycleEmail(c, { unsubscribeUrl: 'https://getnelsy.com/u/emails/x?t=y' })).toContain('Unsubscribe');
+  });
+});
+
+describe('Stripe reminder (connection started, not finished)', () => {
+  const HOUR = 3_600_000;
+  const now = new Date('2026-12-04T17:00:00Z'); // midday in New York
+  const acct = (hoursAgo: number, over: Record<string, unknown> = {}) => ({
+    email: 'pro@example.com', subscription_status: 'trialing', stripe_account_id: 'acct_1', stripe_onboarding_complete: false,
+    created_at: new Date(now.getTime() - hoursAgo * HOUR).toISOString(), notification_preferences: {}, timezone: 'America/New_York', ...over,
+  });
+  it('is due once, the day after signup, in daytime', () => {
+    expect(stripeUnfinishedDue(acct(5), false, now)).toBe(false);
+    expect(stripeUnfinishedDue(acct(24), false, now)).toBe(true);
+    expect(stripeUnfinishedDue(acct(24), true, now)).toBe(false);
+    expect(stripeUnfinishedDue(acct(100), false, now)).toBe(false);
+    expect(stripeUnfinishedDue(acct(24), false, new Date('2026-12-04T08:00:00Z'))).toBe(false); // 3am in New York
+  });
+  it('never goes to a finished connection, an account without Stripe, or one that opted out', () => {
+    expect(stripeUnfinishedDue(acct(24, { stripe_onboarding_complete: true }), false, now)).toBe(false);
+    expect(stripeUnfinishedDue(acct(24, { stripe_account_id: null }), false, now)).toBe(false);
+    expect(stripeUnfinishedDue(acct(24, { subscription_status: 'cancelled' }), false, now)).toBe(false);
+    expect(stripeUnfinishedDue(acct(24, { notification_preferences: { lifecycle_emails: false } }), false, now)).toBe(false);
+  });
+  it('says no company is needed and links to the Stripe page', () => {
+    const c = stripeUnfinishedContent({ fullName: 'Maya Laurent' });
+    const text = lifecycleEmailText(c);
+    expect(text).toContain('You do not need a company');
+    expect(c.cta.url).toBe('https://getnelsy.com/dashboard/stripe');
+    expect(text).not.toContain('\u2014');
   });
 });
