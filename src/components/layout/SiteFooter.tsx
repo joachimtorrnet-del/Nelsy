@@ -127,7 +127,8 @@ function mainColumns(c: SiteCopy['footer'], cta: string): { title: string; links
   ];
 }
 
-const LINK = 'inline-block py-1 rounded hover:text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C]';
+// 44px tap targets on phones (padding, same text size), compact rows from md up.
+const LINK = 'inline-flex min-h-[44px] items-center py-1 md:min-h-0 rounded hover:text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F52B8C]';
 
 export default function SiteFooter() {
   const { pathname } = useLocation();
@@ -136,11 +137,12 @@ export default function SiteFooter() {
   const c = copy.footer;
   const to = (path: string) => localizePath(path, locale);
   return (
-    <footer className="bg-gray-950 border-t border-gray-800 px-4 pt-12 pb-8">
-      <div className="max-w-5xl mx-auto">
+    <footer className="bg-gray-950 border-t border-gray-800 pt-12 pb-8">
+      {/* Same container as the page content and the header. */}
+      <div className="mx-auto max-w-[1240px] px-6 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-[1.3fr_repeat(3,1fr)]">
           <div>
-            <Link to={to('/')} className={`flex items-center gap-2 ${LINK}`}>
+            <Link to={to('/')} className={`gap-2 ${LINK}`}>
               <span className="w-7 h-7 rounded-lg" style={{ backgroundColor: PINK }} aria-hidden="true" />
               <span className="text-lg font-bold text-white">Nelsy</span>
             </Link>
@@ -186,7 +188,7 @@ export default function SiteFooter() {
           <div className="grid grid-cols-3 gap-6 md:contents">
             {mainColumns(c, copy.nav.cta).map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-500">{col.title}</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-widest text-gray-300">{col.title}</p>
                 <ul className="space-y-0.5 text-sm text-gray-400">
                   {col.links.map((l) => (
                     <li key={l.to}><Link to={to(l.to)} className={LINK}>{l.label}</Link></li>
@@ -202,19 +204,19 @@ export default function SiteFooter() {
           <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-sm font-semibold text-gray-400 hover:text-white [&::-webkit-details-marker]:hidden">
             <span>
               {c.allPages}
-              {c.allPagesNote && <span className="ml-2 font-normal text-gray-500">({c.allPagesNote})</span>}
+              {c.allPagesNote && <span className="ml-2 font-normal text-gray-400">({c.allPagesNote})</span>}
             </span>
             <span aria-hidden="true" className="text-lg leading-none transition-transform group-open:rotate-45">+</span>
           </summary>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 pb-2 pt-4 sm:grid-cols-3 lg:grid-cols-4" lang="en">
             {COLUMNS.map((col) => (
               <nav key={col.title} aria-label={`All pages: ${col.title}`}>
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-500">{col.title}</p>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-300">{col.title}</p>
                 <ul className="space-y-0.5 text-[13px] text-gray-400">
                   {col.links.map((l) => (
                     <li key={l.to}>
                       {l.subheading && (
-                        <p className="mb-1 mt-4 text-[10px] font-bold uppercase tracking-widest text-gray-500">{l.subheading}</p>
+                        <p className="mb-1 mt-4 text-[10px] font-bold uppercase tracking-widest text-gray-300">{l.subheading}</p>
                       )}
                       <Link to={l.to} className={LINK}>{l.label}</Link>
                     </li>
@@ -226,8 +228,8 @@ export default function SiteFooter() {
         </details>
 
         <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 sm:flex-row">
-          <p className="text-xs text-gray-500">© {new Date().getFullYear()} Nelsy</p>
-          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-5 text-sm text-gray-500">
+          <p className="text-xs text-gray-400">© {new Date().getFullYear()} Nelsy</p>
+          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 text-sm text-gray-400">
             <Link to="/privacy" className={LINK}>{c.privacy}</Link>
             <Link to="/terms" className={LINK}>{c.terms}</Link>
             <a href="mailto:support@getnelsy.com" className={LINK}>support@getnelsy.com</a>

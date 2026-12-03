@@ -27,11 +27,21 @@ const INK = '#1A1A1A';
 // Layout scale measured on stan.store (plans-first variant), see docs/landing-stan-measurements.md.
 // Container: 1240px max with 48px gutters on desktop (1144px content), 24px gutters on mobile.
 const WRAP = 'max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12';
-// Section heading: 34px on mobile, 48px on desktop, line-height 1.15.
-const H2 = 'font-bold tracking-tight leading-[1.18] text-[30px] lg:text-[38px] [text-wrap:balance]';
+// Section heading, shared by every section of the page: 28px on mobile, 40px from lg, extrabold, line-height 1.15.
+const H2 = 'font-extrabold leading-[1.15] text-[28px] lg:text-[40px] [text-wrap:balance]';
 const H2_STYLE = { color: INK, letterSpacing: '-0.02em' } as const;
-// Pill buttons; each call site sets its height (60 to 69px), padding and font size.
-const BTN = 'inline-flex items-center justify-center gap-3 rounded-full font-bold transition hover:opacity-90 active:scale-[0.98]';
+// Section vertical padding: 64px on mobile, 96px from lg.
+const SECTION_Y = 'py-16 lg:py-24';
+// Section tint: the only background other than white.
+const TINT = '#F7F3F5';
+// Grey text: never lighter than this on white (4.8:1).
+const GREY = '#71717A';
+// One primary button for every call to action: pill, 60px high (64px from lg), 36px side padding,
+// 17px label (18px from lg), arrow right after the label, full width on phones up to 360px.
+const BTN = 'inline-flex items-center justify-center gap-3 rounded-full font-bold whitespace-nowrap h-[60px] lg:h-[64px] px-9 text-[17px] lg:text-[18px] w-full max-w-[360px] sm:w-auto text-white transition hover:opacity-90 active:scale-[0.98]';
+const BTN_ARROW = 'h-5 w-5 shrink-0';
+// Ink buttons (every section below the hero) carry the same soft shadow.
+const BTN_INK = { background: INK, boxShadow: '0 14px 28px -14px rgba(26,26,26,0.5)' } as const;
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
 // The title A/B test ended on 2026-12-03: one title for everyone ("A"). The value is still sent
@@ -72,15 +82,16 @@ function Hero({ variant }: { variant: Variant }) {
       <div className={`relative ${WRAP} pt-24 lg:pt-16 pb-11 lg:pb-16 lg:min-h-[700px] grid lg:grid-cols-[fit-content(min(720px,60%))_minmax(0,1fr)] gap-10 lg:gap-x-6 lg:gap-y-0 items-center`}>
         {/* Sits a little above the middle, as on stan.store. */}
         <div className="lg:pb-6">
-          <h1 className="font-extrabold tracking-tight leading-[1.06] mb-5 lg:mb-8 text-[clamp(26px,8.2vw,36px)] sm:text-[54px] lg:text-[clamp(56px,4.9vw,70px)] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.035em' }}>
+          <h1 className="font-extrabold tracking-tight leading-[1.06] mb-5 lg:mb-8 text-[clamp(26px,8.45vw,40px)] sm:text-[54px] lg:text-[clamp(56px,4.9vw,70px)] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.035em' }}>
             {copy.title.includes('\n')
               ? copy.title.split('\n').map((line) => <span key={line} className="block whitespace-nowrap">{line}</span>)
               : keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
           {/* Two sentences, the first on its own line from tablet up (as on stan.store). */}
-          <p className="text-[16px] sm:text-[17px] lg:text-[18px] font-light text-gray-600 leading-[1.5] lg:leading-[1.45] mb-8 lg:mb-11 max-w-[448px] [text-wrap:balance] sm:[text-wrap:pretty]">
+          <p className="text-[16px] sm:text-[17px] lg:text-[18px] font-light text-gray-600 leading-[1.5] lg:leading-[1.45] mb-8 lg:mb-11 max-w-[448px]">
+            {/* Each sentence is balanced on its own, so none leaves a word or two alone on a line. */}
             {copy.sub.split('\n').map((part, i) => (
-              <span key={i}>{i > 0 && <br />}{part}</span>
+              <span key={i} className="block [text-wrap:balance]">{part}</span>
             ))}
           </p>
 
@@ -88,10 +99,10 @@ function Hero({ variant }: { variant: Variant }) {
           <Link
             to="/onboarding?plan=independent_monthly"
             onClick={() => track('landing_cta_clicked', { position: 'hero', variant, action: 'onboarding' })}
-            className={`${BTN} w-full sm:w-auto h-[64px] lg:h-[70px] px-9 text-[19px] lg:text-[22px] text-white`}
+            className={BTN}
             style={{ background: PINK, boxShadow: '0 10px 30px -8px rgba(245,43,140,0.55)' }}
           >
-            {t.continue} <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            {t.continue} <ArrowRight className={BTN_ARROW} aria-hidden="true" />
           </Link>
         </div>
 
@@ -99,7 +110,7 @@ function Hero({ variant }: { variant: Variant }) {
         <div className="flex justify-center lg:justify-end lg:-mr-8 xl:-mr-10 min-[1400px]:-mr-[100px]">
           <img
             src="/hero-mockup-540.webp"
-            srcSet="/hero-mockup-540.webp 540w, /hero-mockup.webp 900w"
+            srcSet="/hero-mockup-540.webp 540w, /hero-mockup.webp 900w, /hero-mockup-1200.webp 1200w"
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 480px, 600px"
             width={900}
             height={962}
@@ -132,7 +143,7 @@ interface Persona {
   thumb: 'photo' | 'guide' | 'team';
   thumbPhoto?: string;
   href: string;
-  /** Size and position of the card in the desktop collage (measured on stan.store at 1440). */
+  /** Size and position of the card in the desktop collage, in % of its 648 x 556 frame, so it scales with its column. */
   desktop: string;
 }
 
@@ -145,7 +156,7 @@ const PERSONAS: Persona[] = [
     thumb: 'photo',
     thumbPhoto: '1610992015762-45dca7fa3a85',
     href: '/use-cases/nail-techs',
-    desktop: 'xl:left-0 xl:top-[45px] xl:w-[324px] xl:h-[476px]',
+    desktop: 'md:left-0 md:top-[8.1%] md:w-[50%] md:h-[85.6%]',
   },
   {
     key: 'creator',
@@ -155,7 +166,7 @@ const PERSONAS: Persona[] = [
     thumb: 'guide',
     thumbPhoto: '1772322586785-3a34772cbc61',
     href: '/use-cases/beauty-creators',
-    desktop: 'xl:left-[340px] xl:top-0 xl:w-[296px] xl:h-[270px]',
+    desktop: 'md:left-[52.5%] md:top-0 md:w-[45.7%] md:h-[48.6%]',
   },
   {
     key: 'salon',
@@ -164,7 +175,7 @@ const PERSONAS: Persona[] = [
     focus: '45% 30%',
     thumb: 'team',
     href: '/use-cases/nail-salons',
-    desktop: 'xl:left-[352px] xl:top-[286px] xl:w-[296px] xl:h-[270px]',
+    desktop: 'md:left-[52.5%] md:top-[51.4%] md:w-[45.7%] md:h-[48.6%]',
   },
 ];
 
@@ -178,7 +189,7 @@ function PersonaThumb({ p }: { p: Persona }) {
   const { t } = useCopy();
   if (p.thumb === 'team') {
     return (
-      <span className="relative h-[46px] w-[46px] shrink-0 rounded-md" style={{ background: '#FDE8F3' }} aria-hidden="true">
+      <span className="relative h-[46px] w-[46px] shrink-0 rounded-xl" style={{ background: '#FDE8F3' }} aria-hidden="true">
         {TEAM.map((m) => (
           <span key={m.i} className={`absolute ${m.pos} flex h-[20px] w-[20px] items-center justify-center rounded-full text-[9px] font-bold ring-2 ring-white`} style={{ background: m.bg, color: INK }}>{m.i}</span>
         ))}
@@ -188,7 +199,7 @@ function PersonaThumb({ p }: { p: Persona }) {
   if (p.thumb === 'guide' && p.thumbPhoto) {
     // A small guide cover: nail photo on top, title band below.
     return (
-      <span className="relative flex h-[46px] w-[46px] shrink-0 flex-col overflow-hidden rounded-md shadow-[0_1px_3px_rgba(0,0,0,0.2)]" aria-hidden="true">
+      <span className="relative flex h-[46px] w-[46px] shrink-0 flex-col overflow-hidden rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.2)]" aria-hidden="true">
         <img
           src={unsplash(p.thumbPhoto, 100, 70)}
           srcSet={`${unsplash(p.thumbPhoto, 100, 70)} 100w, ${unsplash(p.thumbPhoto, 200, 140)} 200w`}
@@ -217,7 +228,7 @@ function PersonaThumb({ p }: { p: Persona }) {
       loading="lazy"
       decoding="async"
       alt={t.skills.thumbAlt}
-      className="h-[46px] w-[46px] shrink-0 rounded-md object-cover"
+      className="h-[46px] w-[46px] shrink-0 rounded-xl object-cover"
     />
   );
 }
@@ -230,12 +241,12 @@ function PersonaCard({ p }: { p: Persona }) {
       to={localizePath(p.href, locale)}
       onClick={() => track('landing_cta_clicked', { position: 'personas', persona: p.key, action: 'use_case' })}
       aria-label={`${words.label}: ${words.offer}. ${t.skills.seeHow}`}
-      className={`group relative block shrink-0 snap-start overflow-hidden rounded-xl bg-gray-200 w-[282px] h-[380px] lg:w-auto lg:flex-1 xl:flex-none xl:absolute ${p.desktop} transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-24px_rgba(26,26,26,0.55)]`}
+      className={`group relative block shrink-0 snap-start overflow-hidden rounded-[24px] bg-gray-200 w-[282px] h-[380px] md:absolute ${p.desktop} transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-24px_rgba(26,26,26,0.55)]`}
     >
       <img
         src={unsplash(p.photo, 640)}
         srcSet={unsplashSet(p.photo, [400, 640, 900])}
-        sizes="(max-width: 1279px) 282px, 324px"
+        sizes="(max-width: 767px) 282px, 324px"
         width={p.photoSize[0]}
         height={p.photoSize[1]}
         loading="lazy"
@@ -244,15 +255,16 @@ function PersonaCard({ p }: { p: Persona }) {
         className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
         style={{ objectPosition: p.focus }}
       />
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(20,14,22,0.78) 0%, rgba(20,14,22,0.35) 32%, rgba(20,14,22,0) 55%)' }} aria-hidden="true" />
-      <span className="absolute left-2.5 top-2.5 rounded bg-black/20 px-1.5 py-0.5 text-[10px] font-medium text-white/70">{t.skills.example}</span>
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(20,14,22,0.88) 0%, rgba(20,14,22,0.72) 38%, rgba(20,14,22,0.4) 58%, rgba(20,14,22,0) 78%)' }} aria-hidden="true" />
+      <span className="absolute left-3 top-3 rounded-full bg-black/45 px-2.5 py-0.5 text-[12px] font-semibold text-white">{t.skills.example}</span>
 
       <div className="absolute inset-x-3 bottom-4">
-        <p className="mb-2 text-[11px] font-semibold text-white" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>{words.label}</p>
-        <div className="relative flex items-center gap-3 rounded-lg bg-white py-2.5 pl-2.5 pr-8 min-h-[84px]">
-          <PersonaThumb p={p} />
+        <p className="mb-2 text-[12px] font-semibold text-white" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.55)' }}>{words.label}</p>
+        <div className="relative flex items-center gap-3 rounded-xl bg-white py-2.5 pl-2.5 pr-7 min-h-[84px]">
+          {/* Between 1024 and 1280 the cards are too narrow for the thumbnail and the tag side by side. */}
+          <span className="contents lg:max-xl:hidden"><PersonaThumb p={p} /></span>
           <div className="min-w-0">
-            <span className="inline-block rounded px-1.5 py-0.5 text-[10px] font-bold" style={{ background: '#FDE8F3', color: PINK }}>{words.offerType}</span>
+            <span className="inline-block rounded-full px-2 py-0.5 text-[12px] font-bold leading-[1.35]" style={{ background: '#FDE8F3', color: '#C2186F' }}>{words.offerType}</span>
             <p className="mt-1.5 text-[13px] font-bold leading-[1.35]" style={{ color: INK }}>{words.offer}</p>
           </div>
           <ArrowUpRight className="absolute bottom-3 right-3 h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" style={{ color: PINK }} aria-hidden="true" />
@@ -265,27 +277,28 @@ function PersonaCard({ p }: { p: Persona }) {
 function SkillsSection({ variant }: { variant: Variant }) {
   const { t } = useCopy();
   return (
-    <section className="pt-[60px] pb-16 lg:py-[100px] bg-white overflow-hidden">
-      <div className={`${WRAP} grid xl:grid-cols-[minmax(0,1fr)_648px] gap-10 xl:gap-12 items-center`}>
-        <div className="max-w-[520px] xl:max-w-[440px]">
-          <h2 className="font-bold tracking-tight leading-[1.08] mb-6 text-[36px] lg:text-[48px]" style={{ color: INK, letterSpacing: '-0.035em' }}>
+    <section className={`${SECTION_Y} bg-white overflow-hidden`}>
+      {/* Side by side from 1024 (the collage scales with its column); from 768 the text is centered above the collage; a swipe row on phones. */}
+      <div className={`${WRAP} grid lg:grid-cols-[minmax(0,1fr)_minmax(0,56%)] xl:grid-cols-[minmax(0,1fr)_648px] gap-10 lg:gap-8 xl:gap-12 items-center`}>
+        <div className="max-w-[520px] md:max-lg:mx-auto md:max-lg:text-center lg:max-w-[440px]">
+          <h2 className={`${H2} mb-5`} style={H2_STYLE}>
             {t.skills.title[0]}<br /> {t.skills.title[1]}
           </h2>
-          <p className="text-[17px] lg:text-lg text-gray-500 leading-[1.7] mb-6 max-w-[340px] lg:max-w-[360px]">{t.skills.sub}</p>
-          <p className="text-[17px] font-semibold leading-[1.9] mb-8" style={{ color: INK }}>
-            {t.skills.lines[0]}<br />{t.skills.lines[1]}<br />{t.skills.lines[2]}
+          <p className="text-[16px] lg:text-[18px] text-gray-500 leading-[1.6] mb-6 max-w-[340px] md:max-lg:mx-auto lg:max-w-[360px] [text-wrap:pretty]">{t.skills.sub}</p>
+          <p className="text-[16px] lg:text-[17px] font-semibold leading-[1.5] mb-8 space-y-1.5" style={{ color: INK, letterSpacing: '-0.01em' }}>
+            {t.skills.lines.map((line) => <span key={line} className="block [text-wrap:balance]">{line}</span>)}
           </p>
           <Link
             to="/onboarding?plan=independent_monthly"
             onClick={() => track('landing_cta_clicked', { position: 'skills', variant, action: 'onboarding' })}
-            className={`${BTN} h-[62px] pl-7 pr-6 gap-8 text-base text-white`}
-            style={{ background: INK }}
+            className={BTN}
+            style={BTN_INK}
           >
-            {t.skills.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            {t.skills.cta} <ArrowRight className={BTN_ARROW} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="-mx-6 px-6 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 xl:mx-0 xl:px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 sm:scroll-px-8 lg:scroll-px-12 pb-4 xl:pb-0 xl:block xl:relative xl:h-[556px] xl:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-6 px-6 sm:-mx-8 sm:px-8 md:mx-auto md:px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 sm:scroll-px-8 pb-4 md:block md:relative md:w-full md:max-w-[648px] md:aspect-[648/556] md:overflow-visible md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {PERSONAS.map((p) => <PersonaCard key={p.key} p={p} />)}
         </div>
       </div>
@@ -298,8 +311,11 @@ function SkillsSection({ variant }: { variant: Variant }) {
 function ZeroSection() {
   const { t } = useCopy();
   return (
-    <section className="py-14 lg:py-[88px] bg-white">
-      <div className="mx-auto flex max-w-[900px] flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-3 px-6 text-center">
+    <section className={`${SECTION_Y} bg-white`}>
+      {/* The text never wraps inside one of its two parts: stacked under the ring on phones, two
+          left-aligned lines beside it on tablets, one line from xl. Its box is then as wide as its
+          words in every language, so the ring and the text stay together, centered as a group. */}
+      <div className={`${WRAP} flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-3`}>
         <span className="relative inline-flex h-[112px] w-[150px] lg:h-[150px] lg:w-[196px] shrink-0 items-center justify-center text-[50px] lg:text-[68px] font-black leading-none" style={{ color: INK, letterSpacing: '-0.03em' }}>
           {/* Hand-drawn ring: two loops that do not quite overlap, as on stan.store. */}
           <svg viewBox="0 0 196 150" className="absolute inset-0 h-full w-full" fill="none" stroke={PINK} strokeWidth="4.5" strokeLinecap="round" aria-hidden="true">
@@ -308,8 +324,9 @@ function ZeroSection() {
           </svg>
           <span className="relative">0%</span>
         </span>
-        <h2 className="font-bold tracking-tight leading-[1.2] text-[26px] sm:text-[30px] lg:text-[42px] [text-wrap:balance]" style={H2_STYLE}>
-          {t.commission} <span style={{ color: PINK }}>{t.commissionAccent}</span>
+        <h2 className={`${H2} min-w-0 text-center sm:text-left`} style={H2_STYLE}>
+          <span className="sm:whitespace-nowrap">{t.commission}</span>{' '}
+          <span className="sm:block sm:whitespace-nowrap xl:inline" style={{ color: PINK }}>{t.commissionAccent}</span>
         </h2>
       </div>
     </section>
@@ -340,11 +357,11 @@ function SimplerSection({ variant }: { variant: Variant }) {
   const { locale, t } = useCopy();
   const money = SITE_COPY[locale].plans.money;
   return (
-    <section className="py-16 lg:py-24" style={{ background: '#F7F7FA' }}>
+    <section className={SECTION_Y} style={{ background: TINT }}>
       <div className="max-w-[568px] mx-auto px-6">
         <div className="text-center">
           <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.simpler.title}</h2>
-          <p className="mx-auto max-w-[520px] text-base text-gray-600 leading-relaxed [text-wrap:balance]">{t.simpler.sub}</p>
+          <p className="mx-auto max-w-[520px] text-[16px] lg:text-[18px] text-gray-600 leading-relaxed [text-wrap:balance]">{t.simpler.sub}</p>
         </div>
         <div className="mt-9 lg:mt-12 rounded-[24px] bg-white px-5 py-7 sm:px-9 sm:py-9 shadow-[0_20px_50px_-24px_rgba(26,26,26,0.25)]">
           <ul className="space-y-5">
@@ -353,7 +370,7 @@ function SimplerSection({ variant }: { variant: Variant }) {
                 <span className="w-8 shrink-0 text-center text-[24px] leading-none" aria-hidden="true">{r.emoji}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[15px] sm:text-[16px] font-bold leading-snug" style={{ color: INK }}>{t.simpler.rows[i]}</p>
-                  <p className="mt-0.5 text-[12px] text-gray-400">{t.simpler.replaces} <span className="font-bold text-gray-500">{r.vendor}</span></p>
+                  <p className="mt-0.5 text-[12px]" style={{ color: GREY }}>{t.simpler.replaces} <span className="font-bold text-gray-600">{r.vendor}</span></p>
                 </div>
                 <span className="shrink-0 text-[17px] sm:text-[18px] font-extrabold tabular-nums" style={{ color: INK }}>{money(r.price)}</span>
               </li>
@@ -361,9 +378,9 @@ function SimplerSection({ variant }: { variant: Variant }) {
           </ul>
           <div className="mt-6 border-t border-gray-200 pt-5">
             <div className="flex items-center gap-3 sm:gap-4">
-              <span className="w-8 shrink-0 text-center text-[20px] font-black text-red-400" aria-hidden="true">✕</span>
-              <p className="min-w-0 flex-1 text-[14px] sm:text-[16px] font-semibold leading-snug text-gray-400 line-through">{t.simpler.otherwise}</p>
-              <span className="shrink-0 text-[15px] sm:text-[16px] font-extrabold tabular-nums text-red-400 line-through">{money(SIMPLER_TOTAL)}{t.simpler.perMonth}</span>
+              <span className="w-8 shrink-0 text-center text-[20px] font-black text-red-600" aria-hidden="true">✕</span>
+              <p className="min-w-0 flex-1 text-[14px] sm:text-[16px] font-semibold leading-snug line-through" style={{ color: GREY }}>{t.simpler.otherwise}</p>
+              <span className="shrink-0 text-[15px] sm:text-[16px] font-extrabold tabular-nums text-red-600 line-through">{money(SIMPLER_TOTAL)}{t.simpler.perMonth}</span>
             </div>
             <div className="mt-4 flex items-center gap-3 sm:gap-4">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-black text-white" style={{ background: PINK }} aria-hidden="true">N</span>
@@ -376,13 +393,13 @@ function SimplerSection({ variant }: { variant: Variant }) {
           <Link
             to="/onboarding?plan=independent_monthly"
             onClick={() => track('landing_cta_clicked', { position: 'simpler', variant, action: 'onboarding' })}
-            className={`${BTN} w-full sm:w-auto sm:min-w-[330px] h-[68px] lg:h-[75px] justify-between gap-6 px-7 sm:px-9 whitespace-nowrap text-[17px] sm:text-[19px] lg:text-[22px] text-white shadow-[0_18px_30px_-14px_rgba(26,26,26,0.5)]`}
-            style={{ background: INK }}
+            className={BTN}
+            style={BTN_INK}
           >
-            {t.simpler.cta} <ArrowRight className="w-6 h-6 shrink-0" aria-hidden="true" />
+            {t.simpler.cta} <ArrowRight className={BTN_ARROW} aria-hidden="true" />
           </Link>
         </div>
-        <p className="mx-auto mt-6 max-w-[460px] text-center text-[11.5px] leading-relaxed text-gray-400">{t.simpler.note}</p>
+        <p className="mx-auto mt-6 max-w-[460px] text-center text-[12px] leading-relaxed text-zinc-600">{t.simpler.note}</p>
       </div>
     </section>
   );
@@ -393,18 +410,18 @@ function SimplerSection({ variant }: { variant: Variant }) {
 function FaqSection() {
   const { t } = useCopy();
   return (
-    <section className="py-16 lg:py-24" style={{ background: '#F7F3F5' }}>
+    <section className={`${SECTION_Y} bg-white`}>
       {/* One centered column, heading on top (the same simple form as the section above). */}
       <div className="mx-auto max-w-[808px] px-6">
         <h2 className={`${H2} text-center mb-8 lg:mb-12`} style={H2_STYLE}>
           {t.faqTitle}
         </h2>
-        <div className="divide-y divide-gray-300 border-y border-gray-300">
+        <div className="divide-y divide-gray-200 border-y border-gray-200">
           {t.faq.map((f) => (
             <details key={f.q} className="group">
               <summary className="flex min-h-[72px] lg:min-h-[78px] items-center justify-between gap-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[16px] lg:text-[17px] font-bold leading-snug" style={{ color: INK }}>
                 {f.q}
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white pb-[3px] text-[22px] font-light leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full pb-[3px] text-[22px] font-light leading-none transition-transform group-open:rotate-45" style={{ background: TINT }} aria-hidden="true">+</span>
               </summary>
               <p className="pb-6 pr-10 lg:pr-14 text-[15px] lg:text-[16px] text-gray-600 leading-[1.65]">{f.a}</p>
             </details>

@@ -47,7 +47,7 @@ const PERSONAS: Record<string, Persona> = {
   classic: {
     name: 'Inès Nails', slug: 'inesnails', specialty: 'Nail artist', location: 'Brooklyn, NY',
     bio: 'Soft gel sets and hand-painted details.',
-    avatar: '1534528741775-53994a69daeb',
+    avatar: '1611451444023-7fe9d86fe1d0',
     services: [
       ['Gel manicure', 'Builder gel, cuticle care and a glossy finish.', 45, 60, 15, '1610992015762-45dca7fa3a85', 'button'],
       ['Signature set', 'Long-lasting gel with your choice of soft colours.', 55, 75, 15, '1612887390768-fb02affea7a6', 'callout'],
