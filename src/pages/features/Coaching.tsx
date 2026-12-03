@@ -4,12 +4,11 @@ import FeaturePage from './FeaturePage';
 export default function CoachingPage() {
   return (
     <FeaturePage
-      upcomingPlan="Creator"
-      title='1:1 Coaching and Consultations for Beauty Pros: Creator Plan'
-      metaDescription='Coaching tools for beauty pros are part of the upcoming Nelsy Creator plan. Join the waitlist; today you can book paid sessions as services with payment upfront.'
+      title='1:1 Coaching and Online Video Sessions for Beauty Pros | Nelsy'
+      metaDescription='Sell 1:1 lessons and consultations by video from your Nelsy page: clients book a slot, pay upfront and get your video link by email.'
       canonical='/features/coaching'
       h1='Sell 1:1 coaching from your link in bio'
-      heroDescription='Dedicated coaching tools are part of the upcoming Nelsy Creator plan. Today, on the Independent plan, you can already add a paid session as a service on your booking page, with payment at booking. Join the waitlist to hear when the Creator plan opens.'
+      heroDescription='Add an online session to your booking page: clients pick a slot, pay at booking and receive your video link in their confirmation email.'
       icon={UserRound}
       benefits={[
         { title: 'No product to create', desc: 'A coaching call sells your experience directly: how you priced your services, found your first clients or set up your studio.' },
@@ -29,8 +28,8 @@ export default function CoachingPage() {
         'Video or in-person skill sessions',
       ]}
       faq={[
-        { q: 'Can I sell coaching on Nelsy today?', a: 'Yes, as a regular service: add the session to your booking page with a length, a price and full payment at booking, on the Independent plan. Dedicated coaching tools are part of the upcoming Creator plan; join the waitlist at hello@getnelsy.com.' },
-        { q: 'Can I do coaching sessions by video?', a: 'Yes. Say in the service description that the session happens by video. Nelsy does not add a meeting link to the booking yet, so send the link to the email or phone number the client gives when booking.' },
+        { q: 'Can I sell coaching on Nelsy today?', a: 'Yes. Online video sessions are included in the Nelsy plan: add the session to your booking page with a length, a price and full payment at booking.' },
+        { q: 'Can I do coaching sessions by video?', a: 'Yes. Mark the service as online and add the link of your video room (Zoom, Google Meet or another tool you already use). The client receives it in the booking confirmation email. Nelsy does not host the video call itself.' },
         { q: 'Does Nelsy take a commission?', a: 'No. Nelsy charges 0% commission. Standard payment processing fees apply.' },
       ]}
       relatedFeatures={[

@@ -4,12 +4,11 @@ import FeaturePage from './FeaturePage';
 export default function AudienceCapturePage() {
   return (
     <FeaturePage
-      upcomingPlan="Creator"
-      title="Audience Capture for Beauty Pros: Nelsy Creator Plan"
-      metaDescription="Audience Capture, which turns followers and page visitors into a contact list you own, is part of the upcoming Nelsy Creator plan. Join the waitlist."
+      title="Audience Capture for Beauty Pros: Build an Email List You Own | Nelsy"
+      metaDescription="Offer a free guide on your Nelsy page, collect the emails of the people who want it, and export your contact list anytime. Consent is built in."
       canonical="/features/audience-capture"
       h1="Own your audience beyond social media"
-      heroDescription="Social media followers are rented. An email list is yours. Audience Capture, part of the upcoming Nelsy Creator plan, will turn page visits and bookings into contacts you can reach again."
+      heroDescription="Social media followers are rented. An email list is yours. Offer a free resource on your Nelsy page and turn visitors into contacts you can reach again."
       icon={UserPlus}
       benefits={[
         {
@@ -22,28 +21,28 @@ export default function AudienceCapturePage() {
         },
         {
           title: 'Turn casual interest into real clients',
-          desc: 'Plenty of people who discover your work are not ready to book that day. Audience Capture will keep you in the conversation.',
+          desc: 'Plenty of people who discover your work are not ready to book that day. A free guide gives them a reason to leave their email.',
         },
         {
-          title: 'Feed your email and SMS channels',
-          desc: 'Every email or number you capture will go into your Nelsy contact list, ready for your next newsletter or promotion.',
+          title: 'Export your list anytime',
+          desc: 'Every contact goes into your Audience tab with its consent status. Download the list as a CSV file and use it in the email tool you like.',
         },
       ]}
       steps={[
         {
           step: '1',
-          title: 'Add a capture form to your page',
-          desc: 'Place a simple signup on your Nelsy link in bio page or your booking flow. Offer something useful in exchange: an availability alert, a first booking offer.',
+          title: 'Add a free resource to your page',
+          desc: 'Upload a guide or a checklist and offer it for free on your Nelsy page. Visitors leave their email to receive it.',
         },
         {
           step: '2',
           title: 'Contacts land in your list',
-          desc: "Every submission goes directly into Nelsy. You can see who signed up, when they found you, and whether they have booked.",
+          desc: "Every signup goes into your Audience tab. You see who signed up, where the contact came from, and who agreed to receive your news.",
         },
         {
           step: '3',
           title: 'Reach them when you are ready',
-          desc: 'Send your next promotion, availability update, or seasonal offer directly to the people who have already shown interest.',
+          desc: 'Export the contacts who agreed to hear from you and send your next availability update or seasonal offer with your email tool.',
         },
       ]}
       useCases={[
@@ -56,15 +55,15 @@ export default function AudienceCapturePage() {
       faq={[
         {
           q: 'Is Audience Capture available on Nelsy today?',
-          a: 'Not yet. It is part of the upcoming Creator plan. Today, on the Independent plan, Nelsy handles bookings, deposits and payments from your link in bio. Join the waitlist at hello@getnelsy.com.',
+          a: 'Yes. Free resources and the Audience tab are included in the Nelsy plan. Contacts come from your free resources and from product purchases.',
         },
         {
           q: 'What information do I collect?',
-          a: 'Typically a name and email address. You can also capture phone numbers if you plan to use SMS. Keep it short to maximise signups.',
+          a: 'An email address, and whether the person agreed to receive your news. The opt-in box is never ticked in advance.',
         },
         {
           q: 'Does this work with my Instagram AutoDM?',
-          a: 'That is the plan: AutoDM sends people to your link in bio, where a capture form collects their email. Both are part of the upcoming Creator plan.',
+          a: 'Instagram AutoDM is not available yet. Today, put your Nelsy link in your bio and mention your free guide in your posts and stories.',
         },
         {
           q: 'How do I encourage people to sign up?',
@@ -72,7 +71,7 @@ export default function AudienceCapturePage() {
         },
         {
           q: 'Where do captured contacts go?',
-          a: 'They will go into your Nelsy contact list, ready for email campaigns and rebooking messages.',
+          a: 'Into the Audience tab of your dashboard. Nelsy does not send email campaigns yet, so export the list as a CSV file to use it in an email tool.',
         },
       ]}
       relatedFeatures={[

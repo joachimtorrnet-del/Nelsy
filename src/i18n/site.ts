@@ -62,7 +62,7 @@ export interface SiteCopy {
     };
     zero: { title: string; sub: string };
     allInOne: { title: string; sub: string; bubbles: [string, string, string, string, string] };
-    simpler: { title: string; sub: string; rows: [string, string, string, string]; extras: [string, string, string, string]; included: string; replaces: string; otherwise: string; join: string; perMonth: string; note: string; cta: string };
+    simpler: { title: string; sub: string; rows: [string, string, string, string]; replaces: string; otherwise: string; join: string; perMonth: string; note: string; cta: string };
     closing: { features: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }]; title: (days: number) => string; cta: string };
     plansTitle: string;
     faqTitle: string;
@@ -156,8 +156,6 @@ const en: SiteCopy = {
       title: 'A Simpler Solution 💰',
       sub: 'No more paying for 4 different apps! Nelsy brings it all home.',
       rows: ['Link in bio', 'Booking page with deposits', 'Digital products store', 'Online video sessions'],
-      extras: ['Email reminders 24 hours before', 'Shop my kit with your affiliate links', 'Client list and booking history', 'Visits and revenue analytics'],
-      included: 'Included',
       replaces: 'Replaces',
       otherwise: 'What you’d spend otherwise',
       join: 'Join Nelsy',
@@ -283,8 +281,6 @@ const fr: SiteCopy = {
       title: 'Une solution plus simple 💰',
       sub: 'Fini de payer 4 applis différentes ! Nelsy réunit tout.',
       rows: ['Lien en bio', 'Page de réservation avec acomptes', 'Boutique de produits numériques', 'Séances vidéo en ligne'],
-      extras: ['Rappels par e-mail 24 h avant', 'Shop my kit avec tes liens d’affiliation', 'Fichier clientes et historique des rendez-vous', 'Statistiques de visites et de revenus'],
-      included: 'Inclus',
       replaces: 'Remplace',
       otherwise: 'Ce que tu paierais ailleurs',
       join: 'Rejoins Nelsy',
@@ -410,8 +406,6 @@ const es: SiteCopy = {
       title: 'Una solución más simple 💰',
       sub: '¡Se acabó pagar 4 apps distintas! Nelsy lo reúne todo.',
       rows: ['Link en la bio', 'Página de reservas con anticipos', 'Tienda de productos digitales', 'Sesiones de video online'],
-      extras: ['Recordatorios por email 24 h antes', 'Shop my kit con tus links de afiliado', 'Lista de clientas e historial de citas', 'Estadísticas de visitas e ingresos'],
-      included: 'Incluido',
       replaces: 'Reemplaza a',
       otherwise: 'Lo que pagarías por separado',
       join: 'Únete a Nelsy',
@@ -537,8 +531,6 @@ const pt: SiteCopy = {
       title: 'Uma solução mais simples 💰',
       sub: 'Chega de pagar 4 apps diferentes! A Nelsy junta tudo.',
       rows: ['Link na bio', 'Página de agendamento com sinal', 'Loja de produtos digitais', 'Sessões de vídeo online'],
-      extras: ['Lembretes por e-mail 24 h antes', 'Shop my kit com seus links de afiliado', 'Lista de clientes e histórico de agendamentos', 'Estatísticas de visitas e faturamento'],
-      included: 'Incluso',
       replaces: 'Substitui',
       otherwise: 'O que você gastaria por fora',
       join: 'Venha para a Nelsy',
@@ -664,8 +656,6 @@ const de: SiteCopy = {
       title: 'Eine einfachere Lösung 💰',
       sub: 'Schluss mit 4 verschiedenen Apps! Nelsy bringt alles zusammen.',
       rows: ['Link in der Bio', 'Buchungsseite mit Anzahlungen', 'Shop für digitale Produkte', 'Online-Videositzungen'],
-      extras: ['E-Mail-Erinnerungen 24 Stunden vorher', 'Shop my kit mit deinen Affiliate-Links', 'Kundinnenliste und Buchungsverlauf', 'Statistiken zu Besuchen und Umsatz'],
-      included: 'Inklusive',
       replaces: 'Ersetzt',
       otherwise: 'Was du sonst zahlen würdest',
       join: 'Komm zu Nelsy',

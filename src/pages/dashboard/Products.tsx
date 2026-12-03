@@ -31,6 +31,8 @@ interface Props {
   forceLocked?: boolean;
   /** Open straight on a new product form (the app passes it; the website uses ?new= in the URL). */
   initialNew?: 'digital' | 'free';
+  /** Which list opens first. The Orders entry of the sidebar opens the orders list. */
+  initialTab?: 'products' | 'orders';
 }
 
 const WAITLIST_HREF = 'mailto:hello@getnelsy.com?subject=Creator%20waitlist';
@@ -38,12 +40,12 @@ const WAITLIST_HREF = 'mailto:hello@getnelsy.com?subject=Creator%20waitlist';
 const inputCls =
   'w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm text-[#1A1A1A] placeholder:text-gray-400 focus:ring-2 focus:ring-[#F52B8C] focus:border-transparent outline-none bg-white';
 
-export default function Products({ profile, onNavigate, api = productsApi, forceLocked = false, initialNew }: Props) {
+export default function Products({ profile, onNavigate, api = productsApi, forceLocked = false, initialNew, initialTab }: Props) {
   const unlocked = !forceLocked && (hasFeature(profile?.plan, 'digital_products') || isProductsDemo());
 
   if (!profile) return null;
   if (!unlocked) return <UpgradePanel />;
-  return <ProductsManager profile={profile} api={api} onNavigate={onNavigate} initialNew={initialNew} />;
+  return <ProductsManager profile={profile} api={api} onNavigate={onNavigate} initialNew={initialNew} initialTab={initialTab} />;
 }
 
 // ── Locked state ─────────────────────────────────────────────────────────────
@@ -88,8 +90,8 @@ function UpgradePanel() {
 
 // ── Manager ──────────────────────────────────────────────────────────────────
 
-function ProductsManager({ profile, api, onNavigate, initialNew }: { profile: ProductsProfile; api: ProductsApi; onNavigate?: (tab: string) => void; initialNew?: 'digital' | 'free' }) {
-  const [tab, setTab] = useState<'products' | 'orders'>('products');
+function ProductsManager({ profile, api, onNavigate, initialNew, initialTab = 'products' }: { profile: ProductsProfile; api: ProductsApi; onNavigate?: (tab: string) => void; initialNew?: 'digital' | 'free'; initialTab?: 'products' | 'orders' }) {
+  const [tab, setTab] = useState<'products' | 'orders'>(initialTab);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<ProductOrder[]>([]);
   const [loading, setLoading] = useState(true);

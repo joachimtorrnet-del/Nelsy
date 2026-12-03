@@ -317,10 +317,16 @@ function ZeroSection() {
 }
 
 // ─── 5. A simpler solution ───────────────────────────────────────────────────
-// Same form as stan.store's "A Simpler Solution": what each part costs as a separate app, the
-// total, then Nelsy. Prices are the lowest paid plan of each vendor, monthly billing, read on the
-// vendor's own site on 2026-12-03 (beacons.ai/i/pricing, glossgenius.com/pricing,
-// payhip.com/pricing, zoom.us/pricing). Update the date in the copy when they are checked again.
+// Same form as stan.store's "A Simpler Solution": every row is one thing you would otherwise pay
+// a separate app for, with that app's price, then the total, then Nelsy. Only parts of the $29 plan
+// with a verified price get a row; nothing is shown without a price and no capability is counted
+// twice (reminders and the client list are already inside the GlossGenius row). Prices are the
+// lowest paid plan of each vendor, USD, monthly billing, read on the vendor's own site on 2026-12-03:
+//   Beacons Creator $10       https://beacons.ai/i/pricing
+//   GlossGenius Standard $28  https://www.glossgenius.com/pricing
+//   Payhip Plus $29           https://payhip.com/pricing
+//   Zoom Pro $16.99           https://zoom.us/pricing
+// Update the date in the copy (simpler.note) when they are checked again.
 
 const SIMPLER_ROWS: { emoji: string; vendor: string; price: number }[] = [
   { emoji: '📱', vendor: 'Beacons', price: 10 },
@@ -328,8 +334,6 @@ const SIMPLER_ROWS: { emoji: string; vendor: string; price: number }[] = [
   { emoji: '📕', vendor: 'Payhip', price: 29 },
   { emoji: '🎥', vendor: 'Zoom', price: 16.99 },
 ];
-// Parts of Nelsy with no single comparable app price: shown as included, never added to the total.
-const SIMPLER_EXTRA_EMOJI = ['✉️', '🛍️', '📇', '📈'];
 const SIMPLER_TOTAL = SIMPLER_ROWS.reduce((sum, r) => sum + r.price, 0);
 
 function SimplerSection({ variant }: { variant: Variant }) {
@@ -352,13 +356,6 @@ function SimplerSection({ variant }: { variant: Variant }) {
                   <p className="mt-0.5 text-[12px] text-gray-400">{t.simpler.replaces} <span className="font-bold text-gray-500">{r.vendor}</span></p>
                 </div>
                 <span className="shrink-0 text-[17px] sm:text-[18px] font-extrabold tabular-nums" style={{ color: INK }}>{money(r.price)}</span>
-              </li>
-            ))}
-            {t.simpler.extras.map((label, i) => (
-              <li key={label} className="flex items-center gap-4">
-                <span className="w-8 shrink-0 text-center text-[24px] leading-none" aria-hidden="true">{SIMPLER_EXTRA_EMOJI[i]}</span>
-                <p className="min-w-0 flex-1 text-[15px] sm:text-[16px] font-bold leading-snug" style={{ color: INK }}>{label}</p>
-                <span className="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-bold" style={{ background: '#FFE9F3', color: '#C2186F' }}>{t.simpler.included}</span>
               </li>
             ))}
           </ul>

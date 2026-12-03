@@ -39,9 +39,9 @@ export type NavTool = {
 export const FEATURES: NavFeature[] = [
   // SELL
   { slug: 'courses',          title: 'Courses',          desc: 'Upcoming Creator plan: sell online courses.',            icon: '🎓', route: '/features/courses',          category: 'sell', plan: 'creator' },
-  { slug: 'digital-products', title: 'Digital Products', desc: 'Upcoming Creator plan: sell guides and templates.',      icon: '📄', route: '/features/digital-products', category: 'sell', plan: 'creator' },
+  { slug: 'digital-products', title: 'Digital Products', desc: 'Sell guides and templates from your page.',              icon: '📄', route: '/features/digital-products', category: 'sell' },
   { slug: 'memberships',      title: 'Memberships',      desc: 'Upcoming Creator plan: recurring memberships.',          icon: '💎', route: '/features/memberships',      category: 'sell', plan: 'creator' },
-  { slug: 'coaching',         title: 'Coaching',         desc: 'Book paid sessions today; coaching tools in Creator plan.', icon: '👤', route: '/features/coaching',         category: 'sell' },
+  { slug: 'coaching',         title: 'Coaching',         desc: 'Sell 1:1 sessions by video, paid at booking.', icon: '👤', route: '/features/coaching',         category: 'sell' },
   { slug: 'custom-products',  title: 'Custom Products',  desc: 'Planned: sell made-to-order and custom offers.',       icon: '✨', route: '/features/custom-products',  category: 'sell' },
   // BOOK & GET PAID
   { slug: 'bookings',         title: 'Bookings',         desc: 'Let clients book services 24/7.',                        icon: '📅', route: '/features/bookings',         category: 'book' },
@@ -53,7 +53,7 @@ export const FEATURES: NavFeature[] = [
   { slug: 'link-in-bio',      title: 'Link in Bio',      desc: 'One branded page for your whole business.',              icon: '🔗', route: '/features/link-in-bio',      category: 'grow' },
   { slug: 'instagram-autodm', title: 'Instagram AutoDM', desc: 'Upcoming Creator plan: auto-reply to comments.',         icon: '💬', route: '/features/instagram-autodm', category: 'grow', plan: 'creator' },
   { slug: 'email',            title: 'Email & Newsletters', desc: 'Upcoming Creator plan: email your audience.',        icon: '📧', route: '/features/email-newsletters', category: 'grow', plan: 'creator' },
-  { slug: 'audience-capture', title: 'Audience Capture', desc: 'Upcoming Creator plan: collect contacts you own.',       icon: '👥', route: '/features/audience-capture', category: 'grow', plan: 'creator' },
+  { slug: 'audience-capture', title: 'Audience Capture', desc: 'Collect emails with a free guide.',                      icon: '👥', route: '/features/audience-capture', category: 'grow' },
   // RUN YOUR BUSINESS
   { slug: 'crm',              title: 'CRM & Clients',    desc: 'Every client, visit and booking in one list.',                 icon: '🗂️', route: '/features/crm',              category: 'run' },
   { slug: 'analytics',        title: 'Analytics',        desc: 'Visits, bookings, revenue and traffic sources.',            icon: '📊', route: '/features/analytics',        category: 'run' },

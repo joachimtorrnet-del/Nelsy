@@ -30,7 +30,7 @@ export const GROW_NAV: NavItem[] = [
   { id: 'products',  label: 'Products',  icon: Package,     live: true },
   { id: 'audience',  label: 'Audience',  icon: Contact,     live: true },
   { id: 'kit',       label: 'Shop my kit', icon: Tag,       live: true },
-  { id: 'orders',    label: 'Orders',    icon: ShoppingBag, live: false },
+  { id: 'orders',    label: 'Orders',    icon: ShoppingBag, live: true },
   { id: 'marketing', label: 'Marketing', icon: Megaphone,   live: false },
   { id: 'community', label: 'Community', icon: Globe,       live: false },
   { id: 'referrals', label: 'Referrals', icon: Gift,        live: true },

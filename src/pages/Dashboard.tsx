@@ -22,7 +22,7 @@ import DashboardLayout from '../components/dashboard/DashboardLayout';
 import FirstRunSetup from '../components/dashboard/FirstRunSetup';
 import { readSetupState, shouldShowSetup } from '../lib/setup';
 import { ComingSoonPlaceholder } from '../components/dashboard/ComingSoonPlaceholder';
-import { ShoppingBag, Megaphone, Globe } from 'lucide-react';
+import { Megaphone, Globe } from 'lucide-react';
 
 interface Profile {
   id: string;
@@ -171,13 +171,8 @@ export default function Dashboard() {
       {activeTab === 'products' && <Products profile={profile} onNavigate={handleSetTab} />}
       {activeTab === 'audience' && <Audience profile={profile} onNavigate={handleSetTab} />}
       {activeTab === 'kit' && <Kit profile={profile} />}
-      {activeTab === 'orders' && (
-        <ComingSoonPlaceholder
-          title="Orders"
-          description="Track product purchases and digital downloads from your clients in one place."
-          icon={ShoppingBag}
-        />
-      )}
+      {/* Orders: the same screen as Products, opened on its orders list. */}
+      {activeTab === 'orders' && <Products key="orders" profile={profile} onNavigate={handleSetTab} initialTab="orders" />}
       {activeTab === 'customers' && <Customers profile={profile} />}
       {activeTab === 'marketing' && (
         <ComingSoonPlaceholder
