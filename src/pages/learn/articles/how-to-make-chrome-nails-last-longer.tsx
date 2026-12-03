@@ -3,11 +3,11 @@ import { ArticleSteps, ArticleTip, ArticleCallout } from '@/components/article/A
 
 registerArticle({
   slug: 'how-to-make-chrome-nails-last-longer',
-  title: 'How to Make Chrome Nails Last Longer',
+  title: 'Chrome Nail Retention: Application Tips for Nail Techs',
   coverTitle: 'Chrome That Lasts',
-  seoTitle: 'How to Make Chrome Nails Last Longer',
-  excerpt: 'Chrome that fades, chips, or dulls within days is almost always a prep or sealing issue. Here\'s how to apply chrome correctly so it stays mirror-bright for weeks.',
-  seoDescription: 'How to make chrome nails last longer. Correct application technique, gel base requirements, sealing chrome powder, and aftercare to keep chrome mirror-bright.',
+  seoTitle: 'Chrome Nail Retention: Application Tips for Nail Techs',
+  excerpt: 'When a client\'s chrome fades, chips or dulls early, look at the base layer and the seal first. Application steps for nail techs who want chrome sets to hold.',
+  seoDescription: 'Chrome nail retention for nail techs: base layer requirements, powder application, sealing the free edge and client aftercare so chrome sets hold longer.',
   category: 'nail-education',
   audience: ['pros'],
   craft: 'nails',
@@ -17,6 +17,7 @@ registerArticle({
   author: 'Nelsy Editorial',
   authorRole: 'Nail Tech Education Guide',
   publishedAt: '2026-10-21',
+  updatedAt: '2026-12-03',
   toc: [
     { id: 'why-chrome-fades', label: 'Why chrome fades and dulls' },
     { id: 'base-requirements', label: 'Base layer requirements' },
@@ -33,6 +34,7 @@ registerArticle({
     <div className="space-y-12 text-[#1A1A1A]">
       <section id="why-chrome-fades">
         <h2 className="font-serif text-2xl font-bold mb-4">Why chrome fades and dulls</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">This guide is written for nail techs. When a client comes back with chrome that has faded, chipped or gone dull, the cause is usually in the base layer, the application or the seal. Check these five points on your own process first.</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           <li><strong>Wrong base:</strong> Chrome applied over a non-tacky surface won't bond properly and will flake off</li>
           <li><strong>Top coat compatibility:</strong> Some top coats dull or frost chrome; not every top coat is chrome-safe</li>

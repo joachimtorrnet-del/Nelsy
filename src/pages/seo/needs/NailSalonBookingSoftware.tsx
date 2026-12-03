@@ -54,11 +54,11 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Nail Salon Booking Software for Solo Nail Techs',
-    description: 'What a one-chair nail business needs from booking software, how that differs from multi-staff salon software, and where Nelsy fits.',
+    headline: 'Nail Salon Booking Software for a One-Person Salon',
+    description: 'Booking software for a nail salon run by one person: what it needs, how it differs from multi-staff salon software, and where Nelsy fits. Nelsy has no team scheduling.',
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
-    dateModified: '2026-12-01',
+    dateModified: '2026-12-03',
     author: { '@type': 'Organization', name: 'Nelsy', url: 'https://getnelsy.com' },
     publisher: { '@type': 'Organization', name: 'Nelsy', url: 'https://getnelsy.com' },
     isPartOf: { '@type': 'WebSite', url: 'https://getnelsy.com' },
@@ -142,8 +142,8 @@ export default function NailSalonBookingSoftware() {
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
       <SEOMeta
-        title="Nail Salon Booking Software for Solo Nail Techs | Nelsy"
-        description="Nail salon booking software for a one-chair studio: what a solo nail tech really needs, and when a salon with several technicians should pick salon software."
+        title="Nail Salon Booking Software for a One-Person Salon | Nelsy"
+        description="Nail salon booking software for a salon run by one person. Nelsy has one calendar and no team scheduling: salons with several nail techs need other tools."
         canonical={ROUTE}
         ogType="article"
         jsonLd={JSON_LD}
@@ -164,15 +164,15 @@ export default function NailSalonBookingSoftware() {
           <div className="max-w-3xl mx-auto">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', color: PINK, marginBottom: 12, textTransform: 'uppercase' }}>
-              FOR ONE-CHAIR NAIL STUDIOS · UPDATED 1 DECEMBER 2026
+              FOR ONE-PERSON NAIL SALONS · UPDATED 3 DECEMBER 2026
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              Nail Salon Booking Software, When the Salon Is Just You
+              Nail Salon Booking Software for a One-Person Salon
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed mb-7">
-              Most nail salon booking software is designed for a reception desk and a row of technicians. If your salon is one chair, one lamp and you, you need something smaller and sharper. This guide explains what that looks like, and tells you honestly when a bigger system is the better buy.
+              Most nail salon booking software is designed for a reception desk and a row of technicians. If your salon is one chair, one lamp and you, you need something smaller. Nelsy is built for that case only: an independent nail tech, or a salon run by one person. It has no team or multi-staff scheduling, and this guide tells you when a bigger system is the better buy.
             </motion.p>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
               <SeoCTA label="Create my booking page →" position="hero" />

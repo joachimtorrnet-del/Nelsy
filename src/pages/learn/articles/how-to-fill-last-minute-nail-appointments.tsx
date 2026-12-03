@@ -26,7 +26,7 @@ registerArticle({
     { id: 'booking-link', label: 'Live availability on your booking page' },
     { id: 'preventing', label: 'Reducing cancellations in the first place' },
   ],
-  relatedSlugs: ['how-to-fill-nail-appointment-book', 'how-to-get-nail-clients-slow-season', 'nail-tech-cancellation-policy', 'nail-tech-deposit-policy'],
+  relatedSlugs: ['how-to-get-more-nail-clients', 'how-to-get-nail-clients-slow-season', 'nail-tech-cancellation-policy', 'nail-tech-deposit-policy'],
   faq: [
     { q: 'How early in advance should I post about a cancellation slot?', a: 'Post as soon as you know about the slot. The earlier you post, the more likely someone can rearrange their day to take it. A cancellation posted 48 hours out is much easier to fill than one posted 3 hours before. For same-day slots, post on Instagram Stories immediately and follow up with direct messages to your waitlist.' },
     { q: 'Should I offer a discount for last-minute slots?', a: 'Most nail techs find they can fill last-minute slots at full price through Instagram Stories, especially if they post regularly and have an engaged following. Offering a discount trains clients to hold off booking in hope of a last-minute deal. Try posting at full price first, if slots consistently go unfilled, consider a modest discount or incentive.' },

@@ -39,7 +39,7 @@ registerArticle({
     { id: 'pros-cons', label: 'Pros and cons' },
     { id: 'alternatives', label: 'GlossGenius alternatives' },
   ],
-  relatedSlugs: ['glossgenius-vs-booksy-nail-techs', 'glossgenius-vs-fresha-for-nail-techs', 'glossgenius-alternatives-nail-techs', 'fresha-vs-booksy-for-nail-techs'],
+  relatedSlugs: ['glossgenius-vs-booksy-nail-techs', 'glossgenius-vs-fresha-for-nail-techs', 'fresha-vs-booksy-for-nail-techs'],
   faq: [
     { q: 'Is GlossGenius worth it?', a: 'GlossGenius is worth it if you want a polished booking website, simple payments and fast payouts without a marketplace taking a cut of new clients. At $24 to $28/month for the Standard plan it is priced like its main competitors. It is less suited if you need a marketplace to find new clients.' },
     { q: 'Is GlossGenius good for nail salons?', a: 'For small nail salons, yes: the Gold plan ($48/month billed annually, $56 monthly) is built for businesses with up to 9 staff, and Platinum ($148 to $168/month) covers teams of 10 or more with unlimited team members. Check that the per-plan features you need, such as Google Booking and text marketing, are in the plan you pick.' },
@@ -129,7 +129,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">
-          Detailed comparisons: <Link to="/blog/glossgenius-vs-booksy-nail-techs" className={ext}>GlossGenius vs Booksy</Link>, <Link to="/blog/glossgenius-vs-fresha-for-nail-techs" className={ext}>GlossGenius vs Fresha</Link>, <Link to="/blog/glossgenius-alternatives-nail-techs" className={ext}>GlossGenius alternatives</Link>, and <Link to="/best-booking-app-for-nail-techs" className={ext}>the best booking apps for nail techs</Link>.
+          Detailed comparisons: <Link to="/blog/glossgenius-vs-booksy-nail-techs" className={ext}>GlossGenius vs Booksy</Link>, <Link to="/blog/glossgenius-vs-fresha-for-nail-techs" className={ext}>GlossGenius vs Fresha</Link>, <Link to="/glossgenius-alternative-nail-techs" className={ext}>GlossGenius alternatives</Link>, and <Link to="/best-booking-app-for-nail-techs" className={ext}>the best booking apps for nail techs</Link>.
         </p>
       </section>
     </div>

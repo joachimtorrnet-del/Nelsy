@@ -20,6 +20,9 @@ export const TOOL_LINKS = {
   '/tools/nail-tech-appointment-reminder-templates': { label: 'Appointment reminder templates', desc: 'Copy-paste reminders for every booking.' },
   '/tools/instagram-engagement-calculator': { label: 'Instagram engagement calculator', desc: 'Check the engagement rate of any account.' },
   '/tools/creator-rate-calculator': { label: 'Creator rate calculator', desc: 'Estimate what to charge for brand content.' },
+  '/tools/nail-tech-client-consultation-form': { label: 'Client consultation form', desc: 'Build a new client form to copy or print.' },
+  '/tools/mobile-nail-tech-travel-fee-calculator': { label: 'Travel fee calculator', desc: 'Price your mileage and travel time per appointment.' },
+  '/tools/nail-tech-price-increase-calculator': { label: 'Price increase calculator', desc: 'Test a new price and write the client message.' },
 } as const;
 
 export type ToolPath = keyof typeof TOOL_LINKS;

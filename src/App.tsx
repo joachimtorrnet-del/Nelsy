@@ -35,6 +35,9 @@ import GlossaryIndex from './pages/glossary/GlossaryIndex';
 import GlossaryTermPage from './pages/glossary/GlossaryTermPage';
 import CancellationPolicyGenerator from './pages/tools/CancellationPolicyGenerator';
 import AppointmentReminderTemplates from './pages/tools/AppointmentReminderTemplates';
+import ConsultationFormGenerator from './pages/tools/ConsultationFormGenerator';
+import TravelFeeCalculator from './pages/tools/TravelFeeCalculator';
+import PriceIncreaseCalculator from './pages/tools/PriceIncreaseCalculator';
 import ToolsIndex from './pages/tools/ToolsIndex';
 import BlogIndex from './pages/blog/BlogIndex';
 import BlogArticlePage from './pages/blog/BlogArticlePage';
@@ -243,6 +246,9 @@ export default function App() {
             <Route path="/learn/:slug" element={<LearnArticleRedirect />} />
             <Route path="/tools/nail-tech-cancellation-policy-generator" element={<CancellationPolicyGenerator />} />
             <Route path="/tools/nail-tech-appointment-reminder-templates" element={<AppointmentReminderTemplates />} />
+            <Route path="/tools/nail-tech-client-consultation-form" element={<ConsultationFormGenerator />} />
+            <Route path="/tools/mobile-nail-tech-travel-fee-calculator" element={<TravelFeeCalculator />} />
+            <Route path="/tools/nail-tech-price-increase-calculator" element={<PriceIncreaseCalculator />} />
 
 
 

@@ -172,7 +172,7 @@ registerArticle({
             ['Full set art', 'Art over a matched base on most nails', 'A matched nude with a French or hand-painted detail on every nail', 'Block a longer appointment and price the whole slot'],
           ]}
         />
-        <p className="text-gray-700 leading-relaxed">If you find yourself mixing nudes often, time it and publish it as its own add-on instead of absorbing the minutes. More on the method in <Link to="/blog/how-to-price-nail-services-for-profit" className="underline text-[#F52B8C]">how to price nail services for profit</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">If you find yourself mixing nudes often, time it and publish it as its own add-on instead of absorbing the minutes. More on the method in <Link to="/blog/nail-tech-pricing-guide" className="underline text-[#F52B8C]">how to price nail services for profit</Link>.</p>
       </section>
 
       <section id="selling">

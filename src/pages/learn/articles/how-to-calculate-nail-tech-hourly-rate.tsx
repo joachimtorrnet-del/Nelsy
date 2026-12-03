@@ -25,7 +25,7 @@ registerArticle({
     { id: 'comparing', label: 'Comparing to your current prices' },
     { id: 'raising', label: 'When the numbers don\'t add up' },
   ],
-  relatedSlugs: ['nail-tech-profit-margin-explained', 'nail-tech-expense-list', 'how-to-price-nail-services-for-profit', 'how-to-stop-undercharging-nail-tech'],
+  relatedSlugs: ['nail-tech-profit-margin-explained', 'nail-tech-expense-list', 'nail-tech-pricing-guide', 'how-to-stop-undercharging-nail-tech'],
   faq: [
     { q: 'What\'s a typical hourly rate for a nail tech?', a: 'There is no universal typical rate: it varies significantly by location, experience, service type, and business model. A nail tech in central London charges more than one in a rural area, and a nail tech with 10 years of experience charging for a specialist service earns more per hour than a new starter. Use the formula in this article to calculate the rate your specific situation requires, rather than benchmarking against others without understanding their cost structure.' },
     { q: 'Should I include non-billable time in my hourly rate calculation?', a: 'Yes, and this is where many nail techs undercharge. Every hour spent on admin, cleaning, ordering products, social media, and client communication is a working hour that your service prices need to support. If you work 30 actual client hours per week but 40 total work hours per week, your hourly rate calculation should be based on 30 billable hours, not 40: your prices carry those additional 10 hours.' },

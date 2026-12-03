@@ -16,6 +16,42 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.45, delay },
 } as const);
 
+// Shared by the visible FAQ and the FAQPage structured data.
+const HOW_MANY_ANSWER = 'One or two is usually enough. A 48-hour reminder gives the client time to reschedule, and a 24-hour reminder is the last call. More than two starts to feel like pressure, and clients stop reading them.';
+
+// The same 24-hour reminder in three tones, plus a firm 48-hour version that states the policy.
+const TONE_TEMPLATES: { tone: string; when: string; text: string }[] = [
+  {
+    tone: 'Friendly',
+    when: '24 hours before',
+    text: 'Hey [Client Name]! See you tomorrow at [Time] for your [Service Name] 💅 If you need to cancel or reschedule, please message me asap. Looking forward to it!',
+  },
+  {
+    tone: 'Professional',
+    when: '24 hours before',
+    text: 'Hi [Client Name], your [Service Name] appointment with [Business Name] is tomorrow at [Time]. If you need to make changes, please contact me as soon as possible. I look forward to seeing you.',
+  },
+  {
+    tone: 'Firm, policy included',
+    when: '48 hours before',
+    text: 'Hi [Client Name], reminder: your [Service Name] is booked with me for [Date] at [Time]. Please note: cancellations or reschedules must be made at least 48 hours in advance. Late cancellations and no-shows will result in your deposit being retained. Thank you, [Your Name]',
+  },
+  {
+    tone: 'Firm, policy included',
+    when: '24 hours before',
+    text: 'Hi [Client Name], this is your 24-hour reminder for your [Service Name] appointment tomorrow at [Time]. Please note that cancellations after this point will result in your deposit being non-refundable. If you need to cancel, please message immediately. Thank you.',
+  },
+];
+
+const REMINDER_TIPS: string[] = [
+  'State your cancellation notice period in at least the 24-hour reminder, so nobody can say they did not know.',
+  'Use the client\'s first name. A reminder that opens with "Dear Valued Client" reads as automated.',
+  'Keep it short: three to five sentences is enough.',
+  'Stop at two reminders per appointment.',
+  'Going for a professional tone by text or WhatsApp? Leave the emoji out.',
+  'If a booking app sends reminders for you, book yourself a test appointment and read exactly what the client receives.',
+];
+
 const JSON_LD = [
   {
     '@context': 'https://schema.org',
@@ -71,10 +107,18 @@ const JSON_LD = [
       },
       {
         '@type': 'Question',
+        name: 'How many appointment reminders should I send?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: HOW_MANY_ANSWER,
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'Can I automate appointment reminders as a nail tech?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Many booking apps can send reminder messages for you. With Nelsy today, clients who book on your Nelsy page get an email confirmation right away; reminders and follow-ups are still sent by you, and these templates make that quick.',
+          text: 'Yes. Many booking apps can send reminder messages for you. With Nelsy, clients who book on your page get an email confirmation right away and an email reminder 24 hours before the appointment. Follow-ups, text messages and DMs are still sent by you, and these templates make that quick.',
         },
       },
     ],
@@ -390,7 +434,7 @@ export default function AppointmentReminderTemplates() {
               Let confirmations send themselves
             </h2>
             <p className="text-gray-600 mb-6 max-w-lg mx-auto">
-              When a client books on your Nelsy page, they get an email confirmation with the service and time, and you get an email about the new booking. Keep these templates for your reminders and follow-ups.
+              When a client books on your Nelsy page, they get an email confirmation with the service and time, and you get an email about the new booking. Nelsy also emails the client a reminder 24 hours before. Keep these templates for texts, DMs and follow-ups.
             </p>
             <SeoCTA label="Try Nelsy free for 14 days →" position="inline" variant="primary" />
           </motion.div>
@@ -502,8 +546,38 @@ export default function AppointmentReminderTemplates() {
               <Link to="/best-booking-app-for-nail-techs" className="underline" style={{ color: PINK }}>
                 a booking app
               </Link>{' '}
-              that sends some messages for you will save time. Nelsy emails each client a confirmation as soon as they book online; for the 24-hour reminder and the follow-up, keep using these templates.
+              that sends some messages for you will save time. Nelsy emails each client a confirmation as soon as they book online and a reminder 24 hours before; for texts, DMs and the follow-up, keep using these templates.
             </p>
+          </motion.div>
+
+          <motion.div {...fadeUp()}>
+            <h2 id="tones" className="font-serif text-2xl font-bold text-[#1A1A1A] mb-4">Friendly, professional or firm: pick your tone</h2>
+            <p className="text-gray-700 mb-5">
+              The templates above are friendly by default. Here is the same reminder in three tones. Use the firm versions with new clients, or after a run of no-shows, and only if the policy they quote is the one the client agreed to when booking.
+            </p>
+            <div className="space-y-4">
+              {TONE_TEMPLATES.map((t) => (
+                <div key={`${t.tone}-${t.when}`} className="bg-white rounded-xl border border-[#F4C2C2]/30 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-[#F4C2C2]/30 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-semibold text-[#1A1A1A] text-sm">{t.tone}</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Send: {t.when}</p>
+                    </div>
+                    <CopyButton text={t.text} />
+                  </div>
+                  <p className="px-4 py-4 text-sm text-gray-700 leading-relaxed">{t.text}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div {...fadeUp()}>
+            <h2 id="reminder-tips" className="font-serif text-2xl font-bold text-[#1A1A1A] mb-4">Reminder tips</h2>
+            <ul className="space-y-2 text-gray-700 list-disc list-inside">
+              {REMINDER_TIPS.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
           </motion.div>
 
           <motion.div {...fadeUp()}>
@@ -545,8 +619,12 @@ export default function AppointmentReminderTemplates() {
                   a: 'Use the channel your client already uses to contact you. SMS has higher open rates for reminders, but if they booked via Instagram DM, reply there.',
                 },
                 {
+                  q: 'How many appointment reminders should I send?',
+                  a: HOW_MANY_ANSWER,
+                },
+                {
                   q: 'Can I automate appointment reminders as a nail tech?',
-                  a: 'Yes. Many booking apps can send reminder messages for you. With Nelsy today, clients who book on your Nelsy page get an email confirmation right away; reminders and follow-ups are still sent by you, and these templates make that quick.',
+                  a: 'Yes. Many booking apps can send reminder messages for you. With Nelsy, clients who book on your page get an email confirmation right away and an email reminder 24 hours before the appointment. Follow-ups, text messages and DMs are still sent by you, and these templates make that quick.',
                 },
               ].map((item, i) => (
                 <details key={i} className="group bg-white rounded-xl border border-[#F4C2C2]/30 p-4 cursor-pointer">

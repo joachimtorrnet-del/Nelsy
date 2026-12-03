@@ -26,7 +26,7 @@ registerArticle({
     { id: 'marketing-that-scales', label: 'Marketing that scales with you' },
     { id: 'when-youre-there', label: 'When you\'re booked out, what next' },
   ],
-  relatedSlugs: ['how-to-fill-nail-appointment-book', 'how-to-get-more-nail-clients', 'how-much-should-nail-tech-charge'],
+  relatedSlugs: ['how-to-get-more-nail-clients', 'how-much-should-nail-tech-charge'],
   faq: [
     { q: 'How long does it take to get fully booked as a nail tech?', a: 'It varies widely depending on your location, pricing, marketing effort, and how many slots you\'re trying to fill. Most nail techs who focus consistently on Instagram, word of mouth, and client retention get to consistently full books within 6–12 months. Some much faster, some longer.' },
     { q: 'Should I raise my prices once I\'m booked out?', a: 'Yes: being booked out is the clearest signal that demand exceeds supply, which means you\'re underpriced relative to your market. Raising prices reduces demand to sustainable levels while increasing revenue per appointment. See the guide on when to raise nail tech prices.' },

@@ -41,7 +41,7 @@ registerArticle({
     { id: 'which', label: 'Which one should you pick?' },
     { id: 'alternative', label: 'An alternative with no commission' },
   ],
-  relatedSlugs: ['fresha-vs-booksy-for-nail-techs', 'is-glossgenius-worth-it-nail-techs', 'glossgenius-alternatives-nail-techs', 'is-booksy-worth-it-nail-techs'],
+  relatedSlugs: ['fresha-vs-booksy-for-nail-techs', 'is-glossgenius-worth-it-nail-techs', 'is-booksy-worth-it-nail-techs'],
   faq: [
     { q: 'Is GlossGenius cheaper than Booksy?', a: 'GlossGenius Standard is $24/month billed annually ($28 otherwise), compared with $29.99/month for Booksy in the US. GlossGenius has the lower entry price. In person, GlossGenius charges 2.4% + $0.15 and the Booksy card reader 2.49% + $0.10, so the totals end up very close. Your total depends on your volume.' },
     { q: 'Does GlossGenius charge a commission on new clients?', a: 'GlossGenius\'s pricing and payments pages do not mention a marketplace or a new-client commission. Booksy charges a one-time 30% fee on a Boost client\'s first visit, up to $100, only when Boost is on.' },

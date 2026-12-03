@@ -26,12 +26,16 @@ registerArticle({
     { id: 'location-strategy', label: 'The location tag strategy' },
     { id: 'cta-strategy', label: 'Calls to action that work' },
     { id: 'dm-conversion', label: 'Converting DM enquiries' },
+    { id: 'booking-friction', label: 'Removing booking friction' },
+    { id: 'nurturing', label: 'Followers who are not ready to book yet' },
   ],
   relatedSlugs: ['how-to-get-more-nail-clients', 'how-to-grow-nail-tech-instagram', 'why-nail-page-gets-likes-but-no-bookings'],
   faq: [
     { q: 'How many Instagram followers do I need to get nail clients?', a: 'You don\'t need a large following to get local nail clients from Instagram. Nail techs with 500–1000 local followers consistently get fully booked through Instagram. The key is that followers are local and your profile is clear about how to book.' },
     { q: 'Should I post Reels or photos to get nail clients?', a: 'Both work, and Reels tend to get more reach. But photos are often better for converting that reach into bookings because clients can scroll through your portfolio. The most effective approach is to use Reels for discovery and photos for the portfolio that convinces clients to book.' },
     { q: 'How often should I post to get nail clients from Instagram?', a: '3–5 times per week is the sweet spot for growing a nail tech account. Consistency matters more than frequency: it\'s better to post 3x reliably every week than to post daily for two weeks and then go quiet for a month.' },
+    { q: 'How do I know if my Instagram followers are local?', a: 'Open Instagram Insights, go to Audience and look at Top Cities. If most of your audience is in cities far from you, your content is reaching admirers who cannot book, not potential clients. Location tags, local hashtags and your area in the first line of captions bring in more local followers.' },
+    { q: 'Should I run Instagram ads to get nail clients?', a: 'Organic comes first. If your profile does not turn organic visitors into bookings, paid ads will not fix that. Once the profile and the booking link work, location-targeted ads can add to what is already working.' },
   ],
   relatedFeatureSlugs: ['instagram-autodm', 'link-in-bio', 'audience-capture'],
   content: () => (
@@ -48,6 +52,7 @@ registerArticle({
         <ArticleCallout variant="info" title="The conversion gap">
           If a potential client sees your content, likes your work, clicks to your profile, can't immediately see how to book or where you're based, and then clicks away: you've lost a client who was ready to book. The content worked. The profile didn't.
         </ArticleCallout>
+        <ArticleTip>Diagnose before you fix. Open Instagram Insights, go to Audience and check Top Cities. If your audience is mostly in cities you don't serve, you have a reach problem (the wrong audience), not a conversion problem, and the fix is local content rather than a better profile.</ArticleTip>
       </section>
 
       <section id="profile-optimisation">
@@ -114,6 +119,33 @@ registerArticle({
           "Hey! So glad you like my work 🙏 The easiest way to book is through my online booking page: you can see my availability and secure your slot with a deposit right there. Link in bio! Let me know if you have any questions."
         </ArticleCallout>
         <p className="text-gray-700 mt-4 leading-relaxed">For more: <Link to="/blog/why-booking-through-dms-costs-nail-techs-clients" className="underline text-[#F52B8C]">Why booking through DMs costs nail techs clients</Link>.</p>
+      </section>
+
+      <section id="booking-friction">
+        <h2 className="font-serif text-2xl font-bold mb-4">Removing booking friction</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Even with local followers and a clear bio, you can lose bookings between the tap on your link and the confirmed appointment. The most common friction points, and the fix for each:</p>
+        <ArticleTable
+          headers={['Friction point', 'Fix']}
+          rows={[
+            ['Booking through DMs: several steps and delays', 'Set up an online booking page and link it directly in your bio'],
+            ['Prices are not visible on the booking page', 'Add full pricing to your service menu'],
+            ['The booking page is awkward on a phone', 'Test it on your own phone before sending clients there'],
+            ['A deposit is required but the process is unclear', 'Collect the deposit inside the booking flow and explain it upfront'],
+            ['No availability shown, so you look fully booked', 'Check your calendar settings and open more slots if you can'],
+          ]}
+        />
+      </section>
+
+      <section id="nurturing">
+        <h2 className="font-serif text-2xl font-bold mb-4">Followers who are not ready to book yet</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Some followers take time. They follow you for months, save your posts and book when the moment is right: a new job, an occasion, a treat. You can shorten that wait:</p>
+        <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
+          <li>Post availability regularly: "A few slots open this week"</li>
+          <li>Use a Stories poll as a nudge: "Thinking about getting your nails done?"</li>
+          <li>Share client stories: "She came in wanting a change, here is what we did"</li>
+          <li>Show that booking is easy: now and then, post a short Reel of the booking page in use</li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">Followers who live too far to book are not wasted either. Their likes and shares extend your reach, and they can refer a friend in your area. Keep them, and make sure your content also brings in local followers alongside them. More on this in <Link to="/blog/nail-content-that-gets-bookings" className="underline text-[#F52B8C]">nail content that gets bookings</Link>.</p>
       </section>
     </div>
   ),

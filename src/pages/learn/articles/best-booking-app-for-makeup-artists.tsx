@@ -40,7 +40,7 @@ registerArticle({
     { id: 'nelsy', label: 'Nelsy' },
     { id: 'verdict', label: 'Verdict' },
   ],
-  relatedSlugs: ['best-link-in-bio-for-beauty-creators', 'best-booking-app-for-lash-techs', 'acuity-scheduling-alternatives-nail-techs', 'square-appointments-alternatives-nail-techs'],
+  relatedSlugs: ['best-link-in-bio-for-beauty-creators', 'best-booking-app-for-lash-techs'],
   faq: [
     { q: 'What booking app do makeup artists use?', a: 'Bridal and event makeup artists often use client management tools like HoneyBook for contracts, invoices and payment plans. Artists with a studio or lesson business tend to use booking apps like Acuity Scheduling, GlossGenius, Square Appointments or Nelsy.' },
     { q: 'How should a makeup artist take a deposit for a wedding?', a: 'Take a non-refundable deposit or retainer to hold the date, with the balance due before or on the day. Tools with invoices and payment plans (HoneyBook), built-in deposits (GlossGenius), payments at booking (Acuity) or a deposit setting per service (Nelsy) can handle this.' },

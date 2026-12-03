@@ -37,7 +37,7 @@ registerArticle({
     { id: 'worked-example', label: 'Worked example' },
     { id: 'using-the-number', label: 'Using the number to price correctly' },
   ],
-  relatedSlugs: ['how-to-price-nail-services-for-profit', 'how-much-should-nail-tech-charge', 'nail-tech-price-list-examples', 'how-to-increase-appointment-value'],
+  relatedSlugs: ['nail-tech-pricing-guide', 'how-much-should-nail-tech-charge', 'nail-tech-price-list-examples', 'how-to-increase-appointment-value'],
   faq: [
     { q: 'What percentage of my nail appointment price should be product cost?', a: 'There is no official figure, and the share varies a lot by service: a gel manicure uses little product, while extensions use much more. In the example in this article, product is about 6% of a £38 gel manicure. The more useful test is whether your price covers product, your time and your overheads with profit left over. If product is a large share of the price, check your usage and supplier prices first, then your price.' },
     { q: 'Do I need to track every drop of product?', a: 'No, a reasonable estimate is enough. For bottles, note the date you open one and the date it runs out, count the clients in between, and divide: a £12 bottle that lasts 80 clients costs £0.15 per client. Do this once for your main products and update it when you change brands or prices.' },
@@ -121,7 +121,7 @@ registerArticle({
           Total cost = 2.25 + 25 + 3.75 = <strong>£31</strong>.<br />
           With a 20% profit margin on top: £31 × 1.20 = £37.20, rounded to <strong>£38</strong>.
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Run this for each service with the <Link to="/tools/nail-tech-pricing-calculator" className={link}>nail tech pricing calculator</Link>. See also: <Link to="/blog/how-to-price-nail-services-for-profit" className={link}>how to price nail services for profit</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Run this for each service with the <Link to="/tools/nail-tech-pricing-calculator" className={link}>nail tech pricing calculator</Link>. See also: <Link to="/blog/nail-tech-pricing-guide" className={link}>how to price nail services for profit</Link>.</p>
       </section>
     </div>
   ),

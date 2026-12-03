@@ -4,11 +4,11 @@ import { ArticleCallout, ArticleTable } from '@/components/article/ArticleBodyCo
 
 registerArticle({
   slug: 'why-does-gel-polish-peel-off',
-  title: 'Why Does Gel Polish Peel Off? Common Causes and Fixes',
+  title: 'Why Clients\' Gel Polish Peels: Causes and Fixes for Nail Techs',
   coverTitle: 'Why Gel Polish Peels',
-  seoTitle: 'Why Does Gel Polish Peel Off? Causes and Fixes',
-  excerpt: 'Gel polish that peels within days is frustrating, but nearly always fixable. Here are the most common reasons gel polish fails and exactly how to address each one.',
-  seoDescription: 'Why does gel polish peel off? Common causes of gel polish peeling (prep issues, curing problems, application errors, and aftercare mistakes) with practical fixes.',
+  seoTitle: 'Why Does Gel Polish Peel Off? Fixes for Nail Techs',
+  excerpt: 'A client whose gel polish peels within days points to a fixable step in your service. The common causes in prep, application, curing and aftercare, with a fix for each.',
+  seoDescription: 'Why does gel polish peel off? A troubleshooting guide for nail techs: prep, application, curing and aftercare causes, with a practical fix for each one.',
   category: 'nail-education',
   audience: ['pros'],
   craft: 'nails',
@@ -18,6 +18,7 @@ registerArticle({
   author: 'Nelsy Editorial',
   authorRole: 'Nail Tech Education Guide',
   publishedAt: '2026-10-21',
+  updatedAt: '2026-12-03',
   toc: [
     { id: 'prep-causes', label: 'Prep causes' },
     { id: 'application-causes', label: 'Application causes' },
@@ -34,6 +35,7 @@ registerArticle({
     <div className="space-y-12 text-[#1A1A1A]">
       <section id="prep-causes">
         <h2 className="font-serif text-2xl font-bold mb-4">Prep causes</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">This guide is for nail techs whose clients come back with peeling gel polish. Work through the causes in the order of your service, starting with prep, and change one step at a time so you can see what fixed it.</p>
         <ArticleTable
           headers={['Cause', 'Fix']}
           rows={[

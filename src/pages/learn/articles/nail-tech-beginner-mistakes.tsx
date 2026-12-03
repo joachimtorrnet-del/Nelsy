@@ -45,7 +45,7 @@ registerArticle({
           </div>
           <div>
             <p className="font-semibold text-gray-900 mb-1">Pricing based on what others charge, not what you need</p>
-            <p className="text-gray-700 leading-relaxed">Your prices should cover your costs and generate your target income, not just be slightly below whoever showed up first in a Google search. Do the maths before you decide. See: <Link to="/blog/how-to-price-nail-services-for-profit" className="underline text-[#F52B8C]">how to price nail services for profit</Link>.</p>
+            <p className="text-gray-700 leading-relaxed">Your prices should cover your costs and generate your target income, not just be slightly below whoever showed up first in a Google search. Do the maths before you decide. See: <Link to="/blog/nail-tech-pricing-guide" className="underline text-[#F52B8C]">how to price nail services for profit</Link>.</p>
           </div>
           <div>
             <p className="font-semibold text-gray-900 mb-1">Not charging for nail art</p>

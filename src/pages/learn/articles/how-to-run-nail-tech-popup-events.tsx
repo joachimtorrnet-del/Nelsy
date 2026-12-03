@@ -26,7 +26,7 @@ registerArticle({
     { id: 'promotion', label: 'Promoting your pop-up' },
     { id: 'converting', label: 'Converting pop-up clients to regulars' },
   ],
-  relatedSlugs: ['how-to-work-with-local-businesses-nail-tech', 'how-to-get-more-local-nail-clients', 'how-to-get-first-10-nail-clients', 'how-to-fill-nail-appointment-book'],
+  relatedSlugs: ['how-to-work-with-local-businesses-nail-tech', 'how-to-get-more-local-nail-clients', 'how-to-get-first-10-nail-clients', 'how-to-get-more-nail-clients'],
   faq: [
     { q: 'How much should I charge at a nail pop-up?', a: 'Pop-ups typically offer quick, simple services at accessible prices: nail polish application, simple gel polish, or nail art on existing nails rather than full extension sets. Pricing depends on your services and the event format, but quick-format services (express gel, nail art on 2 nails) allow more clients per hour. Set prices that make sense for your speed at a pop-up versus your regular appointment pricing.' },
     { q: 'What services work best at a pop-up?', a: 'Services that are fast, low-risk, and visually impressive work best. Nail art (on clients\' own nails), simple gel polish, chrome effects, nail wraps, and press-on sets are all popular pop-up formats. Full acrylic or extension sets are generally too slow for a pop-up context unless you\'re booking specific extended time slots.' },

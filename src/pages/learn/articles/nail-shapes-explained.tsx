@@ -4,11 +4,11 @@ import { ArticleTable, ArticleImage } from '@/components/article/ArticleBodyComp
 
 registerArticle({
   slug: 'nail-shapes-explained',
-  title: 'Nail Shapes Explained: Almond, Square, Coffin, Oval and More',
+  title: 'Nail Shapes Guide for Nail Techs: Filing and Client Consultations',
   coverTitle: 'Nail Shapes Explained',
-  seoTitle: 'Nail Shapes Explained: Almond, Square, Coffin, Oval and More',
-  excerpt: 'Not sure which nail shape is right for you, or how to describe what you want? Here\'s a complete guide to every nail shape, what makes each distinct, and who it suits.',
-  seoDescription: 'Nail shapes explained: almond, square, coffin, oval, round, stiletto and squoval. What each shape looks like, who it suits and which is easiest to maintain.',
+  seoTitle: 'Nail Shapes Guide for Nail Techs: Filing and Consultations',
+  excerpt: 'A nail shapes guide for nail techs: what defines each shape, which clients and lengths it suits, links to the filing steps, and how to guide the choice in a consultation.',
+  seoDescription: 'Nail shapes guide for nail techs: square, round, oval, squoval, almond, coffin and stiletto, who each suits, filing guides and client consultation tips.',
   category: 'nail-education',
   audience: ['pros'],
   craft: 'nails',
@@ -17,7 +17,7 @@ registerArticle({
   heroImageAlt: 'Nail shapes explained',
   author: 'Nelsy Editorial',
   authorRole: 'Nail Tech Education Guide',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-03',
   publishedAt: '2026-10-21',
   tldr: {
     answer: "The main nail shapes are square, round, oval, squoval, almond, coffin (ballerina) and stiletto, and squoval is the safest all-round choice.",
@@ -50,6 +50,7 @@ registerArticle({
     <div className="space-y-12 text-[#1A1A1A]">
       <section id="shape-overview">
         <h2 className="font-serif text-2xl font-bold mb-4">Quick reference: all shapes</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">This guide is written for nail techs. Use the table in a consultation to agree on a shape before you pick up a file, and use the links under the shapes for the filing steps.</p>
         <ArticleTable
           headers={['Shape', 'Key characteristic', 'Best for', 'Maintenance']}
           rows={[

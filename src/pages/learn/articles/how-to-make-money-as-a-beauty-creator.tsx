@@ -77,7 +77,7 @@ registerArticle({
       <section id="services">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Client bookings</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">If you&apos;re a beauty pro, your content is already a booking engine. The money is lost between &quot;I love this set&quot; and an actual appointment: DMs back and forth, no deposit, no-shows. A booking link in your bio with services, prices and a deposit fixes that.</p>
-        <p className="text-gray-700 leading-relaxed">Read: <Link to="/blog/how-to-turn-instagram-followers-into-nail-clients" className={a}>how to turn followers into clients</Link> and <Link to="/nail-tech-deposits" className={a}>how to take deposits</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">Read: <Link to="/blog/how-to-get-nail-clients-from-instagram" className={a}>how to turn followers into clients</Link> and <Link to="/nail-tech-deposits" className={a}>how to take deposits</Link>.</p>
       </section>
 
       <section id="courses">

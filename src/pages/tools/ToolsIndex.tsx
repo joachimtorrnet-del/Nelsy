@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Calculator, ShieldCheck, BellRing, Heart, BadgeDollarSign, Wallet, CalendarX, Scale, PiggyBank, Store, UserRound, MessageSquareText, AtSign } from 'lucide-react';
+import { Calculator, ShieldCheck, BellRing, Heart, BadgeDollarSign, Wallet, CalendarX, Scale, PiggyBank, Store, UserRound, MessageSquareText, AtSign, ClipboardList, Car, TrendingUp } from 'lucide-react';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -84,6 +84,24 @@ const TOOLS = [
     title: 'Username Generator',
     description: 'Instagram and TikTok handle ideas from your name and craft that follow each app\'s rules.',
     href: '/tools/username-generator',
+  },
+  {
+    Icon: ClipboardList,
+    title: 'Client Consultation Form',
+    description: 'Build a new client consultation form with the sections you need, then copy or print it.',
+    href: '/tools/nail-tech-client-consultation-form',
+  },
+  {
+    Icon: Car,
+    title: 'Mobile Nail Tech Travel Fee Calculator',
+    description: 'Turn your distance, travel time and parking into a travel fee per appointment.',
+    href: '/tools/mobile-nail-tech-travel-fee-calculator',
+  },
+  {
+    Icon: TrendingUp,
+    title: 'Nail Tech Price Increase Calculator',
+    description: 'See your new price, revenue before and after, your break-even point and a client message.',
+    href: '/tools/nail-tech-price-increase-calculator',
   },
 ];
 

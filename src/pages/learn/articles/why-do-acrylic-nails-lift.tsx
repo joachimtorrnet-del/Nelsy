@@ -4,11 +4,11 @@ import { ArticleCallout, ArticleTable } from '@/components/article/ArticleBodyCo
 
 registerArticle({
   slug: 'why-do-acrylic-nails-lift',
-  title: 'Why Do Acrylic Nails Lift? 12 Common Causes',
+  title: 'Why Acrylic Nails Lift: 12 Causes Nail Techs Can Fix',
   coverTitle: '12 Causes of Acrylic Lifting',
-  seoTitle: 'Why Do Acrylic Nails Lift? 12 Common Causes Explained',
-  excerpt: 'Lifting is one of the most common acrylic problems, but it\'s almost always preventable. Here are 12 causes of acrylic lifting and how to fix each one.',
-  seoDescription: 'Why do acrylic nails lift? 12 common causes including prep mistakes, product errors, application issues, and aftercare problems, with practical fixes for each.',
+  seoTitle: 'Why Do Acrylic Nails Lift? 12 Causes Nail Techs Can Fix',
+  excerpt: 'When a client\'s acrylics lift, the cause is usually in prep, product, application or aftercare. Here are 12 causes of acrylic lifting and how a nail tech can fix each one.',
+  seoDescription: 'Why do acrylic nails lift? 12 causes a nail tech can fix, grouped by prep, product, application and client aftercare, with a practical fix for each one.',
   category: 'nail-education',
   audience: ['pros'],
   craft: 'nails',
@@ -18,6 +18,7 @@ registerArticle({
   author: 'Nelsy Editorial',
   authorRole: 'Nail Tech Education Guide',
   publishedAt: '2026-10-21',
+  updatedAt: '2026-12-03',
   toc: [
     { id: 'prep-causes', label: 'Prep-related causes' },
     { id: 'product-causes', label: 'Product-related causes' },
@@ -34,6 +35,7 @@ registerArticle({
     <div className="space-y-12 text-[#1A1A1A]">
       <section id="prep-causes">
         <h2 className="font-serif text-2xl font-bold mb-4">Prep-related causes (causes 1–4)</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">This guide is for nail techs whose clients come back with lifting. The 12 causes below are grouped by where they happen in your service, so you can check your own process step by step, starting with prep.</p>
         <ArticleTable
           headers={['Cause', 'Why it causes lifting', 'Fix']}
           rows={[

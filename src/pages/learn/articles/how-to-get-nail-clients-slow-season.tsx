@@ -26,7 +26,7 @@ registerArticle({
     { id: 'plan-ahead', label: 'Planning for next season' },
     { id: 'use-the-time', label: 'What to do with the quieter time' },
   ],
-  relatedSlugs: ['how-to-fill-nail-appointment-book', 'how-to-bring-back-old-nail-clients', 'how-to-fill-last-minute-nail-appointments', 'how-to-get-more-nail-clients'],
+  relatedSlugs: ['how-to-get-more-nail-clients', 'how-to-bring-back-old-nail-clients', 'how-to-fill-last-minute-nail-appointments'],
   faq: [
     { q: 'Should I discount my services in January to get more bookings?', a: 'Discounting to fill quiet periods can work short-term but has costs: it devalues your services, attracts price-sensitive clients who won\'t convert to loyal full-price clients, and sets an expectation that January = cheap. A more sustainable approach is to offer added value (a free add-on, a "nail health check" consultation) rather than price reductions. Fill quiet periods by reaching out to dormant clients, promoting new services, and running content that creates demand.' },
     { q: 'How long does January typically last as a slow period?', a: 'For most nail techs in the UK, January is the quietest month, with a gradual return to normal by mid-to-late February. The period right after the back-to-school rush in September can also be slow. Planning for these patterns rather than being surprised by them makes a significant difference.' },

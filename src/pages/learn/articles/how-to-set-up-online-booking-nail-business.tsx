@@ -26,7 +26,7 @@ registerArticle({
     { id: 'setup-deposits', label: 'Step 5: Configure deposits and policies' },
     { id: 'launch', label: 'Step 6: Launch and share your link' },
   ],
-  relatedSlugs: ['how-online-booking-works-nail-techs', 'nail-tech-deposit-policy', 'how-to-move-from-instagram-dms-to-online-booking'],
+  relatedSlugs: ['nail-tech-deposit-policy', 'how-to-move-from-instagram-dms-to-online-booking'],
   faq: [
     { q: 'How long does it take to set up online booking?', a: 'Most nail techs can set up a complete booking page in 2–4 hours: 30 minutes choosing and signing up for a platform, 30–60 minutes setting up services and availability, 30 minutes configuring deposits and policies, and 30 minutes on the profile. Allow extra time for testing the client experience and setting up payment.' },
     { q: 'Should I set up online booking before or after I have clients?', a: 'Before, even if you have zero clients, launching with online booking from the start is much easier than migrating clients from DM booking later. Share your booking link in your first Instagram post about your nail business.' },

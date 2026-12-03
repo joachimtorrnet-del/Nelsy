@@ -54,6 +54,14 @@ const FAQ: { q: string; a: string }[] = [
     q: 'Can I switch booking apps later?',
     a: 'Yes, though the transition involves moving your client list, re-uploading services and updating your booking links wherever you\'ve shared them. It\'s easier to choose the right tool at the start, but switching is manageable. Export your client data before you close your account anywhere.',
   },
+  {
+    q: 'How do I test a booking app before committing?',
+    a: 'Use the free trial as a client would. Book yourself a test appointment on your phone from a link, take a test deposit and check you can refund it, then cancel inside and outside your notice window to see what happens to the deposit. Run the monthly cost formula on this page with your own numbers, and check you can export your client list.',
+  },
+  {
+    q: 'Do I need scheduling software, or can I take bookings by DM?',
+    a: 'You can start with DMs. They do not collect deposits, they keep no client history, they can be forgotten or double-booked, and they need you to reply at all hours. Scheduling software confirms the booking, takes the deposit and stores client notes without you typing a reply.',
+  },
 ];
 
 // Four more apps nail techs compare. Every figure is quoted from the vendor's own page, checked 1 December 2026.
@@ -145,6 +153,8 @@ const TOC_ITEMS = [
   { id: 'glossgenius', label: 'GlossGenius' },
   { id: 'more-apps', label: 'Square Appointments, Acuity, StyleSeat and Vagaro' },
   { id: 'best-fit', label: 'Best fit by nail tech type' },
+  { id: 'real-cost', label: 'Work out the real monthly cost' },
+  { id: 'test-before-committing', label: 'How to test an app before you commit' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -201,6 +211,31 @@ const COMPARISON_ROWS: {
     feature: 'Online card fee',
     nelsy: 'Stripe standard', fresha: '1.29% + €0.15', booksy: '2.69% + $0.30 (US)', glossgenius: '3.4% + $0.15 (card on file / online)',
   },
+];
+
+// Worked example for the "real monthly cost" section. Subscriptions and online card fees are the ones in
+// COMPARISON_ROWS above (official pricing pages, checked 23 November 2026); the rest is arithmetic.
+const COST_EXAMPLE: { app: string; subscription: string; perPayment: string; cardFees: string; total: string }[] = [
+  { app: 'Fresha (Independent)', subscription: '€14.95', perPayment: '1.29% × 60 + €0.15 = €0.92', cardFees: '€55.44', total: 'about €70.39' },
+  { app: 'Booksy (US)', subscription: '$29.99', perPayment: '2.69% × 60 + $0.30 = $1.91', cardFees: '$114.84', total: 'about $144.83' },
+  { app: 'GlossGenius (Standard, monthly)', subscription: '$28', perPayment: '3.4% × 60 + $0.15 = $2.19', cardFees: '$131.40', total: 'about $159.40' },
+  { app: 'Nelsy', subscription: '$29.99', perPayment: 'Stripe\'s standard rate for your country', cardFees: 'Look up your Stripe rate', total: '$29.99 + Stripe fees' },
+];
+
+const TEST_STEPS: { title: string; text: string }[] = [
+  { title: 'Book a test appointment on yourself', text: 'On your phone, from a link, the way a follower would. Count the taps from the link to a confirmed booking.' },
+  { title: 'Take a test deposit', text: 'Check that the client sees the amount and your policy before paying, and that you can refund it.' },
+  { title: 'Run the cost formula', text: 'Use your real number of appointments, your average price and the way your clients pay.' },
+  { title: 'Check reminders and cancellations', text: 'Cancel your test booking inside and outside your notice window and see what happens to the deposit.' },
+  { title: 'Check the data export', text: 'Make sure you can download your client list if you ever switch.' },
+];
+
+const RED_FLAGS: string[] = [
+  'No deposit or cancellation fee support: you carry all the no-show risk.',
+  'A client booking flow that is awkward on a phone.',
+  'No client history or notes.',
+  'Fees you cannot calculate in advance at your volume.',
+  'No way to export your client list.',
 ];
 
 function CompCell({ value }: { value: CellValue }) {
@@ -556,6 +591,87 @@ export default function BestBookingApp() {
                       </p>
                     </div>
                   ))}
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Real monthly cost */}
+            <div id="real-cost" className="scroll-mt-20">
+              <motion.div {...fadeUp()}>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Work out the real monthly cost</h2>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  The subscription is only one part of the bill. A solo nail tech does not need staff rotas or multi-location reports, so compare apps on what they cost you at your own volume, card fees and new client fees included.
+                </p>
+                <div className="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-5">
+                  <p className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-2">Formula</p>
+                  <p className="text-sm font-semibold text-gray-900 leading-relaxed">
+                    Monthly cost = subscription + (number of card payments × card fee per payment) + any fees on new marketplace clients
+                  </p>
+                </div>
+                <p className="text-gray-600 leading-relaxed mb-5">
+                  Example only: 60 appointments a month at 60 (dollars or euros), all paid online by card, no marketplace clients. Subscriptions and online card fees are the ones in the comparison table above (official pricing pages, checked 23 November 2026, excluding tax).
+                </p>
+                <div className="overflow-x-auto -mx-4 sm:mx-0">
+                  <div className="min-w-[600px] sm:min-w-0 px-4 sm:px-0">
+                    <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+                      <table className="w-full border-collapse text-left">
+                        <caption className="sr-only">Worked example of the monthly cost of four booking apps for 60 online card payments of 60</caption>
+                        <thead>
+                          <tr className="bg-gray-50 border-b border-gray-200">
+                            {['App', 'Subscription', 'Card fee per payment of 60', 'Card fees × 60', 'Total'].map((h) => (
+                              <th key={h} scope="col" className="px-3 py-3 text-xs font-bold text-gray-500 uppercase tracking-wide">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {COST_EXAMPLE.map((row, i) => (
+                            <tr key={row.app} className={`border-b border-gray-100 last:border-0 align-top ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/30'}`}>
+                              <th scope="row" className="px-3 py-3.5 text-sm font-bold text-gray-900">{row.app}</th>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{row.subscription}</td>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{row.perPayment}</td>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{row.cardFees}</td>
+                              <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{row.total}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-gray-600 leading-relaxed mt-5 mb-4">
+                  Change one input and the ranking can change. Marketplace clients add more: Booksy Boost takes 30% of a new client's first visit, up to $100 in the US, and Fresha charges a one-time fee on new marketplace clients whose rate is not published on its pricing page. Payments made in cash at your studio carry no card fee in any app, so if most of your clients pay cash, the subscription is the cost that matters most.
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  A marketplace is only worth its fees if clients in your area use it. A simple solo tool is only worth its subscription if it handles deposits and reminders reliably. Match the tool to where your clients come from.
+                </p>
+              </motion.div>
+            </div>
+
+            {/* Test before committing */}
+            <div id="test-before-committing" className="scroll-mt-20">
+              <motion.div {...fadeUp()}>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-5">How to test an app before you commit</h2>
+                <ol className="space-y-4">
+                  {TEST_STEPS.map((step, i) => (
+                    <li key={step.title} className="flex gap-4 items-start">
+                      <span className="flex-shrink-0 w-7 h-7 rounded-full text-white text-sm font-bold flex items-center justify-center" style={{ backgroundColor: PINK }}>{i + 1}</span>
+                      <div>
+                        <p className="font-semibold text-gray-900 text-sm">{step.title}</p>
+                        <p className="text-sm text-gray-500 leading-relaxed mt-0.5">{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div className="bg-amber-50 rounded-xl p-5 border border-amber-200 mt-6">
+                  <p className="text-xs font-bold tracking-widest text-amber-800 uppercase mb-3">Red flags to watch for</p>
+                  <ul className="space-y-2">
+                    {RED_FLAGS.map((flag) => (
+                      <li key={flag} className="flex items-start gap-2 text-sm text-amber-900">
+                        <span className="flex-shrink-0 mt-0.5">→</span>
+                        {flag}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.div>
             </div>

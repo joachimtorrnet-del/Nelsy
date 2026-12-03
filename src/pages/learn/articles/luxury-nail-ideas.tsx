@@ -197,7 +197,7 @@ registerArticle({
           <li>A carousel of your premium tier: one set per slide, with the menu name and what is included.</li>
           <li>Your setup: the clean desk, the tools, the products you use. The experience is part of what you sell.</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">Use the same service names in your captions as on your booking page, and send people to the link in your bio. The next step is covered in <Link to="/blog/how-to-turn-instagram-followers-into-nail-clients" className="underline text-[#F52B8C]">how to turn Instagram followers into nail clients</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">Use the same service names in your captions as on your booking page, and send people to the link in your bio. The next step is covered in <Link to="/blog/how-to-get-nail-clients-from-instagram" className="underline text-[#F52B8C]">how to turn Instagram followers into nail clients</Link>.</p>
       </section>
     </div>
   ),

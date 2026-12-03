@@ -25,7 +25,7 @@ registerArticle({
     { id: 'booking-platform', label: 'Using your booking platform' },
     { id: 'handling-not-sure', label: 'When clients say "I\'ll let you know"' },
   ],
-  relatedSlugs: ['how-to-increase-nail-client-retention', 'how-to-increase-appointment-value', 'how-to-get-booked-out-as-nail-tech', 'how-to-fill-nail-appointment-book'],
+  relatedSlugs: ['how-to-increase-nail-client-retention', 'how-to-increase-appointment-value', 'how-to-get-booked-out-as-nail-tech', 'how-to-get-more-nail-clients'],
   faq: [
     { q: 'When should I ask a nail client to rebook?', a: 'At the end of the appointment, before the client leaves. This is the moment when they\'re most satisfied: their nails are fresh, they\'re happy with the result. A natural rebooking question in this moment converts at a much higher rate than a follow-up message the next day. Get into the habit of asking every client, every time.' },
     { q: 'What if a client doesn\'t want to book ahead?', a: 'Some clients genuinely can\'t plan ahead. Accept this gracefully and have a system for reaching them: a reminder message 2 weeks after their appointment ("Your nails will be ready for a refresh soon. Link in bio to book") keeps you visible without being pushy.' },

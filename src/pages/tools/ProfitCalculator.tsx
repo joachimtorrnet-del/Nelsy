@@ -129,7 +129,7 @@ export default function ProfitCalculator() {
         { label: 'Nail tech profit margin explained', href: '/blog/nail-tech-profit-margin-explained' },
         { label: 'Nail tech break-even point', href: '/blog/nail-tech-break-even-point' },
         { label: 'Nail tech expense list', href: '/blog/nail-tech-expense-list' },
-        { label: 'How to price nail services for profit', href: '/blog/how-to-price-nail-services-for-profit' },
+        { label: 'How to price nail services for profit', href: '/blog/nail-tech-pricing-guide' },
         { label: 'Booth rental vs commission', href: '/blog/booth-rental-vs-commission-nail-techs' },
       ]}
     >

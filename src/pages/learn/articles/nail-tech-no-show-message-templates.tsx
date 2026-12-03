@@ -24,7 +24,7 @@ registerArticle({
     { id: 'repeat-no-show', label: 'Repeat no-show' },
     { id: 'rebook-conditions', label: 'Conditional rebook message' },
   ],
-  relatedSlugs: ['nail-tech-cancellation-message-templates', 'nail-tech-appointment-reminder-templates', 'how-to-deal-with-nail-client-no-shows', 'nail-tech-deposit-policy'],
+  relatedSlugs: ['nail-tech-cancellation-message-templates', 'how-to-deal-with-nail-client-no-shows', 'nail-tech-deposit-policy'],
   faq: [
     { q: 'Should I reach out to a client who no-showed?', a: 'Yes: a brief, neutral message gives the client a chance to explain (emergencies happen). It also puts your policy on record. Send it the same day or within a few hours of the missed appointment. Keep it short and professional, not passive-aggressive.' },
     { q: 'Can I refuse to rebook a client who no-showed?', a: 'Yes. If a client has a history of no-shows or last-minute cancellations, you can decline to rebook, or make rebooking conditional on a larger deposit or full prepayment. This is your business: protecting your time is entirely reasonable.' },

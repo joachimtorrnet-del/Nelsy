@@ -98,6 +98,8 @@ export const TOOLS: NavTool[] = [
   { slug: 'booking-app-fee-calculator',          title: 'Booking App Fee Calculator',          category: 'calculator', route: '/tools/booking-app-fee-calculator' },
   { slug: 'instagram-engagement-calculator',     title: 'Instagram Engagement Rate Calculator',category: 'calculator', route: '/tools/instagram-engagement-calculator', },
   { slug: 'creator-rate-calculator',             title: 'Creator Rate Calculator',             category: 'calculator', route: '/tools/creator-rate-calculator', },
+  { slug: 'mobile-nail-tech-travel-fee-calculator', title: 'Mobile Nail Tech Travel Fee Calculator', category: 'calculator', route: '/tools/mobile-nail-tech-travel-fee-calculator' },
+  { slug: 'nail-tech-price-increase-calculator', title: 'Nail Tech Price Increase Calculator', category: 'calculator', route: '/tools/nail-tech-price-increase-calculator' },
   // Generators
   { slug: 'nail-tech-cancellation-policy-generator', title: 'Cancellation Policy Generator',  category: 'generator',  route: '/tools/nail-tech-cancellation-policy-generator' },
   { slug: 'beauty-business-name-generator',      title: 'Beauty Business Name Generator',      category: 'generator',  route: '/tools/beauty-business-name-generator', },
@@ -106,6 +108,7 @@ export const TOOLS: NavTool[] = [
   { slug: 'username-generator',                  title: 'Link-in-Bio Username Generator',      category: 'generator',  route: '/tools/username-generator',          },
   // Templates
   { slug: 'nail-tech-appointment-reminder-templates', title: 'Appointment Reminder Templates', category: 'template',   route: '/tools/nail-tech-appointment-reminder-templates' },
+  { slug: 'nail-tech-client-consultation-form', title: 'Client Consultation Form', category: 'template', route: '/tools/nail-tech-client-consultation-form' },
 ];
 
 export const TOOL_CATEGORIES: { key: ToolCategory; label: string }[] = [

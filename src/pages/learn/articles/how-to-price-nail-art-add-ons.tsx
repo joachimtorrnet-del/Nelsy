@@ -25,7 +25,7 @@ registerArticle({
     { id: 'presenting-add-ons', label: 'How to present add-ons to clients' },
     { id: 'common-mistakes', label: 'Common pricing mistakes' },
   ],
-  relatedSlugs: ['how-to-create-nail-service-menu', 'nail-tech-price-list-examples', 'how-to-increase-appointment-value', 'how-to-price-nail-services-for-profit'],
+  relatedSlugs: ['how-to-create-nail-service-menu', 'nail-tech-price-list-examples', 'how-to-increase-appointment-value', 'nail-tech-pricing-guide'],
   faq: [
     { q: 'Should I charge per nail or per set for nail art?', a: 'Both models work: choose based on how you deliver the service. Per-nail pricing is clear and scalable: clients choose how many nails, you charge accordingly. Per-set pricing is simpler for clients who want all nails done. A hybrid works well: "nail art, from £15 for 2 accent nails, full set from £35." The key is clarity at booking, not mid-appointment surprises.' },
     { q: 'How do I charge for time-intensive nail art like 3D or hand-painted designs?', a: 'For time-intensive nail art, price by the hour is the most honest method: calculate your hourly rate, estimate the time, and price accordingly. Alternatively, create a fixed "bespoke nail art" service at a premium price that covers your anticipated time. Always quote the client before starting: "this design will be an additional £X", so there are no surprises at payment.' },

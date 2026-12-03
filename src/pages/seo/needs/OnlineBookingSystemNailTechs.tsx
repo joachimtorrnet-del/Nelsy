@@ -46,6 +46,10 @@ const FAQ: { q: string; a: string }[] = [
     a: 'No. On Nelsy you choose for each service: pay on arrival, a deposit, or full payment at booking. Online payments go through Stripe, directly to you. Stripe is not available in every country; where it is not, clients still book online and pay you at the studio.',
   },
   {
+    q: 'How does a deposit work with online booking?',
+    a: 'You set the deposit on the service. The client pays it by card while she books, before the appointment is confirmed, and the rest is paid at the appointment. If she cancels, your cancellation policy decides whether the deposit is refunded, so state that policy before she pays. On Nelsy the deposit goes through Stripe, directly to you.',
+  },
+  {
     q: 'Will times show correctly if a client is in another time zone?',
     a: 'Your opening hours follow your own time zone, so the times you set are the times you work. Prices are shown in your own currency.',
   },
@@ -90,6 +94,7 @@ const TOC_ITEMS = [
   { id: 'client-books', label: 'Step 3: the client picks a time' },
   { id: 'confirmation', label: 'Step 4: confirmation and reminder' },
   { id: 'changes', label: 'Step 5: changes and cancellations' },
+  { id: 'your-side', label: 'What you see on your side' },
   { id: 'limits', label: 'What Nelsy does not do' },
   { id: 'faq', label: 'FAQ' },
 ];
@@ -295,6 +300,34 @@ export default function OnlineBookingSystemNailTechs() {
                 And when a long-standing regular texts "same time in three weeks?", you add that booking yourself. It lands in the same calendar, blocks the same slot and joins her visit history.
               </p>
             </Step>
+
+            <div id="your-side" className="scroll-mt-20">
+              <motion.div {...fadeUp()}>
+                <h2 className={H2}>What you see on your side</h2>
+                <p className={P}>
+                  The five steps above are mostly the client's view. Here is what the same booking looks like from your chair, without you sending a message.
+                </p>
+                <ul className="space-y-2.5">
+                  {[
+                    'An email tells you a new booking has been made.',
+                    'The appointment is already in your diary, and the slot is gone from your page.',
+                    'The booking shows who is coming, for which service, and how to reach her.',
+                    'If you asked for a deposit or full payment, it was paid at booking. A cash or card payment taken at the studio can be recorded on the booking afterwards.',
+                    'Your client list fills up as people book, so her visit history starts with this appointment.',
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5 text-sm text-gray-600 leading-relaxed">
+                      <span className="flex-shrink-0 w-4 h-4 rounded-full text-white text-xs font-bold flex items-center justify-center mt-0.5" style={{ backgroundColor: PINK }}>✓</span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-gray-600 leading-relaxed mt-5">
+                  Ready to set it up? Follow our guide on{' '}
+                  <Link to="/blog/how-to-set-up-online-booking-nail-business" className={LINK}>how to set up online booking for your nail business</Link>, and write your rules first with the guide to a{' '}
+                  <Link to="/blog/nail-tech-deposit-policy" className={LINK}>nail tech deposit policy</Link>.
+                </p>
+              </motion.div>
+            </div>
 
             <div id="limits" className="scroll-mt-20">
               <motion.div {...fadeUp()}>

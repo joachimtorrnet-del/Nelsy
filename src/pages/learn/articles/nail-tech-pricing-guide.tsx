@@ -32,6 +32,7 @@ registerArticle({
   toc: [
     { id: 'why-pricing-matters', label: '1. Why pricing matters beyond income' },
     { id: 'cost-based-pricing', label: '2. Start with cost-based pricing' },
+    { id: 'minimum-hourly-rate', label: 'Worked example: your minimum hourly rate' },
     { id: 'what-to-include', label: '3. What costs to include' },
     { id: 'market-positioning', label: '4. Market positioning' },
     { id: 'service-menu', label: '5. Structuring your service menu' },
@@ -57,6 +58,10 @@ registerArticle({
     {
       q: 'How do I raise my prices without losing clients?',
       a: "Give 4–8 weeks notice via your booking page, Instagram and confirmation messages. Explain that your costs have increased. Most loyal clients will stay, and the ones who leave at a modest increase were the price-sensitive clients least likely to become long-term regulars anyway.",
+    },
+    {
+      q: 'How do I calculate my hourly rate as a nail tech?',
+      a: 'Add your monthly business costs to the income you need to take home each month, then divide by the hours per month you are in the chair with a paying client. That is your minimum hourly rate. Set-up and clean-down between clients are working time too, so count them in each service\'s duration when you turn the rate into a price.',
     },
   ],
   relatedFeatureSlugs: ['payments', 'bookings', 'deposits'],
@@ -98,6 +103,32 @@ registerArticle({
             },
           ]}
         />
+      </section>
+
+      <section id="minimum-hourly-rate">
+        <h2 className="font-serif text-2xl font-bold mb-4">Worked example: your minimum hourly rate</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">
+          Many nail techs set prices by looking at what others nearby charge and going slightly lower. Start the other way round: work out what you need to earn, then check whether your market supports it.
+        </p>
+        <ArticleCallout variant="info" title="The calculation">
+          (Monthly business costs + target monthly income) ÷ billable hours per month = minimum hourly rate
+        </ArticleCallout>
+        <p className="text-gray-700 mt-4 mb-4 leading-relaxed">
+          Your target income is what you need to take home each month. Be honest about it, and include:
+        </p>
+        <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
+          <li>Personal living costs (rent or mortgage, food, bills, transport)</li>
+          <li>Savings and an emergency fund</li>
+          <li>Money set aside for tax</li>
+          <li>Pension contributions</li>
+          <li>A buffer for quiet months</li>
+        </ul>
+        <p className="text-gray-700 mb-4 leading-relaxed">
+          Example only: costs of £400 a month plus a target income of £2,500 means you need £2,900. With 80 billable hours a month, £2,900 ÷ 80 = £36.25 an hour. A 90-minute gel set then has a floor of 1.5 × £36.25 = £54.38 before product cost, so a price in the mid £50s or above.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          Then compare with local prices. If your figure is well above them, either your costs are high, your target is above what the local market pays, or you need to position as premium. Round the final price to a clean number. Step by step: <Link to="/blog/how-to-calculate-nail-tech-hourly-rate" className="underline text-[#F52B8C]">how to calculate your nail tech hourly rate</Link>.
+        </p>
       </section>
 
       <section id="what-to-include">
@@ -214,6 +245,18 @@ registerArticle({
         <ArticleCallout variant="tip" title="How often should you raise prices?">
           Review your prices annually. If your costs have increased, your prices should too. The goal isn't to maximise price: it's to maintain a viable margin. A small annual increase (£2–5 per service) is far less disruptive than a large catch-up increase every 3 years.
         </ArticleCallout>
+        <ArticleChecklist
+          title="Signals that it's time for a price review"
+          items={[
+            'You have not raised prices in 12 months or more',
+            'Your product and supply costs have gone up',
+            'You are consistently fully booked',
+            'You completed training that raised your skill level',
+          ]}
+        />
+        <p className="text-gray-700 mt-4 leading-relaxed">
+          Full guide: <Link to="/blog/when-should-nail-tech-raise-prices" className="underline text-[#F52B8C]">when should a nail tech raise prices?</Link>
+        </p>
       </section>
 
       <section id="showing-prices">

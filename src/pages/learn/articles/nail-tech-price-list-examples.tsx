@@ -39,7 +39,7 @@ registerArticle({
     { id: 'template', label: 'Copy-and-paste price list template' },
     { id: 'presenting-prices', label: 'Presenting your prices' },
   ],
-  relatedSlugs: ['how-to-create-nail-service-menu', 'how-much-should-nail-tech-charge', 'how-to-price-nail-services-for-profit', 'how-to-price-nail-art-add-ons'],
+  relatedSlugs: ['how-to-create-nail-service-menu', 'how-much-should-nail-tech-charge', 'nail-tech-pricing-guide', 'how-to-price-nail-art-add-ons'],
   faq: [
     { q: 'Should a nail tech show prices publicly?', a: 'Yes, for almost all nail techs. Visible prices filter enquiries: clients comfortable with your prices book, and the rest don\'t take up your DM time. The exception is fully bespoke art, where you can show a "from" price and a short form for details.' },
     { q: 'How often should a nail tech update their price list?', a: 'Review it at least once a year, and sooner when your product costs rise, when you are booked out weeks ahead most of the time, or when you add a qualification. Give clients notice before a rise (for example 4 weeks) and update the booking page on the same day the new prices start.' },
@@ -163,7 +163,7 @@ registerArticle({
           <li><strong>Instagram bio link:</strong> goes to the booking page where prices are listed.</li>
           <li><strong>DMs:</strong> reply with one saved message: &quot;All my prices and times are on my booking page, link in bio! 💅&quot;</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">For building a full service menu: <Link to="/blog/how-to-create-nail-service-menu" className={link}>how to create a nail service menu</Link>. For pricing methodology: <Link to="/blog/how-to-price-nail-services-for-profit" className={link}>how to price nail services for profit</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">For building a full service menu: <Link to="/blog/how-to-create-nail-service-menu" className={link}>how to create a nail service menu</Link>. For pricing methodology: <Link to="/blog/nail-tech-pricing-guide" className={link}>how to price nail services for profit</Link>.</p>
       </section>
     </div>
   ),

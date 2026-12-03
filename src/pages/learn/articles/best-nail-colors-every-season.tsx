@@ -185,7 +185,7 @@ registerArticle({
             ['Full set art', 'Hand-painted seasonal art on most nails', 'Spring florals, festive designs', 'Block a longer appointment and price the whole slot'],
           ]}
         />
-        <p className="text-gray-700 leading-relaxed">Dark and neon shades can need an extra coat or more careful cleanup around the cuticle. If that adds time for you, include it in the slot you book. More in <Link to="/blog/how-to-price-nail-services-for-profit" className="underline text-[#F52B8C]">how to price nail services for profit</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">Dark and neon shades can need an extra coat or more careful cleanup around the cuticle. If that adds time for you, include it in the slot you book. More in <Link to="/blog/nail-tech-pricing-guide" className="underline text-[#F52B8C]">how to price nail services for profit</Link>.</p>
       </section>
 
       <section id="selling">

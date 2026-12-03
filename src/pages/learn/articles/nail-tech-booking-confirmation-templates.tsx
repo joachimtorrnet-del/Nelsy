@@ -24,7 +24,7 @@ registerArticle({
     { id: 'new-client', label: 'New client confirmation templates' },
     { id: 'deposit-paid', label: 'Deposit confirmation templates' },
   ],
-  relatedSlugs: ['nail-tech-appointment-reminder-templates', 'nail-tech-cancellation-message-templates', 'how-to-set-up-online-booking-nail-business', 'nail-client-welcome-message-templates'],
+  relatedSlugs: ['nail-tech-cancellation-message-templates', 'how-to-set-up-online-booking-nail-business', 'nail-client-welcome-message-templates'],
   faq: [
     { q: 'Should confirmation messages be sent automatically or manually?', a: 'Automated confirmations through your booking app are ideal: they send immediately and reliably for every booking. For new clients or bookings with special details (parking instructions, aftercare reminders), a short manual follow-up adds a personal touch on top of the automated one.' },
     { q: 'What\'s the most important thing to include in a booking confirmation?', a: 'The date, time, service, and what happens if they need to cancel. Clients who receive a clear cancellation policy at confirmation have no grounds to claim they didn\'t know about it if they no-show.' },

@@ -25,7 +25,7 @@ registerArticle({
     { id: 'what-to-expect', label: 'What to expect when you do' },
     { id: 'fears', label: 'Addressing common fears' },
   ],
-  relatedSlugs: ['how-much-should-nail-tech-charge', 'how-to-price-nail-services-for-profit', 'nail-tech-pricing-guide'],
+  relatedSlugs: ['how-much-should-nail-tech-charge', 'nail-tech-pricing-guide'],
   faq: [
     { q: 'How often should nail techs raise their prices?', a: 'Once a year is a reasonable baseline: this keeps pace with inflation and costs. Some nail techs raise prices twice a year as they grow their skill or client base. The signal to raise is demand exceeding supply (consistently full books), rising costs, or significant skill development, not just the calendar.' },
     { q: 'How much notice should I give clients before a price increase?', a: 'Four to six weeks is standard. This gives loyal clients time to book one more appointment at the old price if they want to, and to adjust their expectations. Less than 2 weeks feels abrupt; more than 8 weeks and clients forget.' },
@@ -101,7 +101,7 @@ registerArticle({
             ['"I feel guilty charging more"', 'Your skills are worth money. Undercharging doesn\'t help clients: it prevents you from running a sustainable business.'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">More on pricing: <Link to="/blog/how-much-should-nail-tech-charge" className="underline text-[#F52B8C]">How much should a nail tech charge?</Link> | <Link to="/blog/how-to-price-nail-services-for-profit" className="underline text-[#F52B8C]">How to price nail services for profit</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">More on pricing: <Link to="/blog/how-much-should-nail-tech-charge" className="underline text-[#F52B8C]">How much should a nail tech charge?</Link> | <Link to="/blog/nail-tech-pricing-guide" className="underline text-[#F52B8C]">How to price nail services for profit</Link>.</p>
       </section>
     </div>
   ),

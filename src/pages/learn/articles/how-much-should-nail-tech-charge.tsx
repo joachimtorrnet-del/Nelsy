@@ -38,7 +38,7 @@ registerArticle({
     { id: 'undercharging', label: 'Signs you\'re undercharging' },
     { id: 'raising-prices', label: 'How to raise your prices' },
   ],
-  relatedSlugs: ['how-to-price-nail-services-for-profit', 'when-should-nail-tech-raise-prices', 'nail-tech-pricing-guide'],
+  relatedSlugs: ['nail-tech-pricing-guide', 'when-should-nail-tech-raise-prices'],
   faq: [
     { q: 'What is the average price for a gel nail set in the UK in 2026?', a: 'There is no official UK average, and prices vary widely by city, experience and whether you work from home or a studio. The useful number is your own minimum: (monthly costs + target income) ÷ monthly client hours × service time. Then compare with 5 to 10 local nail techs of similar quality who publish prices.' },
     { q: 'Should I charge more for nail art?', a: 'Yes. Nail art takes extra time and skill, so price it as an add-on: either per nail or as tiers (simple, medium, complex) for the whole hand. A simple way to set it: extra minutes ÷ 60 × your hourly rate. Example: 20 extra minutes at £35 an hour = £11.67, rounded to £12.' },

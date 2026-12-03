@@ -40,7 +40,7 @@ registerArticle({
     { id: 'fresha', label: 'Fresha' },
     { id: 'verdict', label: 'Verdict' },
   ],
-  relatedSlugs: ['best-booking-app-for-brow-artists', 'linktree-alternatives-for-beauty-pros', 'glossgenius-alternatives-nail-techs', 'fresha-vs-booksy-for-nail-techs'],
+  relatedSlugs: ['best-booking-app-for-brow-artists', 'linktree-alternatives-for-beauty-pros', 'fresha-vs-booksy-for-nail-techs'],
   faq: [
     { q: 'What is the best booking app for lash techs?', a: 'It depends where your clients come from. If they find you on Instagram or TikTok, a booking page with deposits and no commission, such as Nelsy, keeps costs predictable. If you want new clients from an app, Booksy or Fresha have marketplaces, with a fee on new clients.' },
     { q: 'Should lash techs take deposits?', a: 'Most do, because full sets and volume sets take a long time and a no-show leaves a gap you cannot fill at short notice. Pick an app that lets you set a deposit, and state the policy clearly at booking.' },

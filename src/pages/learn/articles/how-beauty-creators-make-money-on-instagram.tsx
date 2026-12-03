@@ -91,7 +91,7 @@ registerArticle({
             { title: 'Take a deposit', body: 'A deposit at booking turns a "maybe" into a real appointment and protects you from no-shows.' },
           ]}
         />
-        <p className={p}>More in <Link to="/blog/how-to-turn-instagram-followers-into-nail-clients" className={a}>how to turn Instagram followers into clients</Link> and <Link to="/blog/nail-tech-call-to-action-examples" className={a}>call to action examples</Link>.</p>
+        <p className={p}>More in <Link to="/blog/how-to-get-nail-clients-from-instagram" className={a}>how to turn Instagram followers into clients</Link> and <Link to="/blog/nail-tech-call-to-action-examples" className={a}>call to action examples</Link>.</p>
         <ArticleImage src="photo-1709534771076-6c2298f57f2f" alt="Phone with a blank screen on a pink desk next to a keyboard and earbuds" />
       </section>
 

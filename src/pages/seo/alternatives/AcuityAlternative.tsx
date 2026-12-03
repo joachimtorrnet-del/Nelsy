@@ -55,6 +55,10 @@ const FAQ: { q: string; a: string }[] = [
     q: 'Does Acuity charge commission on bookings?',
     a: 'No commission or new client fee appears on its pricing page, and it has no marketplace. You pay the plan and your payment processor\'s fees. Nelsy works the same way: a flat plan, 0% commission, Stripe\'s processing fees.',
   },
+  {
+    q: 'What are the other Acuity Scheduling alternatives for nail techs?',
+    a: 'Besides Nelsy, we have compared Fresha, Booksy, GlossGenius, Vagaro and Square Appointments for nail techs, each on its own page with figures from the vendor\'s pricing page. A marketplace app suits you if you need new clients to find you. A direct booking page suits you if your clients already come from your own links.',
+  },
 ];
 
 const JSON_LD = [
@@ -92,6 +96,7 @@ const TOC_ITEMS = [
   { id: 'scheduler-or-storefront', label: 'Scheduler or storefront: a quick test' },
   { id: 'stay-or-switch', label: 'Stay with Acuity, or pick Nelsy?' },
   { id: 'how-to-move', label: 'How to move from Acuity to Nelsy' },
+  { id: 'other-alternatives', label: 'Other Acuity Scheduling alternatives' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -196,6 +201,22 @@ const STEPS: { title: string; text: string }[] = [
     text: 'Change the link in your Instagram and TikTok bio. If Acuity was embedded in a website, replace the embed with a button that links to your Nelsy page. Cancel Acuity after the last appointment booked there has taken place.',
   },
 ];
+
+// Other tools a nail tech can weigh up. Each link goes to a page with its own dated source.
+const OTHER_INTRO: string[] = [
+  'Nelsy is one option, not the only one. Acuity is a general scheduler with no marketplace, so you bring all your own traffic. If you want new clients to discover you, a marketplace app is the closer fit. If you want a suite made for beauty businesses, look at the beauty-specific tools.',
+  'Switching has a cost: moving clients, sharing a new link and learning a new tool. If Acuity is working for you, that cost is a fair reason to stay. Each link below goes to a page that quotes the vendor\'s own pricing page, with the date it was checked.',
+];
+
+const OTHER_ALTERNATIVES: { to: string; name: string; text: string }[] = [
+  { to: '/fresha-alternative-nail-techs', name: 'Fresha', text: 'the Independent plan and the one-time fee on new marketplace clients.' },
+  { to: '/booksy-alternative-nail-techs', name: 'Booksy', text: 'the monthly price and the optional Boost fee on a new client\'s first visit.' },
+  { to: '/glossgenius-alternative-nail-techs', name: 'GlossGenius', text: 'the Standard plan, its card fees and what a full business suite adds for one person.' },
+  { to: '/vagaro-alternative-nail-techs', name: 'Vagaro', text: 'the base price, the paid add-ons and the marketplace.' },
+  { to: '/square-appointments-alternative-nail-techs', name: 'Square Appointments', text: 'the plans, the card fee on each payment and where deposits and no-show rules sit.' },
+];
+
+const OTHER_GUIDE = { to: '/blog/how-to-choose-booking-app-nail-business', label: 'how to choose a booking app for your nail business' };
 
 const RELATED: { to: string; label: string }[] = [
   { to: '/instagram-booking-for-nail-techs', label: 'Instagram Booking for Nail Techs' },
@@ -357,6 +378,34 @@ export default function AcuityAlternative() {
                     </li>
                   ))}
                 </ol>
+              </motion.div>
+            </div>
+
+            {/* Other alternatives */}
+            <div id="other-alternatives" className="scroll-mt-20">
+              <motion.div {...fadeUp()}>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Other {COMPETITOR} alternatives for nail techs</h2>
+                <div className="space-y-4">
+                  {OTHER_INTRO.map((text) => (
+                    <p key={text.slice(0, 40)} className="text-gray-600 leading-relaxed">{text}</p>
+                  ))}
+                </div>
+                <ul className="mt-5 space-y-3">
+                  {OTHER_ALTERNATIVES.map((alt) => (
+                    <li key={alt.to} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
+                      <span className="mt-0.5 text-gray-400 flex-shrink-0">→</span>
+                      <span>
+                        <Link to={alt.to} className="font-semibold text-gray-900 underline underline-offset-2">{alt.name}</Link>: {alt.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-gray-600 leading-relaxed mt-5">
+                  All of them sit side by side in our{' '}
+                  <Link to="/best-booking-app-for-nail-techs" className="underline underline-offset-2 text-gray-900 font-medium">guide to the best booking apps for nail techs</Link>
+                  . Before you decide, read{' '}
+                  <Link to={OTHER_GUIDE.to} className="underline underline-offset-2 text-gray-900 font-medium">{OTHER_GUIDE.label}</Link>.
+                </p>
               </motion.div>
             </div>
 

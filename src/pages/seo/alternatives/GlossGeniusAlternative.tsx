@@ -55,6 +55,14 @@ const FAQ: { q: string; a: string }[] = [
     q: 'What happens to my GlossGenius booking website if I leave?',
     a: 'It is part of your GlossGenius subscription, so plan for it to stop when you cancel, and ask GlossGenius what happens to the address. This is why the last step of a move is replacing the link everywhere you posted it before you cancel.',
   },
+  {
+    q: 'Is GlossGenius only available in the US?',
+    a: 'Its pricing page shows prices in US dollars and does not say which countries its payment processing covers (glossgenius.com/pricing, checked 1 December 2026). If you work outside the United States, confirm with GlossGenius before you build your booking flow on it.',
+  },
+  {
+    q: 'What are the other GlossGenius alternatives for nail techs?',
+    a: 'Besides Nelsy, we have compared Fresha, Booksy, Vagaro, Square Appointments and Acuity Scheduling for nail techs, each on its own page with figures from the vendor\'s pricing page. A marketplace app suits you if you need new clients to find you. A direct booking page suits you if your clients already come from your own links.',
+  },
 ];
 
 const JSON_LD = [
@@ -92,6 +100,7 @@ const TOC_ITEMS = [
   { id: 'same-price-different-shape', label: 'Same price, different shape' },
   { id: 'stay-or-switch', label: 'Stay with GlossGenius, or move to Nelsy?' },
   { id: 'how-to-move', label: 'How to move from GlossGenius to Nelsy' },
+  { id: 'other-alternatives', label: 'Other GlossGenius alternatives' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -202,6 +211,22 @@ const STEPS: { title: string; text: string }[] = [
     text: 'Swap the GlossGenius link for your Nelsy page on Instagram, TikTok and anywhere else it lives, such as highlights and pinned posts. Run both for a quiet week, then cancel the old plan once the last old booking has passed.',
   },
 ];
+
+// Other tools a nail tech can weigh up. Each link goes to a page with its own dated source.
+const OTHER_INTRO: string[] = [
+  'Nelsy is one option, not the only one. If you are looking beyond GlossGenius, it is probably for one of three reasons: you want a marketplace that brings new clients, a different kind of bill, or a tool that covers your country. Which one it is decides where to look.',
+  'Fresha lists plans from €14.95 a month plus a one-time fee on new marketplace clients, and Booksy lists $29.99 a month in the US plus 30% of a Boost client\'s first visit (official pricing pages, checked 23 November 2026). Each link goes to a page that quotes the vendor\'s own pricing page, with the date it was checked.',
+];
+
+const OTHER_ALTERNATIVES: { to: string; name: string; text: string }[] = [
+  { to: '/fresha-alternative-nail-techs', name: 'Fresha', text: 'the Independent plan and the one-time fee on new marketplace clients.' },
+  { to: '/booksy-alternative-nail-techs', name: 'Booksy', text: 'the monthly price and the optional Boost fee on a new client\'s first visit.' },
+  { to: '/vagaro-alternative-nail-techs', name: 'Vagaro', text: 'the base price, the paid add-ons and the marketplace.' },
+  { to: '/square-appointments-alternative-nail-techs', name: 'Square Appointments', text: 'the plans, the card fee on each payment and where deposits and no-show rules sit.' },
+  { to: '/acuity-alternative-nail-techs', name: 'Acuity Scheduling', text: 'the plans by number of calendars, deposits and where text reminders start.' },
+];
+
+const OTHER_GUIDE = { to: '/blog/how-to-switch-nail-booking-software', label: 'how to switch nail booking software without losing clients' };
 
 const RELATED: { to: string; label: string }[] = [
   { to: '/best-booking-app-for-nail-techs', label: 'Best Booking Apps for Nail Techs' },
@@ -362,6 +387,34 @@ export default function GlossGeniusAlternative() {
                     </li>
                   ))}
                 </ol>
+              </motion.div>
+            </div>
+
+            {/* Other alternatives */}
+            <div id="other-alternatives" className="scroll-mt-20">
+              <motion.div {...fadeUp()}>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Other {COMPETITOR} alternatives for nail techs</h2>
+                <div className="space-y-4">
+                  {OTHER_INTRO.map((text) => (
+                    <p key={text.slice(0, 40)} className="text-gray-600 leading-relaxed">{text}</p>
+                  ))}
+                </div>
+                <ul className="mt-5 space-y-3">
+                  {OTHER_ALTERNATIVES.map((alt) => (
+                    <li key={alt.to} className="flex items-start gap-2 text-sm text-gray-600 leading-relaxed">
+                      <span className="mt-0.5 text-gray-400 flex-shrink-0">→</span>
+                      <span>
+                        <Link to={alt.to} className="font-semibold text-gray-900 underline underline-offset-2">{alt.name}</Link>: {alt.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-gray-600 leading-relaxed mt-5">
+                  All of them sit side by side in our{' '}
+                  <Link to="/best-booking-app-for-nail-techs" className="underline underline-offset-2 text-gray-900 font-medium">guide to the best booking apps for nail techs</Link>
+                  . Before you decide, read{' '}
+                  <Link to={OTHER_GUIDE.to} className="underline underline-offset-2 text-gray-900 font-medium">{OTHER_GUIDE.label}</Link>.
+                </p>
               </motion.div>
             </div>
 

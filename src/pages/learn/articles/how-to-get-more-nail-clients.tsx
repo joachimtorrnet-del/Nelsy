@@ -48,6 +48,7 @@ registerArticle({
     { id: 'referrals', label: '6. Build a referral system' },
     { id: 'rebooking', label: '7. Rebook at every appointment' },
     { id: 'retention', label: '8. Client retention and experience' },
+    { id: 'empty-slots', label: '9. Find and fill the gaps in your book' },
     { id: 'plan', label: 'Your 30-day plan' },
     { id: 'useful-resources', label: 'Useful resources' },
   ],
@@ -68,6 +69,10 @@ registerArticle({
     {
       q: 'Should I offer discounts to attract new nail clients?',
       a: "Use them carefully. Deep discounts attract clients who may not return at full price. A better first-visit offer is a free add-on (chrome, a nail art accent) or a referral reward that only pays out when a new client books. If you do run a discount, limit it to new clients and quiet weekdays.",
+    },
+    {
+      q: 'What is the best way to fill a last-minute cancellation?',
+      a: 'Post an Instagram story with the exact slot and service, for example "Gel full set, 90 minutes, tomorrow 2pm, link in bio". Before posting publicly, message the clients who asked for an earlier slot. Keep that short list up to date so it is useful when a gap opens.',
     },
   ],
   relatedFeatureSlugs: ['link-in-bio', 'instagram-autodm', 'bookings', 'audience-capture'],
@@ -239,6 +244,32 @@ registerArticle({
             ['Pricing stability', 'Give advance notice of price rises and explain the reason.'],
           ]}
         />
+      </section>
+
+      <section id="empty-slots">
+        <h2 className="font-serif text-2xl font-bold mb-4">9. Find and fill the gaps in your book</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">
+          More clients only helps if they land in the slots that are empty. Before you promote anything, find out why your book has gaps.
+        </p>
+        <ArticleTable
+          headers={['Gap type', 'Common cause', 'What to do']}
+          rows={[
+            ['The same slots empty every week', 'Low client volume, or days that do not attract bookings', 'Promote those days specifically'],
+            ['Last-minute cancellations', 'No deposit policy, or a notice period that is too short', 'Introduce deposits and extend the notice you ask for'],
+            ['No-shows', 'No financial commitment from the client', 'Deposits plus reminders'],
+            ['Seasonal dip', 'The normal cycle of the year, such as January or school holidays', 'Pre-booking campaigns and a waitlist'],
+            ['Few new clients', 'Not enough new people finding you', 'Instagram, and asking for referrals'],
+          ]}
+        />
+        <ArticleTip>
+          Track your empty slots for one month. Note the day, the time and the reason: cancellation, no-show or simply unbooked. The pattern tells you which problem to solve first.
+        </ArticleTip>
+        <p className="text-gray-700 mt-4 mb-4 leading-relaxed">
+          When a slot opens at short notice, be specific. &quot;Gel full set, 90 minutes, tomorrow 2pm&quot; lets someone decide at once, where &quot;I have a slot tomorrow&quot; starts a conversation. Tell the clients who asked for an earlier appointment first, then post it to your story.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          For quiet periods you can see coming, move demand forward: in November and December, invite clients to book their January appointment. Go deeper with <Link to="/blog/how-to-fill-last-minute-nail-appointments" className={link}>how to fill last-minute nail appointments</Link>, <Link to="/blog/how-to-get-nail-clients-slow-season" className={link}>getting nail clients during slow season</Link> and <Link to="/blog/how-to-get-booked-out-as-nail-tech" className={link}>how to get booked out as a nail tech</Link>.
+        </p>
       </section>
 
       <section id="plan">

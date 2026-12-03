@@ -27,7 +27,7 @@ registerArticle({
     { id: 'content-vs-business', label: 'Content account vs booking machine' },
     { id: 'action-plan', label: 'A quick action plan' },
   ],
-  relatedSlugs: ['how-to-get-nail-clients-from-instagram', 'how-to-turn-instagram-followers-into-nail-clients', 'nail-content-that-gets-bookings'],
+  relatedSlugs: ['how-to-get-nail-clients-from-instagram', 'nail-content-that-gets-bookings'],
   faq: [
     { q: 'Why does my nail content go viral but I still don\'t get clients?', a: 'Viral nail content typically reaches a global audience of nail enthusiasts who admire the art, not local clients who can book you. Virality on Instagram rarely translates to local service bookings unless your profile is specifically optimised to convert viewers into bookings.' },
     { q: 'I have a booking link in my bio but clients still DM me, why?', a: 'Two common causes: the link goes to a generic link page (Linktree with many options) rather than directly to booking, or the booking page requires too many steps before clients see availability. Make your bio link go directly to your booking page and test the flow on a phone.' },

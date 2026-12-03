@@ -167,6 +167,9 @@ const STATIC_SEO_ROUTES = [
   { path: '/tools/nail-tech-pricing-calculator',             priority: '0.8', changefreq: 'monthly', lastmod: '2026-10-20' },
   { path: '/tools/nail-tech-cancellation-policy-generator',  priority: '0.8', changefreq: 'monthly', lastmod: '2026-10-20' },
   { path: '/tools/nail-tech-appointment-reminder-templates', priority: '0.8', changefreq: 'monthly', lastmod: '2026-10-20' },
+  { path: '/tools/nail-tech-client-consultation-form', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/tools/mobile-nail-tech-travel-fee-calculator', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/tools/nail-tech-price-increase-calculator', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-03' },
 ];
 
 // Discover article slugs from filenames and extract real dates from source

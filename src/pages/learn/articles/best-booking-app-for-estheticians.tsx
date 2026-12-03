@@ -40,7 +40,7 @@ registerArticle({
     { id: 'nelsy', label: 'Nelsy' },
     { id: 'verdict', label: 'Verdict' },
   ],
-  relatedSlugs: ['best-booking-app-for-lash-techs', 'best-booking-app-for-makeup-artists', 'acuity-scheduling-alternatives-nail-techs', 'glossgenius-alternatives-nail-techs'],
+  relatedSlugs: ['best-booking-app-for-lash-techs', 'best-booking-app-for-makeup-artists'],
   faq: [
     { q: 'What is the best booking app for a solo esthetician?', a: 'If you need intake forms and packages on a budget, Acuity Scheduling covers both from its Standard plan ($27/month billed annually). If your clients come from Instagram and you sell skincare guides or courses, Nelsy puts bookings and products on one page.' },
     { q: 'Which booking apps include client intake forms?', a: 'Acuity lists custom client forms on every plan. GlossGenius lists forms and waivers on its Gold plan. Mangomint lists forms and charting. Square\'s appointments pricing page does not list intake forms.' },

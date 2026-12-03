@@ -21,6 +21,106 @@
       "permanent": true
     },
     {
+      "source": "/blog/glossgenius-alternatives-nail-techs",
+      "destination": "/glossgenius-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/glossgenius-alternatives-nail-techs",
+      "destination": "/glossgenius-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vagaro-alternatives-nail-techs",
+      "destination": "/vagaro-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/vagaro-alternatives-nail-techs",
+      "destination": "/vagaro-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/square-appointments-alternatives-nail-techs",
+      "destination": "/square-appointments-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/square-appointments-alternatives-nail-techs",
+      "destination": "/square-appointments-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/acuity-scheduling-alternatives-nail-techs",
+      "destination": "/acuity-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/acuity-scheduling-alternatives-nail-techs",
+      "destination": "/acuity-alternative-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-scheduling-software-solo-nail-techs",
+      "destination": "/best-booking-app-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/best-scheduling-software-solo-nail-techs",
+      "destination": "/best-booking-app-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-online-booking-works-nail-techs",
+      "destination": "/online-booking-system-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/how-online-booking-works-nail-techs",
+      "destination": "/online-booking-system-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/nail-tech-appointment-reminder-templates",
+      "destination": "/tools/nail-tech-appointment-reminder-templates",
+      "permanent": true
+    },
+    {
+      "source": "/learn/nail-tech-appointment-reminder-templates",
+      "destination": "/tools/nail-tech-appointment-reminder-templates",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-turn-instagram-followers-into-nail-clients",
+      "destination": "/blog/how-to-get-nail-clients-from-instagram",
+      "permanent": true
+    },
+    {
+      "source": "/learn/how-to-turn-instagram-followers-into-nail-clients",
+      "destination": "/blog/how-to-get-nail-clients-from-instagram",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-price-nail-services-for-profit",
+      "destination": "/blog/nail-tech-pricing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/learn/how-to-price-nail-services-for-profit",
+      "destination": "/blog/nail-tech-pricing-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-fill-nail-appointment-book",
+      "destination": "/blog/how-to-get-more-nail-clients",
+      "permanent": true
+    },
+    {
+      "source": "/learn/how-to-fill-nail-appointment-book",
+      "destination": "/blog/how-to-get-more-nail-clients",
+      "permanent": true
+    },
+    {
       "source": "/:path+/",
       "destination": "/:path+",
       "permanent": true

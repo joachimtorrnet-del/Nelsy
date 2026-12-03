@@ -77,7 +77,7 @@ export default function InstagramEngagementCalculator() {
         { label: 'How to grow your nail tech Instagram', href: '/blog/how-to-grow-nail-tech-instagram' },
         { label: '50 Instagram Reel ideas for nail techs', href: '/blog/50-instagram-reel-ideas-for-nail-techs' },
         { label: 'Nail tech caption ideas', href: '/blog/nail-tech-caption-ideas' },
-        { label: 'How to turn Instagram followers into clients', href: '/blog/how-to-turn-instagram-followers-into-nail-clients' },
+        { label: 'How to turn Instagram followers into clients', href: '/blog/how-to-get-nail-clients-from-instagram' },
         { label: 'Instagram booking for nail techs', href: '/instagram-booking-for-nail-techs' },
       ]}
     >

@@ -198,7 +198,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Worked example: a 6-person makeup workshop (illustrative numbers)">
           The room costs $120 for the evening. Products and samples cost $15 per person ($90). You spend 3 hours on the workshop and 2 hours on preparation and follow-up: 5 hours at a target of $60 an hour = $300. Total to cover: $120 + $90 + $300 = $510. Divided by 6 seats = $85 per seat to break even on your target rate. You set the ticket at $95, which also leaves room for payment processing fees and a seat that does not sell.
         </ArticleCallout>
-        <p className={p}>For services, the same method works per appointment: product cost, time including setup and cleanup, and your hourly target. The <Link to="/tools/nail-tech-pricing-calculator" className={a}>pricing calculator</Link> runs it for you, and <Link to="/blog/how-to-price-nail-services-for-profit" className={a}>how to price services for profit</Link> explains each input.</p>
+        <p className={p}>For services, the same method works per appointment: product cost, time including setup and cleanup, and your hourly target. The <Link to="/tools/nail-tech-pricing-calculator" className={a}>pricing calculator</Link> runs it for you, and <Link to="/blog/nail-tech-pricing-guide" className={a}>how to price services for profit</Link> explains each input.</p>
       </section>
 
       <section id="nelsy">
