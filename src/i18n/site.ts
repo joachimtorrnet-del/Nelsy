@@ -108,10 +108,10 @@ const en: SiteCopy = {
   landing: {
     eyebrow: 'Your all-in-one link for nail techs',
     hero: {
-      A: { title: 'Meet your all-in-one nail tech link.', sub: 'Nelsy is the easiest way to get booked and paid. All your services, bookings and deposits now live in your link in bio.' },
+      A: { title: 'Meet Your All·in·One Nail Tech Link', sub: 'Nelsy is the easiest way to get booked and paid.\nAll of your services, deposits, and bookings are now hosted within your link in bio.' },
       B: { title: 'Your talent deserves more than DMs.', sub: 'Take bookings with deposits and get paid from one link made for nail techs.' },
     },
-    heroKeepTogether: ['all-in-one', 'nail tech'],
+    heroKeepTogether: ['All·in·One', 'Nail Tech'],
     commission: 'Nelsy commission,',
     commissionAccent: 'always.',
     continue: 'Continue',
@@ -152,9 +152,9 @@ const en: SiteCopy = {
       seeDemo: 'See the live demo',
     },
     zero: { title: 'Nelsy commission.', sub: 'Keep more of every booking. Nelsy never takes a cut of your bookings or deposits. Only the usual card fees of online payments apply.' },
-    allInOne: { title: 'Not just another link in bio.', sub: 'Nelsy has everything you need to run your nail business. All in one place.', bubbles: ['BOOKINGS', 'DEPOSITS', 'REMINDERS', 'CLIENTS'] },
+    allInOne: { title: 'Not Just Another Link in Bio 🚀', sub: 'Nelsy has everything you need to run your nail business. All in one place.', bubbles: ['BOOKINGS', 'DEPOSITS', 'REMINDERS', 'CLIENTS'] },
     simpler: {
-      title: 'A simpler solution.',
+      title: 'A Simpler Solution 💰',
       sub: 'No more juggling different apps. Nelsy brings it all home.',
       rows: [
         { feature: 'Link in bio', instead: 'Instead of a separate link-in-bio app' },
@@ -168,9 +168,9 @@ const en: SiteCopy = {
     },
     closing: {
       features: [
-        { title: 'No coding required', text: 'Nelsy is the simplest way to get started. Your booking page is ready in a few minutes.' },
-        { title: 'Easy checkout', text: 'Clients pick a service and a time, then pay their deposit in a few taps.' },
-        { title: 'Reminders sent for you', text: 'Nelsy emails each client a reminder 24 hours before the appointment.' },
+        { title: 'No Coding Required', text: 'Nelsy is the simplest way to get started. Your booking page is ready in a few minutes.' },
+        { title: 'Easy Checkout', text: 'Clients pick a service and a time, then pay their deposit in a few taps.' },
+        { title: 'Reminders Sent for You', text: 'Nelsy emails each client a reminder 24 hours before the appointment.' },
       ],
       title: (d) => `Try Nelsy for ${d} days free`,
       cta: 'Start my trial',
@@ -178,7 +178,7 @@ const en: SiteCopy = {
     plansTitle: 'Choose your plan',
     faqTitle: 'Your questions, answered',
     faq: [
-      { q: 'What can I sell with Nelsy?', a: 'Your nail services, with online booking, deposits and payments, all from one link you share in your bio. Selling guides and coaching is not available yet.' },
+      { q: 'What can I sell with Nelsy?', a: 'Your nail services, with online booking, deposits and payments, all from one link you share in your bio. You can also sell digital guides, share free resources, offer online video sessions and recommend your favorite products in Shop my kit.' },
       { q: 'Do I need a website or technical skills?', a: 'No. Pick a template, add your services and photos, and your page is ready to share. No code, no website needed.' },
       { q: 'Does Nelsy take a cut of my sales?', a: 'No. Nelsy charges 0% commission on your bookings and sales. You pay your plan, and standard payment processing fees apply to online payments.' },
       { q: 'How does the free trial work?', a: 'You get 14 days free and pay $0 today. No card is needed to start. Add a card before the trial ends to keep your page live, or cancel anytime.' },
@@ -236,7 +236,7 @@ const fr: SiteCopy = {
   landing: {
     eyebrow: 'Ton lien tout-en-un de prothésiste ongulaire',
     hero: {
-      A: { title: 'Le lien tout-en-un des prothésistes ongulaires.', sub: 'Nelsy est le moyen le plus simple de te faire réserver et payer. Toutes tes prestations, tes réservations et tes acomptes, réunis dans ton lien en bio.' },
+      A: { title: 'Le lien tout-en-un des prothésistes ongulaires.', sub: 'Nelsy est le moyen le plus simple de te faire réserver et payer.\nToutes tes prestations, tes réservations et tes acomptes, réunis dans ton lien en bio.' },
       B: { title: 'Ton talent mérite mieux que des DM.', sub: 'Prends des réservations avec acompte et fais-toi payer depuis un seul lien, conçu pour les prothésistes ongulaires.' },
     },
     heroKeepTogether: ['tout-en-un', 'Le lien'],
@@ -280,9 +280,9 @@ const fr: SiteCopy = {
       seeDemo: 'Voir la démo en direct',
     },
     zero: { title: 'de commission Nelsy.', sub: 'Garde plus sur chaque réservation. Nelsy ne prend jamais de part sur tes réservations ni sur tes acomptes. Seuls les frais de carte habituels des paiements en ligne s’appliquent.' },
-    allInOne: { title: 'Bien plus qu’un lien en bio.', sub: 'Nelsy a tout ce qu’il te faut pour gérer ton activité. Au même endroit.', bubbles: ['RÉSERVATIONS', 'ACOMPTES', 'RAPPELS', 'CLIENTES'] },
+    allInOne: { title: 'Bien plus qu’un lien en bio 🚀', sub: 'Nelsy a tout ce qu’il te faut pour gérer ton activité. Au même endroit.', bubbles: ['RÉSERVATIONS', 'ACOMPTES', 'RAPPELS', 'CLIENTES'] },
     simpler: {
-      title: 'Une solution plus simple.',
+      title: 'Une solution plus simple 💰',
       sub: 'Fini de jongler entre plusieurs applis. Nelsy réunit tout.',
       rows: [
         { feature: 'Lien en bio', instead: 'Au lieu d’une appli de lien en bio à part' },
@@ -306,7 +306,7 @@ const fr: SiteCopy = {
     plansTitle: 'Choisis ton offre',
     faqTitle: 'Les réponses à tes questions',
     faq: [
-      { q: 'Que puis-je vendre avec Nelsy ?', a: 'Tes prestations d’ongles, avec la réservation en ligne, les acomptes et les paiements, le tout depuis un seul lien à partager dans ta bio. La vente de guides et de coaching n’est pas encore disponible.' },
+      { q: 'Que puis-je vendre avec Nelsy ?', a: 'Tes prestations d’ongles, avec la réservation en ligne, les acomptes et les paiements, le tout depuis un seul lien à partager dans ta bio. Tu peux aussi vendre des guides numériques, partager des ressources gratuites, proposer des séances vidéo en ligne et recommander tes produits préférés dans Shop my kit.' },
       { q: 'Ai-je besoin d’un site web ou de compétences techniques ?', a: 'Non. Choisis un modèle, ajoute tes prestations et tes photos, et ta page est prête à être partagée. Pas de code, pas de site web.' },
       { q: 'Nelsy prend-elle une commission sur mes ventes ?', a: 'Non. Nelsy prélève 0 % de commission sur tes réservations et tes ventes. Tu paies ton abonnement, et les frais de traitement standards s’appliquent aux paiements en ligne.' },
       { q: 'Comment fonctionne l’essai gratuit ?', a: 'Tu as 14 jours gratuits et tu paies 0 $ aujourd’hui. Aucune carte n’est demandée pour commencer. Ajoute une carte avant la fin de l’essai pour garder ta page en ligne, ou annule quand tu veux.' },
@@ -364,7 +364,7 @@ const es: SiteCopy = {
   landing: {
     eyebrow: 'Tu link todo en uno para técnicas de uñas',
     hero: {
-      A: { title: 'El link todo en uno para técnicas de uñas.', sub: 'Nelsy es la forma más fácil de recibir reservas y cobrar. Todos tus servicios, reservas y anticipos, ahora en el link de tu bio.' },
+      A: { title: 'El link todo en uno para técnicas de uñas.', sub: 'Nelsy es la forma más fácil de recibir reservas y cobrar.\nTodos tus servicios, reservas y anticipos, ahora en el link de tu bio.' },
       B: { title: 'Tu talento merece más que mensajes directos.', sub: 'Recibe reservas con anticipo y cobra desde un solo link, hecho para técnicas de uñas.' },
     },
     heroKeepTogether: ['todo en uno', 'técnicas de uñas'],
@@ -408,9 +408,9 @@ const es: SiteCopy = {
       seeDemo: 'Ver la demo en vivo',
     },
     zero: { title: 'de comisión Nelsy.', sub: 'Quédate con más de cada reserva. Nelsy nunca se lleva una parte de tus reservas ni de tus anticipos. Solo se aplican las comisiones de tarjeta habituales de los pagos online.' },
-    allInOne: { title: 'Mucho más que un link en la bio.', sub: 'Nelsy tiene todo lo que necesitas para llevar tu negocio de uñas. Todo en un solo lugar.', bubbles: ['RESERVAS', 'ANTICIPOS', 'RECORDATORIOS', 'CLIENTAS'] },
+    allInOne: { title: 'Mucho más que un link en la bio 🚀', sub: 'Nelsy tiene todo lo que necesitas para llevar tu negocio de uñas. Todo en un solo lugar.', bubbles: ['RESERVAS', 'ANTICIPOS', 'RECORDATORIOS', 'CLIENTAS'] },
     simpler: {
-      title: 'Una solución más simple.',
+      title: 'Una solución más simple 💰',
       sub: 'Se acabó saltar de una app a otra. Nelsy lo reúne todo.',
       rows: [
         { feature: 'Link en la bio', instead: 'En lugar de una app de link en la bio aparte' },
@@ -434,7 +434,7 @@ const es: SiteCopy = {
     plansTitle: 'Elige tu plan',
     faqTitle: 'Respuestas a tus preguntas',
     faq: [
-      { q: '¿Qué puedo vender con Nelsy?', a: 'Tus servicios de uñas, con reservas online, anticipos y pagos, todo desde un solo link que compartes en tu bio. La venta de guías y coaching todavía no está disponible.' },
+      { q: '¿Qué puedo vender con Nelsy?', a: 'Tus servicios de uñas, con reservas online, anticipos y pagos, todo desde un solo link que compartes en tu bio. También puedes vender guías digitales, compartir recursos gratis, ofrecer sesiones de video online y recomendar tus productos favoritos en Shop my kit.' },
       { q: '¿Necesito una página web o conocimientos técnicos?', a: 'No. Elige una plantilla, añade tus servicios y tus fotos, y tu página queda lista para compartir. Sin código y sin página web.' },
       { q: '¿Nelsy se queda con una parte de mis ventas?', a: 'No. Nelsy cobra 0 % de comisión sobre tus reservas y tus ventas. Pagas tu plan, y a los pagos online se les aplican las comisiones estándar de procesamiento.' },
       { q: '¿Cómo funciona la prueba gratis?', a: 'Tienes 14 días gratis y pagas $0 hoy. No se pide tarjeta para empezar. Añade una tarjeta antes de que termine la prueba para mantener tu página activa, o cancela cuando quieras.' },
@@ -492,7 +492,7 @@ const pt: SiteCopy = {
   landing: {
     eyebrow: 'Seu link completo de nail designer',
     hero: {
-      A: { title: 'O link tudo em um para nail designers.', sub: 'A Nelsy é o jeito mais fácil de receber agendamentos e pagamentos. Todos os seus serviços, agendamentos e sinais, agora no seu link na bio.' },
+      A: { title: 'O link tudo em um para nail designers.', sub: 'A Nelsy é o jeito mais fácil de receber agendamentos e pagamentos.\nTodos os seus serviços, agendamentos e sinais, agora no seu link na bio.' },
       B: { title: 'Seu talento merece mais do que DMs.', sub: 'Receba agendamentos com sinal e seja paga por um só link, feito para nail designers.' },
     },
     heroKeepTogether: ['tudo em um', 'nail designers'],
@@ -536,9 +536,9 @@ const pt: SiteCopy = {
       seeDemo: 'Ver a demo ao vivo',
     },
     zero: { title: 'de comissão Nelsy.', sub: 'Fique com mais de cada agendamento. A Nelsy nunca fica com uma parte dos seus agendamentos nem dos seus sinais. Só se aplicam as taxas normais de cartão dos pagamentos online.' },
-    allInOne: { title: 'Muito mais que um link na bio.', sub: 'A Nelsy tem tudo o que você precisa para tocar o seu negócio de unhas. Tudo em um só lugar.', bubbles: ['AGENDAMENTOS', 'SINAIS', 'LEMBRETES', 'CLIENTES'] },
+    allInOne: { title: 'Muito mais que um link na bio 🚀', sub: 'A Nelsy tem tudo o que você precisa para tocar o seu negócio de unhas. Tudo em um só lugar.', bubbles: ['AGENDAMENTOS', 'SINAIS', 'LEMBRETES', 'CLIENTES'] },
     simpler: {
-      title: 'Uma solução mais simples.',
+      title: 'Uma solução mais simples 💰',
       sub: 'Chega de pular de app em app. A Nelsy junta tudo.',
       rows: [
         { feature: 'Link na bio', instead: 'Em vez de um app de link na bio separado' },
@@ -562,7 +562,7 @@ const pt: SiteCopy = {
     plansTitle: 'Escolha seu plano',
     faqTitle: 'Respostas para suas dúvidas',
     faq: [
-      { q: 'O que posso vender com a Nelsy?', a: 'Seus serviços de unhas, com agendamento online, sinal e pagamentos, tudo em um só link que você compartilha na bio. A venda de guias e mentorias ainda não está disponível.' },
+      { q: 'O que posso vender com a Nelsy?', a: 'Seus serviços de unhas, com agendamento online, sinal e pagamentos, tudo em um só link que você compartilha na bio. Você também pode vender guias digitais, compartilhar materiais gratuitos, oferecer sessões de vídeo online e indicar seus produtos favoritos no Shop my kit.' },
       { q: 'Preciso de um site ou de conhecimento técnico?', a: 'Não. Escolha um modelo, adicione seus serviços e fotos, e sua página fica pronta para compartilhar. Sem código e sem site.' },
       { q: 'A Nelsy fica com uma parte das minhas vendas?', a: 'Não. A Nelsy cobra 0% de comissão sobre seus agendamentos e vendas. Você paga seu plano, e as taxas padrão de processamento se aplicam aos pagamentos online.' },
       { q: 'Como funciona o teste grátis?', a: 'Você tem 14 dias grátis e paga US$ 0 hoje. Não pedimos cartão para começar. Adicione um cartão antes do fim do teste para manter sua página no ar, ou cancele quando quiser.' },
@@ -620,7 +620,7 @@ const de: SiteCopy = {
   landing: {
     eyebrow: 'Dein All-in-one-Link als Nageldesignerin',
     hero: {
-      A: { title: 'Der All-in-one-Link für dein Nagelstudio.', sub: 'Mit Nelsy wirst du so einfach wie nie gebucht und bezahlt. All deine Leistungen, Buchungen und Anzahlungen jetzt im Link in deiner Bio.' },
+      A: { title: 'Der All-in-one-Link für dein Nagelstudio.', sub: 'Mit Nelsy wirst du so einfach wie nie gebucht und bezahlt.\nAll deine Leistungen, Buchungen und Anzahlungen jetzt im Link in deiner Bio.' },
       B: { title: 'Dein Talent verdient mehr als DMs.', sub: 'Nimm Buchungen mit Anzahlung an und lass dich über einen Link bezahlen, gemacht für Nageldesignerinnen.' },
     },
     heroKeepTogether: ['All-in-one-Link', 'dein Nagelstudio'],
@@ -664,9 +664,9 @@ const de: SiteCopy = {
       seeDemo: 'Live-Demo ansehen',
     },
     zero: { title: 'Nelsy-Provision.', sub: 'Behalte mehr von jeder Buchung. Nelsy nimmt nie einen Anteil an deinen Buchungen oder Anzahlungen. Es fallen nur die üblichen Kartengebühren für Online-Zahlungen an.' },
-    allInOne: { title: 'Mehr als nur ein Link in der Bio.', sub: 'Nelsy hat alles, was du für dein Nagelbusiness brauchst. Alles an einem Ort.', bubbles: ['BUCHUNGEN', 'ANZAHLUNGEN', 'ERINNERUNGEN', 'KUNDINNEN'] },
+    allInOne: { title: 'Mehr als nur ein Link in der Bio 🚀', sub: 'Nelsy hat alles, was du für dein Nagelbusiness brauchst. Alles an einem Ort.', bubbles: ['BUCHUNGEN', 'ANZAHLUNGEN', 'ERINNERUNGEN', 'KUNDINNEN'] },
     simpler: {
-      title: 'Eine einfachere Lösung.',
+      title: 'Eine einfachere Lösung 💰',
       sub: 'Schluss mit dem Hin und Her zwischen Apps. Nelsy bringt alles zusammen.',
       rows: [
         { feature: 'Link in der Bio', instead: 'Statt einer eigenen Link-in-Bio-App' },
@@ -690,7 +690,7 @@ const de: SiteCopy = {
     plansTitle: 'Wähle deinen Tarif',
     faqTitle: 'Antworten auf deine Fragen',
     faq: [
-      { q: 'Was kann ich mit Nelsy verkaufen?', a: 'Deine Nagelbehandlungen mit Online-Buchung, Anzahlungen und Zahlungen, alles über einen Link, den du in deiner Bio teilst. Der Verkauf von Guides und Coaching ist noch nicht verfügbar.' },
+      { q: 'Was kann ich mit Nelsy verkaufen?', a: 'Deine Nagelbehandlungen mit Online-Buchung, Anzahlungen und Zahlungen, alles über einen Link, den du in deiner Bio teilst. Du kannst auch digitale Guides verkaufen, kostenlose Inhalte teilen, Online-Videositzungen anbieten und deine Lieblingsprodukte in Shop my kit empfehlen.' },
       { q: 'Brauche ich eine Website oder technische Kenntnisse?', a: 'Nein. Wähle eine Vorlage, füge deine Leistungen und Fotos hinzu, und deine Seite ist bereit zum Teilen. Kein Code, keine Website nötig.' },
       { q: 'Behält Nelsy einen Anteil an meinen Verkäufen?', a: 'Nein. Nelsy berechnet 0 % Provision auf deine Buchungen und Verkäufe. Du zahlst deinen Tarif, und für Online-Zahlungen fallen die üblichen Zahlungsgebühren an.' },
       { q: 'Wie funktioniert der kostenlose Test?', a: 'Du testest 14 Tage kostenlos und zahlst heute 0 $. Zum Start ist keine Karte nötig. Hinterlege vor dem Ende des Tests eine Karte, damit deine Seite online bleibt, oder kündige jederzeit.' },

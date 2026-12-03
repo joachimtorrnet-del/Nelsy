@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import posthog from 'posthog-js';
-import { ArrowDown, ArrowRight, ArrowUpRight, Bell, CalendarCheck, Check, CreditCard, Link2, Sparkles, Users } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bell, CalendarCheck, Check, CreditCard, Link2, Plus, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import SEOMeta from '@/components/SEOMeta';
@@ -31,7 +31,7 @@ const INK = '#1A1A1A';
 // Container: 1240px max with 48px gutters on desktop (1144px content), 24px gutters on mobile.
 const WRAP = 'max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12';
 // Section heading: 34px on mobile, 48px on desktop, line-height 1.15.
-const H2 = 'font-bold tracking-tight leading-[1.15] text-[34px] lg:text-[48px]';
+const H2 = 'font-bold tracking-tight leading-[1.18] text-[30px] lg:text-[38px] [text-wrap:balance]';
 const H2_STYLE = { color: INK, letterSpacing: '-0.02em' } as const;
 // Pill buttons; each call site sets its height (60 to 69px), padding and font size.
 const BTN = 'inline-flex items-center justify-center gap-3 rounded-full font-bold transition hover:opacity-90 active:scale-[0.98]';
@@ -94,19 +94,25 @@ function Hero({ variant }: { variant: Variant }) {
       // Same soft pink glow as the previous landing, centered behind the phone visual
       style={{ background: 'radial-gradient(ellipse 110% 85% at 70% 55%, #FFCBD9 0%, #FFD8E4 18%, #FFE5EE 36%, #FFF0F6 55%, #FFF7FA 74%, #FFFBFD 100%)' }}
     >
-      <div className={`relative ${WRAP} pt-24 lg:pt-32 pb-11 lg:pb-16 grid lg:grid-cols-[minmax(0,545px)_1fr] gap-10 lg:gap-0 items-center`}>
+      {/* Stan layout: text block on the left, vertically centered in a viewport-high hero, mockup on the right. */}
+      <div className={`relative ${WRAP} pt-24 lg:pt-16 pb-11 lg:pb-16 lg:min-h-[700px] grid lg:grid-cols-[minmax(0,640px)_1fr] gap-10 lg:gap-4 items-center`}>
         <div>
           {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
-          <h1 className="font-bold tracking-tight leading-[1.08] mb-5 lg:mb-7 text-[clamp(28px,8.8vw,36px)] sm:text-[52px] lg:text-[66px] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.03em' }}>
+          <h1 className="font-extrabold tracking-tight leading-[1.06] mb-5 lg:mb-8 text-[clamp(30px,9.4vw,40px)] sm:text-[54px] lg:text-[70px] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.035em' }}>
             {keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
-          <p className="text-[16px] lg:text-[19px] text-gray-500 leading-[1.5] mb-8 lg:mb-10 max-w-[440px]">{copy.sub}</p>
+          {/* Two sentences, the first on its own line from tablet up (as on stan.store). */}
+          <p className="text-[17px] lg:text-[18px] font-light text-gray-600 leading-[1.45] mb-8 lg:mb-11 max-w-[448px] [text-wrap:pretty]">
+            {copy.sub.split('\n').map((part, i) => (
+              <span key={i}>{i > 0 && <br />}{part}</span>
+            ))}
+          </p>
 
           {/* Goes straight to signup (one click less than scrolling to pricing first) */}
           <Link
             to="/onboarding?plan=independent_monthly"
             onClick={() => track('landing_cta_clicked', { position: 'hero', variant, action: 'onboarding' })}
-            className={`${BTN} w-full sm:w-auto h-[60px] lg:h-[69px] px-[30px] text-base lg:text-[19px] text-white`}
+            className={`${BTN} w-full sm:w-auto h-[62px] lg:h-[70px] px-9 text-[18px] lg:text-[22px] text-white`}
             style={{ background: PINK, boxShadow: '0 10px 30px -8px rgba(245,43,140,0.55)' }}
           >
             {t.continue} <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -315,11 +321,17 @@ function SkillsSection({ variant }: { variant: Variant }) {
 function ZeroSection() {
   const { t } = useCopy();
   return (
-    <section className="py-16 lg:py-24 bg-white text-center">
-      <div className="max-w-[680px] mx-auto px-6">
-        <p className="font-extrabold leading-none" style={{ fontSize: 'clamp(96px, 18vw, 160px)', color: PINK, letterSpacing: '-0.06em' }}>0%</p>
-        <h2 className="mt-3 font-bold tracking-tight leading-tight text-[28px] lg:text-[40px]" style={H2_STYLE}>{t.zero.title}</h2>
-        <p className="mx-auto mt-4 max-w-[440px] text-base lg:text-lg text-gray-500 leading-relaxed">{t.zero.sub}</p>
+    <section className="py-14 lg:py-20 bg-white">
+      <div className="mx-auto flex max-w-[760px] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 text-center">
+        <span className="relative inline-flex h-[86px] w-[118px] lg:h-[100px] lg:w-[140px] items-center justify-center text-[52px] lg:text-[62px] font-black" style={{ color: INK }}>
+          <svg viewBox="0 0 100 70" className="absolute inset-0 h-full w-full" aria-hidden="true">
+            <ellipse cx="50" cy="35" rx="46" ry="30" fill="none" stroke={PINK} strokeWidth="3.5" transform="rotate(-6 50 35)" />
+          </svg>
+          0%
+        </span>
+        <h2 className="font-bold tracking-tight text-[28px] lg:text-[40px]" style={H2_STYLE}>
+          {t.commission} <span style={{ color: PINK }}>{t.commissionAccent}</span>
+        </h2>
       </div>
     </section>
   );
@@ -330,10 +342,10 @@ function ZeroSection() {
 // stan.store's "Not just another link-in-bio"). Only features of the current plan are named.
 
 const BUBBLES: { icon: LucideIcon; pos: string }[] = [
-  { icon: CalendarCheck, pos: 'left-0 top-[10%] lg:left-[6%] lg:top-[12%]' },
-  { icon: CreditCard, pos: 'right-0 top-[22%] lg:right-[6%] lg:top-[20%]' },
-  { icon: Bell, pos: 'left-0 bottom-[18%] lg:left-[8%] lg:bottom-[16%]' },
-  { icon: Users, pos: 'right-0 bottom-[8%] lg:right-[8%] lg:bottom-[8%]' },
+  { icon: CalendarCheck, pos: '-left-3 top-[6%] lg:left-[6%] lg:top-[12%]' },
+  { icon: CreditCard, pos: '-right-3 top-[30%] lg:right-[6%] lg:top-[20%]' },
+  { icon: Bell, pos: '-left-3 bottom-[30%] lg:left-[8%] lg:bottom-[16%]' },
+  { icon: Users, pos: '-right-3 bottom-[4%] lg:right-[8%] lg:bottom-[8%]' },
 ];
 
 
@@ -381,11 +393,11 @@ function AllInOneSection({ variant }: { variant: Variant }) {
   const template = STUDIO_TEMPLATES.find((tpl) => tpl.id === 'classic') ?? STUDIO_TEMPLATES[0];
   const demo: Merchant = { ...TEMPLATE_DEMOS[template.id], theme_preset: template.themeId, color_accent: template.accentColor };
   return (
-    <section className="py-[60px] lg:py-[90px] overflow-hidden" style={{ background: '#F7F3F5' }}>
+    <section className="py-[60px] lg:py-[90px] overflow-hidden bg-white">
       <div className={WRAP}>
         <div className="mx-auto max-w-[640px] text-center">
           <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.allInOne.title}</h2>
-          <p className="mx-auto max-w-[440px] text-base lg:text-lg text-gray-500 leading-relaxed">{t.allInOne.sub}</p>
+          <p className="mx-auto max-w-[460px] text-base lg:text-lg text-gray-500 leading-relaxed [text-wrap:balance]">{t.allInOne.sub}</p>
         </div>
         <Link
           to={localizePath('/demo', locale)}
@@ -404,13 +416,13 @@ function AllInOneSection({ variant }: { variant: Variant }) {
             return (
               <div
                 key={b.pos}
-                className={`absolute ${b.pos} z-10 flex h-[98px] w-[98px] lg:h-[150px] lg:w-[150px] flex-col items-center justify-center gap-1.5 lg:gap-2.5 rounded-full bg-white ring-1 ring-black/5 shadow-[0_18px_40px_-14px_rgba(26,26,26,0.3)]`}
+                className={`absolute ${b.pos} z-10 flex h-[82px] w-[82px] lg:h-[150px] lg:w-[150px] flex-col items-center justify-center gap-1 lg:gap-2.5 rounded-full border-2 border-[#F9C6DD] bg-[#FFF0F7]`}
                 aria-hidden="true"
               >
-                <span className="flex h-9 w-9 lg:h-14 lg:w-14 items-center justify-center rounded-2xl" style={{ background: '#FDE8F3' }}>
-                  <Icon className="h-5 w-5 lg:h-7 lg:w-7" style={{ color: PINK }} />
+                <span className="flex h-8 w-8 lg:h-14 lg:w-14 items-center justify-center rounded-2xl bg-white">
+                  <Icon className="h-[18px] w-[18px] lg:h-7 lg:w-7" style={{ color: PINK }} />
                 </span>
-                <span className="px-1 text-center text-[9px] lg:text-[12px] font-extrabold tracking-[0.05em]" style={{ color: INK }}>{t.allInOne.bubbles[i]}</span>
+                <span className="px-1 text-center text-[8px] lg:text-[12px] font-extrabold tracking-[0.04em]" style={{ color: INK }}>{t.allInOne.bubbles[i]}</span>
               </div>
             );
           })}
@@ -441,13 +453,13 @@ function SimplerSection({ variant }: { variant: Variant }) {
   const { locale, t } = useCopy();
   const money = SITE_COPY[locale].plans.money;
   return (
-    <section className="py-[60px] lg:py-[90px] bg-white">
+    <section className="py-[60px] lg:py-[90px]" style={{ background: '#F7F3F5' }}>
       <div className="max-w-[560px] mx-auto px-6">
         <div className="text-center">
           <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.simpler.title}</h2>
-          <p className="mx-auto max-w-[420px] text-base lg:text-lg text-gray-500 leading-relaxed">{t.simpler.sub}</p>
+          <p className="mx-auto max-w-[520px] text-base lg:text-lg text-gray-500 leading-relaxed [text-wrap:balance]">{t.simpler.sub}</p>
         </div>
-        <div className="mt-8 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-[0_10px_40px_-20px_rgba(26,26,26,0.25)]">
+        <div className="mt-8 overflow-hidden rounded-3xl bg-white shadow-[0_14px_44px_-18px_rgba(26,26,26,0.22)]">
           {t.simpler.rows.map((r, i) => {
             const Icon = SIMPLER_ICONS[i];
             return (
@@ -474,14 +486,16 @@ function SimplerSection({ variant }: { variant: Variant }) {
             </p>
           </div>
         </div>
+        <div className="mt-7 text-center">
         <Link
           to="/onboarding?plan=independent_monthly"
           onClick={() => track('landing_cta_clicked', { position: 'simpler', variant, action: 'onboarding' })}
-          className={`${BTN} mt-6 w-full h-[60px] text-base text-white`}
+          className={`${BTN} w-full sm:w-[330px] h-[68px] lg:h-[75px] text-[17px] lg:text-[19px] text-white`}
           style={{ background: PINK, boxShadow: '0 10px 30px -10px rgba(245,43,140,0.55)' }}
         >
           {t.simpler.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
         </Link>
+        </div>
       </div>
     </section>
   );
@@ -537,32 +551,96 @@ function FaqSection() {
 }
 
 // ─── 8. Closing: three reasons, then the trial ───────────────────────────────
-// Same layout as the end of stan.store (three short features, then "Try for 14 days free").
+// Same layout as the end of stan.store: three large rows alternating illustration and text, then
+// "Try for 14 days free" with a dark button. Illustrations carry no words, so they suit every language.
 
-const CLOSING_ICONS: LucideIcon[] = [Sparkles, CreditCard, Bell];
+function Bar({ w, tone = '#EFE6EA' }: { w: string; tone?: string }) {
+  return <span className="block h-2.5 rounded-full" style={{ width: w, background: tone }} />;
+}
+
+function ClosingArt({ i }: { i: number }) {
+  const card = 'relative w-[260px] lg:w-[300px] rounded-3xl bg-white p-5 shadow-[0_24px_50px_-24px_rgba(26,26,26,0.35)]';
+  if (i === 0) {
+    // A page being built: three service rows and a publish switch.
+    return (
+      <div className={card}>
+        <div className="flex items-center gap-3">
+          <span className="h-11 w-11 rounded-full" style={{ background: 'linear-gradient(135deg,#FFC2DD,#F52B8C)' }} />
+          <div className="flex-1 space-y-2"><Bar w="70%" tone="#1A1A1A" /><Bar w="45%" /></div>
+        </div>
+        <div className="mt-5 space-y-3">
+          {[0, 1, 2].map((r) => (
+            <div key={r} className="flex items-center gap-3 rounded-2xl p-3" style={{ background: '#FBF6F8' }}>
+              <span className="h-9 w-9 rounded-xl" style={{ background: r === 0 ? '#FFD3E6' : '#F3E8ED' }} />
+              <div className="flex-1 space-y-1.5"><Bar w="65%" tone="#CFC4C9" /><Bar w="35%" /></div>
+              <Plus className="h-4 w-4 text-gray-300" aria-hidden="true" />
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between">
+          <Bar w="35%" />
+          <span className="flex h-7 w-12 items-center justify-end rounded-full p-1" style={{ background: PINK }}><span className="h-5 w-5 rounded-full bg-white" /></span>
+        </div>
+      </div>
+    );
+  }
+  if (i === 1) {
+    // Checkout: a slot, a deposit and one pink button.
+    return (
+      <div className={card}>
+        <div className="flex gap-2">
+          {['10:30', '13:00', '15:30'].map((h, k) => (
+            <span key={h} className="flex-1 rounded-xl border py-2 text-center text-[13px] font-bold tabular-nums" style={k === 0 ? { borderColor: PINK, color: PINK, background: '#FFF0F7' } : { borderColor: '#EEE6EA', color: '#6B6468' }}>{h}</span>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between rounded-2xl p-4" style={{ background: '#FBF6F8' }}>
+          <CreditCard className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
+          <span className="text-[26px] font-extrabold tabular-nums" style={{ color: INK }}>$20</span>
+        </div>
+        <span className="mt-5 flex h-12 items-center justify-center gap-2 rounded-2xl text-white" style={{ background: PINK }}>
+          <Check className="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+        </span>
+      </div>
+    );
+  }
+  // Reminder: a notification the day before.
+  return (
+    <div className="relative w-[260px] lg:w-[300px] space-y-3">
+      {[1, 0].map((k) => (
+        <div key={k} className={`flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_18px_40px_-20px_rgba(26,26,26,0.35)] ${k ? 'opacity-60 scale-95' : ''}`}>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: k ? '#F3E8ED' : PINK }}>
+            <Bell className="h-5 w-5" style={{ color: k ? '#B9AEB3' : '#FFFFFF' }} aria-hidden="true" />
+          </span>
+          <div className="flex-1 space-y-2"><Bar w="75%" tone={k ? '#E3D9DD' : '#1A1A1A'} /><Bar w="50%" /></div>
+          <span className="text-[13px] font-bold tabular-nums" style={{ color: k ? '#B9AEB3' : PINK }}>24h</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const CLOSING_TINTS = ['#FFE3F0', '#FFF1D6', '#E7F0FF'];
 
 function ClosingSection({ variant }: { variant: Variant }) {
   const navigate = useNavigate();
   const { t } = useCopy();
   return (
-    <section className="py-[65px] lg:py-[95px] bg-white">
-      <div className={WRAP}>
-        <div className="grid gap-5 md:grid-cols-3 md:gap-6">
-          {t.closing.features.map((f, i) => {
-            const Icon = CLOSING_ICONS[i];
-            return (
-              <div key={f.title} className="rounded-3xl p-6 lg:p-8" style={{ background: '#F7F3F5' }}>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm">
-                  <Icon className="h-6 w-6" style={{ color: PINK }} aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-[19px] font-bold" style={{ color: INK }}>{f.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{f.text}</p>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-14 lg:mt-20 text-center">
-          <h2 className={`${H2} mb-7`} style={H2_STYLE}>{t.closing.title(TRIAL_DAYS)}</h2>
+    <section className="py-[60px] lg:py-[90px] bg-white">
+      <div className={`${WRAP} space-y-14 lg:space-y-20`}>
+        {t.closing.features.map((f, i) => (
+          <div key={f.title} className="grid items-center gap-8 lg:gap-16 md:grid-cols-2">
+            <div className={`relative flex h-[360px] lg:h-[400px] items-center justify-center overflow-hidden rounded-[32px] ${i % 2 ? 'md:order-2' : ''}`} style={{ background: CLOSING_TINTS[i] }}>
+              <span className="absolute inset-x-0 top-1/2 h-24 -translate-y-1/2 -rotate-6" style={{ background: 'rgba(255,255,255,0.55)' }} aria-hidden="true" />
+              <ClosingArt i={i} />
+            </div>
+            <div className={i % 2 ? 'md:order-1' : ''}>
+              <h3 className="font-bold tracking-tight leading-[1.1] text-[32px] lg:text-[44px] [text-wrap:balance]" style={H2_STYLE}>{f.title}</h3>
+              <p className="mt-4 max-w-[440px] text-base lg:text-[17px] leading-relaxed text-gray-600">{f.text}</p>
+            </div>
+          </div>
+        ))}
+        <div className="pt-4 text-center">
+          <h2 className="mb-7 font-bold tracking-tight text-[28px] lg:text-[36px] [text-wrap:balance]" style={H2_STYLE}>{t.closing.title(TRIAL_DAYS)}</h2>
           <button
             type="button"
             onClick={() => {
@@ -570,8 +648,8 @@ function ClosingSection({ variant }: { variant: Variant }) {
               trackSeoCTAClicked('/', 'footer_cta', 'Start my trial');
               navigate('/onboarding?plan=independent_monthly');
             }}
-            className={`${BTN} h-[64px] lg:h-[69px] px-10 text-base lg:text-[19px] text-white`}
-            style={{ background: PINK, boxShadow: '0 10px 30px -8px rgba(245,43,140,0.55)' }}
+            className={`${BTN} w-full sm:w-[320px] h-[72px] lg:h-[84px] text-[18px] lg:text-[21px] text-white`}
+            style={{ background: INK }}
           >
             {t.closing.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -580,7 +658,6 @@ function ClosingSection({ variant }: { variant: Variant }) {
     </section>
   );
 }
-
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 

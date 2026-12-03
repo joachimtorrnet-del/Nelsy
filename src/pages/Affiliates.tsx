@@ -97,15 +97,13 @@ function Simulator() {
       className="relative w-full max-w-[590px] rounded-[32px] border border-white bg-white/90 p-6 sm:p-8 text-left backdrop-blur"
       style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 30px 70px -24px rgba(245,43,140,0.45)' }}
     >
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor="sim-pros" className="text-[17px] font-bold" style={{ color: INK }}>Earnings simulator</label>
-        <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gray-500">Example</span>
-      </div>
+      {/* Same layout as Trendtrack's income simulator: title, value bubble, slider, 0/500, payout row. */}
+      <label htmlFor="sim-pros" className="block text-[16px] font-medium" style={{ color: INK }}>Earnings simulator</label>
 
-      <div className="relative mt-5 h-9" aria-hidden="true">
+      <div className="relative mt-5 h-[38px]" aria-hidden="true">
         <output
           htmlFor="sim-pros"
-          className="absolute top-0 -translate-x-1/2 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[15px] font-bold leading-none tabular-nums shadow-sm"
+          className="absolute top-0 -translate-x-1/2 rounded-[10px] bg-white/80 px-2.5 py-[5px] text-[16px] font-medium leading-none tabular-nums shadow-[0_2px_10px_rgba(26,26,26,0.08)] backdrop-blur"
           style={{ left: thumbCenter, color: INK }}
         >
           {pros}
@@ -124,29 +122,25 @@ function Simulator() {
         className="block w-full h-11 cursor-pointer appearance-none bg-transparent focus-visible:outline-none
           [&::-webkit-slider-runnable-track]:h-2.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[image:var(--track)]
           [&::-moz-range-track]:h-2.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-[image:var(--track)]
-          [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:-mt-[9px] [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#F52B8C] [&::-webkit-slider-thumb]:shadow-md
-          [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[#F52B8C] [&::-moz-range-thumb]:shadow-md
+          [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:-mt-[5px] [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_1px_6px_rgba(26,26,26,0.3)]
+          [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-[0_1px_6px_rgba(26,26,26,0.3)]
           focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-[#F52B8C]/30"
-        style={{ '--track': `linear-gradient(to right, ${PINK} ${fill}%, #F1E4EA ${fill}%)` } as CSSProperties}
+        style={{ '--track': `linear-gradient(to right, #FF6FB0 0%, ${PINK} ${fill}%, #F3E8ED ${fill}%)` } as CSSProperties}
       />
       <div className="flex justify-between text-sm text-gray-400 tabular-nums" aria-hidden="true">
         <span>{SLIDER_MIN}</span>
         <span>{SLIDER_MAX}</span>
       </div>
 
-      <div className="mt-6 flex items-end justify-between gap-4 border-t border-gray-100 pt-5" aria-live="polite">
-        <div>
-          <p className="text-sm text-gray-500">Payout</p>
-          <p className="mt-1 flex items-baseline gap-1">
-            <strong className="text-[38px] sm:text-[44px] font-bold leading-none tabular-nums" style={{ color: INK, letterSpacing: '-0.03em' }}>{usd(monthly)}</strong>
-            <span className="text-base text-gray-500">/month</span>
-          </p>
-        </div>
-        <span className="rounded-lg px-2.5 py-1.5 text-sm font-bold tabular-nums" style={{ background: '#FFE5F1', color: '#C2186F' }}>{prosLabel}</span>
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-gray-100 pt-5" aria-live="polite">
+        <p className="flex items-baseline gap-2 text-sm text-gray-500">
+          Payout
+          <strong className="text-[24px] font-semibold leading-none tabular-nums" style={{ color: INK }}>{usd(monthly)}</strong>
+          /month
+        </p>
+        <span className="rounded-lg border px-[7px] py-[3px] text-sm font-medium tabular-nums" style={{ background: '#FFF4F9', borderColor: '#FBD3E6', color: '#C2186F' }}>{prosLabel}</span>
       </div>
-      <p className="mt-4 text-[12px] leading-relaxed text-gray-400">
-        Example, not a promise of income: {COMMISSION_PERCENT}% of ${PRICE} a month for each pro who stays on the monthly plan.
-      </p>
+      <p className="mt-3 text-[12px] text-gray-400">Example, not a promise of income.</p>
     </div>
   );
 }
