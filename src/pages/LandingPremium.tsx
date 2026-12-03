@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import posthog from 'posthog-js';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -33,37 +33,19 @@ const H2_STYLE = { color: INK, letterSpacing: '-0.02em' } as const;
 // Pill buttons; each call site sets its height (60 to 69px), padding and font size.
 const BTN = 'inline-flex items-center justify-center gap-3 rounded-full font-bold transition hover:opacity-90 active:scale-[0.98]';
 
-// ─── Hero A/B test ───────────────────────────────────────────────────────────
-// 50/50, sticky per browser. The variant is registered as a PostHog super property,
-// so every later event (signup steps, account_created) can be broken down by variant.
-// Prerender (headless Chrome) always gets A, so the indexed HTML stays stable.
-type Variant = 'A' | 'B';
-const VARIANT_KEY = 'nelsy_hero_variant';
+// ─── Hero ────────────────────────────────────────────────────────────────────
+// The title A/B test ended on 2026-12-03: one title for everyone ("A"). The value is still sent
+// with the click events so older reports keep working, and it overwrites a stored "B" in PostHog.
+type Variant = 'A';
 
 function useHeroVariant(): Variant {
-  const [variant] = useState<Variant>(() => {
-    try {
-      if (navigator.webdriver) return 'A';
-      // Preview a given title without changing the test: getnelsy.com/?hero=A or ?hero=B
-      const forced = new URLSearchParams(window.location.search).get('hero');
-      if (forced === 'A' || forced === 'B') return forced;
-      const saved = localStorage.getItem(VARIANT_KEY);
-      if (saved === 'A' || saved === 'B') return saved;
-      const picked: Variant = Math.random() < 0.5 ? 'A' : 'B';
-      localStorage.setItem(VARIANT_KEY, picked);
-      return picked;
-    } catch {
-      return 'A';
-    }
-  });
   useEffect(() => {
-    try { posthog.register({ hero_variant: variant }); } catch { /* analytics off */ }
-    track('hero_variant_viewed', { variant });
-  }, [variant]);
-  return variant;
+    try { posthog.register({ hero_variant: 'A' }); } catch { /* analytics off */ }
+  }, []);
+  return 'A';
 }
 
-// The two hero titles and their sub lines live in src/i18n/site.ts (landing.hero), one pair per language.
+// The hero title and its sub line live in src/i18n/site.ts (landing.hero.A), one per language.
 
 /** The title with the given groups of words wrapped, so a line break never falls inside one of them ("all-in-one", "nail tech"). */
 function keepTogether(title: string, phrases: string[]): ReactNode {
@@ -87,16 +69,16 @@ function Hero({ variant }: { variant: Variant }) {
       style={{ background: 'radial-gradient(ellipse 110% 85% at 70% 55%, #FFCBD9 0%, #FFD8E4 18%, #FFE5EE 36%, #FFF0F6 55%, #FFF7FA 74%, #FFFBFD 100%)' }}
     >
       {/* Stan layout: text block on the left, vertically centered in a viewport-high hero, mockup on the right. */}
-      <div className={`relative ${WRAP} pt-24 lg:pt-16 pb-11 lg:pb-16 lg:min-h-[700px] grid lg:grid-cols-[minmax(0,720px)_1fr] gap-10 lg:gap-0 items-center`}>
-        <div>
-          {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
+      <div className={`relative ${WRAP} pt-24 lg:pt-16 pb-11 lg:pb-16 lg:min-h-[700px] grid lg:grid-cols-[fit-content(min(720px,60%))_minmax(0,1fr)] gap-10 lg:gap-x-6 lg:gap-y-0 items-center`}>
+        {/* Sits a little above the middle, as on stan.store. */}
+        <div className="lg:pb-6">
           <h1 className="font-extrabold tracking-tight leading-[1.06] mb-5 lg:mb-8 text-[clamp(26px,8.2vw,36px)] sm:text-[54px] lg:text-[clamp(56px,4.9vw,70px)] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.035em' }}>
             {copy.title.includes('\n')
               ? copy.title.split('\n').map((line) => <span key={line} className="block whitespace-nowrap">{line}</span>)
               : keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
           {/* Two sentences, the first on its own line from tablet up (as on stan.store). */}
-          <p className="text-[17px] lg:text-[18px] font-light text-gray-600 leading-[1.45] mb-8 lg:mb-11 max-w-[448px] [text-wrap:pretty]">
+          <p className="text-[16px] sm:text-[17px] lg:text-[18px] font-light text-gray-600 leading-[1.5] lg:leading-[1.45] mb-8 lg:mb-11 max-w-[448px] [text-wrap:balance] sm:[text-wrap:pretty]">
             {copy.sub.split('\n').map((part, i) => (
               <span key={i}>{i > 0 && <br />}{part}</span>
             ))}
@@ -106,23 +88,24 @@ function Hero({ variant }: { variant: Variant }) {
           <Link
             to="/onboarding?plan=independent_monthly"
             onClick={() => track('landing_cta_clicked', { position: 'hero', variant, action: 'onboarding' })}
-            className={`${BTN} w-full sm:w-auto h-[62px] lg:h-[70px] px-9 text-[18px] lg:text-[22px] text-white`}
+            className={`${BTN} w-full sm:w-auto h-[64px] lg:h-[70px] px-9 text-[19px] lg:text-[22px] text-white`}
             style={{ background: PINK, boxShadow: '0 10px 30px -8px rgba(245,43,140,0.55)' }}
           >
             {t.continue} <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="flex justify-center lg:justify-end lg:-mr-28 xl:-mr-20">
+        {/* The mockup takes the room the title leaves and reaches into the gutter, never past the screen edge. */}
+        <div className="flex justify-center lg:justify-end lg:-mr-8 xl:-mr-10 min-[1400px]:-mr-[100px]">
           <img
             src="/hero-mockup-540.webp"
             srcSet="/hero-mockup-540.webp 540w, /hero-mockup.webp 900w"
-            sizes="(max-width: 1024px) 100vw, 680px"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 480px, 600px"
             width={900}
             height={962}
             fetchPriority="high"
             alt={t.heroAlt}
-            className="w-[calc(100%+3rem)] max-w-none -mx-6 sm:mx-0 sm:w-full sm:max-w-[480px] lg:w-[min(600px,44vw)] lg:max-w-none h-auto"
+            className="w-[calc(100%+3rem)] max-w-none -mx-6 sm:mx-0 sm:w-full sm:max-w-[480px] lg:max-w-[600px] h-auto"
           />
         </div>
       </div>
@@ -247,7 +230,7 @@ function PersonaCard({ p }: { p: Persona }) {
       to={localizePath(p.href, locale)}
       onClick={() => track('landing_cta_clicked', { position: 'personas', persona: p.key, action: 'use_case' })}
       aria-label={`${words.label}: ${words.offer}. ${t.skills.seeHow}`}
-      className={`group relative block shrink-0 snap-start overflow-hidden rounded-xl bg-gray-200 w-[282px] h-[380px] xl:absolute ${p.desktop} transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-24px_rgba(26,26,26,0.55)]`}
+      className={`group relative block shrink-0 snap-start overflow-hidden rounded-xl bg-gray-200 w-[282px] h-[380px] lg:w-auto lg:flex-1 xl:flex-none xl:absolute ${p.desktop} transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-24px_rgba(26,26,26,0.55)]`}
     >
       <img
         src={unsplash(p.photo, 640)}
@@ -315,15 +298,17 @@ function SkillsSection({ variant }: { variant: Variant }) {
 function ZeroSection() {
   const { t } = useCopy();
   return (
-    <section className="py-14 lg:py-20 bg-white">
-      <div className="mx-auto flex max-w-[760px] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 text-center">
-        <span className="relative inline-flex h-[86px] w-[118px] lg:h-[100px] lg:w-[140px] items-center justify-center text-[52px] lg:text-[62px] font-black" style={{ color: INK }}>
-          <svg viewBox="0 0 100 70" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <ellipse cx="50" cy="35" rx="46" ry="30" fill="none" stroke={PINK} strokeWidth="3.5" transform="rotate(-6 50 35)" />
+    <section className="py-14 lg:py-[88px] bg-white">
+      <div className="mx-auto flex max-w-[900px] flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-3 px-6 text-center">
+        <span className="relative inline-flex h-[112px] w-[150px] lg:h-[150px] lg:w-[196px] shrink-0 items-center justify-center text-[50px] lg:text-[68px] font-black leading-none" style={{ color: INK, letterSpacing: '-0.03em' }}>
+          {/* Hand-drawn ring: two loops that do not quite overlap, as on stan.store. */}
+          <svg viewBox="0 0 196 150" className="absolute inset-0 h-full w-full" fill="none" stroke={PINK} strokeWidth="4.5" strokeLinecap="round" aria-hidden="true">
+            <ellipse cx="98" cy="75" rx="90" ry="66" transform="rotate(-7 98 75)" />
+            <path d="M118 16C70 6 16 30 12 74c-4 44 42 68 90 64 46-4 82-30 80-58" />
           </svg>
-          0%
+          <span className="relative">0%</span>
         </span>
-        <h2 className="font-bold tracking-tight text-[28px] lg:text-[40px]" style={H2_STYLE}>
+        <h2 className="font-bold tracking-tight leading-[1.2] text-[26px] sm:text-[30px] lg:text-[42px] [text-wrap:balance]" style={H2_STYLE}>
           {t.commission} <span style={{ color: PINK }}>{t.commissionAccent}</span>
         </h2>
       </div>
@@ -349,16 +334,16 @@ function SimplerSection({ variant }: { variant: Variant }) {
   const { locale, t } = useCopy();
   const money = SITE_COPY[locale].plans.money;
   return (
-    <section className="py-[60px] lg:py-[90px]" style={{ background: '#F7F7FA' }}>
+    <section className="py-16 lg:py-24" style={{ background: '#F7F7FA' }}>
       <div className="max-w-[568px] mx-auto px-6">
         <div className="text-center">
           <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.simpler.title}</h2>
           <p className="mx-auto max-w-[520px] text-base text-gray-600 leading-relaxed [text-wrap:balance]">{t.simpler.sub}</p>
         </div>
-        <div className="mt-9 rounded-[24px] bg-white px-6 py-7 sm:px-9 sm:py-8 shadow-[0_20px_50px_-24px_rgba(26,26,26,0.25)]">
+        <div className="mt-9 lg:mt-12 rounded-[24px] bg-white px-5 py-7 sm:px-9 sm:py-9 shadow-[0_20px_50px_-24px_rgba(26,26,26,0.25)]">
           <ul className="space-y-5">
             {SIMPLER_ROWS.map((r, i) => (
-              <li key={r.vendor} className="flex items-center gap-4">
+              <li key={r.vendor} className="flex items-center gap-3 sm:gap-4">
                 <span className="w-8 shrink-0 text-center text-[24px] leading-none" aria-hidden="true">{r.emoji}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[15px] sm:text-[16px] font-bold leading-snug" style={{ color: INK }}>{t.simpler.rows[i]}</p>
@@ -369,26 +354,26 @@ function SimplerSection({ variant }: { variant: Variant }) {
             ))}
           </ul>
           <div className="mt-6 border-t border-gray-200 pt-5">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               <span className="w-8 shrink-0 text-center text-[20px] font-black text-red-400" aria-hidden="true">✕</span>
-              <p className="min-w-0 flex-1 text-[15px] sm:text-[16px] font-semibold text-gray-400 line-through">{t.simpler.otherwise}</p>
-              <span className="shrink-0 text-[16px] font-extrabold tabular-nums text-red-400 line-through">{money(SIMPLER_TOTAL)}{t.simpler.perMonth}</span>
+              <p className="min-w-0 flex-1 text-[14px] sm:text-[16px] font-semibold leading-snug text-gray-400 line-through">{t.simpler.otherwise}</p>
+              <span className="shrink-0 text-[15px] sm:text-[16px] font-extrabold tabular-nums text-red-400 line-through">{money(SIMPLER_TOTAL)}{t.simpler.perMonth}</span>
             </div>
-            <div className="mt-4 flex items-center gap-4">
+            <div className="mt-4 flex items-center gap-3 sm:gap-4">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-black text-white" style={{ background: PINK }} aria-hidden="true">N</span>
-              <p className="min-w-0 flex-1 text-[19px] sm:text-[21px] font-extrabold" style={{ color: INK }}>{t.simpler.join} ✨</p>
-              <span className="shrink-0 text-[19px] sm:text-[21px] font-extrabold tabular-nums" style={{ color: INK }}>{money(PLANS.independent.monthly)}{t.simpler.perMonth}</span>
+              <p className="min-w-0 flex-1 text-[17px] sm:text-[21px] font-extrabold leading-tight" style={{ color: INK }}>{t.simpler.join}{'\u00A0'}✨</p>
+              <span className="shrink-0 text-[17px] sm:text-[21px] font-extrabold tabular-nums" style={{ color: INK }}>{money(PLANS.independent.monthly)}{t.simpler.perMonth}</span>
             </div>
           </div>
         </div>
-        <div className="mt-10 text-center">
+        <div className="mt-10 lg:mt-12 text-center">
           <Link
             to="/onboarding?plan=independent_monthly"
             onClick={() => track('landing_cta_clicked', { position: 'simpler', variant, action: 'onboarding' })}
-            className={`${BTN} w-full sm:w-[330px] h-[68px] lg:h-[75px] justify-between px-9 text-[19px] lg:text-[22px] text-white shadow-[0_18px_30px_-14px_rgba(26,26,26,0.5)]`}
+            className={`${BTN} w-full sm:w-auto sm:min-w-[330px] h-[68px] lg:h-[75px] justify-between gap-6 px-7 sm:px-9 whitespace-nowrap text-[17px] sm:text-[19px] lg:text-[22px] text-white shadow-[0_18px_30px_-14px_rgba(26,26,26,0.5)]`}
             style={{ background: INK }}
           >
-            {t.simpler.cta} <ArrowRight className="w-6 h-6" aria-hidden="true" />
+            {t.simpler.cta} <ArrowRight className="w-6 h-6 shrink-0" aria-hidden="true" />
           </Link>
         </div>
         <p className="mx-auto mt-6 max-w-[460px] text-center text-[11.5px] leading-relaxed text-gray-400">{t.simpler.note}</p>
@@ -402,19 +387,20 @@ function SimplerSection({ variant }: { variant: Variant }) {
 function FaqSection() {
   const { t } = useCopy();
   return (
-    <section className="py-[60px] lg:py-[86px]" style={{ background: '#F7F3F5' }}>
-      <div className={`${WRAP} grid lg:grid-cols-[minmax(0,1fr)_570px] gap-8 lg:gap-24`}>
-        <h2 className="font-bold tracking-tight leading-[1.2] text-[32px] lg:text-[38px]" style={H2_STYLE}>
+    <section className="py-16 lg:py-24" style={{ background: '#F7F3F5' }}>
+      {/* One centered column, heading on top (the same simple form as the section above). */}
+      <div className="mx-auto max-w-[808px] px-6">
+        <h2 className={`${H2} text-center mb-8 lg:mb-12`} style={H2_STYLE}>
           {t.faqTitle}
         </h2>
-        <div className="divide-y divide-gray-300 border-b border-gray-300">
+        <div className="divide-y divide-gray-300 border-y border-gray-300">
           {t.faq.map((f) => (
             <details key={f.q} className="group">
-              <summary className="flex min-h-[71px] lg:min-h-[75px] items-center justify-between gap-4 py-3 cursor-pointer list-none text-[15px] font-bold" style={{ color: INK }}>
+              <summary className="flex min-h-[72px] lg:min-h-[78px] items-center justify-between gap-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[16px] lg:text-[17px] font-bold leading-snug" style={{ color: INK }}>
                 {f.q}
-                <span className="text-2xl font-light transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white pb-[3px] text-[22px] font-light leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p className="pb-5 text-[15px] text-gray-600 leading-relaxed">{f.a}</p>
+              <p className="pb-6 pr-10 lg:pr-14 text-[15px] lg:text-[16px] text-gray-600 leading-[1.65]">{f.a}</p>
             </details>
           ))}
         </div>
