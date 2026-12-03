@@ -102,16 +102,6 @@ function Hero({ variant }: { variant: Variant }) {
           </h1>
           <p className="text-[15px] lg:text-lg text-gray-600 leading-relaxed mb-7 max-w-[430px]">{copy.sub}</p>
 
-          <div className="flex items-center gap-4 mb-8">
-            <span className="relative inline-flex items-center justify-center w-[74px] h-[56px] text-3xl font-black" style={{ color: INK }}>
-              <svg viewBox="0 0 100 70" className="absolute inset-0 w-full h-full" aria-hidden="true">
-                <ellipse cx="50" cy="35" rx="46" ry="30" fill="none" stroke={PINK} strokeWidth="4" transform="rotate(-6 50 35)" />
-              </svg>
-              0%
-            </span>
-            <p className="text-base sm:text-lg font-semibold text-gray-800">{t.commission} <span style={{ color: PINK }}>{t.commissionAccent}</span></p>
-          </div>
-
           {/* Goes straight to signup (one click less than scrolling to pricing first) */}
           <Link
             to="/onboarding?plan=independent_monthly"
@@ -121,7 +111,6 @@ function Hero({ variant }: { variant: Variant }) {
           >
             {t.continue} <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </Link>
-          <p className="mt-3 text-sm text-gray-500 text-center sm:text-left">{t.trialLine(TRIAL_DAYS)}</p>
         </div>
 
         <div className="flex justify-center lg:justify-end lg:-mr-12">
