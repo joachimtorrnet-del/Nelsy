@@ -12,6 +12,10 @@ export interface SignupCopy {
   createAccount: string;
   creatingAccount: string;
   startTrial: string;
+  /** Last step: main button (card saved on Stripe, nothing charged today) and the small way out. */
+  addCard: string;
+  skipCard: string;
+  skipCardNote: string;
   starting: string;
   continueToPayment: string;
   skip: string;
@@ -66,6 +70,9 @@ const en: SignupCopy = {
   createAccount: 'Create my account',
   creatingAccount: 'Creating your account...',
   startTrial: 'Start my free trial',
+  addCard: 'Add my card',
+  skipCard: 'Skip for now',
+  skipCardNote: 'Without a card, your page pauses when the trial ends.',
   starting: 'Starting...',
   continueToPayment: 'Continue to payment',
   skip: 'Skip',
@@ -99,10 +106,10 @@ const en: SignupCopy = {
   phone: { title: 'Add your phone number', sub: 'Optional. We only use it for account security, never on your page.', label: 'Phone', placeholder: 'Phone number', search: 'Search country...' },
   trial: {
     title: 'Start your free trial',
-    sub: (d) => `${d} days free. No card needed.`,
+    sub: (d) => `${d} days free. You will not be charged today.`,
     today: 'today',
     highlights: ['Your booking page in your link in bio', 'Online payments and deposits', 'Email reminder 24 hours before each appointment', 'Digital products and free guides', 'Shop my kit with your affiliate links', 'Online video sessions', '0% Nelsy commission'],
-    after: (date, price) => `Your page goes live today. After ${date} it is ${price}, only if you add a card. Without a card, your page simply pauses.`,
+    after: (date, price) => `Your page goes live today. Add a card to keep it live after ${date}: then it is ${price}. Cancel anytime before that date.`,
     perMonth: (a) => `${a}/month`,
     perYear: (a) => `${a}/year`,
     switchMonthly: (p) => `Switch to monthly (${p})`,
@@ -122,6 +129,9 @@ const fr: SignupCopy = {
   createAccount: 'Créer mon compte',
   creatingAccount: 'Création de ton compte...',
   startTrial: 'Commencer mon essai gratuit',
+  addCard: 'Ajouter ma carte',
+  skipCard: 'Passer pour l’instant',
+  skipCardNote: 'Sans carte, ta page se met en pause à la fin de l’essai.',
   starting: 'Démarrage...',
   continueToPayment: 'Continuer vers le paiement',
   skip: 'Passer',
@@ -155,10 +165,10 @@ const fr: SignupCopy = {
   phone: { title: 'Ajoute ton numéro de téléphone', sub: 'Facultatif. Il sert uniquement à sécuriser ton compte, jamais sur ta page.', label: 'Téléphone', placeholder: 'Numéro de téléphone', search: 'Rechercher un pays...' },
   trial: {
     title: 'Commence ton essai gratuit',
-    sub: (d) => `${d} jours gratuits. Sans carte.`,
+    sub: (d) => `${d} jours gratuits. Tu ne seras pas débitée aujourd’hui.`,
     today: 'aujourd’hui',
     highlights: ['Ta page de réservation dans ton lien en bio', 'Paiements en ligne et acomptes', 'Rappel par e-mail 24 heures avant chaque rendez-vous', 'Produits numériques et guides gratuits', 'Shop my kit avec tes liens d’affiliation', 'Séances en visio', '0 % de commission Nelsy'],
-    after: (date, price) => `Ta page est en ligne dès aujourd’hui. Après le ${date}, c’est ${price}, uniquement si tu ajoutes une carte. Sans carte, ta page se met simplement en pause.`,
+    after: (date, price) => `Ta page est en ligne dès aujourd’hui. Ajoute ta carte pour la garder en ligne après le ${date} : ensuite, c’est ${price}. Tu peux annuler à tout moment avant cette date.`,
     perMonth: (a) => `${a}/mois`,
     perYear: (a) => `${a}/an`,
     switchMonthly: (p) => `Passer au mensuel (${p})`,
@@ -178,6 +188,9 @@ const es: SignupCopy = {
   createAccount: 'Crear mi cuenta',
   creatingAccount: 'Creando tu cuenta...',
   startTrial: 'Empezar mi prueba gratis',
+  addCard: 'Añadir mi tarjeta',
+  skipCard: 'Omitir por ahora',
+  skipCardNote: 'Sin tarjeta, tu página se pausa al terminar la prueba.',
   starting: 'Empezando...',
   continueToPayment: 'Continuar al pago',
   skip: 'Omitir',
@@ -211,10 +224,10 @@ const es: SignupCopy = {
   phone: { title: 'Añade tu número de teléfono', sub: 'Opcional. Solo lo usamos para la seguridad de tu cuenta, nunca en tu página.', label: 'Teléfono', placeholder: 'Número de teléfono', search: 'Buscar país...' },
   trial: {
     title: 'Empieza tu prueba gratis',
-    sub: (d) => `${d} días gratis. Sin tarjeta.`,
+    sub: (d) => `${d} días gratis. Hoy no se te cobrará nada.`,
     today: 'hoy',
     highlights: ['Tu página de reservas en el link de tu bio', 'Pagos online y anticipos', 'Recordatorio por correo 24 horas antes de cada cita', 'Productos digitales y guías gratis', 'Shop my kit con tus links de afiliada', 'Sesiones por videollamada', '0 % de comisión de Nelsy'],
-    after: (date, price) => `Tu página se publica hoy. Después del ${date} cuesta ${price}, solo si añades una tarjeta. Sin tarjeta, tu página simplemente se pausa.`,
+    after: (date, price) => `Tu página se publica hoy. Añade tu tarjeta para mantenerla activa después del ${date}: luego son ${price}. Puedes cancelar en cualquier momento antes de esa fecha.`,
     perMonth: (a) => `${a}/mes`,
     perYear: (a) => `${a}/año`,
     switchMonthly: (p) => `Cambiar a mensual (${p})`,
@@ -234,6 +247,9 @@ const pt: SignupCopy = {
   createAccount: 'Criar minha conta',
   creatingAccount: 'Criando sua conta...',
   startTrial: 'Começar meu teste grátis',
+  addCard: 'Adicionar meu cartão',
+  skipCard: 'Pular por enquanto',
+  skipCardNote: 'Sem cartão, sua página é pausada quando o teste termina.',
   starting: 'Começando...',
   continueToPayment: 'Continuar para o pagamento',
   skip: 'Pular',
@@ -267,10 +283,10 @@ const pt: SignupCopy = {
   phone: { title: 'Adicione seu telefone', sub: 'Opcional. Usamos apenas para a segurança da sua conta, nunca na sua página.', label: 'Telefone', placeholder: 'Número de telefone', search: 'Buscar país...' },
   trial: {
     title: 'Comece seu teste grátis',
-    sub: (d) => `${d} dias grátis. Sem cartão.`,
+    sub: (d) => `${d} dias grátis. Você não será cobrada hoje.`,
     today: 'hoje',
     highlights: ['Sua página de agendamento no link da bio', 'Pagamentos online e sinal', 'Lembrete por e-mail 24 horas antes de cada atendimento', 'Produtos digitais e guias gratuitos', 'Shop my kit com seus links de afiliada', 'Sessões por vídeo', '0% de comissão da Nelsy'],
-    after: (date, price) => `Sua página entra no ar hoje. Depois de ${date}, custa ${price}, só se você adicionar um cartão. Sem cartão, sua página simplesmente fica pausada.`,
+    after: (date, price) => `Sua página entra no ar hoje. Adicione seu cartão para mantê-la no ar depois de ${date}: depois, são ${price}. Você pode cancelar a qualquer momento antes dessa data.`,
     perMonth: (a) => `${a}/mês`,
     perYear: (a) => `${a}/ano`,
     switchMonthly: (p) => `Mudar para o mensal (${p})`,
@@ -290,6 +306,9 @@ const de: SignupCopy = {
   createAccount: 'Konto erstellen',
   creatingAccount: 'Dein Konto wird erstellt...',
   startTrial: 'Kostenlosen Test starten',
+  addCard: 'Karte hinzufügen',
+  skipCard: 'Vorerst überspringen',
+  skipCardNote: 'Ohne Karte wird deine Seite am Ende der Testphase pausiert.',
   starting: 'Wird gestartet...',
   continueToPayment: 'Weiter zur Zahlung',
   skip: 'Überspringen',
@@ -323,10 +342,10 @@ const de: SignupCopy = {
   phone: { title: 'Füge deine Telefonnummer hinzu', sub: 'Optional. Wir nutzen sie nur für die Sicherheit deines Kontos, nie auf deiner Seite.', label: 'Telefon', placeholder: 'Telefonnummer', search: 'Land suchen...' },
   trial: {
     title: 'Starte deinen kostenlosen Test',
-    sub: (d) => `${d} Tage kostenlos. Ohne Karte.`,
+    sub: (d) => `${d} Tage kostenlos. Heute wird nichts abgebucht.`,
     today: 'heute',
     highlights: ['Deine Buchungsseite in deinem Link in der Bio', 'Online-Zahlungen und Anzahlungen', 'Erinnerung per E-Mail 24 Stunden vor jedem Termin', 'Digitale Produkte und kostenlose Guides', 'Shop my kit mit deinen Affiliate-Links', 'Online-Sessions per Video', '0 % Nelsy-Provision'],
-    after: (date, price) => `Deine Seite geht heute online. Nach dem ${date} kostet sie ${price}, nur wenn du eine Karte hinterlegst. Ohne Karte wird deine Seite einfach pausiert.`,
+    after: (date, price) => `Deine Seite geht heute online. Hinterlege deine Karte, damit sie nach dem ${date} online bleibt: danach kostet es ${price}. Du kannst jederzeit vorher kündigen.`,
     perMonth: (a) => `${a}/Monat`,
     perYear: (a) => `${a}/Jahr`,
     switchMonthly: (p) => `Zu monatlich wechseln (${p})`,

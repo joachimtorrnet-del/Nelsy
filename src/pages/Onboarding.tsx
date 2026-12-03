@@ -13,7 +13,7 @@ import { SIGNUP_COPY } from '@/i18n/signup';
 import type { SignupCopy } from '@/i18n/signup';
 import { SITE_COPY } from '@/i18n/site';
 import { usePreferredLocale } from '@/i18n/preference';
-import { checkTrialEligibility, startTrial } from '@/lib/trial';
+import { checkTrialEligibility, openAddCard, startTrial } from '@/lib/trial';
 import { claimStoredReferral } from '@/lib/referrals';
 
 // Plan picked on the landing / pricing page (?plan=independent_yearly, legacy ?plan=yearly). Unavailable tiers fall back to Independent.
@@ -302,7 +302,9 @@ export default function Onboarding() {
   };
 
   // ── Screen 5: start the trial (no card) ───────────────────────────────────
-  const beginTrial = async () => {
+  // Free trial: the main button saves a card on Stripe (nothing is charged today), the small link
+  // below starts the same trial without one. The trial itself always starts first.
+  const beginTrial = async (withCard = false) => {
     const plan = planKey(SELECTED.tier, formData.plan);
     try {
       // Account created earlier (app, another tab): the claim is a no-op when already done or too late
@@ -319,6 +321,19 @@ export default function Onboarding() {
       }
       track('onboarding_completed', { plan: formData.plan, trial_type: 'no_card' });
       sessionStorage.setItem('nelsy_onboarding_just_completed', '1');
+      if (withCard && result.kind === 'trialing') {
+        track('trial_card_choice', { choice: 'card', plan: formData.plan });
+        try {
+          await openAddCard(); // leaves for Stripe; comes back to /dashboard?card_added=1
+          return;
+        } catch (cardErr) {
+          // The trial is running: a card can still be added from the dashboard.
+          console.error('[Onboarding] add card', cardErr instanceof Error ? cardErr.message : cardErr);
+          track('trial_card_choice', { choice: 'card_failed', plan: formData.plan });
+        }
+      } else if (result.kind === 'trialing') {
+        track('trial_card_choice', { choice: 'skip', plan: formData.plan });
+      }
       navigate(AFTER_SIGNUP);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -378,15 +393,21 @@ export default function Onboarding() {
       }
       case 'start_trial':
         setBusy(true);
-        try { await beginTrial(); } finally { setBusy(false); }
+        try { await beginTrial(trialEligible); } finally { setBusy(false); }
     }
+  };
+
+  const skipCard = async () => {
+    if (busy) return;
+    setBusy(true);
+    try { await beginTrial(false); } finally { setBusy(false); }
   };
 
   const skipPhone = () => advance({ skipped: true });
 
   const nextLabel =
     name === 'credentials' ? (busy ? t.creatingAccount : t.createAccount)
-    : name === 'start_trial' ? (busy ? t.starting : trialEligible ? t.startTrial : t.continueToPayment)
+    : name === 'start_trial' ? (busy ? t.starting : trialEligible ? t.addCard : t.continueToPayment)
     : busy ? t.saving : t.next;
   const nextDisabled =
     busy ||
@@ -454,6 +475,14 @@ export default function Onboarding() {
               <button type="button" onClick={skipPhone} disabled={busy} className="mt-1 h-11 w-full text-[15px] font-semibold disabled:opacity-50" style={{ color: PINK }}>
                 {t.skip}
               </button>
+            )}
+            {name === 'start_trial' && trialEligible && (
+              <>
+                <button type="button" onClick={() => void skipCard()} disabled={busy} className="mt-1 h-11 w-full text-[14px] font-semibold text-gray-500 underline underline-offset-2 disabled:opacity-50">
+                  {t.skipCard}
+                </button>
+                <p className="text-center text-[12px] leading-relaxed text-gray-400">{t.skipCardNote}</p>
+              </>
             )}
             {name === 'start_trial' && (
               <p className="mt-3 text-center text-[12px] leading-relaxed text-gray-500">
