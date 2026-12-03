@@ -27,10 +27,11 @@ import { sendEmail } from '../_shared/email.ts'
 import { countryOfTimezone } from '../_shared/region.ts'
 import { COUNTRY_ALLOWED_CURRENCIES } from '../_shared/currencies.ts'
 import {
-  COUNTED_BOOKING_STATUSES, LIFECYCLE_KEYS, REPLY_TO, SITE_URL,
+  COUNTED_BOOKING_STATUSES, LIFECYCLE_KEYS, REPLY_TO, SITE_URL, SIGNUP_NUDGE_KEY, SIGNUP_NUDGE_TO_HOURS,
   buildLifecycleEmail, decideLifecycleEmail, lifecycleStage, lifecycleUnsubscribeToken,
+  renderLifecycleEmail, signupNudgeContent, signupNudgeDue,
 } from '../_shared/lifecycle-emails.ts'
-import type { LifecycleFacts, LifecycleKey, LifecycleProfile } from '../_shared/lifecycle-emails.ts'
+import type { LifecycleFacts, LifecycleKey, LifecycleProfile, SignupNudgeProfile } from '../_shared/lifecycle-emails.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -295,6 +296,52 @@ serve(async (req) => {
       console.error(`[lifecycle] profile ${p.id} failed`, e instanceof Error ? e.message : e)
       skip('error')
     }
+  }
+
+  // ── Accounts created without a trial: one reminder (never part of the trial sequence) ──
+  try {
+    const { data: idle, error: idleErr } = await supabase
+      .from('profiles')
+      .select('id, email, full_name, slug, subscription_status, stripe_subscription_id, created_at, notification_preferences')
+      .eq('subscription_status', 'inactive')
+      .is('stripe_subscription_id', null)
+      .gte('created_at', new Date(now.getTime() - SIGNUP_NUDGE_TO_HOURS * 3_600_000).toISOString())
+      .limit(BATCH_LIMIT)
+    if (idleErr) throw idleErr
+    const idleRows = (idle ?? []) as unknown as (SignupNudgeProfile & { id: string; full_name?: string | null; slug?: string | null })[]
+    const nudged = new Set<string>()
+    if (idleRows.length) {
+      const { data: rows } = await supabase
+        .from('lifecycle_emails_sent').select('profile_id')
+        .eq('email_key', SIGNUP_NUDGE_KEY).in('profile_id', idleRows.map((p) => p.id))
+      for (const r of rows ?? []) nudged.add(r.profile_id)
+    }
+    for (const p of idleRows) {
+      if (!signupNudgeDue(p, nudged.has(p.id), now)) { skip('nudge_not_due'); continue }
+      const unsub = await unsubscribeFor(p.id)
+      const content = signupNudgeContent({ fullName: p.full_name, slug: p.slug })
+      const html = renderLifecycleEmail(content, { unsubscribeUrl: unsub.pageUrl })
+      if (dryRun) { summary.would_send.push({ profile_id: p.id, email_key: SIGNUP_NUDGE_KEY, subject: content.subject }); continue }
+      const claimedAt = new Date().toISOString()
+      const { error: claimErr } = await supabase
+        .from('lifecycle_emails_sent').insert({ profile_id: p.id, email_key: SIGNUP_NUDGE_KEY, sent_at: claimedAt })
+      if (claimErr) { skip(claimErr.code === '23505' ? 'claimed_elsewhere' : 'claim_failed'); continue }
+      let ok = false
+      try {
+        ok = await sendEmail(String(p.email).trim(), content.subject, html, { headers: unsub.headers, replyTo: REPLY_TO })
+      } catch (e) {
+        console.error(`[lifecycle] nudge send threw for profile ${p.id}`, e)
+      }
+      if (ok) summary.sent++
+      else {
+        summary.failed++
+        await supabase.from('lifecycle_emails_sent').delete()
+          .eq('profile_id', p.id).eq('email_key', SIGNUP_NUDGE_KEY).eq('sent_at', claimedAt)
+      }
+    }
+  } catch (e) {
+    console.error('[lifecycle] signup nudge failed', e instanceof Error ? e.message : e)
+    skip('nudge_error')
   }
 
   console.log('[lifecycle]', JSON.stringify({ ...summary, would_send: summary.would_send.length }))

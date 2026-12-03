@@ -14,6 +14,9 @@ import {
   lifecycleEmailsEnabled,
   lifecycleStage,
   lifecycleUnsubscribeToken,
+  renderLifecycleEmail,
+  signupNudgeContent,
+  signupNudgeDue,
   localHour,
   recapNumbers,
   stageAt,
@@ -362,5 +365,38 @@ describe('unsubscribe token', () => {
     expect(await lifecycleUnsubscribeToken(undefined, ID)).toBeNull();
     expect(await lifecycleUnsubscribeToken('short', ID)).toBeNull();
     expect(await verifyLifecycleUnsubscribeToken(undefined, ID, 'x'.repeat(43))).toBe(false);
+  });
+});
+
+describe('signup reminder (account created, trial never started)', () => {
+  const HOUR = 3_600_000;
+  const now = new Date('2026-12-03T18:00:00Z');
+  const acct = (hoursAgo: number, over: Record<string, unknown> = {}) => ({
+    email: 'pro@example.com', subscription_status: 'inactive', stripe_subscription_id: null,
+    created_at: new Date(now.getTime() - hoursAgo * HOUR).toISOString(), notification_preferences: {}, ...over,
+  });
+  it('is due between 1 and 48 hours after signup, once', () => {
+    expect(signupNudgeDue(acct(0.5), false, now)).toBe(false);
+    expect(signupNudgeDue(acct(2), false, now)).toBe(true);
+    expect(signupNudgeDue(acct(47), false, now)).toBe(true);
+    expect(signupNudgeDue(acct(49), false, now)).toBe(false);
+    expect(signupNudgeDue(acct(2), true, now)).toBe(false);
+  });
+  it('never goes to an account that has or had a subscription, or that opted out', () => {
+    expect(signupNudgeDue(acct(2, { subscription_status: 'trialing' }), false, now)).toBe(false);
+    expect(signupNudgeDue(acct(2, { stripe_subscription_id: 'sub_1' }), false, now)).toBe(false);
+    expect(signupNudgeDue(acct(2, { notification_preferences: { lifecycle_emails: false } }), false, now)).toBe(false);
+    expect(signupNudgeDue(acct(2, { email: '' }), false, now)).toBe(false);
+  });
+  it('says the trial is free, links back to the trial step and has no long dash', () => {
+    const c = signupNudgeContent({ fullName: 'Maya Laurent', slug: 'maya' });
+    const text = lifecycleEmailText(c);
+    expect(c.subject).toBe('Your Nelsy page is one tap away');
+    expect(text).toContain('Hi Maya,');
+    expect(text).toContain('getnelsy.com/maya');
+    expect(text).toContain('14-day free trial');
+    expect(c.cta.url).toBe('https://getnelsy.com/onboarding?resume=1');
+    expect(text).not.toContain('\u2014');
+    expect(renderLifecycleEmail(c, { unsubscribeUrl: 'https://getnelsy.com/u/emails/x?t=y' })).toContain('Unsubscribe');
   });
 });

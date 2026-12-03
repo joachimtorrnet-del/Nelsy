@@ -203,7 +203,7 @@ export interface LifecycleEmailInput {
 }
 
 export interface LifecycleEmailContent {
-  key: LifecycleKey
+  key: LifecycleKey | typeof SIGNUP_NUDGE_KEY
   subject: string
   /** Inbox preview line. */
   preheader: string
@@ -337,6 +337,52 @@ export function lifecycleEmailContent(key: LifecycleKey, input: LifecycleEmailIn
           : { label: 'Add a card', url: `${SITE_URL}/dashboard?add_card=1` },
       }
     }
+  }
+}
+
+// ── Account created, trial never started ─────────────────────────────────────
+// One reminder, outside the trial sequence: she created her account and left before the last step.
+
+export const SIGNUP_NUDGE_KEY = 'signup_no_trial'
+/** Sent once, between 1 hour and 48 hours after the account was created. */
+export const SIGNUP_NUDGE_FROM_HOURS = 1
+export const SIGNUP_NUDGE_TO_HOURS = 48
+
+export interface SignupNudgeProfile {
+  email?: string | null
+  subscription_status?: string | null
+  stripe_subscription_id?: string | null
+  created_at?: string | null
+  notification_preferences?: unknown
+}
+
+/** Is the reminder due? Only for an account that never had a subscription of any kind. */
+export function signupNudgeDue(p: SignupNudgeProfile, alreadySent: boolean, now: Date): boolean {
+  if (alreadySent) return false
+  if (p.subscription_status !== 'inactive' || p.stripe_subscription_id) return false
+  if (!lifecycleEmailsEnabled(p.notification_preferences)) return false
+  if (!p.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) return false
+  const created = p.created_at ? Date.parse(p.created_at) : NaN
+  if (!Number.isFinite(created)) return false
+  const age = now.getTime() - created
+  return age >= SIGNUP_NUDGE_FROM_HOURS * HOUR && age < SIGNUP_NUDGE_TO_HOURS * HOUR
+}
+
+export function signupNudgeContent(input: { fullName?: string | null; slug?: string | null }): LifecycleEmailContent {
+  const name = firstName(input.fullName)
+  const slug = (input.slug ?? '').trim()
+  return {
+    key: SIGNUP_NUDGE_KEY,
+    subject: 'Your Nelsy page is one tap away',
+    preheader: 'One step is left: start your free trial. No card needed.',
+    greeting: name ? `Hi ${name},` : 'Hi,',
+    paragraphs: [
+      slug
+        ? `You created your Nelsy account, and your booking page ${displayLink(slug)} is reserved for you.`
+        : 'You created your Nelsy account, and your booking page is reserved for you.',
+      `One step is left: start your ${TRIAL_LENGTH_DAYS}-day free trial. It is free and you do not need a card.`,
+    ],
+    cta: { label: 'Start my free trial', url: `${SITE_URL}/onboarding?resume=1` },
   }
 }
 
