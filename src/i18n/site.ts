@@ -108,9 +108,9 @@ const en: SiteCopy = {
   landing: {
     eyebrow: 'Your all-in-one link for nail techs',
     hero: {
-      A: { title: 'Meet Your\nAll·in·One Nail Tech\nStore', sub: 'Nelsy is the easiest way to get booked and paid.\nAll of your services, deposits, and bookings are now hosted within your link in bio.' },
+      A: { title: 'Meet Your\nAll-in-One Nail Tech\nStore', sub: 'Nelsy is the easiest way to get booked and paid.\nAll of your services, deposits, and bookings are now hosted within your link in bio.' },
     },
-    heroKeepTogether: ['All·in·One', 'Nail Tech'],
+    heroKeepTogether: ['All-in-One', 'Nail Tech'],
     commission: 'Nelsy commission,',
     commissionAccent: 'always.',
     continue: 'Continue',
