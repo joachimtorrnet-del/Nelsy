@@ -140,6 +140,8 @@ serve(async (req) => {
     if (profileError || !profile) return jsonError('Profile not found', 404)
 
     let accountId = profile.stripe_account_id
+    // null: no account created in this call. true/false: whether Stripe accepted the prefilled answers.
+    let prefilled: boolean | null = null
 
     // Answers Nelsy already knows, sent ahead so Stripe does not ask a solo nail tech for an
     // industry or a website she does not have. Her Nelsy page is her business website.
@@ -215,7 +217,9 @@ serve(async (req) => {
             business_profile: businessProfile,
             ...(businessType ? { business_type: businessType } : {}),
           })
+          prefilled = true
         } catch (prefillErr) {
+          prefilled = false
           // A prefilled answer Stripe refuses must never block the connection: open a plain account.
           console.error('[create-connect-account] prefill refused, retrying without:', prefillErr instanceof Error ? prefillErr.message : prefillErr)
           account = await stripe.accounts.create(base)
@@ -282,7 +286,7 @@ serve(async (req) => {
     })
 
     return new Response(
-      JSON.stringify({ url: accountLink.url, account_id: accountId }),
+      JSON.stringify({ url: accountLink.url, account_id: accountId, prefilled }),
       { headers: { 'Content-Type': 'application/json', ...corsHeaders } },
     )
   } catch (err: unknown) {
