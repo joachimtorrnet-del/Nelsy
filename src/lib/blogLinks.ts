@@ -23,6 +23,7 @@ export const TOOL_LINKS = {
   '/tools/nail-tech-client-consultation-form': { label: 'Client consultation form', desc: 'Build a new client form to copy or print.' },
   '/tools/mobile-nail-tech-travel-fee-calculator': { label: 'Travel fee calculator', desc: 'Price your mileage and travel time per appointment.' },
   '/tools/nail-tech-price-increase-calculator': { label: 'Price increase calculator', desc: 'Test a new price and write the client message.' },
+  '/tools/nail-tech-client-message-templates': { label: 'Client message templates', desc: 'Replies for cancellations, deposits, lateness and more.' },
 } as const;
 
 export type ToolPath = keyof typeof TOOL_LINKS;

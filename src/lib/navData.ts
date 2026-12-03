@@ -109,6 +109,7 @@ export const TOOLS: NavTool[] = [
   // Templates
   { slug: 'nail-tech-appointment-reminder-templates', title: 'Appointment Reminder Templates', category: 'template',   route: '/tools/nail-tech-appointment-reminder-templates' },
   { slug: 'nail-tech-client-consultation-form', title: 'Client Consultation Form', category: 'template', route: '/tools/nail-tech-client-consultation-form' },
+  { slug: 'nail-tech-client-message-templates', title: 'Nail Tech Client Message Templates', category: 'template', route: '/tools/nail-tech-client-message-templates' },
 ];
 
 export const TOOL_CATEGORIES: { key: ToolCategory; label: string }[] = [

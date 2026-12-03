@@ -38,6 +38,7 @@ import AppointmentReminderTemplates from './pages/tools/AppointmentReminderTempl
 import ConsultationFormGenerator from './pages/tools/ConsultationFormGenerator';
 import TravelFeeCalculator from './pages/tools/TravelFeeCalculator';
 import PriceIncreaseCalculator from './pages/tools/PriceIncreaseCalculator';
+import ClientMessageTemplates from './pages/tools/ClientMessageTemplates';
 import ToolsIndex from './pages/tools/ToolsIndex';
 import BlogIndex from './pages/blog/BlogIndex';
 import BlogArticlePage from './pages/blog/BlogArticlePage';
@@ -249,6 +250,7 @@ export default function App() {
             <Route path="/tools/nail-tech-client-consultation-form" element={<ConsultationFormGenerator />} />
             <Route path="/tools/mobile-nail-tech-travel-fee-calculator" element={<TravelFeeCalculator />} />
             <Route path="/tools/nail-tech-price-increase-calculator" element={<PriceIncreaseCalculator />} />
+            <Route path="/tools/nail-tech-client-message-templates" element={<ClientMessageTemplates />} />
 
 
 

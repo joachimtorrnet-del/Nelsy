@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Calculator, ShieldCheck, BellRing, Heart, BadgeDollarSign, Wallet, CalendarX, Scale, PiggyBank, Store, UserRound, MessageSquareText, AtSign, ClipboardList, Car, TrendingUp } from 'lucide-react';
+import { Calculator, ShieldCheck, BellRing, Heart, BadgeDollarSign, Wallet, CalendarX, Scale, PiggyBank, Store, UserRound, MessageSquareText, AtSign, ClipboardList, Car, TrendingUp, MessagesSquare } from 'lucide-react';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -102,6 +102,12 @@ const TOOLS = [
     title: 'Nail Tech Price Increase Calculator',
     description: 'See your new price, revenue before and after, your break-even point and a client message.',
     href: '/tools/nail-tech-price-increase-calculator',
+  },
+  {
+    Icon: MessagesSquare,
+    title: 'Nail Tech Client Message Templates',
+    description: 'Replies for cancellations, no-shows, late clients, deposits, prices and boundaries, in three tones.',
+    href: '/tools/nail-tech-client-message-templates',
   },
 ];
 
