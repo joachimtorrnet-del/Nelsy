@@ -84,8 +84,8 @@ const SLIDER_MAX = 500;
 const THUMB = 28;
 
 function Simulator() {
-  const [pros, setPros] = useState(20);
-  const { monthly, yearly } = simulateEarnings(pros, PRICE);
+  const [pros, setPros] = useState(50);
+  const { monthly } = simulateEarnings(pros, PRICE);
   const ratio = (pros - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN);
   const fill = ratio * 100;
   // Centre of the thumb: it travels the track width minus its own width.
@@ -98,10 +98,9 @@ function Simulator() {
       style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 30px 70px -24px rgba(245,43,140,0.45)' }}
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[17px] font-bold" style={{ color: INK }}>Earnings simulator</h2>
+        <label htmlFor="sim-pros" className="text-[17px] font-bold" style={{ color: INK }}>Earnings simulator</label>
         <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gray-500">Example</span>
       </div>
-      <label htmlFor="sim-pros" className="mt-1 block text-sm text-gray-500">Pros you refer who stay subscribed</label>
 
       <div className="relative mt-5 h-9" aria-hidden="true">
         <output
@@ -135,29 +134,18 @@ function Simulator() {
         <span>{SLIDER_MAX}</span>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3" aria-live="polite">
-        <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-gray-500">
-          You earn
-          <strong className="text-[34px] sm:text-[40px] font-bold leading-none tracking-tight tabular-nums" style={{ color: INK, letterSpacing: '-0.03em' }}>{usd(monthly)}</strong>
-          /month
-        </p>
+      <div className="mt-6 flex items-end justify-between gap-4 border-t border-gray-100 pt-5" aria-live="polite">
+        <div>
+          <p className="text-sm text-gray-500">Payout</p>
+          <p className="mt-1 flex items-baseline gap-1">
+            <strong className="text-[38px] sm:text-[44px] font-bold leading-none tabular-nums" style={{ color: INK, letterSpacing: '-0.03em' }}>{usd(monthly)}</strong>
+            <span className="text-base text-gray-500">/month</span>
+          </p>
+        </div>
         <span className="rounded-lg px-2.5 py-1.5 text-sm font-bold tabular-nums" style={{ background: '#FFE5F1', color: '#C2186F' }}>{prosLabel}</span>
       </div>
-
-      <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-gray-100 pt-5 text-sm">
-        <div>
-          <dt className="text-gray-500">Per year</dt>
-          <dd className="mt-0.5 text-[20px] font-bold tabular-nums" style={{ color: PINK }}>{usd(yearly)}</dd>
-        </div>
-        <div>
-          <dt className="text-gray-500">How it is calculated</dt>
-          <dd className="mt-0.5 font-semibold tabular-nums leading-7" style={{ color: INK }}>
-            {prosLabel} × ${PRICE} × {COMMISSION_PERCENT}% = {usd(monthly)}
-          </dd>
-        </div>
-      </dl>
-      <p className="mt-4 text-[13px] leading-relaxed text-gray-500">
-        Example, not a promise of income. It assumes every pro stays subscribed to the Independent monthly plan (${PRICE} a month). Yearly figure: 12 months at that rate.
+      <p className="mt-4 text-[12px] leading-relaxed text-gray-400">
+        Example, not a promise of income: {COMMISSION_PERCENT}% of ${PRICE} a month for each pro who stays on the monthly plan.
       </p>
     </div>
   );

@@ -60,6 +60,10 @@ export interface SiteCopy {
       examplePage: (name: string) => string;
       seeDemo: string;
     };
+    zero: { title: string; sub: string };
+    allInOne: { title: string; sub: string; bubbles: [string, string, string, string] };
+    simpler: { title: string; sub: string; rows: [{ feature: string; instead: string }, { feature: string; instead: string }, { feature: string; instead: string }, { feature: string; instead: string }]; nelsyLine: string; perMonth: string; cta: string };
+    closing: { features: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }]; title: (days: number) => string; cta: string };
     plansTitle: string;
     faqTitle: string;
     faq: { q: string; a: string }[];
@@ -104,7 +108,7 @@ const en: SiteCopy = {
   landing: {
     eyebrow: 'Your all-in-one link for nail techs',
     hero: {
-      A: { title: 'Meet your all-in-one nail tech link.', sub: 'Nelsy is the easiest way to get booked and paid from your bio.' },
+      A: { title: 'Meet your all-in-one nail tech link.', sub: 'Nelsy is the easiest way to get booked and paid. All your services, bookings and deposits now live in your link in bio.' },
       B: { title: 'Your talent deserves more than DMs.', sub: 'Take bookings with deposits and get paid from one link made for nail techs.' },
     },
     heroKeepTogether: ['all-in-one', 'nail tech'],
@@ -146,6 +150,30 @@ const en: SiteCopy = {
       demoAria: 'Open the live demo page',
       examplePage: (name) => `${name}, example page`,
       seeDemo: 'See the live demo',
+    },
+    zero: { title: 'Nelsy commission.', sub: 'Keep more of every booking. Nelsy never takes a cut of your bookings or deposits. Only the usual card fees of online payments apply.' },
+    allInOne: { title: 'Not just another link in bio.', sub: 'Nelsy has everything you need to run your nail business. All in one place.', bubbles: ['BOOKINGS', 'DEPOSITS', 'REMINDERS', 'CLIENTS'] },
+    simpler: {
+      title: 'A simpler solution.',
+      sub: 'No more juggling different apps. Nelsy brings it all home.',
+      rows: [
+        { feature: 'Link in bio', instead: 'Instead of a separate link-in-bio app' },
+        { feature: 'Booking page', instead: 'Instead of a separate booking app' },
+        { feature: 'Deposits and payments', instead: 'Instead of chasing deposits in your DMs' },
+        { feature: 'Email reminders', instead: 'Instead of texting every client the day before' },
+      ],
+      nelsyLine: 'All of this, in one link',
+      perMonth: '/mo',
+      cta: 'Start my free trial',
+    },
+    closing: {
+      features: [
+        { title: 'No coding required', text: 'Nelsy is the simplest way to get started. Your booking page is ready in a few minutes.' },
+        { title: 'Easy checkout', text: 'Clients pick a service and a time, then pay their deposit in a few taps.' },
+        { title: 'Reminders sent for you', text: 'Nelsy emails each client a reminder 24 hours before the appointment.' },
+      ],
+      title: (d) => `Try Nelsy for ${d} days free`,
+      cta: 'Start my trial',
     },
     plansTitle: 'Choose your plan',
     faqTitle: 'Your questions, answered',
@@ -208,7 +236,7 @@ const fr: SiteCopy = {
   landing: {
     eyebrow: 'Ton lien tout-en-un de prothésiste ongulaire',
     hero: {
-      A: { title: 'Le lien tout-en-un des prothésistes ongulaires.', sub: 'Le moyen le plus simple de recevoir tes réservations et tes paiements depuis ta bio.' },
+      A: { title: 'Le lien tout-en-un des prothésistes ongulaires.', sub: 'Nelsy est le moyen le plus simple de te faire réserver et payer. Toutes tes prestations, tes réservations et tes acomptes, réunis dans ton lien en bio.' },
       B: { title: 'Ton talent mérite mieux que des DM.', sub: 'Prends des réservations avec acompte et fais-toi payer depuis un seul lien, conçu pour les prothésistes ongulaires.' },
     },
     heroKeepTogether: ['tout-en-un', 'Le lien'],
@@ -250,6 +278,30 @@ const fr: SiteCopy = {
       demoAria: 'Ouvrir la page de démo en direct',
       examplePage: (name) => `${name}, page d’exemple`,
       seeDemo: 'Voir la démo en direct',
+    },
+    zero: { title: 'de commission Nelsy.', sub: 'Garde plus sur chaque réservation. Nelsy ne prend jamais de part sur tes réservations ni sur tes acomptes. Seuls les frais de carte habituels des paiements en ligne s’appliquent.' },
+    allInOne: { title: 'Bien plus qu’un lien en bio.', sub: 'Nelsy a tout ce qu’il te faut pour gérer ton activité. Au même endroit.', bubbles: ['RÉSERVATIONS', 'ACOMPTES', 'RAPPELS', 'CLIENTES'] },
+    simpler: {
+      title: 'Une solution plus simple.',
+      sub: 'Fini de jongler entre plusieurs applis. Nelsy réunit tout.',
+      rows: [
+        { feature: 'Lien en bio', instead: 'Au lieu d’une appli de lien en bio à part' },
+        { feature: 'Page de réservation', instead: 'Au lieu d’une appli de réservation à part' },
+        { feature: 'Acomptes et paiements', instead: 'Au lieu de relancer tes acomptes en DM' },
+        { feature: 'Rappels par e-mail', instead: 'Au lieu d’écrire à chaque cliente la veille' },
+      ],
+      nelsyLine: 'Tout ça, dans un seul lien',
+      perMonth: '/mois',
+      cta: 'Commencer mon essai gratuit',
+    },
+    closing: {
+      features: [
+        { title: 'Aucun code', text: 'Nelsy est le moyen le plus simple de te lancer. Ta page de réservation est prête en quelques minutes.' },
+        { title: 'Paiement facile', text: 'Ta cliente choisit sa prestation et son horaire, puis paie son acompte en quelques gestes.' },
+        { title: 'Rappels envoyés pour toi', text: 'Nelsy envoie un rappel par e-mail à chaque cliente 24 heures avant le rendez-vous.' },
+      ],
+      title: (d) => `Essaie Nelsy gratuitement pendant ${d} jours`,
+      cta: 'Commencer mon essai',
     },
     plansTitle: 'Choisis ton offre',
     faqTitle: 'Les réponses à tes questions',
@@ -312,7 +364,7 @@ const es: SiteCopy = {
   landing: {
     eyebrow: 'Tu link todo en uno para técnicas de uñas',
     hero: {
-      A: { title: 'El link todo en uno para técnicas de uñas.', sub: 'La forma más fácil de recibir reservas y cobrar desde tu bio.' },
+      A: { title: 'El link todo en uno para técnicas de uñas.', sub: 'Nelsy es la forma más fácil de recibir reservas y cobrar. Todos tus servicios, reservas y anticipos, ahora en el link de tu bio.' },
       B: { title: 'Tu talento merece más que mensajes directos.', sub: 'Recibe reservas con anticipo y cobra desde un solo link, hecho para técnicas de uñas.' },
     },
     heroKeepTogether: ['todo en uno', 'técnicas de uñas'],
@@ -354,6 +406,30 @@ const es: SiteCopy = {
       demoAria: 'Abrir la página de demo en vivo',
       examplePage: (name) => `${name}, página de ejemplo`,
       seeDemo: 'Ver la demo en vivo',
+    },
+    zero: { title: 'de comisión Nelsy.', sub: 'Quédate con más de cada reserva. Nelsy nunca se lleva una parte de tus reservas ni de tus anticipos. Solo se aplican las comisiones de tarjeta habituales de los pagos online.' },
+    allInOne: { title: 'Mucho más que un link en la bio.', sub: 'Nelsy tiene todo lo que necesitas para llevar tu negocio de uñas. Todo en un solo lugar.', bubbles: ['RESERVAS', 'ANTICIPOS', 'RECORDATORIOS', 'CLIENTAS'] },
+    simpler: {
+      title: 'Una solución más simple.',
+      sub: 'Se acabó saltar de una app a otra. Nelsy lo reúne todo.',
+      rows: [
+        { feature: 'Link en la bio', instead: 'En lugar de una app de link en la bio aparte' },
+        { feature: 'Página de reservas', instead: 'En lugar de una app de reservas aparte' },
+        { feature: 'Anticipos y pagos', instead: 'En lugar de perseguir anticipos por DM' },
+        { feature: 'Recordatorios por email', instead: 'En lugar de escribir a cada clienta el día antes' },
+      ],
+      nelsyLine: 'Todo esto, en un solo link',
+      perMonth: '/mes',
+      cta: 'Empezar mi prueba gratis',
+    },
+    closing: {
+      features: [
+        { title: 'Sin programar', text: 'Nelsy es la forma más simple de empezar. Tu página de reservas está lista en pocos minutos.' },
+        { title: 'Pago fácil', text: 'Tu clienta elige el servicio y la hora, y paga su anticipo en unos pocos toques.' },
+        { title: 'Recordatorios automáticos', text: 'Nelsy envía a cada clienta un recordatorio por email 24 horas antes de la cita.' },
+      ],
+      title: (d) => `Prueba Nelsy gratis durante ${d} días`,
+      cta: 'Empezar mi prueba',
     },
     plansTitle: 'Elige tu plan',
     faqTitle: 'Respuestas a tus preguntas',
@@ -416,7 +492,7 @@ const pt: SiteCopy = {
   landing: {
     eyebrow: 'Seu link completo de nail designer',
     hero: {
-      A: { title: 'O link tudo em um para nail designers.', sub: 'O jeito mais fácil de receber agendamentos e pagamentos pela sua bio.' },
+      A: { title: 'O link tudo em um para nail designers.', sub: 'A Nelsy é o jeito mais fácil de receber agendamentos e pagamentos. Todos os seus serviços, agendamentos e sinais, agora no seu link na bio.' },
       B: { title: 'Seu talento merece mais do que DMs.', sub: 'Receba agendamentos com sinal e seja paga por um só link, feito para nail designers.' },
     },
     heroKeepTogether: ['tudo em um', 'nail designers'],
@@ -458,6 +534,30 @@ const pt: SiteCopy = {
       demoAria: 'Abrir a página de demo ao vivo',
       examplePage: (name) => `${name}, página de exemplo`,
       seeDemo: 'Ver a demo ao vivo',
+    },
+    zero: { title: 'de comissão Nelsy.', sub: 'Fique com mais de cada agendamento. A Nelsy nunca fica com uma parte dos seus agendamentos nem dos seus sinais. Só se aplicam as taxas normais de cartão dos pagamentos online.' },
+    allInOne: { title: 'Muito mais que um link na bio.', sub: 'A Nelsy tem tudo o que você precisa para tocar o seu negócio de unhas. Tudo em um só lugar.', bubbles: ['AGENDAMENTOS', 'SINAIS', 'LEMBRETES', 'CLIENTES'] },
+    simpler: {
+      title: 'Uma solução mais simples.',
+      sub: 'Chega de pular de app em app. A Nelsy junta tudo.',
+      rows: [
+        { feature: 'Link na bio', instead: 'Em vez de um app de link na bio separado' },
+        { feature: 'Página de agendamento', instead: 'Em vez de um app de agendamento separado' },
+        { feature: 'Sinais e pagamentos', instead: 'Em vez de cobrar sinal pelo direct' },
+        { feature: 'Lembretes por e-mail', instead: 'Em vez de mandar mensagem para cada cliente na véspera' },
+      ],
+      nelsyLine: 'Tudo isso, em um só link',
+      perMonth: '/mês',
+      cta: 'Começar meu teste grátis',
+    },
+    closing: {
+      features: [
+        { title: 'Sem programação', text: 'A Nelsy é o jeito mais simples de começar. Sua página de agendamento fica pronta em poucos minutos.' },
+        { title: 'Pagamento fácil', text: 'Sua cliente escolhe o serviço e o horário e paga o sinal em poucos toques.' },
+        { title: 'Lembretes automáticos', text: 'A Nelsy envia um lembrete por e-mail para cada cliente 24 horas antes do horário.' },
+      ],
+      title: (d) => `Teste a Nelsy grátis por ${d} dias`,
+      cta: 'Começar meu teste',
     },
     plansTitle: 'Escolha seu plano',
     faqTitle: 'Respostas para suas dúvidas',
@@ -520,7 +620,7 @@ const de: SiteCopy = {
   landing: {
     eyebrow: 'Dein All-in-one-Link als Nageldesignerin',
     hero: {
-      A: { title: 'Der All-in-one-Link für dein Nagelstudio.', sub: 'Der einfachste Weg, Buchungen und Zahlungen über deine Bio zu erhalten.' },
+      A: { title: 'Der All-in-one-Link für dein Nagelstudio.', sub: 'Mit Nelsy wirst du so einfach wie nie gebucht und bezahlt. All deine Leistungen, Buchungen und Anzahlungen jetzt im Link in deiner Bio.' },
       B: { title: 'Dein Talent verdient mehr als DMs.', sub: 'Nimm Buchungen mit Anzahlung an und lass dich über einen Link bezahlen, gemacht für Nageldesignerinnen.' },
     },
     heroKeepTogether: ['All-in-one-Link', 'dein Nagelstudio'],
@@ -562,6 +662,30 @@ const de: SiteCopy = {
       demoAria: 'Live-Demo-Seite öffnen',
       examplePage: (name) => `${name}, Beispielseite`,
       seeDemo: 'Live-Demo ansehen',
+    },
+    zero: { title: 'Nelsy-Provision.', sub: 'Behalte mehr von jeder Buchung. Nelsy nimmt nie einen Anteil an deinen Buchungen oder Anzahlungen. Es fallen nur die üblichen Kartengebühren für Online-Zahlungen an.' },
+    allInOne: { title: 'Mehr als nur ein Link in der Bio.', sub: 'Nelsy hat alles, was du für dein Nagelbusiness brauchst. Alles an einem Ort.', bubbles: ['BUCHUNGEN', 'ANZAHLUNGEN', 'ERINNERUNGEN', 'KUNDINNEN'] },
+    simpler: {
+      title: 'Eine einfachere Lösung.',
+      sub: 'Schluss mit dem Hin und Her zwischen Apps. Nelsy bringt alles zusammen.',
+      rows: [
+        { feature: 'Link in der Bio', instead: 'Statt einer eigenen Link-in-Bio-App' },
+        { feature: 'Buchungsseite', instead: 'Statt einer eigenen Buchungs-App' },
+        { feature: 'Anzahlungen und Zahlungen', instead: 'Statt Anzahlungen per DM hinterherzulaufen' },
+        { feature: 'E-Mail-Erinnerungen', instead: 'Statt jeder Kundin am Vortag zu schreiben' },
+      ],
+      nelsyLine: 'All das in einem Link',
+      perMonth: '/Monat',
+      cta: 'Kostenlos testen',
+    },
+    closing: {
+      features: [
+        { title: 'Kein Code nötig', text: 'Mit Nelsy legst du ganz einfach los. Deine Buchungsseite steht in wenigen Minuten.' },
+        { title: 'Einfach bezahlen', text: 'Deine Kundin wählt Leistung und Uhrzeit und zahlt ihre Anzahlung mit wenigen Tipps.' },
+        { title: 'Automatische Erinnerungen', text: 'Nelsy schickt jeder Kundin 24 Stunden vor dem Termin eine Erinnerung per E-Mail.' },
+      ],
+      title: (d) => `Teste Nelsy ${d} Tage kostenlos`,
+      cta: 'Testphase starten',
     },
     plansTitle: 'Wähle deinen Tarif',
     faqTitle: 'Antworten auf deine Fragen',

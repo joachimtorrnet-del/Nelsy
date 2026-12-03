@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import posthog from 'posthog-js';
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, CalendarCheck, Check, CreditCard } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bell, CalendarCheck, Check, CreditCard, Link2, Sparkles, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import SEOMeta from '@/components/SEOMeta';
@@ -97,10 +97,10 @@ function Hero({ variant }: { variant: Variant }) {
       <div className={`relative ${WRAP} pt-24 lg:pt-32 pb-11 lg:pb-16 grid lg:grid-cols-[minmax(0,545px)_1fr] gap-10 lg:gap-0 items-center`}>
         <div>
           {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
-          <h1 className="font-bold tracking-tight leading-[1.1] mb-5 text-[clamp(28px,8.8vw,36px)] sm:text-[48px] lg:text-[60px] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.03em' }}>
+          <h1 className="font-bold tracking-tight leading-[1.08] mb-5 lg:mb-7 text-[clamp(28px,8.8vw,36px)] sm:text-[52px] lg:text-[66px] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.03em' }}>
             {keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
-          <p className="text-[15px] lg:text-lg text-gray-600 leading-relaxed mb-7 max-w-[430px]">{copy.sub}</p>
+          <p className="text-[16px] lg:text-[19px] text-gray-500 leading-[1.5] mb-8 lg:mb-10 max-w-[440px]">{copy.sub}</p>
 
           {/* Goes straight to signup (one click less than scrolling to pricing first) */}
           <Link
@@ -310,14 +310,32 @@ function SkillsSection({ variant }: { variant: Variant }) {
   );
 }
 
-// ─── 3. A place to sell ──────────────────────────────────────────────────────
+// ─── 3. 0% Nelsy commission ──────────────────────────────────────────────────
 
-// Illustrative notifications floating around the phone (the page itself is labeled as an example).
-const CHIPS: { icon: LucideIcon; tint: string; color: string; pos: string }[] = [
-  { icon: CalendarCheck, tint: '#FDE8F3', color: PINK, pos: 'left-0 top-[24%] lg:-left-2 lg:top-[13%] -rotate-2' },
-  { icon: CreditCard, tint: '#DDF5E8', color: '#16A34A', pos: 'right-0 top-[50%] lg:-right-4 lg:top-[45%] rotate-2' },
-  { icon: BookOpen, tint: '#EDE7FE', color: '#7C3AED', pos: 'left-1 bottom-[9%] lg:left-0 lg:bottom-[10%] -rotate-1' },
+function ZeroSection() {
+  const { t } = useCopy();
+  return (
+    <section className="py-16 lg:py-24 bg-white text-center">
+      <div className="max-w-[680px] mx-auto px-6">
+        <p className="font-extrabold leading-none" style={{ fontSize: 'clamp(96px, 18vw, 160px)', color: PINK, letterSpacing: '-0.06em' }}>0%</p>
+        <h2 className="mt-3 font-bold tracking-tight leading-tight text-[28px] lg:text-[40px]" style={H2_STYLE}>{t.zero.title}</h2>
+        <p className="mx-auto mt-4 max-w-[440px] text-base lg:text-lg text-gray-500 leading-relaxed">{t.zero.sub}</p>
+      </div>
+    </section>
+  );
+}
+
+// ─── 4. Not just another link in bio ─────────────────────────────────────────
+// The live example page in a phone, with the four things Nelsy does around it (same layout idea as
+// stan.store's "Not just another link-in-bio"). Only features of the current plan are named.
+
+const BUBBLES: { icon: LucideIcon; pos: string }[] = [
+  { icon: CalendarCheck, pos: 'left-0 top-[10%] lg:left-[6%] lg:top-[12%]' },
+  { icon: CreditCard, pos: 'right-0 top-[22%] lg:right-[6%] lg:top-[20%]' },
+  { icon: Bell, pos: 'left-0 bottom-[18%] lg:left-[8%] lg:bottom-[16%]' },
+  { icon: Users, pos: 'right-0 bottom-[8%] lg:right-[8%] lg:bottom-[8%]' },
 ];
+
 
 function PhoneMockup({ merchant }: { merchant: Merchant }) {
   return (
@@ -358,84 +376,119 @@ function PhoneMockup({ merchant }: { merchant: Merchant }) {
   );
 }
 
-function PlaceToSellSection({ variant }: { variant: Variant }) {
+function AllInOneSection({ variant }: { variant: Variant }) {
   const { locale, t } = useCopy();
-  const template = STUDIO_TEMPLATES.find((t) => t.id === 'classic') ?? STUDIO_TEMPLATES[0];
+  const template = STUDIO_TEMPLATES.find((tpl) => tpl.id === 'classic') ?? STUDIO_TEMPLATES[0];
   const demo: Merchant = { ...TEMPLATE_DEMOS[template.id], theme_preset: template.themeId, color_accent: template.accentColor };
   return (
-    <section className="py-[55px] lg:py-[75px] overflow-hidden" style={{ background: '#F7F3F5' }}>
-      <div className={`${WRAP} grid lg:grid-cols-2 gap-12 lg:gap-14 items-center`}>
-        <div className="lg:max-w-[535px]">
-          <h2 className={`${H2} mb-5`} style={H2_STYLE}>
-            {t.sell.title[0]}<br /> {t.sell.title[1]}
-          </h2>
-          <p className="text-base lg:text-lg text-gray-600 leading-relaxed mb-8">{t.sell.sub}</p>
-          <ul className="space-y-6 mb-10">
-            {t.sell.steps.map((s) => (
-              <li key={s.title} className="flex gap-3">
-                <Check className="w-5 h-5 mt-0.5 shrink-0" style={{ color: PINK }} strokeWidth={3} aria-hidden="true" />
-                <div>
-                  <p className="font-bold text-base lg:text-lg" style={{ color: INK }}>{s.title}</p>
-                  <p className="mt-1 text-[15px] lg:text-base text-gray-600 leading-relaxed">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={() => scrollToPricing('place_to_sell', variant)}
-            className={`${BTN} h-[61px] px-7 text-[15px] text-white`}
-            style={{ background: PINK, boxShadow: '0 10px 30px -10px rgba(245,43,140,0.55)' }}
-          >
-            {t.sell.cta}
-          </button>
+    <section className="py-[60px] lg:py-[90px] overflow-hidden" style={{ background: '#F7F3F5' }}>
+      <div className={WRAP}>
+        <div className="mx-auto max-w-[640px] text-center">
+          <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.allInOne.title}</h2>
+          <p className="mx-auto max-w-[440px] text-base lg:text-lg text-gray-500 leading-relaxed">{t.allInOne.sub}</p>
         </div>
-
-        <div className="flex flex-col items-center">
+        <Link
+          to={localizePath('/demo', locale)}
+          onClick={() => track('landing_cta_clicked', { position: 'all_in_one_phone', variant, action: 'demo' })}
+          aria-label={t.sell.demoAria}
+          className="group relative mx-auto mt-6 lg:mt-10 flex h-[600px] lg:h-[690px] w-full max-w-[400px] lg:max-w-[780px] items-center justify-center"
+        >
+          <div
+            className="absolute left-1/2 top-[56%] h-[330px] w-[330px] lg:h-[460px] lg:w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{ background: 'radial-gradient(circle at 32% 28%, #FF8CC3 0%, #F52B8C 55%, #DD1477 100%)' }}
+            aria-hidden="true"
+          />
+          <PhoneMockup merchant={demo} />
+          {BUBBLES.map((b, i) => {
+            const Icon = b.icon;
+            return (
+              <div
+                key={b.pos}
+                className={`absolute ${b.pos} z-10 flex h-[98px] w-[98px] lg:h-[150px] lg:w-[150px] flex-col items-center justify-center gap-1.5 lg:gap-2.5 rounded-full bg-white ring-1 ring-black/5 shadow-[0_18px_40px_-14px_rgba(26,26,26,0.3)]`}
+                aria-hidden="true"
+              >
+                <span className="flex h-9 w-9 lg:h-14 lg:w-14 items-center justify-center rounded-2xl" style={{ background: '#FDE8F3' }}>
+                  <Icon className="h-5 w-5 lg:h-7 lg:w-7" style={{ color: PINK }} />
+                </span>
+                <span className="px-1 text-center text-[9px] lg:text-[12px] font-extrabold tracking-[0.05em]" style={{ color: INK }}>{t.allInOne.bubbles[i]}</span>
+              </div>
+            );
+          })}
+        </Link>
+        <p className="mt-4 text-center">
           <Link
             to={localizePath('/demo', locale)}
-            onClick={() => track('landing_cta_clicked', { position: 'place_to_sell_phone', variant, action: 'demo' })}
-            aria-label={t.sell.demoAria}
-            className="group relative w-full max-w-[400px] lg:max-w-[540px] h-[600px] lg:h-[690px] flex items-center justify-center"
+            onClick={() => track('landing_cta_clicked', { position: 'all_in_one_demo', variant, action: 'demo' })}
+            className="inline-flex items-center gap-1 text-[15px] font-semibold"
+            style={{ color: PINK }}
           >
-            {/* Pink disc behind the phone */}
-            <div
-              className="absolute left-1/2 top-[56%] h-[330px] w-[330px] lg:h-[460px] lg:w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{ background: 'radial-gradient(circle at 32% 28%, #FF8CC3 0%, #F52B8C 55%, #DD1477 100%)' }}
-              aria-hidden="true"
-            />
-            <PhoneMockup merchant={demo} />
-            {CHIPS.map((c, i) => {
-              const Icon = c.icon;
-              const words = t.sell.chips[i];
-              return (
-                <div
-                  key={c.pos}
-                  className={`absolute ${c.pos} flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-14px_rgba(26,26,26,0.3)] ring-1 ring-black/5 scale-[0.88] lg:scale-100 origin-center`}
-                  aria-hidden="true"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: c.tint }}>
-                    <Icon className="h-[18px] w-[18px]" style={{ color: c.color }} />
-                  </span>
-                  <span className="leading-tight">
-                    <span className="block text-[13px] font-bold" style={{ color: INK }}>{words.title}</span>
-                    <span className="block text-xs text-gray-500">{words.text}</span>
-                  </span>
-                </div>
-              );
-            })}
+            {t.sell.seeDemo} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </Link>
-          <Link to={localizePath('/demo', locale)} onClick={() => track('landing_cta_clicked', { position: 'place_to_sell_demo', variant, action: 'demo' })} className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 min-h-[52px] bg-white rounded-2xl px-6 py-3 shadow-[0_6px_20px_-10px_rgba(26,26,26,0.2)] text-sm hover:shadow-[0_10px_26px_-10px_rgba(26,26,26,0.3)] transition">
-            <span className="font-bold" style={{ color: INK }}>{t.sell.examplePage(demo.salon_name)}</span>
-            <span className="font-semibold inline-flex items-center gap-1" style={{ color: PINK }}>{t.sell.seeDemo} <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
-          </Link>
-        </div>
+        </p>
       </div>
     </section>
   );
 }
 
-// ─── 4. Pricing ──────────────────────────────────────────────────────────────
+// ─── 5. A simpler solution ───────────────────────────────────────────────────
+// Same idea as stan.store's "A Simpler Solution", without a price total: checked on 2026-12-03,
+// a single booking app already costs about the same as Nelsy (GlossGenius Standard $28/mo,
+// Acuity Starter $20/mo, monthly billing), so a "you'd pay $X elsewhere" sum would not be true.
+
+const SIMPLER_ICONS: LucideIcon[] = [Link2, CalendarCheck, CreditCard, Bell];
+
+function SimplerSection({ variant }: { variant: Variant }) {
+  const { locale, t } = useCopy();
+  const money = SITE_COPY[locale].plans.money;
+  return (
+    <section className="py-[60px] lg:py-[90px] bg-white">
+      <div className="max-w-[560px] mx-auto px-6">
+        <div className="text-center">
+          <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.simpler.title}</h2>
+          <p className="mx-auto max-w-[420px] text-base lg:text-lg text-gray-500 leading-relaxed">{t.simpler.sub}</p>
+        </div>
+        <div className="mt-8 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-[0_10px_40px_-20px_rgba(26,26,26,0.25)]">
+          {t.simpler.rows.map((r, i) => {
+            const Icon = SIMPLER_ICONS[i];
+            return (
+              <div key={r.feature} className="flex items-center gap-3.5 px-5 py-4 border-b border-gray-100">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: '#FDE8F3' }}>
+                  <Icon className="h-5 w-5" style={{ color: PINK }} aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15px] font-bold" style={{ color: INK }}>{r.feature}</p>
+                  <p className="mt-0.5 text-[13px] text-gray-400">{r.instead}</p>
+                </div>
+                <Check className="h-5 w-5 shrink-0" style={{ color: PINK }} strokeWidth={3} aria-hidden="true" />
+              </div>
+            );
+          })}
+          <div className="flex items-center gap-3.5 px-5 py-4" style={{ background: '#FFF0F7' }}>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[15px] font-black text-white" style={{ background: PINK }}>N</span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[16px] font-extrabold" style={{ color: INK }}>Nelsy</p>
+              <p className="mt-0.5 text-[13px] text-gray-500">{t.simpler.nelsyLine}</p>
+            </div>
+            <p className="shrink-0 text-[22px] font-extrabold tabular-nums" style={{ color: PINK }}>
+              {money(PLANS.independent.monthly)}<span className="text-[12px] font-semibold text-gray-400">{t.simpler.perMonth}</span>
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/onboarding?plan=independent_monthly"
+          onClick={() => track('landing_cta_clicked', { position: 'simpler', variant, action: 'onboarding' })}
+          className={`${BTN} mt-6 w-full h-[60px] text-base text-white`}
+          style={{ background: PINK, boxShadow: '0 10px 30px -10px rgba(245,43,140,0.55)' }}
+        >
+          {t.simpler.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+
+// ─── 6. Pricing ──────────────────────────────────────────────────────────────
 
 function PricingSection({ variant }: { variant: Variant }) {
   const { t } = useCopy();
@@ -457,7 +510,7 @@ function PricingSection({ variant }: { variant: Variant }) {
   );
 }
 
-// ─── 5. FAQ ──────────────────────────────────────────────────────────────────
+// ─── 7. FAQ ──────────────────────────────────────────────────────────────────
 
 function FaqSection() {
   const { t } = useCopy();
@@ -483,33 +536,51 @@ function FaqSection() {
   );
 }
 
-// ─── 6. Final CTA ────────────────────────────────────────────────────────────
+// ─── 8. Closing: three reasons, then the trial ───────────────────────────────
+// Same layout as the end of stan.store (three short features, then "Try for 14 days free").
 
-function FinalCTA({ variant }: { variant: Variant }) {
+const CLOSING_ICONS: LucideIcon[] = [Sparkles, CreditCard, Bell];
+
+function ClosingSection({ variant }: { variant: Variant }) {
   const navigate = useNavigate();
   const { t } = useCopy();
   return (
-    <section className="py-[65px] lg:py-[85px] text-center text-white" style={{ background: PINK }}>
-      <div className="max-w-3xl mx-auto px-6">
-        <h2 className="font-bold tracking-tight leading-[1.15] mb-4 text-[39px] lg:text-[64px]" style={{ letterSpacing: '-0.03em' }}>{t.final.title}</h2>
-        <p className="text-sm lg:text-base text-white/90 mb-8">{t.final.sub}</p>
-        <button
-          type="button"
-          onClick={() => {
-            track('landing_cta_clicked', { position: 'final', variant, action: 'start_trial' });
-            trackSeoCTAClicked('/', 'footer_cta', 'Get started');
-            navigate(`/onboarding?plan=${planKey('independent', 'yearly')}`);
-          }}
-          className={`${BTN} h-16 lg:h-[69px] px-[30px] text-base lg:text-[19px]`}
-          style={{ background: '#FFFFFF', color: INK }}
-        >
-          {t.final.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
-        </button>
-        <p className="mt-4 text-sm text-white/80">{t.trialLine(TRIAL_DAYS)}</p>
+    <section className="py-[65px] lg:py-[95px] bg-white">
+      <div className={WRAP}>
+        <div className="grid gap-5 md:grid-cols-3 md:gap-6">
+          {t.closing.features.map((f, i) => {
+            const Icon = CLOSING_ICONS[i];
+            return (
+              <div key={f.title} className="rounded-3xl p-6 lg:p-8" style={{ background: '#F7F3F5' }}>
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-sm">
+                  <Icon className="h-6 w-6" style={{ color: PINK }} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-[19px] font-bold" style={{ color: INK }}>{f.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{f.text}</p>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-14 lg:mt-20 text-center">
+          <h2 className={`${H2} mb-7`} style={H2_STYLE}>{t.closing.title(TRIAL_DAYS)}</h2>
+          <button
+            type="button"
+            onClick={() => {
+              track('landing_cta_clicked', { position: 'final', variant, action: 'start_trial' });
+              trackSeoCTAClicked('/', 'footer_cta', 'Start my trial');
+              navigate('/onboarding?plan=independent_monthly');
+            }}
+            className={`${BTN} h-[64px] lg:h-[69px] px-10 text-base lg:text-[19px] text-white`}
+            style={{ background: PINK, boxShadow: '0 10px 30px -8px rgba(245,43,140,0.55)' }}
+          >
+            {t.closing.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   );
 }
+
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
@@ -593,10 +664,12 @@ export default function LandingPremium() {
       <main>
         <Hero variant={variant} />
         <SkillsSection variant={variant} />
-        <PlaceToSellSection variant={variant} />
+        <ZeroSection />
+        <AllInOneSection variant={variant} />
+        <SimplerSection variant={variant} />
         <PricingSection variant={variant} />
         <FaqSection />
-        <FinalCTA variant={variant} />
+        <ClosingSection variant={variant} />
       </main>
       <SiteFooter />
     </div>
