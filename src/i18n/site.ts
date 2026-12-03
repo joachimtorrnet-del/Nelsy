@@ -61,8 +61,8 @@ export interface SiteCopy {
       seeDemo: string;
     };
     zero: { title: string; sub: string };
-    allInOne: { title: string; sub: string; bubbles: [string, string, string, string] };
-    simpler: { title: string; sub: string; rows: [{ feature: string; instead: string }, { feature: string; instead: string }, { feature: string; instead: string }, { feature: string; instead: string }]; nelsyLine: string; perMonth: string; cta: string };
+    allInOne: { title: string; sub: string; bubbles: [string, string, string, string, string] };
+    simpler: { title: string; sub: string; rows: [string, string, string, string]; replaces: string; otherwise: string; join: string; perMonth: string; note: string; cta: string };
     closing: { features: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }]; title: (days: number) => string; cta: string };
     plansTitle: string;
     faqTitle: string;
@@ -108,7 +108,7 @@ const en: SiteCopy = {
   landing: {
     eyebrow: 'Your all-in-one link for nail techs',
     hero: {
-      A: { title: 'Meet Your All·in·One Nail Tech Link', sub: 'Nelsy is the easiest way to get booked and paid.\nAll of your services, deposits, and bookings are now hosted within your link in bio.' },
+      A: { title: 'Meet Your\nAll·in·One Nail Tech\nStore', sub: 'Nelsy is the easiest way to get booked and paid.\nAll of your services, deposits, and bookings are now hosted within your link in bio.' },
       B: { title: 'Your talent deserves more than DMs.', sub: 'Take bookings with deposits and get paid from one link made for nail techs.' },
     },
     heroKeepTogether: ['All·in·One', 'Nail Tech'],
@@ -152,18 +152,16 @@ const en: SiteCopy = {
       seeDemo: 'See the live demo',
     },
     zero: { title: 'Nelsy commission.', sub: 'Keep more of every booking. Nelsy never takes a cut of your bookings or deposits. Only the usual card fees of online payments apply.' },
-    allInOne: { title: 'Not Just Another Link in Bio 🚀', sub: 'Nelsy has everything you need to run your nail business. All in one place.', bubbles: ['BOOKINGS', 'DEPOSITS', 'REMINDERS', 'CLIENTS'] },
+    allInOne: { title: 'Not Just Another Link in Bio 🚀', sub: 'Nelsy has everything you need to run your nail business. All in one place.', bubbles: ['BOOKINGS', 'DEPOSITS', 'DIGITAL PRODUCTS', 'VIDEO SESSIONS', 'SHOP MY KIT'] },
     simpler: {
       title: 'A Simpler Solution 💰',
-      sub: 'No more juggling different apps. Nelsy brings it all home.',
-      rows: [
-        { feature: 'Link in bio', instead: 'Instead of a separate link-in-bio app' },
-        { feature: 'Booking page', instead: 'Instead of a separate booking app' },
-        { feature: 'Deposits and payments', instead: 'Instead of chasing deposits in your DMs' },
-        { feature: 'Email reminders', instead: 'Instead of texting every client the day before' },
-      ],
-      nelsyLine: 'All of this, in one link',
+      sub: 'No more paying for 4 different apps! Nelsy brings it all home.',
+      rows: ['Link in bio', 'Booking page with deposits', 'Digital products store', 'Online video sessions'],
+      replaces: 'Replaces',
+      otherwise: 'What you’d spend otherwise',
+      join: 'Join Nelsy',
       perMonth: '/mo',
+      note: 'Monthly prices of the lowest paid plans (Beacons Creator, GlossGenius Standard, Payhip Plus, Zoom Pro), read on their websites on December 3, 2026.',
       cta: 'Start my free trial',
     },
     closing: {
@@ -280,18 +278,16 @@ const fr: SiteCopy = {
       seeDemo: 'Voir la démo en direct',
     },
     zero: { title: 'de commission Nelsy.', sub: 'Garde plus sur chaque réservation. Nelsy ne prend jamais de part sur tes réservations ni sur tes acomptes. Seuls les frais de carte habituels des paiements en ligne s’appliquent.' },
-    allInOne: { title: 'Bien plus qu’un lien en bio 🚀', sub: 'Nelsy a tout ce qu’il te faut pour gérer ton activité. Au même endroit.', bubbles: ['RÉSERVATIONS', 'ACOMPTES', 'RAPPELS', 'CLIENTES'] },
+    allInOne: { title: 'Bien plus qu’un lien en bio 🚀', sub: 'Nelsy a tout ce qu’il te faut pour gérer ton activité. Au même endroit.', bubbles: ['RÉSERVATIONS', 'ACOMPTES', 'PRODUITS NUMÉRIQUES', 'SÉANCES VIDÉO', 'SHOP MY KIT'] },
     simpler: {
       title: 'Une solution plus simple 💰',
-      sub: 'Fini de jongler entre plusieurs applis. Nelsy réunit tout.',
-      rows: [
-        { feature: 'Lien en bio', instead: 'Au lieu d’une appli de lien en bio à part' },
-        { feature: 'Page de réservation', instead: 'Au lieu d’une appli de réservation à part' },
-        { feature: 'Acomptes et paiements', instead: 'Au lieu de relancer tes acomptes en DM' },
-        { feature: 'Rappels par e-mail', instead: 'Au lieu d’écrire à chaque cliente la veille' },
-      ],
-      nelsyLine: 'Tout ça, dans un seul lien',
+      sub: 'Fini de payer 4 applis différentes ! Nelsy réunit tout.',
+      rows: ['Lien en bio', 'Page de réservation avec acomptes', 'Boutique de produits numériques', 'Séances vidéo en ligne'],
+      replaces: 'Remplace',
+      otherwise: 'Ce que tu paierais ailleurs',
+      join: 'Rejoins Nelsy',
       perMonth: '/mois',
+      note: 'Prix mensuels des offres payantes les moins chères (Beacons Creator, GlossGenius Standard, Payhip Plus, Zoom Pro), relevés sur leurs sites le 3 décembre 2026.',
       cta: 'Commencer mon essai gratuit',
     },
     closing: {
@@ -408,18 +404,16 @@ const es: SiteCopy = {
       seeDemo: 'Ver la demo en vivo',
     },
     zero: { title: 'de comisión Nelsy.', sub: 'Quédate con más de cada reserva. Nelsy nunca se lleva una parte de tus reservas ni de tus anticipos. Solo se aplican las comisiones de tarjeta habituales de los pagos online.' },
-    allInOne: { title: 'Mucho más que un link en la bio 🚀', sub: 'Nelsy tiene todo lo que necesitas para llevar tu negocio de uñas. Todo en un solo lugar.', bubbles: ['RESERVAS', 'ANTICIPOS', 'RECORDATORIOS', 'CLIENTAS'] },
+    allInOne: { title: 'Mucho más que un link en la bio 🚀', sub: 'Nelsy tiene todo lo que necesitas para llevar tu negocio de uñas. Todo en un solo lugar.', bubbles: ['RESERVAS', 'ANTICIPOS', 'PRODUCTOS DIGITALES', 'SESIONES DE VIDEO', 'SHOP MY KIT'] },
     simpler: {
       title: 'Una solución más simple 💰',
-      sub: 'Se acabó saltar de una app a otra. Nelsy lo reúne todo.',
-      rows: [
-        { feature: 'Link en la bio', instead: 'En lugar de una app de link en la bio aparte' },
-        { feature: 'Página de reservas', instead: 'En lugar de una app de reservas aparte' },
-        { feature: 'Anticipos y pagos', instead: 'En lugar de perseguir anticipos por DM' },
-        { feature: 'Recordatorios por email', instead: 'En lugar de escribir a cada clienta el día antes' },
-      ],
-      nelsyLine: 'Todo esto, en un solo link',
+      sub: '¡Se acabó pagar 4 apps distintas! Nelsy lo reúne todo.',
+      rows: ['Link en la bio', 'Página de reservas con anticipos', 'Tienda de productos digitales', 'Sesiones de video online'],
+      replaces: 'Reemplaza a',
+      otherwise: 'Lo que pagarías por separado',
+      join: 'Únete a Nelsy',
       perMonth: '/mes',
+      note: 'Precios mensuales de los planes de pago más baratos (Beacons Creator, GlossGenius Standard, Payhip Plus, Zoom Pro), consultados en sus sitios web el 3 de diciembre de 2026.',
       cta: 'Empezar mi prueba gratis',
     },
     closing: {
@@ -536,18 +530,16 @@ const pt: SiteCopy = {
       seeDemo: 'Ver a demo ao vivo',
     },
     zero: { title: 'de comissão Nelsy.', sub: 'Fique com mais de cada agendamento. A Nelsy nunca fica com uma parte dos seus agendamentos nem dos seus sinais. Só se aplicam as taxas normais de cartão dos pagamentos online.' },
-    allInOne: { title: 'Muito mais que um link na bio 🚀', sub: 'A Nelsy tem tudo o que você precisa para tocar o seu negócio de unhas. Tudo em um só lugar.', bubbles: ['AGENDAMENTOS', 'SINAIS', 'LEMBRETES', 'CLIENTES'] },
+    allInOne: { title: 'Muito mais que um link na bio 🚀', sub: 'A Nelsy tem tudo o que você precisa para tocar o seu negócio de unhas. Tudo em um só lugar.', bubbles: ['AGENDAMENTOS', 'SINAIS', 'PRODUTOS DIGITAIS', 'SESSÕES DE VÍDEO', 'SHOP MY KIT'] },
     simpler: {
       title: 'Uma solução mais simples 💰',
-      sub: 'Chega de pular de app em app. A Nelsy junta tudo.',
-      rows: [
-        { feature: 'Link na bio', instead: 'Em vez de um app de link na bio separado' },
-        { feature: 'Página de agendamento', instead: 'Em vez de um app de agendamento separado' },
-        { feature: 'Sinais e pagamentos', instead: 'Em vez de cobrar sinal pelo direct' },
-        { feature: 'Lembretes por e-mail', instead: 'Em vez de mandar mensagem para cada cliente na véspera' },
-      ],
-      nelsyLine: 'Tudo isso, em um só link',
+      sub: 'Chega de pagar 4 apps diferentes! A Nelsy junta tudo.',
+      rows: ['Link na bio', 'Página de agendamento com sinal', 'Loja de produtos digitais', 'Sessões de vídeo online'],
+      replaces: 'Substitui',
+      otherwise: 'O que você gastaria por fora',
+      join: 'Venha para a Nelsy',
       perMonth: '/mês',
+      note: 'Preços mensais dos planos pagos mais baratos (Beacons Creator, GlossGenius Standard, Payhip Plus, Zoom Pro), consultados nos sites deles em 3 de dezembro de 2026.',
       cta: 'Começar meu teste grátis',
     },
     closing: {
@@ -664,18 +656,16 @@ const de: SiteCopy = {
       seeDemo: 'Live-Demo ansehen',
     },
     zero: { title: 'Nelsy-Provision.', sub: 'Behalte mehr von jeder Buchung. Nelsy nimmt nie einen Anteil an deinen Buchungen oder Anzahlungen. Es fallen nur die üblichen Kartengebühren für Online-Zahlungen an.' },
-    allInOne: { title: 'Mehr als nur ein Link in der Bio 🚀', sub: 'Nelsy hat alles, was du für dein Nagelbusiness brauchst. Alles an einem Ort.', bubbles: ['BUCHUNGEN', 'ANZAHLUNGEN', 'ERINNERUNGEN', 'KUNDINNEN'] },
+    allInOne: { title: 'Mehr als nur ein Link in der Bio 🚀', sub: 'Nelsy hat alles, was du für dein Nagelbusiness brauchst. Alles an einem Ort.', bubbles: ['BUCHUNGEN', 'ANZAHLUNGEN', 'DIGITALE PRODUKTE', 'VIDEOSITZUNGEN', 'SHOP MY KIT'] },
     simpler: {
       title: 'Eine einfachere Lösung 💰',
-      sub: 'Schluss mit dem Hin und Her zwischen Apps. Nelsy bringt alles zusammen.',
-      rows: [
-        { feature: 'Link in der Bio', instead: 'Statt einer eigenen Link-in-Bio-App' },
-        { feature: 'Buchungsseite', instead: 'Statt einer eigenen Buchungs-App' },
-        { feature: 'Anzahlungen und Zahlungen', instead: 'Statt Anzahlungen per DM hinterherzulaufen' },
-        { feature: 'E-Mail-Erinnerungen', instead: 'Statt jeder Kundin am Vortag zu schreiben' },
-      ],
-      nelsyLine: 'All das in einem Link',
+      sub: 'Schluss mit 4 verschiedenen Apps! Nelsy bringt alles zusammen.',
+      rows: ['Link in der Bio', 'Buchungsseite mit Anzahlungen', 'Shop für digitale Produkte', 'Online-Videositzungen'],
+      replaces: 'Ersetzt',
+      otherwise: 'Was du sonst zahlen würdest',
+      join: 'Komm zu Nelsy',
       perMonth: '/Monat',
+      note: 'Monatspreise der günstigsten Bezahltarife (Beacons Creator, GlossGenius Standard, Payhip Plus, Zoom Pro), abgerufen auf deren Websites am 3. Dezember 2026.',
       cta: 'Kostenlos testen',
     },
     closing: {

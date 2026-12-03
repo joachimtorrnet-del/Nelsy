@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import posthog from 'posthog-js';
-import { ArrowDown, ArrowRight, ArrowUpRight, Bell, CalendarCheck, Check, CreditCard, Link2, Plus, Users } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
-import PlanPicker from '@/components/landing/PlanPicker';
-import { PublicStudioView } from '@/components/studio/PublicStudioView';
-import { STUDIO_TEMPLATES, TEMPLATE_DEMOS } from '@/lib/templateDemos';
-import { PLANS, TRIAL_DAYS, planKey } from '@/lib/plans';
+import StanShowcase from '@/components/landing/StanShowcase';
+import StanClosing from '@/components/landing/StanClosing';
+import { PLANS, TRIAL_DAYS } from '@/lib/plans';
 import { trackSeoCTAClicked, track } from '@/lib/analytics';
-import type { Merchant } from '@/types';
 import { SITE_COPY } from '@/i18n/site';
 import { DEFAULT_LOCALE, LOCALES, localizePath, useLocale } from '@/i18n/locales';
 import type { Locale } from '@/i18n/locales';
@@ -78,11 +75,6 @@ function keepTogether(title: string, phrases: string[]): ReactNode {
   );
 }
 
-function scrollToPricing(position: string, variant: Variant) {
-  track('landing_cta_clicked', { position, variant, action: 'scroll_to_pricing' });
-  document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 // ─── 1. Hero ─────────────────────────────────────────────────────────────────
 
 function Hero({ variant }: { variant: Variant }) {
@@ -95,11 +87,13 @@ function Hero({ variant }: { variant: Variant }) {
       style={{ background: 'radial-gradient(ellipse 110% 85% at 70% 55%, #FFCBD9 0%, #FFD8E4 18%, #FFE5EE 36%, #FFF0F6 55%, #FFF7FA 74%, #FFFBFD 100%)' }}
     >
       {/* Stan layout: text block on the left, vertically centered in a viewport-high hero, mockup on the right. */}
-      <div className={`relative ${WRAP} pt-24 lg:pt-16 pb-11 lg:pb-16 lg:min-h-[700px] grid lg:grid-cols-[minmax(0,640px)_1fr] gap-10 lg:gap-4 items-center`}>
+      <div className={`relative ${WRAP} pt-24 lg:pt-16 pb-11 lg:pb-16 lg:min-h-[700px] grid lg:grid-cols-[minmax(0,720px)_1fr] gap-10 lg:gap-0 items-center`}>
         <div>
           {variant === 'B' && <p className="text-sm lg:text-base font-bold mb-4" style={{ color: PINK }}>{t.eyebrow}</p>}
-          <h1 className="font-extrabold tracking-tight leading-[1.06] mb-5 lg:mb-8 text-[clamp(30px,9.4vw,40px)] sm:text-[54px] lg:text-[70px] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.035em' }}>
-            {keepTogether(copy.title, t.heroKeepTogether)}
+          <h1 className="font-extrabold tracking-tight leading-[1.06] mb-5 lg:mb-8 text-[clamp(26px,8.2vw,36px)] sm:text-[54px] lg:text-[clamp(56px,4.9vw,70px)] [text-wrap:balance]" style={{ color: INK, letterSpacing: '-0.035em' }}>
+            {copy.title.includes('\n')
+              ? copy.title.split('\n').map((line) => <span key={line} className="block whitespace-nowrap">{line}</span>)
+              : keepTogether(copy.title, t.heroKeepTogether)}
           </h1>
           {/* Two sentences, the first on its own line from tablet up (as on stan.store). */}
           <p className="text-[17px] lg:text-[18px] font-light text-gray-600 leading-[1.45] mb-8 lg:mb-11 max-w-[448px] [text-wrap:pretty]">
@@ -119,7 +113,7 @@ function Hero({ variant }: { variant: Variant }) {
           </Link>
         </div>
 
-        <div className="flex justify-center lg:justify-end lg:-mr-12">
+        <div className="flex justify-center lg:justify-end lg:-mr-28 xl:-mr-20">
           <img
             src="/hero-mockup-540.webp"
             srcSet="/hero-mockup-540.webp 540w, /hero-mockup.webp 900w"
@@ -128,7 +122,7 @@ function Hero({ variant }: { variant: Variant }) {
             height={962}
             fetchPriority="high"
             alt={t.heroAlt}
-            className="w-[calc(100%+3rem)] max-w-none -mx-6 sm:mx-0 sm:w-full sm:max-w-[480px] lg:w-[min(680px,50vw)] lg:max-w-none h-auto"
+            className="w-[calc(100%+3rem)] max-w-none -mx-6 sm:mx-0 sm:w-full sm:max-w-[480px] lg:w-[min(600px,44vw)] lg:max-w-none h-auto"
           />
         </div>
       </div>
@@ -298,14 +292,14 @@ function SkillsSection({ variant }: { variant: Variant }) {
           <p className="text-[17px] font-semibold leading-[1.9] mb-8" style={{ color: INK }}>
             {t.skills.lines[0]}<br />{t.skills.lines[1]}<br />{t.skills.lines[2]}
           </p>
-          <button
-            type="button"
-            onClick={() => scrollToPricing('skills', variant)}
+          <Link
+            to="/onboarding?plan=independent_monthly"
+            onClick={() => track('landing_cta_clicked', { position: 'skills', variant, action: 'onboarding' })}
             className={`${BTN} h-[62px] pl-7 pr-6 gap-8 text-base text-white`}
             style={{ background: INK }}
           >
-            {t.skills.cta} <ArrowDown className="w-5 h-5" aria-hidden="true" />
-          </button>
+            {t.skills.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="-mx-6 px-6 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 xl:mx-0 xl:px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 sm:scroll-px-8 lg:scroll-px-12 pb-4 xl:pb-0 xl:block xl:relative xl:h-[556px] xl:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -337,188 +331,67 @@ function ZeroSection() {
   );
 }
 
-// ─── 4. Not just another link in bio ─────────────────────────────────────────
-// The live example page in a phone, with the four things Nelsy does around it (same layout idea as
-// stan.store's "Not just another link-in-bio"). Only features of the current plan are named.
-
-const BUBBLES: { icon: LucideIcon; pos: string }[] = [
-  { icon: CalendarCheck, pos: '-left-3 top-[6%] lg:left-[6%] lg:top-[12%]' },
-  { icon: CreditCard, pos: '-right-3 top-[30%] lg:right-[6%] lg:top-[20%]' },
-  { icon: Bell, pos: '-left-3 bottom-[30%] lg:left-[8%] lg:bottom-[16%]' },
-  { icon: Users, pos: '-right-3 bottom-[4%] lg:right-[8%] lg:bottom-[8%]' },
-];
-
-
-function PhoneMockup({ merchant }: { merchant: Merchant }) {
-  return (
-    // Frame 268x540 on mobile, 308x620 on desktop. The 390px wide page is scaled to the screen width
-    // through --s (screen width / 390).
-    <div
-      className="relative transition-transform duration-300 group-hover:-translate-y-1.5 w-[268px] h-[540px] lg:w-[308px] lg:h-[620px] rounded-[46px] lg:rounded-[54px] p-[9px] lg:p-[11px] [--s:0.641] lg:[--s:0.7333] rotate-[5deg]"
-      style={{
-        background: 'linear-gradient(150deg, #55555a 0%, #1d1d1f 22%, #2b2b2e 60%, #6a6a70 100%)',
-        boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0.22), inset 0 0 0 4px #111, 0 60px 90px -40px rgba(120,10,60,0.55), 0 35px 60px -30px rgba(0,0,0,0.5)',
-      }}
-    >
-      {/* Side buttons */}
-      <span className="absolute -left-[3px] top-[96px] lg:top-[112px] h-7 w-[3px] rounded-l bg-[#3a3a3e]" aria-hidden="true" />
-      <span className="absolute -left-[3px] top-[140px] lg:top-[160px] h-12 w-[3px] rounded-l bg-[#3a3a3e]" aria-hidden="true" />
-      <span className="absolute -left-[3px] top-[198px] lg:top-[222px] h-12 w-[3px] rounded-l bg-[#3a3a3e]" aria-hidden="true" />
-      <span className="absolute -right-[3px] top-[160px] lg:top-[180px] h-16 w-[3px] rounded-r bg-[#3a3a3e]" aria-hidden="true" />
-
-      <div className="relative h-full w-full overflow-hidden rounded-[37px] lg:rounded-[43px] bg-white">
-        {/* Status bar and island */}
-        <div className="relative z-10 flex h-[34px] lg:h-[40px] items-center justify-between bg-white px-6 text-[11px] font-semibold" style={{ color: INK }} aria-hidden="true">
-          <span>9:41</span>
-          <span className="flex items-center gap-1">
-            <span className="flex items-end gap-[1.5px]">
-              {[4, 6, 8, 10].map((h) => <span key={h} className="w-[2.5px] rounded-sm bg-current" style={{ height: h }} />)}
-            </span>
-            <span className="ml-1 h-[10px] w-[20px] rounded-[3px] border border-current p-[1px]"><span className="block h-full w-3/4 rounded-[1px] bg-current" /></span>
-          </span>
-          <span className="absolute left-1/2 top-[8px] h-[22px] lg:h-[25px] w-[80px] lg:w-[92px] -translate-x-1/2 rounded-full bg-black" />
-        </div>
-        <div className="pointer-events-none select-none absolute left-0 top-[34px] lg:top-[40px]" style={{ width: 390, height: 900, transform: 'scale(var(--s))', transformOrigin: 'top left' }}>
-          <PublicStudioView merchant={merchant} mode="preview" />
-        </div>
-        {/* Glass reflection */}
-        <div className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(115deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 32%)' }} aria-hidden="true" />
-      </div>
-    </div>
-  );
-}
-
-function AllInOneSection({ variant }: { variant: Variant }) {
-  const { locale, t } = useCopy();
-  const template = STUDIO_TEMPLATES.find((tpl) => tpl.id === 'classic') ?? STUDIO_TEMPLATES[0];
-  const demo: Merchant = { ...TEMPLATE_DEMOS[template.id], theme_preset: template.themeId, color_accent: template.accentColor };
-  return (
-    <section className="py-[60px] lg:py-[90px] overflow-hidden bg-white">
-      <div className={WRAP}>
-        <div className="mx-auto max-w-[640px] text-center">
-          <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.allInOne.title}</h2>
-          <p className="mx-auto max-w-[460px] text-base lg:text-lg text-gray-500 leading-relaxed [text-wrap:balance]">{t.allInOne.sub}</p>
-        </div>
-        <Link
-          to={localizePath('/demo', locale)}
-          onClick={() => track('landing_cta_clicked', { position: 'all_in_one_phone', variant, action: 'demo' })}
-          aria-label={t.sell.demoAria}
-          className="group relative mx-auto mt-6 lg:mt-10 flex h-[600px] lg:h-[690px] w-full max-w-[400px] lg:max-w-[780px] items-center justify-center"
-        >
-          <div
-            className="absolute left-1/2 top-[56%] h-[330px] w-[330px] lg:h-[460px] lg:w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: 'radial-gradient(circle at 32% 28%, #FF8CC3 0%, #F52B8C 55%, #DD1477 100%)' }}
-            aria-hidden="true"
-          />
-          <PhoneMockup merchant={demo} />
-          {BUBBLES.map((b, i) => {
-            const Icon = b.icon;
-            return (
-              <div
-                key={b.pos}
-                className={`absolute ${b.pos} z-10 flex h-[82px] w-[82px] lg:h-[150px] lg:w-[150px] flex-col items-center justify-center gap-1 lg:gap-2.5 rounded-full border-2 border-[#F9C6DD] bg-[#FFF0F7]`}
-                aria-hidden="true"
-              >
-                <span className="flex h-8 w-8 lg:h-14 lg:w-14 items-center justify-center rounded-2xl bg-white">
-                  <Icon className="h-[18px] w-[18px] lg:h-7 lg:w-7" style={{ color: PINK }} />
-                </span>
-                <span className="px-1 text-center text-[8px] lg:text-[12px] font-extrabold tracking-[0.04em]" style={{ color: INK }}>{t.allInOne.bubbles[i]}</span>
-              </div>
-            );
-          })}
-        </Link>
-        <p className="mt-4 text-center">
-          <Link
-            to={localizePath('/demo', locale)}
-            onClick={() => track('landing_cta_clicked', { position: 'all_in_one_demo', variant, action: 'demo' })}
-            className="inline-flex items-center gap-1 text-[15px] font-semibold"
-            style={{ color: PINK }}
-          >
-            {t.sell.seeDemo} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
 // ─── 5. A simpler solution ───────────────────────────────────────────────────
-// Same idea as stan.store's "A Simpler Solution", without a price total: checked on 2026-12-03,
-// a single booking app already costs about the same as Nelsy (GlossGenius Standard $28/mo,
-// Acuity Starter $20/mo, monthly billing), so a "you'd pay $X elsewhere" sum would not be true.
+// Same form as stan.store's "A Simpler Solution": what each part costs as a separate app, the
+// total, then Nelsy. Prices are the lowest paid plan of each vendor, monthly billing, read on the
+// vendor's own site on 2026-12-03 (beacons.ai/i/pricing, glossgenius.com/pricing,
+// payhip.com/pricing, zoom.us/pricing). Update the date in the copy when they are checked again.
 
-const SIMPLER_ICONS: LucideIcon[] = [Link2, CalendarCheck, CreditCard, Bell];
+const SIMPLER_ROWS: { emoji: string; vendor: string; price: number }[] = [
+  { emoji: '📱', vendor: 'Beacons', price: 10 },
+  { emoji: '📅', vendor: 'GlossGenius', price: 28 },
+  { emoji: '📕', vendor: 'Payhip', price: 29 },
+  { emoji: '🎥', vendor: 'Zoom', price: 16.99 },
+];
+const SIMPLER_TOTAL = SIMPLER_ROWS.reduce((sum, r) => sum + r.price, 0);
 
 function SimplerSection({ variant }: { variant: Variant }) {
   const { locale, t } = useCopy();
   const money = SITE_COPY[locale].plans.money;
   return (
-    <section className="py-[60px] lg:py-[90px]" style={{ background: '#F7F3F5' }}>
-      <div className="max-w-[560px] mx-auto px-6">
+    <section className="py-[60px] lg:py-[90px]" style={{ background: '#F7F7FA' }}>
+      <div className="max-w-[568px] mx-auto px-6">
         <div className="text-center">
           <h2 className={`${H2} mb-4`} style={H2_STYLE}>{t.simpler.title}</h2>
-          <p className="mx-auto max-w-[520px] text-base lg:text-lg text-gray-500 leading-relaxed [text-wrap:balance]">{t.simpler.sub}</p>
+          <p className="mx-auto max-w-[520px] text-base text-gray-600 leading-relaxed [text-wrap:balance]">{t.simpler.sub}</p>
         </div>
-        <div className="mt-8 overflow-hidden rounded-3xl bg-white shadow-[0_14px_44px_-18px_rgba(26,26,26,0.22)]">
-          {t.simpler.rows.map((r, i) => {
-            const Icon = SIMPLER_ICONS[i];
-            return (
-              <div key={r.feature} className="flex items-center gap-3.5 px-5 py-4 border-b border-gray-100">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: '#FDE8F3' }}>
-                  <Icon className="h-5 w-5" style={{ color: PINK }} aria-hidden="true" />
-                </span>
+        <div className="mt-9 rounded-[24px] bg-white px-6 py-7 sm:px-9 sm:py-8 shadow-[0_20px_50px_-24px_rgba(26,26,26,0.25)]">
+          <ul className="space-y-5">
+            {SIMPLER_ROWS.map((r, i) => (
+              <li key={r.vendor} className="flex items-center gap-4">
+                <span className="w-8 shrink-0 text-center text-[24px] leading-none" aria-hidden="true">{r.emoji}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-bold" style={{ color: INK }}>{r.feature}</p>
-                  <p className="mt-0.5 text-[13px] text-gray-400">{r.instead}</p>
+                  <p className="text-[15px] sm:text-[16px] font-bold leading-snug" style={{ color: INK }}>{t.simpler.rows[i]}</p>
+                  <p className="mt-0.5 text-[12px] text-gray-400">{t.simpler.replaces} <span className="font-bold text-gray-500">{r.vendor}</span></p>
                 </div>
-                <Check className="h-5 w-5 shrink-0" style={{ color: PINK }} strokeWidth={3} aria-hidden="true" />
-              </div>
-            );
-          })}
-          <div className="flex items-center gap-3.5 px-5 py-4" style={{ background: '#FFF0F7' }}>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[15px] font-black text-white" style={{ background: PINK }}>N</span>
-            <div className="min-w-0 flex-1">
-              <p className="text-[16px] font-extrabold" style={{ color: INK }}>Nelsy</p>
-              <p className="mt-0.5 text-[13px] text-gray-500">{t.simpler.nelsyLine}</p>
+                <span className="shrink-0 text-[17px] sm:text-[18px] font-extrabold tabular-nums" style={{ color: INK }}>{money(r.price)}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 border-t border-gray-200 pt-5">
+            <div className="flex items-center gap-4">
+              <span className="w-8 shrink-0 text-center text-[20px] font-black text-red-400" aria-hidden="true">✕</span>
+              <p className="min-w-0 flex-1 text-[15px] sm:text-[16px] font-semibold text-gray-400 line-through">{t.simpler.otherwise}</p>
+              <span className="shrink-0 text-[16px] font-extrabold tabular-nums text-red-400 line-through">{money(SIMPLER_TOTAL)}{t.simpler.perMonth}</span>
             </div>
-            <p className="shrink-0 text-[22px] font-extrabold tabular-nums" style={{ color: PINK }}>
-              {money(PLANS.independent.monthly)}<span className="text-[12px] font-semibold text-gray-400">{t.simpler.perMonth}</span>
-            </p>
+            <div className="mt-4 flex items-center gap-4">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-black text-white" style={{ background: PINK }} aria-hidden="true">N</span>
+              <p className="min-w-0 flex-1 text-[19px] sm:text-[21px] font-extrabold" style={{ color: INK }}>{t.simpler.join} ✨</p>
+              <span className="shrink-0 text-[19px] sm:text-[21px] font-extrabold tabular-nums" style={{ color: INK }}>{money(PLANS.independent.monthly)}{t.simpler.perMonth}</span>
+            </div>
           </div>
         </div>
-        <div className="mt-7 text-center">
-        <Link
-          to="/onboarding?plan=independent_monthly"
-          onClick={() => track('landing_cta_clicked', { position: 'simpler', variant, action: 'onboarding' })}
-          className={`${BTN} w-full sm:w-[330px] h-[68px] lg:h-[75px] text-[17px] lg:text-[19px] text-white`}
-          style={{ background: PINK, boxShadow: '0 10px 30px -10px rgba(245,43,140,0.55)' }}
-        >
-          {t.simpler.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
-        </Link>
+        <div className="mt-10 text-center">
+          <Link
+            to="/onboarding?plan=independent_monthly"
+            onClick={() => track('landing_cta_clicked', { position: 'simpler', variant, action: 'onboarding' })}
+            className={`${BTN} w-full sm:w-[330px] h-[68px] lg:h-[75px] justify-between px-9 text-[19px] lg:text-[22px] text-white shadow-[0_18px_30px_-14px_rgba(26,26,26,0.5)]`}
+            style={{ background: INK }}
+          >
+            {t.simpler.cta} <ArrowRight className="w-6 h-6" aria-hidden="true" />
+          </Link>
         </div>
-      </div>
-    </section>
-  );
-}
-
-
-// ─── 6. Pricing ──────────────────────────────────────────────────────────────
-
-function PricingSection({ variant }: { variant: Variant }) {
-  const { t } = useCopy();
-  return (
-    <section id="pricing" className="py-[72px] lg:py-28 bg-white scroll-mt-20">
-      <div className="max-w-[1180px] mx-auto px-6 sm:px-8 lg:px-12">
-        <PlanPicker
-          title={t.plansTitle}
-          onStartTrial={(key) => {
-            track('landing_cta_clicked', { position: 'pricing', variant, plan: key, action: 'trial' });
-            trackSeoCTAClicked('/', 'inline', 'Continue with Independent');
-          }}
-          onWaitlist={(tier, interval) => {
-            track('landing_cta_clicked', { position: 'pricing', variant, plan: planKey(tier, interval), action: 'waitlist' });
-          }}
-        />
+        <p className="mx-auto mt-6 max-w-[460px] text-center text-[11.5px] leading-relaxed text-gray-400">{t.simpler.note}</p>
       </div>
     </section>
   );
@@ -544,115 +417,6 @@ function FaqSection() {
               <p className="pb-5 text-[15px] text-gray-600 leading-relaxed">{f.a}</p>
             </details>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── 8. Closing: three reasons, then the trial ───────────────────────────────
-// Same layout as the end of stan.store: three large rows alternating illustration and text, then
-// "Try for 14 days free" with a dark button. Illustrations carry no words, so they suit every language.
-
-function Bar({ w, tone = '#EFE6EA' }: { w: string; tone?: string }) {
-  return <span className="block h-2.5 rounded-full" style={{ width: w, background: tone }} />;
-}
-
-function ClosingArt({ i }: { i: number }) {
-  const card = 'relative w-[260px] lg:w-[300px] rounded-3xl bg-white p-5 shadow-[0_24px_50px_-24px_rgba(26,26,26,0.35)]';
-  if (i === 0) {
-    // A page being built: three service rows and a publish switch.
-    return (
-      <div className={card}>
-        <div className="flex items-center gap-3">
-          <span className="h-11 w-11 rounded-full" style={{ background: 'linear-gradient(135deg,#FFC2DD,#F52B8C)' }} />
-          <div className="flex-1 space-y-2"><Bar w="70%" tone="#1A1A1A" /><Bar w="45%" /></div>
-        </div>
-        <div className="mt-5 space-y-3">
-          {[0, 1, 2].map((r) => (
-            <div key={r} className="flex items-center gap-3 rounded-2xl p-3" style={{ background: '#FBF6F8' }}>
-              <span className="h-9 w-9 rounded-xl" style={{ background: r === 0 ? '#FFD3E6' : '#F3E8ED' }} />
-              <div className="flex-1 space-y-1.5"><Bar w="65%" tone="#CFC4C9" /><Bar w="35%" /></div>
-              <Plus className="h-4 w-4 text-gray-300" aria-hidden="true" />
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 flex items-center justify-between">
-          <Bar w="35%" />
-          <span className="flex h-7 w-12 items-center justify-end rounded-full p-1" style={{ background: PINK }}><span className="h-5 w-5 rounded-full bg-white" /></span>
-        </div>
-      </div>
-    );
-  }
-  if (i === 1) {
-    // Checkout: a slot, a deposit and one pink button.
-    return (
-      <div className={card}>
-        <div className="flex gap-2">
-          {['10:30', '13:00', '15:30'].map((h, k) => (
-            <span key={h} className="flex-1 rounded-xl border py-2 text-center text-[13px] font-bold tabular-nums" style={k === 0 ? { borderColor: PINK, color: PINK, background: '#FFF0F7' } : { borderColor: '#EEE6EA', color: '#6B6468' }}>{h}</span>
-          ))}
-        </div>
-        <div className="mt-5 flex items-center justify-between rounded-2xl p-4" style={{ background: '#FBF6F8' }}>
-          <CreditCard className="h-6 w-6" style={{ color: INK }} aria-hidden="true" />
-          <span className="text-[26px] font-extrabold tabular-nums" style={{ color: INK }}>$20</span>
-        </div>
-        <span className="mt-5 flex h-12 items-center justify-center gap-2 rounded-2xl text-white" style={{ background: PINK }}>
-          <Check className="h-5 w-5" strokeWidth={3} aria-hidden="true" />
-        </span>
-      </div>
-    );
-  }
-  // Reminder: a notification the day before.
-  return (
-    <div className="relative w-[260px] lg:w-[300px] space-y-3">
-      {[1, 0].map((k) => (
-        <div key={k} className={`flex items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_18px_40px_-20px_rgba(26,26,26,0.35)] ${k ? 'opacity-60 scale-95' : ''}`}>
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: k ? '#F3E8ED' : PINK }}>
-            <Bell className="h-5 w-5" style={{ color: k ? '#B9AEB3' : '#FFFFFF' }} aria-hidden="true" />
-          </span>
-          <div className="flex-1 space-y-2"><Bar w="75%" tone={k ? '#E3D9DD' : '#1A1A1A'} /><Bar w="50%" /></div>
-          <span className="text-[13px] font-bold tabular-nums" style={{ color: k ? '#B9AEB3' : PINK }}>24h</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-const CLOSING_TINTS = ['#FFE3F0', '#FFF1D6', '#E7F0FF'];
-
-function ClosingSection({ variant }: { variant: Variant }) {
-  const navigate = useNavigate();
-  const { t } = useCopy();
-  return (
-    <section className="py-[60px] lg:py-[90px] bg-white">
-      <div className={`${WRAP} space-y-14 lg:space-y-20`}>
-        {t.closing.features.map((f, i) => (
-          <div key={f.title} className="grid items-center gap-8 lg:gap-16 md:grid-cols-2">
-            <div className={`relative flex h-[360px] lg:h-[400px] items-center justify-center overflow-hidden rounded-[32px] ${i % 2 ? 'md:order-2' : ''}`} style={{ background: CLOSING_TINTS[i] }}>
-              <span className="absolute inset-x-0 top-1/2 h-24 -translate-y-1/2 -rotate-6" style={{ background: 'rgba(255,255,255,0.55)' }} aria-hidden="true" />
-              <ClosingArt i={i} />
-            </div>
-            <div className={i % 2 ? 'md:order-1' : ''}>
-              <h3 className="font-bold tracking-tight leading-[1.1] text-[32px] lg:text-[44px] [text-wrap:balance]" style={H2_STYLE}>{f.title}</h3>
-              <p className="mt-4 max-w-[440px] text-base lg:text-[17px] leading-relaxed text-gray-600">{f.text}</p>
-            </div>
-          </div>
-        ))}
-        <div className="pt-4 text-center">
-          <h2 className="mb-7 font-bold tracking-tight text-[28px] lg:text-[36px] [text-wrap:balance]" style={H2_STYLE}>{t.closing.title(TRIAL_DAYS)}</h2>
-          <button
-            type="button"
-            onClick={() => {
-              track('landing_cta_clicked', { position: 'final', variant, action: 'start_trial' });
-              trackSeoCTAClicked('/', 'footer_cta', 'Start my trial');
-              navigate('/onboarding?plan=independent_monthly');
-            }}
-            className={`${BTN} w-full sm:w-[320px] h-[72px] lg:h-[84px] text-[18px] lg:text-[21px] text-white`}
-            style={{ background: INK }}
-          >
-            {t.closing.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" />
-          </button>
         </div>
       </div>
     </section>
@@ -742,11 +506,25 @@ export default function LandingPremium() {
         <Hero variant={variant} />
         <SkillsSection variant={variant} />
         <ZeroSection />
-        <AllInOneSection variant={variant} />
+        <StanShowcase
+          title={t.allInOne.title}
+          sub={t.allInOne.sub}
+          bubbles={t.allInOne.bubbles}
+          demoHref={localizePath('/demo', locale)}
+          demoLabel={t.sell.seeDemo}
+          onDemoClick={() => track('landing_cta_clicked', { position: 'all_in_one_demo', variant, action: 'demo' })}
+        />
         <SimplerSection variant={variant} />
-        <PricingSection variant={variant} />
         <FaqSection />
-        <ClosingSection variant={variant} />
+        <StanClosing
+          features={t.closing.features}
+          trialTitle={t.closing.title(TRIAL_DAYS)}
+          cta={t.closing.cta}
+          onStart={() => {
+            track('landing_cta_clicked', { position: 'final', variant, action: 'start_trial' });
+            trackSeoCTAClicked('/', 'footer_cta', 'Start my trial');
+          }}
+        />
       </main>
       <SiteFooter />
     </div>
