@@ -30,9 +30,18 @@ async function invoke<T>(name: string, body: Record<string, unknown>): Promise<T
 
 /** Starts the 14-day trial without a card, or returns a Checkout URL when the trial was already used. */
 export async function startTrial(plan: string): Promise<StartTrialResult> {
-  const data = await invoke<{
-    status?: string; trialEnd?: string | null; alreadySubscribed?: boolean; checkoutRequired?: boolean; url?: string;
-  }>('start-trial', { plan });
+  type Result = { status?: string; trialEnd?: string | null; alreadySubscribed?: boolean; checkoutRequired?: boolean; url?: string };
+  let data: Result;
+  try {
+    data = await invoke<Result>('start-trial', { plan });
+  } catch (err) {
+    // No answer from the server (dropped connection, slow start): try once more. The function is
+    // safe to call twice: it reuses the customer and the subscription it already created.
+    const answered = /^\[start-trial\] \d{3}:/.test(err instanceof Error ? err.message : '');
+    if (answered) throw err;
+    await new Promise((r) => setTimeout(r, 1500));
+    data = await invoke<Result>('start-trial', { plan });
+  }
   if (data.checkoutRequired && data.url) return { kind: 'checkout', url: data.url };
   if (data.alreadySubscribed) return { kind: 'already_subscribed', status: data.status ?? 'active' };
   if (data.status === 'trialing') return { kind: 'trialing', trialEnd: data.trialEnd ?? null };
