@@ -4,31 +4,32 @@ import { ArticleImage, ArticleTable, ArticleSteps, ArticleChecklist } from '@/co
 
 registerArticle({
   slug: 'chrome-nail-ideas',
-  title: '50 Chrome Nail Ideas to Save',
+  title: '50 Chrome Nail Ideas to Add to Your Service Menu (With Pricing Method)',
   coverTitle: '50 Chrome Nail Ideas',
-  seoTitle: "50 Chrome Nail Ideas: Silver, Gold, Rose Gold & Holo",
-  excerpt: 'Chrome nails are one of the most eye-catching effects you can offer: a mirror-like finish that turns heads. Here are 50 chrome nail ideas across every colour and style.',
-  seoDescription: "50 chrome nail ideas and inspo: silver, gold, rose gold, holographic and color-shifting chrome nails, from minimalist looks to bold designs.",
+  seoTitle: "50 Chrome Nail Ideas to Add to Your Menu (With Pricing Method)",
+  excerpt: 'A guide for nail techs: 50 chrome nail ideas to offer your clients across every colour and style, plus how to list chrome on your menu, price it as an add-on and get it booked.',
+  seoDescription: "50 chrome nail ideas for nail techs: silver, gold, rose gold, colour and aurora chrome to offer clients, with how to name, price and sell them on your menu.",
   category: 'nail-inspo',
   audience: ['pros'],
   craft: 'nails',
-  tags: ['chrome nail ideas', 'chrome nails', 'mirror nail designs'],
+  tags: ['chrome nail ideas', 'chrome nails', 'mirror nail designs', 'nail techs', 'chrome nail ideas for nail techs', 'chrome add-on pricing', 'nail tech service menu'],
   heroImage: 'linear-gradient(135deg, #F8F9FF 0%, #E0E7FF 100%)',
-  heroImageAlt: '50 chrome nail ideas',
+  heroImageAlt: '50 chrome nail ideas for nail techs to offer their clients',
   author: 'Nelsy Editorial',
   authorRole: 'Nail Tech Inspo Guide',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-03',
   publishedAt: '2026-10-21',
   tldr: {
-    answer: "The best chrome nail ideas are mirror silver for maximum impact, rose gold or gold chrome for a warm glam look, chrome French tips for subtle shine and glazed chrome for a soft finish.",
-    detail: "Chrome powder is rubbed onto a cured gel layer to create a mirror finish. The base colour underneath changes the result, so the same powder can look bold or soft.",
+    answer: "The chrome nail ideas worth offering your clients are mirror silver, rose gold or gold chrome, chrome French tips and a soft glazed chrome: sell chrome as an add-on to any gel service and price it by time and powder.",
+    detail: "Chrome powder is rubbed onto a cured gel layer to create a mirror finish. The base colour underneath changes the result, so one powder gives you several looks to offer. The add-on is quick on a full nail and slower when placed on tips or combined with art.",
     points: [
-      { label: "Best for short nails", text: "Chrome French tips or glazed white chrome." },
-      { label: "Best for long nails", text: "Full mirror silver or gold chrome on coffin or almond." },
-      { label: "Best for a subtle look", text: "Rose gold or champagne chrome over a nude base." },
+      { label: "What to put on your menu", text: "A full-set chrome add-on, a chrome French or accent option, and a chrome with nail art option, each with a photo and a price." },
+      { label: "How to price them", text: "Time booked x your hourly target, plus product cost, plus the chrome tier that matches the placement." },
+      { label: "How to sell them", text: "Video of your chrome in daylight, the add-on shown on your booking page, and a deposit at booking for long chrome sets." },
     ],
   },
   toc: [
+    { id: 'for-nail-techs', label: 'How to use this list as a nail tech' },
     { id: 'silver-chrome', label: 'Silver and white chrome' },
     { id: 'gold-chrome', label: 'Gold and rose gold chrome' },
     { id: 'colour-chrome', label: 'Colour chrome' },
@@ -36,18 +37,30 @@ registerArticle({
     { id: 'chrome-effects', label: 'Chrome with other effects' },
     { id: 'chrome-vs', label: 'Chrome vs aurora vs cat eye' },
     { id: 'how-to-chrome', label: 'How to apply chrome powder' },
+    { id: 'menu', label: 'Which chrome options to put on your menu' },
+    { id: 'pricing', label: 'How to price chrome nails' },
+    { id: 'selling', label: 'How to sell chrome sets' },
+    { id: 'instagram', label: 'What to post on Instagram' },
   ],
   relatedSlugs: ['how-to-make-chrome-nails-last-longer', 'ombre-nail-ideas', 'nail-trends-2027', 'luxury-nail-ideas'],
   faq: [
     { q: 'How long does chrome last on nails?', a: 'Chrome applied correctly over a compatible base and sealed with the right top coat typically lasts the full wear period of a gel set: 2 to 4 weeks depending on wear and aftercare. The most common reason for early degradation is an incompatible top coat or insufficient sealing. See the full guide on making chrome nails last longer.' },
     { q: 'What\'s the difference between chrome and aurora powder?', a: 'Chrome powder creates a solid mirror finish in a single colour (silver, gold, etc.). Aurora powder creates a shifting, iridescent effect that moves between multiple colours depending on the viewing angle, typically white-to-pink-to-purple or similar. Aurora is softer and more ethereal; chrome is harder and more graphic.' },
+    { q: 'Should I charge extra for chrome?', a: 'Yes. Chrome adds steps to the service (an extra top coat layer, buffing, sealing the edges, a final top coat) and uses powder. Time those steps on a full set, multiply by your hourly target and add the product. List the result as a chrome add-on with its own price and duration.' },
+    { q: 'How do I list chrome on my booking page?', a: 'List it as an add-on that a client can combine with a gel manicure, builder gel or extensions, with a photo of your own chrome work. If you offer chrome French tips or chrome with nail art, give them a separate line, because they take you longer than chrome on the full nail.' },
   ],
   content: () => (
     <div className="space-y-12 text-[#1A1A1A]">
+      <section id="for-nail-techs">
+        <h2 className="font-serif text-2xl font-bold mb-4">How to use this list as a nail tech</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Chrome is one of the most eye-catching finishes you can offer: a mirror surface made with a powder, on top of a service your client is already booking. That makes it an easy add-on to sell. Here are 50 chrome ideas across every colour and style, written for you, the nail tech.</p>
+        <p className="text-gray-700 leading-relaxed">After the ideas and the application steps, the last four sections deal with the business side: how to list chrome on your menu, a method to price it, how to sell it on your booking page, and what to post on Instagram to get chrome appointments.</p>
+      </section>
+
       <section id="silver-chrome">
         <h2 className="font-serif text-2xl font-bold mb-4">Silver and white chrome</h2>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
-          <li>Mirror silver chrome: classic, high-impact, universally flattering</li>
+          <li>Mirror silver chrome: classic, high-impact, works on every length</li>
           <li>White chrome: clean, modern, futuristic feel</li>
           <li>Silver chrome on black: the highest-contrast chrome combination</li>
           <li>Silver chrome on nude: subtle base, dramatic effect</li>
@@ -65,7 +78,7 @@ registerArticle({
         <ArticleImage src="photo-1770210257340-dc2b0f44642a" alt="Hand with a metallic gold manicure on almond nails" />
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           <li>Gold mirror chrome: warm, luxurious, summer to winter</li>
-          <li>Rose gold chrome: warm-pink metallic; perennially popular</li>
+          <li>Rose gold chrome: warm-pink metallic; an easy first chrome for a cautious client</li>
           <li>Copper chrome: warm, earthy metallic; great for autumn</li>
           <li>Champagne chrome: pale, warm, almost nude metallic</li>
           <li>Gold chrome on black: ultra-luxe combination</li>
@@ -156,6 +169,68 @@ registerArticle({
           'Top coat applied too thick, which can wrinkle or blur the mirror finish.',
         ]} />
         <p className="text-gray-700 mt-4 leading-relaxed">Technique guide: <Link to="/blog/how-to-make-chrome-nails-last-longer" className="underline text-[#F52B8C]">how to make chrome nails last longer</Link>.</p>
+      </section>
+
+      <section id="menu">
+        <h2 className="font-serif text-2xl font-bold mb-4">Which chrome options to put on your menu</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Chrome is a finish, not a set. On a menu it works best as an add-on that sits on top of whatever base service the client picks. Three lines are enough to cover all 50 ideas.</p>
+        <ArticleTable
+          headers={['Menu name (example)', 'What it includes', 'Ideas from this list']}
+          rows={[
+            ['Add-on: Full Chrome', 'One chrome or aurora powder on all ten nails', 'Silver, gold, rose gold and colour chrome, matte chrome, glazed looks'],
+            ['Add-on: Chrome French or Accent', 'Chrome placed on tips, on a moon, on half the nail or on one or two nails', 'Chrome French tips, reverse French, chrome ombré, accent nail, half-and-half'],
+            ['Add-on: Chrome with Nail Art', 'Chrome combined with line art, stamping, gems, foil or 3D work', 'The "Chrome with nail art" list and the 3D and botanical combinations'],
+          ]}
+        />
+        <p className="text-gray-700 mb-4 leading-relaxed">As the comparison above shows, clients say "chrome" for aurora, glazed and sometimes cat eye. Put those words in the description of the add-on, and name the powders you stock (silver, gold, rose gold, pearl) so the client knows what she can choose from.</p>
+        <p className="text-gray-700 leading-relaxed">If you do not want to stock every colour, list the ones you have and leave the rest out. A short, accurate list is easier to deliver than "any chrome". For how add-ons fit with the rest of your services, read <Link to="/blog/how-to-create-nail-service-menu" className="underline text-[#F52B8C]">how to create a nail service menu</Link>.</p>
+      </section>
+
+      <section id="pricing">
+        <h2 className="font-serif text-2xl font-bold mb-4">How to price chrome nails</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">If you add chrome for free, you work extra minutes on every set without being paid for them. It has its own steps and its own product, so give it its own price, worked out like this:</p>
+        <ol className="list-decimal list-inside space-y-2 text-gray-700 mb-4">
+          <li><strong>Time booked x your hourly target.</strong> Time the chrome steps alone on a full set: top coat, cure, buffing in the powder, dusting off, sealing the free edge, final top coat. Multiply by the hourly amount you need to earn.</li>
+          <li><strong>Plus product cost.</strong> The powder, the applicators and the extra top coat layers. A pot of powder covers many sets, so divide its cost by the sets you get from it.</li>
+          <li><strong>Plus the chrome tier.</strong> Placement changes the time more than colour does.</li>
+        </ol>
+        <p className="text-gray-700 mb-4 leading-relaxed">The free <Link to="/tools/nail-tech-pricing-calculator" className="underline text-[#F52B8C]">nail tech pricing calculator</Link> gives you the base service price. Add chrome on top using one of these tiers:</p>
+        <ArticleTable
+          headers={['Add-on tier', 'What it covers', 'Chrome examples', 'How to set the price']}
+          rows={[
+            ['Simple', 'One powder on the full nail, or chrome on one or two accent nails', 'Mirror silver full set, rose gold on nude, chrome accent nail', 'The minutes the chrome steps add at your hourly target, plus the powder'],
+            ['Detailed', 'Chrome that has to be placed or masked precisely on every nail', 'Chrome French tips, reverse French moon, chrome ombré, half-and-half, multi-chrome set', 'Same method. Plan extra time for clean edges, loose powder sticks where you do not want it'],
+            ['Full set art', 'Chrome plus another technique on most nails', 'Line art or stamping over chrome, chrome with gems, chrome with 3D or botanical art', 'Book a longer slot and price the whole appointment'],
+          ]}
+        />
+        <p className="text-gray-700 leading-relaxed">Review the add-on when your powder supplier changes price or when you get faster. More detail in <Link to="/blog/how-to-price-nail-art-add-ons" className="underline text-[#F52B8C]">how to price nail art add-ons</Link>.</p>
+      </section>
+
+      <section id="selling">
+        <h2 className="font-serif text-2xl font-bold mb-4">How to sell chrome sets</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Chrome sells itself when the client sees it move in the light, and it gets added to the appointment when it is offered before the day, not during it. Set both up once.</p>
+        <ArticleChecklist title="Before you publish your chrome add-ons" items={[
+          'Show the chrome add-on next to your base services, with its own price and extra duration.',
+          'Use your own photo of a finished chrome set as the service image.',
+          'List the powders you stock so the client chooses a colour you can deliver.',
+          'For long extension sets with chrome and art, take a deposit when the client books and display your cancellation terms.',
+          'Tell the client how to look after it: see the guide on making chrome last, linked above.',
+        ]} />
+        <p className="text-gray-700 mb-4 leading-relaxed">Your Nelsy booking page goes in your link in bio and shows each service with its photo, price and duration. The client pays a deposit or the full amount when she books, and receives an email reminder 24 hours before. Learn how <Link to="/features/deposits" className="underline text-[#F52B8C]">deposits at booking</Link> work, or read <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">the nail tech deposits guide</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">Pricing is simple: a 14-day free trial, then $29.99/month, and 0% Nelsy commission on your bookings.</p>
+      </section>
+
+      <section id="instagram">
+        <h2 className="font-serif text-2xl font-bold mb-4">What to post on Instagram to get booked for chrome</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">A still photo flattens a mirror finish. Chrome needs movement, so film it.</p>
+        <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
+          <li>The rub-in moment: the nail going from flat colour to mirror in a few seconds.</li>
+          <li>A slow hand turn near a window, so the reflection travels across the nails.</li>
+          <li>One powder over three bases (black, nude, white) to show how the base changes the result.</li>
+          <li>A side-by-side of chrome, aurora and cat eye, to teach clients which word to use when they book.</li>
+          <li>A chrome French on short nails, for clients who think chrome only suits long sets.</li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">Write the add-on name in the caption and direct people to the booking link in your bio. The wider method is in <Link to="/blog/how-to-get-nail-clients-from-instagram" className="underline text-[#F52B8C]">how to get nail clients from Instagram</Link>.</p>
       </section>
     </div>
   ),

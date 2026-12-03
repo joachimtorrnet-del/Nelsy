@@ -4,31 +4,32 @@ import { ArticleImage, ArticleTable, ArticleSteps, ArticleChecklist } from '@/co
 
 registerArticle({
   slug: 'ombre-nail-ideas',
-  title: '50 Ombré Nail Ideas to Save',
+  title: '50 Ombré Nail Ideas to Offer Your Clients (And How to Price Them)',
   coverTitle: '50 Ombré Nail Ideas',
-  seoTitle: '50 Ombre Nail Ideas: Pink, French, Sunset & Dark Designs',
-  excerpt: 'Ombré nails are one of the most requested nail effects: a gradient that blends two or more colours across each nail. Here are 50 ombré ideas to inspire your next set.',
-  seoDescription: '50 ombre nail ideas: soft pink and French ombré, sunset gradients, dark-to-light and multi-colour designs, with the colour combinations that work best.',
+  seoTitle: '50 Ombre Nail Ideas for Nail Techs: Menu, Pricing and Booking',
+  excerpt: 'A guide for nail techs: 50 ombré nail ideas to offer your clients, from baby boomer to sunset gradients, plus how to list them on your menu, price the blending time and get them booked.',
+  seoDescription: '50 ombre nail ideas for nail techs: pink, French, sunset, dark and pastel gradients to offer clients, with how to name, price and sell them on your menu.',
   category: 'nail-inspo',
   audience: ['pros'],
   craft: 'nails',
-  tags: ['ombre nail ideas', 'gradient nails', 'ombre nail designs'],
+  tags: ['ombre nail ideas', 'gradient nails', 'ombre nail designs', 'nail techs', 'ombre nail ideas for nail techs', 'nail tech service menu', 'nail art pricing'],
   heroImage: 'linear-gradient(135deg, #FFF0F6 0%, #E0E7FF 100%)',
-  heroImageAlt: '50 ombré nail ideas',
+  heroImageAlt: '50 ombré nail ideas for nail techs to offer their clients',
   author: 'Nelsy Editorial',
   authorRole: 'Nail Tech Inspo Guide',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-03',
   publishedAt: '2026-10-21',
   tldr: {
-    answer: "The most popular ombré nails are baby pink to white, nude to pink and sunset gradients, with dark-to-light ombré for autumn and winter.",
-    detail: "An ombré blends two or more colours across the nail, usually with a sponge or a brush. Colours from the same family blend most smoothly.",
+    answer: "The ombré nail ideas worth offering your clients are baby pink to white, nude to pink, one sunset gradient and one dark fade: list ombré as a named add-on and price it by the blending time it adds.",
+    detail: "An ombré blends two or more colours across the nail with a sponge, a brush or powders. Every extra colour and every high-contrast pair means more passes, so the time you book is what sets the price.",
     points: [
-      { label: "Best for everyday", text: "Baby pink to white or nude to pink." },
-      { label: "Best for summer", text: "Sunset ombré: yellow to orange to pink." },
-      { label: "Best for winter", text: "Black to burgundy or dark plum to nude." },
+      { label: "What to put on your menu", text: "A two-colour ombré, a multi-colour ombré and an ombré with effects, each with a photo, a price and a duration." },
+      { label: "How to price them", text: "Time booked x your hourly target, plus product cost, plus an add-on tier based on the number of colours and effects." },
+      { label: "How to sell them", text: "Photos of your own blends on your booking page, a deposit at booking for long sets, and blending videos on Instagram." },
     ],
   },
   toc: [
+    { id: 'for-nail-techs', label: 'How to use this list as a nail tech' },
     { id: 'classic-ombre', label: 'Classic two-colour ombré' },
     { id: 'sunset-ombre', label: 'Sunset and multi-colour ombré' },
     { id: 'dark-ombre', label: 'Dark and moody ombré' },
@@ -36,6 +37,10 @@ registerArticle({
     { id: 'ombre-effects', label: 'Ombré with effects' },
     { id: 'how-to-ombre', label: 'How to do ombré nails' },
     { id: 'ombre-mistakes', label: 'Common ombré mistakes' },
+    { id: 'menu', label: 'Which ombré designs to put on your menu' },
+    { id: 'pricing', label: 'How to price ombré nails' },
+    { id: 'selling', label: 'How to sell ombré sets' },
+    { id: 'instagram', label: 'What to post on Instagram' },
   ],
   relatedSlugs: ['pink-nail-ideas', 'chrome-nail-ideas', 'summer-nail-ideas', 'abstract-nail-ideas'],
   faq: [
@@ -43,14 +48,22 @@ registerArticle({
     { q: "Which colour combinations look best for ombré?", a: "Colours that sit next to each other on the colour wheel blend most easily: pink to purple, blue to teal, peach to pink. High-contrast pairs such as black to white need more layers to blend smoothly, and opposite colours can turn muddy where they meet. Test a new pair on a nail tip first." },
     { q: "What is baby boomer ombré?", a: "Baby boomer is the name for a soft pink-to-white ombré: a sheer pink at the cuticle fading into white at the tip. It is a softer, blended alternative to the classic French manicure." },
     { q: "Can you do ombré on short nails?", a: "Yes. On short nails, keep to two colours and a wide, soft blend zone so the gradient has room to show. Nude to pink and pink to white work especially well at short lengths." },
+    { q: "Should ombré be an add-on or its own service on my menu?", a: "Either works, as long as the client can see the total before she books. As an add-on, it sits on top of any base service (gel manicure, builder gel, extensions). As its own service, the price already includes the base. Pick one way and use it for every ombré on your menu." },
+    { q: "How should a nail tech price an ombré set?", a: "Start from the time you block, multiplied by your hourly target, and add the product you use. Then add an ombré tier: two colours from the same family, a multi-colour or high-contrast blend, or an ombré with chrome, glitter or gems. Time each one on a practice hand before you set the price." },
   ],
   content: () => (
     <div className="space-y-12 text-[#1A1A1A]">
+      <section id="for-nail-techs">
+        <h2 className="font-serif text-2xl font-bold mb-4">How to use this list as a nail tech</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">An ombré is a gradient that blends two or more colours across each nail. This page is written for nail techs: 50 ombré ideas you can offer your clients, grouped by colour family, followed by the technique and the mistakes to avoid.</p>
+        <p className="text-gray-700 leading-relaxed">The last four sections are about your business: which ombrés to list on your menu and what to call them, a method to price the blending time, how to sell them with photos and a deposit on your booking page, and what to post on Instagram so clients book them.</p>
+      </section>
+
       <section id="classic-ombre">
         <h2 className="font-serif text-2xl font-bold mb-4">Classic two-colour ombré</h2>
         <ArticleImage src="photo-1772322586702-73125782bd99" alt="Blue and white ombré nails" />
         <ul className="list-disc list-inside space-y-2 text-gray-700">
-          <li>Baby pink to white: the softest, most classic ombré</li>
+          <li>Baby pink to white: the softest ombré, a safe first suggestion for a new client</li>
           <li>Pink to purple: romantic and versatile</li>
           <li>Nude to pink: subtle and skin-flattering</li>
           <li>Blue to teal: fresh and cool</li>
@@ -107,7 +120,7 @@ registerArticle({
           <li>Mint to yellow: fresh and cheerful</li>
           <li>Peach to vanilla: warm and skin-flattering</li>
           <li>Powder pink to nude: barely-there soft ombré</li>
-          <li>Pastel blue to pastel pink: popular for gender-neutral or celebration sets</li>
+          <li>Pastel blue to pastel pink: an option for celebration sets</li>
           <li>Lavender to mint: cool and refreshing</li>
           <li>All pastels on alternating nails: coordinated set with each nail slightly different</li>
           <li>White to pastel: barely visible at one end, soft colour at the other</li>
@@ -160,7 +173,69 @@ registerArticle({
           'Colours that turn muddy in the middle: opposite colours on the colour wheel can mix into brown or grey, so test the blend first.',
           'Gradient at different heights on each nail: pick a stopping point, such as one third of the nail, and keep it the same on all ten.',
         ]} />
-        <p className="text-gray-700 mt-4 leading-relaxed">More inspo: <Link to="/blog/chrome-nail-ideas" className="underline text-[#F52B8C]">chrome nail ideas</Link> · <Link to="/blog/abstract-nail-ideas" className="underline text-[#F52B8C]">abstract nail ideas</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">More designs to offer: <Link to="/blog/chrome-nail-ideas" className="underline text-[#F52B8C]">chrome nail ideas</Link> · <Link to="/blog/abstract-nail-ideas" className="underline text-[#F52B8C]">abstract nail ideas</Link>.</p>
+      </section>
+
+      <section id="menu">
+        <h2 className="font-serif text-2xl font-bold mb-4">Which ombré designs to put on your menu</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Your clients do not need 50 colour pairs to choose from. They need to understand that ombré exists at different levels of work. Offer three levels, and use the ideas above as the photo examples for each.</p>
+        <ArticleTable
+          headers={['Menu name (example)', 'What it includes', 'Ideas from this list']}
+          rows={[
+            ['Ombré, Two Colours', 'A soft fade between two shades on every nail, including baby boomer', 'Classic two-colour, pastel and most of the dark ombrés'],
+            ['Ombré, Multi-Colour', 'Three or more colours blended on each nail, or a gradient that runs across the set', 'Sunset, rainbow, ocean, peacock, galaxy, pastel rainbow'],
+            ['Ombré with Effects', 'A gradient finished with chrome, glitter, foil, aurora powder or gems', 'The ten ideas in "Ombré with effects"'],
+          ]}
+        />
+        <p className="text-gray-700 mb-4 leading-relaxed">Clients use several words for the same thing: ombré, gradient, fade, baby boomer, French ombré. Put the word "ombré" in the service name and mention the others in the description, so she recognises what she saw online.</p>
+        <p className="text-gray-700 leading-relaxed">Say clearly which base services the ombré can be added to, and whether the colours are the client's choice or a fixed pair. For the rest of the menu, see <Link to="/blog/how-to-create-nail-service-menu" className="underline text-[#F52B8C]">how to create a nail service menu</Link>.</p>
+      </section>
+
+      <section id="pricing">
+        <h2 className="font-serif text-2xl font-bold mb-4">How to price ombré nails</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Ombré uses little extra product. What it uses is time: thin passes, a cure between each, and skin clean-up. So the price has to come from your clock, in three parts:</p>
+        <ol className="list-decimal list-inside space-y-2 text-gray-700 mb-4">
+          <li><strong>Time booked x your hourly target.</strong> Time one full ombré set with the method you actually use (sponge, brush or powder), then multiply the hours by the hourly amount you need to earn.</li>
+          <li><strong>Plus product cost.</strong> Colours, sponges, latex barrier, top coat, and any chrome powder, glitter or gems.</li>
+          <li><strong>Plus the ombré tier.</strong> The more colours and the higher the contrast, the more passes you need.</li>
+        </ol>
+        <p className="text-gray-700 mb-4 leading-relaxed">Enter your hours and costs in the free <Link to="/tools/nail-tech-pricing-calculator" className="underline text-[#F52B8C]">nail tech pricing calculator</Link>, then place each design in a tier:</p>
+        <ArticleTable
+          headers={['Add-on tier', 'What it covers', 'Ombré examples', 'How to set the price']}
+          rows={[
+            ['Simple', 'Two colours from the same family, one soft blend', 'Baby pink to white, nude to pink, lilac to pale pink, powder pink to nude', 'The blending minutes at your hourly target, plus the product'],
+            ['Detailed', 'Three or more colours, or a high-contrast pair that needs extra passes', 'Sunset, fire, ocean, black to chrome, oxblood to nude', 'Same method. Plan extra time for each additional colour and for dark-to-light fades'],
+            ['Full set art', 'A gradient plus an effect, or a gradient that changes from nail to nail', 'Galaxy with glitter, aurora ombré, rhinestone-tipped ombré, pastel rainbow across the set', 'Reserve a longer appointment and price the whole slot'],
+          ]}
+        />
+        <p className="text-gray-700 leading-relaxed">If you offer ombré in both gel and acrylic, time them separately: the two methods do not take you the same time. See also <Link to="/blog/how-to-price-nail-art-add-ons" className="underline text-[#F52B8C]">how to price nail art add-ons</Link>.</p>
+      </section>
+
+      <section id="selling">
+        <h2 className="font-serif text-2xl font-bold mb-4">How to sell ombré sets</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">The word "ombré" covers very different results, from a barely visible nude fade to a five-colour sunset. The easiest way to avoid a mismatch is to let the client see your version before she commits, and to secure the time once she does.</p>
+        <ArticleChecklist title="Before you publish your ombré services" items={[
+          'Add a photo of your own blend to each level, so the client can compare two-colour, multi-colour and effects.',
+          'Show price and duration for each level.',
+          'Ask the client to send her reference photo when she books, so you can check the tier and the colours you have in stock.',
+          'Take a deposit at booking for multi-colour and effects sets on extensions, with your cancellation terms next to it.',
+          'State how many colours are included, to avoid adding a third shade for free in the chair.',
+        ]} />
+        <p className="text-gray-700 mb-4 leading-relaxed">On Nelsy, each service on your booking page carries a photo, a price and a duration, and the page goes in your link in bio. Your client pays a deposit or the full amount to confirm, and an email reminder goes out 24 hours before. Details on <Link to="/features/deposits" className="underline text-[#F52B8C]">deposits at booking</Link>, and the guide on <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">taking deposits as a nail tech</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">Nelsy costs $29.99/month, starts with a 14-day free trial and charges 0% commission on your bookings.</p>
+      </section>
+
+      <section id="instagram">
+        <h2 className="font-serif text-2xl font-bold mb-4">What to post on Instagram to get booked for ombré</h2>
+        <p className="text-gray-700 mb-4 leading-relaxed">Ombré is a process people like to watch, which makes it good video material. Use that to show clients you can blend cleanly.</p>
+        <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
+          <li>A sponge or brush blending video, sped up, from the first pass to the top coat.</li>
+          <li>A close-up of the blend zone in daylight with no filter, so the smooth transition is visible.</li>
+          <li>The same colour pair on a short and a long nail, to show ombré works at both lengths.</li>
+          <li>A carousel of your three menu levels with the service name on each slide.</li>
+          <li>A seasonal gradient (sunset in summer, a dark fade in autumn) with the dates you offer it.</li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">Close each post by sending viewers to the booking link in your bio. For more video formats, go through <Link to="/blog/50-instagram-reel-ideas-for-nail-techs" className="underline text-[#F52B8C]">50 Instagram Reel ideas for nail techs</Link>.</p>
       </section>
     </div>
   ),
