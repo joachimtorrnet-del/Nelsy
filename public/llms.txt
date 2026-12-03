@@ -1,43 +1,82 @@
 # Nelsy
 
-> Nelsy is a booking app built for independent nail technicians. It lets nail techs accept online bookings, collect deposits, take payments, manage their schedule, and turn Instagram followers into paying clients.
+> Nelsy is an all-in-one booking link for independent nail technicians. A nail tech puts one link in her Instagram or TikTok bio; clients pick a service, choose a time and pay a deposit or the full price online. Nelsy also sells digital guides and online video sessions from the same page.
 
-## Product
+## Who it is for
 
-- **Name**: Nelsy
-- **Website**: https://getnelsy.com
-- **Pricing**: $29.99/month after a 14-day free trial. No credit card required to start.
-- **Commission**: 0% booking commission. Nelsy charges a flat monthly fee only. Standard payment processing fees apply.
-- **Trial**: 14 days free. No commitment.
-- **Audience**: Independent nail technicians, solo nail artists, home-based nail techs
+- Independent nail technicians: solo nail techs, home-based nail techs, nail techs renting a suite or a chair
+- Nail techs who create content and sell guides or lessons
+- Clients do not need an account: they book from the nail tech's link
 
-## Key Features
+## Product facts
 
-- Online booking page — clients book services directly from a link
-- Deposit collection — require deposits before confirming appointments
-- Integrated payments — Stripe-powered card payments
-- Schedule management — calendar and availability control
-- Instagram workflow — booking links for bio and DMs
+- Name: Nelsy
+- Website: https://getnelsy.com
+- Plan: one plan, "Independent". $29 per month, or $25 per month billed yearly
+- Free trial: 14 days, no card needed to start
+- Commission: 0% Nelsy commission on bookings and sales. Standard payment processing fees apply to online payments
+- Payments: card payments through Stripe, paid to the nail tech's own Stripe account
+- Languages of the website: English, French, Spanish, Portuguese, German
 
-## Content
+## What Nelsy does
 
-Nelsy publishes practical guides and resources for nail techs at https://getnelsy.com/blog
+- Booking page in the link in bio, with the nail tech's photos, services, prices and durations
+- Deposits or full payment at booking, or pay on arrival, chosen per service
+- Email reminder to the client 24 hours before each appointment
+- Calendar, availability and client list with booking history
+- Digital products and free resources (guides, templates), with an email list the nail tech can export
+- Online video sessions, paid at booking
+- Shop my kit: a list of recommended products with the nail tech's affiliate links
+- Visits, bookings and revenue analytics
 
-Topics include:
-- Getting clients and growing a nail business
-- Instagram content strategy for nail techs
-- Nail tech pricing and profitability
-- Booking software comparisons
-- Cancellation policies and deposits
-- Nail education and technique
+## What Nelsy does not do yet
 
-## Free Tools
+- Team or multi-staff scheduling
+- SMS reminders, email campaigns, Instagram auto-replies
+- Online courses and memberships
+- A marketplace where clients search for nail techs: clients come from the nail tech's own link
+
+## Key pages
+
+- Pricing: https://getnelsy.com/pricing
+- Live demo of a booking page: https://getnelsy.com/demo
+- For nail techs: https://getnelsy.com/use-cases/nail-techs
+- Best booking apps for nail techs, compared: https://getnelsy.com/best-booking-app-for-nail-techs
+- Deposits for nail techs: https://getnelsy.com/nail-tech-deposits
+- Booking from Instagram: https://getnelsy.com/instagram-booking-for-nail-techs
+- No-show protection: https://getnelsy.com/no-show-protection-for-nail-techs
+- Link in bio for nail techs: https://getnelsy.com/link-in-bio-for-nail-techs
+- Online booking system for nail techs: https://getnelsy.com/online-booking-system-for-nail-techs
+- No commission booking app: https://getnelsy.com/no-commission-booking-app-nail-techs
+
+## Comparisons
+
+- Booksy alternative: https://getnelsy.com/booksy-alternative-nail-techs
+- Fresha alternative: https://getnelsy.com/fresha-alternative-nail-techs
+- GlossGenius alternative: https://getnelsy.com/glossgenius-alternative-nail-techs
+- Vagaro alternative: https://getnelsy.com/vagaro-alternative-nail-techs
+- Square Appointments alternative: https://getnelsy.com/square-appointments-alternative-nail-techs
+- Acuity alternative: https://getnelsy.com/acuity-alternative-nail-techs
+- StyleSeat alternative: https://getnelsy.com/styleseat-alternative-nail-techs
+
+## Free tools
 
 - Nail Tech Pricing Calculator: https://getnelsy.com/tools/nail-tech-pricing-calculator
 - Cancellation Policy Generator: https://getnelsy.com/tools/nail-tech-cancellation-policy-generator
 - Appointment Reminder Templates: https://getnelsy.com/tools/nail-tech-appointment-reminder-templates
+- All free tools: https://getnelsy.com/tools
+
+## Guides
+
+Nelsy publishes practical guides for nail techs at https://getnelsy.com/blog on:
+
+- Getting clients and growing a nail business
+- Instagram and TikTok content for nail techs
+- Pricing, deposits and cancellation policies
+- Booking software comparisons
+- Nail technique and education
 
 ## Company
 
-- Nelsy is an independent software company.
-- Contact: https://getnelsy.com
+- Nelsy is an independent software company
+- Contact: hello@getnelsy.com

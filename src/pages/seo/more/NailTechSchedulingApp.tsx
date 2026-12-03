@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -168,6 +169,10 @@ export default function NailTechSchedulingApp() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              A nail tech scheduling app holds your working hours and appointments in one place and lets clients choose a free time themselves from a link. In Nelsy you set your opening hours, the duration of each service, a buffer after appointments and a minimum notice, and the page only offers times that fit those rules. It is built for one nail tech with one diary: there are no staff calendars.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

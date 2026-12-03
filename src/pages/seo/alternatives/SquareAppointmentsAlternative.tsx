@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -263,6 +264,10 @@ export default function SquareAppointmentsAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a Square Appointments alternative for solo nail techs who want a branded link-in-bio page. Square Free is listed at $0 a month per location, with card fees of 2.6% + 15 cents in person and 3.3% + 30 cents online ({SOURCE_LABEL}, checked {CHECKED}). Nelsy has no free plan and costs ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, plus Stripe processing fees, with 0% Nelsy commission.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

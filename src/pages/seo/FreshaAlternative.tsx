@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -201,6 +202,10 @@ export default function FreshaAlternative() {
         </section>
 
         <div className="max-w-3xl mx-auto px-4">
+          <ShortAnswer className="mt-8">
+            Nelsy is a Fresha alternative for independent nail techs who book from social media, not a marketplace. Fresha lists an Independent plan at €14.95 per month and a one-time fee on new clients who discover you via its marketplace, an amount its pricing page does not publish ({FRESHA_SOURCE}, {CHECKED}). Nelsy costs more, {NELSY_PRICE}, and takes 0% commission (standard payment processing fees apply).
+          </ShortAnswer>
+
           <TableOfContents items={TOC_ITEMS} />
         </div>
 

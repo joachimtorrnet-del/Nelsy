@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -260,6 +261,10 @@ export default function AcuityAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is an Acuity Scheduling alternative for nail techs who need a branded booking page more than a scheduler. Acuity is cheaper at the entry level: Starter is $20 a month, or $16 a month paid annually, and automated SMS reminders start on Standard at $34 a month ({SOURCE_LABEL}, checked {CHECKED}). Nelsy is ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with per-service deposits and email reminders only.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

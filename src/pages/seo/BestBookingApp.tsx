@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -291,6 +292,10 @@ export default function BestBookingApp() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              The best booking app for a solo nail tech is one that takes a deposit at booking, works from an Instagram or TikTok bio and charges no commission. Nelsy does this on one plan at $29 a month, or $25 a month billed yearly, with 0% Nelsy commission (standard payment processing fees apply). Nail techs who need a marketplace or manage staff are better served by other apps compared here.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -163,6 +164,10 @@ export default function LinkInBioNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              A link in bio for a nail tech works best when it opens a booking page, not a list of buttons that sends her back to your DMs. Nelsy gives you one link for Instagram and TikTok that shows your services with prices, your real availability and a deposit if you ask for one. Nelsy is not a marketplace and takes 0% commission (standard payment processing fees apply).
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -161,6 +162,10 @@ export default function OnlineBookingSystemNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              An online booking system for nail techs is a page where clients choose a service and a free time without messaging you. With Nelsy you list each service with its price and duration, and clients book, pay a deposit if asked and get an email reminder 24 hours before. It costs ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with 0% Nelsy commission (standard payment processing fees apply).
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

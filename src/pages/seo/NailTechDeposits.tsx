@@ -5,6 +5,7 @@ import { Ghost, Clock3, BriefcaseBusiness } from 'lucide-react';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -166,6 +167,10 @@ export default function NailTechDeposits() {
         </section>
 
         <div className="max-w-3xl mx-auto px-4">
+          <ShortAnswer className="mt-8">
+            A nail tech collects a deposit by having the client pay part of the price by card when she books, not by chasing a transfer afterwards. With Nelsy you choose for each service between pay on arrival, a deposit or full payment, and the booking summary shows the deposit due today and the balance left to pay at the appointment. Nelsy takes 0% commission (standard payment processing fees apply).
+          </ShortAnswer>
+
           <TableOfContents items={TOC_ITEMS} />
         </div>
 

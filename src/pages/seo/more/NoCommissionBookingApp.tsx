@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -181,6 +182,10 @@ export default function NoCommissionBookingApp() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              A booking app with no commission for nail techs does not take a share of what clients pay: you pay a subscription instead. Nelsy charges 0% commission on one plan, {MONTHLY} a month or {YEARLY} a month billed yearly, and online payments go through Stripe directly to you at standard processing fees. A flat price is not always cheaper: in a quiet month, a fee per booking can cost less.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

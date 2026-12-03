@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -191,6 +192,10 @@ export default function FreeBookingAppNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is not a free booking app for nail techs: it costs {MONTHLY} a month, or {YEARLY} a month billed yearly, after a {TRIAL_DAYS}-day free trial. Booking tools with a $0 monthly plan usually earn money through a fee on each card payment, paid plans that unlock features, or a fee on new marketplace clients. A free plan is a sensible start if you take few bookings.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

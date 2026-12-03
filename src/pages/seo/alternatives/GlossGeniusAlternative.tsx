@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -265,6 +266,10 @@ export default function GlossGeniusAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a GlossGenius alternative for solo nail techs who want one booking page, not a full business suite. The price is almost the same: GlossGenius Standard is $28 a month, or $24 a month billed annually ({SOURCE_LABEL}, checked {CHECKED}), and Nelsy is ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly. Nelsy sends email reminders only and takes 0% commission (standard payment processing fees apply).
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -167,6 +168,10 @@ export default function NailTechWebsite() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Most independent nail techs do not need a full website: they need one page online where a client can see the work, the services and the prices, and book. A Nelsy booking page is that page, with your photos, colours, service menu and booking under its own link, and no domain to buy. It is not a multi-page website: there is no blog and no separate About or Gallery pages.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

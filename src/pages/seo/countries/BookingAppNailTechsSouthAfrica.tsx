@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -156,6 +157,10 @@ export default function BookingAppNailTechsSouthAfrica() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              For nail techs in South Africa, Nelsy is an online booking page with prices in rand, but it cannot take a deposit or a payment online yet, because Stripe cannot be connected to Nelsy from South Africa today. Clients book on your page, receive an email reminder 24 hours before, and pay you at the studio. The plan costs {MONTHLY} a month, or {YEARLY} a month billed yearly.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

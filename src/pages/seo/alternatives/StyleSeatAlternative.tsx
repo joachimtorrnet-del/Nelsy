@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -261,6 +262,10 @@ export default function StyleSeatAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a StyleSeat alternative for nail techs whose clients come from their own Instagram or TikTok. StyleSeat lists $19 a month after a free trial, plus growth fees on revenue StyleSeat generates for you, at a rate it does not publish ({SOURCE_LABEL}, checked {CHECKED}). Nelsy costs more, ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, charges 0% commission (standard payment processing fees apply) and has no marketplace.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

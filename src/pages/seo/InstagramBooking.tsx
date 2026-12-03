@@ -5,6 +5,7 @@ import { MessageCircleWarning, Ghost, Hourglass, Smartphone, Sparkles, Wallet, C
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -230,6 +231,10 @@ export default function InstagramBooking() {
         </section>
 
         <div className="max-w-3xl mx-auto px-4">
+          <ShortAnswer className="mt-8">
+            Instagram booking for nail techs means putting a booking page in the link in your bio, so a follower can book without sending a DM. With Nelsy, that page lists each service with its photo, price and duration, takes a deposit or full payment at booking, and sends an email reminder 24 hours before. Nelsy takes 0% commission (standard payment processing fees apply).
+          </ShortAnswer>
+
           <TableOfContents items={TOC_ITEMS} />
         </div>
 

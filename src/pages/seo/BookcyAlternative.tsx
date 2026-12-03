@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -201,6 +202,10 @@ export default function BookcyAlternative() {
         </section>
 
         <div className="max-w-3xl mx-auto px-4">
+          <ShortAnswer className="mt-8">
+            Nelsy is a Booksy alternative for independent nail techs whose clients come from Instagram or TikTok, not a marketplace. Booksy lists $29.99 per month plus tax in the US and, with optional Boost, a one-time 30% fee on the first visit of a Boost client, up to $100 ({BOOKSY_SOURCE}, {CHECKED}). Nelsy costs {NELSY_PRICE}, with 0% commission. Standard payment processing fees apply on both.
+          </ShortAnswer>
+
           <TableOfContents items={TOC_ITEMS} />
         </div>
 

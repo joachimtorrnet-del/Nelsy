@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -147,6 +148,10 @@ export default function ClientManagementNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              A client management app for nail techs keeps who your clients are, when they came and what you need to remember about them. In Nelsy the client list fills itself as clients book, with a visit history and private notes for each person, and you can export it as a CSV file. It is part of the single plan at ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

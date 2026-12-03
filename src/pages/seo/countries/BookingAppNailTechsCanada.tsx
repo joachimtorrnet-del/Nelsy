@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -156,6 +157,10 @@ export default function BookingAppNailTechsCanada() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a booking app for independent nail techs in Canada: a booking page for your link in bio, with services and deposits shown in Canadian dollars. You connect your own Stripe account to take a deposit or full payment at booking, and your hours follow your own time zone. Nelsy takes 0% commission (standard Stripe processing fees apply) and costs {MONTHLY} a month, or {YEARLY} a month billed yearly.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

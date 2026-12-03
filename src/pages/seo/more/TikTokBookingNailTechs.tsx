@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -168,6 +169,10 @@ export default function TikTokBookingNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              A TikTok booking link for nail techs is a booking page address placed on your TikTok profile, so a viewer can go from a video to a booked appointment. Nelsy gives you that page: services with price and duration, a deposit or full payment at booking, and an email reminder 24 hours before. Nelsy is not connected to TikTok: you add the link yourself.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

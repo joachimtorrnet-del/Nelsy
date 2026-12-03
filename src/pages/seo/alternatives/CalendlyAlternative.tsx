@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -260,6 +261,10 @@ export default function CalendlyAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a Calendly alternative for nail techs who need a service menu, deposits and a page that shows their work. Calendly Free is limited to one event type, and collecting payments is listed under Standard, shown at $10 per seat per month ({SOURCE_LABEL}, checked {CHECKED}). Nelsy costs more, ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, and includes a deposit or full payment for each service.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

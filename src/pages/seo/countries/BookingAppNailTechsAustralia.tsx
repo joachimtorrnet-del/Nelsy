@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -161,6 +162,10 @@ export default function BookingAppNailTechsAustralia() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a booking app for Australian nail techs who work solo: a booking page for your link in bio, with prices and deposits in Australian dollars. You connect your own Stripe account, and clients pay a deposit at booking and get an email reminder 24 hours before. Nelsy takes 0% commission (standard Stripe processing fees apply) and costs {MONTHLY} a month, or {YEARLY} a month billed yearly.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

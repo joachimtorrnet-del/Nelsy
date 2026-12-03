@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -156,6 +157,10 @@ export default function NoShowProtectionNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              No-show protection for a nail tech is a set of rules that work together: a deposit, a cancellation window, a minimum notice rule, a reminder and a written policy. Nelsy covers the first four: you choose pay on arrival, a deposit or full payment for each service, set your cancellation window and minimum notice, and each client gets an email reminder 24 hours before, with no SMS.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

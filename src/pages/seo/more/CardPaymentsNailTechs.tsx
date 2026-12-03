@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -215,6 +216,10 @@ export default function CardPaymentsNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              A nail tech can take card payments at two moments: online when the client books, or in person with a card reader when the appointment ends. Nelsy handles the online part: you connect your own Stripe account, and the client pays a deposit or the full price at booking, directly to you. Nelsy adds 0% commission on top of the standard processing fee.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

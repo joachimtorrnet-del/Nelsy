@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -259,6 +260,10 @@ export default function VagaroAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a Vagaro alternative for nail techs who work alone. Vagaro is salon software with a marketplace: its UK pricing page lists £30 a month for one location, or £20 a month for the first six months, before add-ons and card fees ({SOURCE_LABEL}, checked {CHECKED}). Nelsy is one plan at ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with no add-ons and no marketplace.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

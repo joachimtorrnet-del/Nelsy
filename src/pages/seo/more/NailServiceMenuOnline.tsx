@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -231,6 +232,10 @@ export default function NailServiceMenuOnline() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              An online nail service menu should give, for each service, a name a client understands, how long it takes, the price, and what she pays when she books. On a Nelsy booking page each service has a name, a photo, a duration and a price in your own currency, and you choose for each one between pay on arrival, a deposit or full payment at booking.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

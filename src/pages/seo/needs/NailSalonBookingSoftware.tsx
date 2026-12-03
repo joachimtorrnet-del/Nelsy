@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -182,6 +183,10 @@ export default function NailSalonBookingSoftware() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nail salon booking software for a one-person salon needs a single calendar, a service menu with real durations, deposits, automatic confirmations and a client list, not staff rotas. Nelsy is built for that solo setup at ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with 0% commission (standard payment processing fees apply). It has no staff calendars, so a salon with two or more technicians should choose salon software.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

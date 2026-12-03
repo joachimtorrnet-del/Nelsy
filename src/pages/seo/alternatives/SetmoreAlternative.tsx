@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -259,6 +260,10 @@ export default function SetmoreAlternative() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              Nelsy is a Setmore alternative for nail techs who want deposits included in their plan. Setmore has a Free plan at $0 per user per month for up to 4 users, but its pricing table marks deposits, SMS reminders and removing Setmore branding as Pro features ({SOURCE_LABEL}, checked {CHECKED}). Nelsy has no free plan: it costs ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with deposits set per service.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 

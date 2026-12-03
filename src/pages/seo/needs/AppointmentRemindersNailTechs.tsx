@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
+import ShortAnswer from '@/components/seo/ShortAnswer';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -168,6 +169,10 @@ export default function AppointmentRemindersNailTechs() {
         {/* ── Main content ── */}
         <section className="py-10 px-4">
           <div className="max-w-3xl mx-auto space-y-14">
+
+            <ShortAnswer>
+              An appointment reminder app for nail techs sends each client a message before her appointment, so you do not have to write it by hand. Nelsy sends an email confirmation when the client books and an email reminder 24 hours before the appointment, automatically, on its single plan at ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly. It is email only: Nelsy does not send SMS or text reminders.
+            </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />
 
