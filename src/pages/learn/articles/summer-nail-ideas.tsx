@@ -203,7 +203,7 @@ registerArticle({
           'Tell your regulars about the summer menu when they rebook.',
         ]} />
         <p className="text-gray-700 mb-4 leading-relaxed">With Nelsy, your booking page sits in your link in bio. Each service shows a photo, a price and a duration, and your client pays a deposit or the full amount when she books. She gets an email reminder 24 hours before. See how <Link to="/features/deposits" className="underline text-[#F52B8C]">deposits at booking</Link> work, or read the guide on <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">how to take deposits as a nail tech</Link>.</p>
-        <p className="text-gray-700 leading-relaxed">Nelsy costs $29/month after a 14-day free trial, with 0% Nelsy commission on your bookings.</p>
+        <p className="text-gray-700 leading-relaxed">Nelsy costs $29.99/month after a 14-day free trial, with 0% Nelsy commission on your bookings.</p>
       </section>
 
       <section id="instagram">

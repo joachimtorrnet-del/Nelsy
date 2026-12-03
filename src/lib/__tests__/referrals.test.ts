@@ -74,7 +74,7 @@ describe('commission math', () => {
     expect(commissionableCents({ amount_paid: 1000, subscription: 'sub_1' })).toBe(1000);
   });
 
-  it('simulator: n × $29 × 30% a month, × 12 a year', () => {
+  it('simulator: n × $29.99 × 30% a month, × 12 a year', () => {
     expect(simulateEarnings(1, 29)).toEqual({ monthly: 8.7, yearly: 104.4 });
     expect(simulateEarnings(10, 29)).toEqual({ monthly: 87, yearly: 1044 });
     expect(simulateEarnings(200, 29)).toEqual({ monthly: 1740, yearly: 20880 });

@@ -377,7 +377,7 @@ export const TRIAL_PATH = '/onboarding?plan=independent_monthly';
 
 export function ArticleCTABlock({
   heading = 'Run your beauty business from one link',
-  body = 'Bookings, deposits, payments and your client list on one Nelsy page. Try it free for 14 days, then $29/month or $25/month billed yearly. 0% Nelsy commission.',
+  body = 'Bookings, deposits, payments and your client list on one Nelsy page. Try it free for 14 days, then $29.99/month or $25/month billed yearly. 0% Nelsy commission.',
   ctaLabel = 'Start your free trial',
   onCtaClick,
 }: {

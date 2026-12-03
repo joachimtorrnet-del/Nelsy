@@ -121,7 +121,7 @@ registerArticle({
       <section id="alternative">
         <h2 className="font-serif text-2xl font-bold mb-4">An alternative for beauty creators</h2>
         <p className="text-gray-700 leading-relaxed">
-          If your clients find you on Instagram and TikTok, Nelsy puts bookings, deposits, coaching and digital products on one link-in-bio page, with 0% Nelsy commission: $29/month or $25/month billed yearly, with a 14-day free trial. Compare all options in <Link to="/best-booking-app-for-nail-techs" className={ext}>the best booking apps for nail techs</Link>.
+          If your clients find you on Instagram and TikTok, Nelsy puts bookings, deposits, coaching and digital products on one link-in-bio page, with 0% Nelsy commission: $29.99/month or $25/month billed yearly, with a 14-day free trial. Compare all options in <Link to="/best-booking-app-for-nail-techs" className={ext}>the best booking apps for nail techs</Link>.
         </p>
       </section>
     </div>

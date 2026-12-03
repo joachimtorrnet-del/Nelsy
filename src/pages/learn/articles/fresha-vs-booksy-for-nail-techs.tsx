@@ -178,7 +178,7 @@ registerArticle({
       <section id="alternative">
         <h2 className="font-serif text-2xl font-bold mb-4">An alternative with no commission</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is built for nail techs who get clients from Instagram and TikTok. It costs $29/month (or $25/month billed yearly), with a 14-day free trial and <strong>0% Nelsy commission</strong> on every booking, new client or not. Standard Stripe processing fees apply to online payments.
+          Nelsy is built for nail techs who get clients from Instagram and TikTok. It costs $29.99/month (or $25/month billed yearly), with a 14-day free trial and <strong>0% Nelsy commission</strong> on every booking, new client or not. Standard Stripe processing fees apply to online payments.
         </p>
         <ArticleTable
           headers={['', 'Fresha', 'Booksy', 'Nelsy']}

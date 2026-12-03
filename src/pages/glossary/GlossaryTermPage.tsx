@@ -85,7 +85,7 @@ export default function GlossaryTermPage() {
         <section className="py-14 text-white px-4 text-center" style={{ background: `linear-gradient(to bottom right, ${PINK}, #9333EA)` }}>
           <div className="max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-bold mb-3">Bookings, deposits and your shop, one link</h2>
-            <p className="text-base text-white/80 mb-7 max-w-lg mx-auto">Nelsy is $29 a month, or $25 a month billed yearly, with 0% Nelsy commission. Try it free for 14 days.</p>
+            <p className="text-base text-white/80 mb-7 max-w-lg mx-auto">Nelsy is $29.99 a month, or $25 a month billed yearly, with 0% Nelsy commission. Try it free for 14 days.</p>
             <SeoCTA label="Start your 14-day free trial →" position="footer_cta" variant="primary-dark" />
           </div>
         </section>

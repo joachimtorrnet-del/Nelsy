@@ -67,7 +67,7 @@ export default function PaymentsPage() {
         },
         {
           q: 'Is there a transaction fee?',
-          a: 'Nelsy charges 0% commission. The Independent plan is $29 a month, or $25 a month billed yearly. Stripe charges its standard processing fee on online payments.',
+          a: 'Nelsy charges 0% commission. The Independent plan is $29.99 a month, or $25 a month billed yearly. Stripe charges its standard processing fee on online payments.',
         },
         {
           q: 'Can clients leave a tip?',

@@ -99,7 +99,7 @@ registerArticle({
           rows={[
             ['Marketplace + booking software', 'Fresha, Booksy', 'Nail techs who want a discovery channel alongside booking, and accept fees on marketplace clients'],
             ['Beauty booking software without a marketplace focus', 'GlossGenius', 'Nail techs who find clients themselves and want a polished booking site'],
-            ['Link-in-bio booking page', 'Nelsy ($29/month or $25/month yearly, takes 0% commission on bookings)', 'Nail techs whose clients come from Instagram and TikTok, with deposits or full payment set per service'],
+            ['Link-in-bio booking page', 'Nelsy ($29.99/month or $25/month yearly, takes 0% commission on bookings)', 'Nail techs whose clients come from Instagram and TikTok, with deposits or full payment set per service'],
             ['Generic scheduling tools', 'General calendar booking apps', 'Basic scheduling; check deposits and cancellation rules carefully before using one for nails'],
           ]}
         />

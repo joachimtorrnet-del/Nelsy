@@ -29,7 +29,7 @@ export const IAP_PRODUCTS: Record<IapInterval, string> = {
 
 export interface IapOffer {
   interval: IapInterval;
-  /** What she is charged when the trial ends, e.g. "$29". On a device: Apple's localized price. */
+  /** What she is charged when the trial ends, e.g. "$29.99". On a device: Apple's localized price. */
   price: string;
   /** "month" or "year". */
   per: string;

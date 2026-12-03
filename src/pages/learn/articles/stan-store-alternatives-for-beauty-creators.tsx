@@ -78,7 +78,7 @@ registerArticle({
             ['Linktree', 'Free plan; paid plan prices not published on its pricing page', 'Plan-dependent % of the sale price; paid products need Pro or Premium', 'Free plan', 'Links first, selling second'],
             ['Kajabi', 'Basic $179/month ($143/month yearly)', 'Card processing from 2.9% + 30¢ (US)', '14-day trial', 'Full course business'],
             ['Teachable', 'Starter $39/month ($29/month yearly)', '7.5% on Starter, 0% on Builder and up with Teachable Payments', '7-day trial on Starter', 'Dedicated course school'],
-            ['Nelsy', '$29/month or $25/month yearly (Independent)', '0% Nelsy commission', '14-day trial', 'In-person bookings today; products: Creator plan (waitlist)'],
+            ['Nelsy', '$29.99/month or $25/month yearly (Independent)', '0% Nelsy commission', '14-day trial', 'In-person bookings today; products: Creator plan (waitlist)'],
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed text-sm">
@@ -145,7 +145,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page for your link in bio, built for beauty pros and beauty creators. Unlike Stan, it does not sell courses or digital products today: that is part of the upcoming Creator plan, and you can <a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>. What it does today is the booking side: clients book your services online, and each service can be set to pay on arrival, a deposit or full payment upfront. You can also record cash or card paid at the studio. The Independent plan costs $29/month or $25/month billed yearly, with a 14-day trial and 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page for your link in bio, built for beauty pros and beauty creators. Unlike Stan, it does not sell courses or digital products today: that is part of the upcoming Creator plan, and you can <a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>. What it does today is the booking side: clients book your services online, and each service can be set to pay on arrival, a deposit or full payment upfront. You can also record cash or card paid at the studio. The Independent plan costs $29.99/month or $25/month billed yearly, with a 14-day trial and 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> lash artists, makeup artists, nail techs and hairstylists whose audience books them for services.</p>
         <ArticleComparison

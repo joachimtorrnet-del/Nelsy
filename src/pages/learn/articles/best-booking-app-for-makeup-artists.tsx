@@ -74,7 +74,7 @@ registerArticle({
             ['Acuity Scheduling', 'Starter $16 yearly or $20 monthly; Standard $27 / $34; Premium $55 / $69', 'Payments via Stripe, Square, PayPal or Venmo', 'Not listed', '7 days'],
             ['GlossGenius', 'Standard $24 yearly or $28 monthly; Gold $48 / $56', 'Built-in deposits; 2.4% + $0.15 in person, 3.4% + $0.15 online', 'Forms and waivers on Gold', '14 days'],
             ['Square Appointments', 'Free $0; Plus $49 per location', 'Deposits listed (plan not stated); no-show fees on Plus', 'Automatic contracts listed (plan not stated)', '30 days on Plus'],
-            ['Nelsy', '$29, or $25 billed yearly', 'Pay on arrival, deposit or full upfront per service; standard Stripe fees', 'Not offered', '14 days'],
+            ['Nelsy', '$29.99, or $25 billed yearly', 'Pay on arrival, deposit or full upfront per service; standard Stripe fees', 'Not offered', '14 days'],
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed text-sm">Prices checked on November 27, 2026 on each vendor&apos;s official pricing page. HoneyBook&apos;s card processing rate is not shown here because its pricing page listed two different figures when we checked.</p>
@@ -127,7 +127,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store. Each service has its own payment mode: pay on arrival for a quick event look, a deposit for a lesson, or full payment upfront for a bridal trial. You can record cash or card paid in person, and sell courses, tutorials, coaching or memberships from the same link. $29/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page and link-in-bio store. Each service has its own payment mode: pay on arrival for a quick event look, a deposit for a lesson, or full payment upfront for a bridal trial. You can record cash or card paid in person, and sell courses, tutorials, coaching or memberships from the same link. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> makeup artists who get booked from Instagram and also teach or sell online.</p>
         <ArticleComparison

@@ -28,7 +28,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much do nail tech booking apps cost?',
-    a: 'On their official pricing pages: Nelsy costs $29/month or $25/month billed yearly with 0% commission; Fresha starts at €14.95/month plus a one-time fee on new marketplace clients; Booksy is $29.99/month in the US (£40 in the UK) plus 30% of a Boost client\'s first visit; GlossGenius starts at $24/month billed annually (all four checked 23 November 2026). Checked 1 December 2026: Acuity Scheduling is $20/month, or $16/month billed annually, for one calendar; StyleSeat is $19/month after its free trial, plus growth fees on the revenue it generates for you; Square Appointments has a $0 plan and a Plus plan at $49/month per location; Vagaro lists £30/month for one bookable calendar on its UK page. Card processing fees apply on all of them.',
+    a: 'On their official pricing pages: Nelsy costs $29.99/month or $25/month billed yearly with 0% commission; Fresha starts at €14.95/month plus a one-time fee on new marketplace clients; Booksy is $29.99/month in the US (£40 in the UK) plus 30% of a Boost client\'s first visit; GlossGenius starts at $24/month billed annually (all four checked 23 November 2026). Checked 1 December 2026: Acuity Scheduling is $20/month, or $16/month billed annually, for one calendar; StyleSeat is $19/month after its free trial, plus growth fees on the revenue it generates for you; Square Appointments has a $0 plan and a Plus plan at $49/month per location; Vagaro lists £30/month for one bookable calendar on its UK page. Card processing fees apply on all of them.',
   },
   {
     q: 'Which booking apps are free for nail techs?',
@@ -189,7 +189,7 @@ const COMPARISON_ROWS: {
   },
   {
     feature: 'Monthly price (solo)',
-    nelsy: '$29 ($25 yearly)', fresha: '€14.95', booksy: '$29.99 US, £40 UK', glossgenius: 'From $24 yearly, $28 monthly',
+    nelsy: '$29.99 ($25 yearly)', fresha: '€14.95', booksy: '$29.99 US, £40 UK', glossgenius: 'From $24 yearly, $28 monthly',
     note: 'Official pricing pages, checked 23 November 2026, excluding tax.',
   },
   {
@@ -294,7 +294,7 @@ export default function BestBookingApp() {
           <div className="max-w-3xl mx-auto space-y-14">
 
             <ShortAnswer>
-              The best booking app for a solo nail tech is one that takes a deposit at booking, works from an Instagram or TikTok bio and charges no commission. Nelsy does this on one plan at $29 a month, or $25 a month billed yearly, with 0% Nelsy commission (standard payment processing fees apply). Nail techs who need a marketplace or manage staff are better served by other apps compared here.
+              The best booking app for a solo nail tech is one that takes a deposit at booking, works from an Instagram or TikTok bio and charges no commission. Nelsy does this on one plan at $29.99 a month, or $25 a month billed yearly, with 0% Nelsy commission (standard payment processing fees apply). Nail techs who need a marketplace or manage staff are better served by other apps compared here.
             </ShortAnswer>
 
             <TableOfContents items={TOC_ITEMS} />

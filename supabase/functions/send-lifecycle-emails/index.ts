@@ -154,7 +154,7 @@ async function sendPreviews(to: string): Promise<Record<string, boolean>> {
       timezone: 'America/New_York',
       trialEndsAt,
       facts: { services: 0, visits: 12, instagramVisits: 0, bookings: 3, hasCard: false },
-      priceLabel: '$29 per month',
+      priceLabel: '$29.99 per month',
     })
     results[key] = await sendEmail(to, `[Preview] ${subject}`, html, { replyTo: REPLY_TO })
   }

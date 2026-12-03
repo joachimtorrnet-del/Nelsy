@@ -71,7 +71,7 @@ registerArticle({
           headers={['', 'Linktree', 'Beacons', 'Stan', 'Nelsy']}
           rows={[
             ['Free plan', 'Yes', 'Not verified', 'No', 'No (14-day trial)'],
-            ['Entry paid plan', 'Starter (price not published on its pricing page)', 'Prices not shown on a public page we could check', 'Creator $29/month or $25/month yearly', '$29/month or $25/month yearly'],
+            ['Entry paid plan', 'Starter (price not published on its pricing page)', 'Prices not shown on a public page we could check', 'Creator $29/month or $25/month yearly', '$29.99/month or $25/month yearly'],
             ['Plan with 0% platform fee', 'Not stated; Linktree takes a plan-dependent percentage on your own products', 'Not verified', 'All plans', 'Independent plan (0% Nelsy commission on bookings)'],
             ['Selling on lower plans', 'Paid products need Pro or Premium', 'Not verified', 'All plans, 0% fee', 'Products: Creator plan (waitlist)'],
             ['Bookings', 'Free bookings on Free and Starter; paid bookings on Pro and Premium (certain countries)', 'Not a booking-first tool', '1:1 bookings', 'Service bookings with pay on arrival, deposit or full payment'],
@@ -132,7 +132,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page for the link in bio of independent beauty pros and beauty creators. Clients book your services online, and you choose per service whether they pay on arrival, pay a deposit or pay in full upfront. You can record cash or card paid at the studio. Selling courses, digital products and coaching on the same page is part of the upcoming Creator plan (<a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>). The Independent plan costs $29/month or $25/month billed yearly, with a 14-day free trial and 0% Nelsy commission (standard Stripe processing fees apply).
+          Nelsy is a booking page for the link in bio of independent beauty pros and beauty creators. Clients book your services online, and you choose per service whether they pay on arrival, pay a deposit or pay in full upfront. You can record cash or card paid at the studio. Selling courses, digital products and coaching on the same page is part of the upcoming Creator plan (<a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>). The Independent plan costs $29.99/month or $25/month billed yearly, with a 14-day free trial and 0% Nelsy commission (standard Stripe processing fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> makeup artists, lash artists, nail techs and other pros who create content and also take clients in person.</p>
         <ArticleComparison

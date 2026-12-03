@@ -240,8 +240,8 @@ export default function Pricing() {
   return (
     <div className="font-sans min-h-screen antialiased" style={{ background: '#FFF0F6' }}>
       <SEOMeta
-        title="Pricing: $29/month, 0% Booking Commission"
-        description="Nelsy pricing: one plan at $29/month ($25 billed yearly). Free for 14 days, no card needed, 0% Nelsy commission on your bookings."
+        title="Pricing: $29.99/month, 0% Booking Commission"
+        description="Nelsy pricing: one plan at $29.99/month ($25 billed yearly). Free for 14 days, no card needed, 0% Nelsy commission on your bookings."
         canonical="/pricing"
         jsonLd={jsonLd}
       />

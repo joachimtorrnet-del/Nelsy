@@ -82,7 +82,7 @@ registerArticle({
           headers={['Tool', 'Monthly price', 'Card fees', 'Fee on new clients', 'Free trial']}
           rows={[
             ['Linktree', 'Free plan; paid plan prices not published on its pricing page', 'Stripe 2.9% + $0.30 per purchase', 'Not applicable (no client marketplace)', 'Not published'],
-            ['Nelsy', '$29, or $25 billed yearly', 'Standard Stripe fees', '0%', '14 days'],
+            ['Nelsy', '$29.99, or $25 billed yearly', 'Standard Stripe fees', '0%', '14 days'],
             ['GlossGenius', 'Standard $24 yearly or $28 monthly', '2.4% + $0.15 in person; 3.4% + $0.15 online', 'None mentioned', '14 days'],
             ['Square Appointments', 'Free $0; Plus $49 per location', 'Free: 2.6% + 15¢ in person, 3.3% + 30¢ online', 'None listed', '30 days on Plus'],
             ['Booksy (US)', '$29.99 + $20 per extra staff', '2.69% + $0.30 mobile payments', '30% of first visit with Boost, max $100', '14 days'],
@@ -95,7 +95,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy replaces your link list with one page that is both a booking page and a link-in-bio store. Clients pick a service and a time; for each service you choose pay on arrival, a deposit or full payment upfront. You can record cash or card paid at the studio, and sell courses, digital products, coaching or memberships on the same page. $29/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy replaces your link list with one page that is both a booking page and a link-in-bio store. Clients pick a service and a time; for each service you choose pay on arrival, a deposit or full payment upfront. You can record cash or card paid at the studio, and sell courses, digital products, coaching or memberships on the same page. $29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> independent pros whose clients come from Instagram and TikTok.</p>
         <ArticleComparison

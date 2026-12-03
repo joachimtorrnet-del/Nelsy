@@ -362,7 +362,7 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.pro': 'Pro',
     'pricing.pro.badge': 'MOST POPULAR',
     'pricing.pro.label': 'PROFESSIONAL',
-    'pricing.pro.price': '$29',
+    'pricing.pro.price': '$29.99',
     'pricing.pro.price.annual': '$23',
     'pricing.pro.period': '/month',
     'pricing.pro.desc': 'For professionals',

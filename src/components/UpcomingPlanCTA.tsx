@@ -45,7 +45,7 @@ export function UpcomingPlanButtons({ plan, large = false }: { plan: UpcomingPla
 export function IndependentTodayNote() {
   return (
     <p className="mt-4 text-xs text-gray-500">
-      Available today: bookings, deposits and payments on the Independent plan, $29/month (or $25/month billed yearly), 14-day free trial, 0% Nelsy commission.
+      Available today: bookings, deposits and payments on the Independent plan, $29.99/month (or $25/month billed yearly), 14-day free trial, 0% Nelsy commission.
     </p>
   );
 }

@@ -70,7 +70,7 @@ registerArticle({
         <ArticleTable
           headers={['App', 'Monthly price', 'Deposits', 'Forms', 'Commission on new clients']}
           rows={[
-            ['Nelsy', '$29, or $25 billed yearly', 'Pay on arrival, deposit or full upfront per service', 'Not included', '0%'],
+            ['Nelsy', '$29.99, or $25 billed yearly', 'Pay on arrival, deposit or full upfront per service', 'Not included', '0%'],
             ['Acuity Scheduling', 'Starter $16 yearly or $20 monthly; Standard $27 / $34', 'Payments via Stripe, Square, PayPal or Venmo on all plans', 'Custom client forms on all plans', 'None listed'],
             ['GlossGenius', 'Standard $24 yearly or $28 monthly; Gold $48 / $56', 'Built-in deposits', 'Forms and waivers on Gold', 'None mentioned'],
             ['Square Appointments', 'Free $0; Plus $49 per location', 'Deposits listed (plan not stated); no-show fees on Plus', 'Not listed', 'None listed'],
@@ -86,7 +86,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store for independent beauty pros. You set the payment mode per service: pay on arrival for a shape or tint, a deposit for lamination, full payment upfront for microblading if you prefer. You can record cash or card paid at the studio, and sell a brow mapping course or aftercare guide on the same page. $29/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page and link-in-bio store for independent beauty pros. You set the payment mode per service: pay on arrival for a shape or tint, a deposit for lamination, full payment upfront for microblading if you prefer. You can record cash or card paid at the studio, and sell a brow mapping course or aftercare guide on the same page. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> solo brow artists booked from Instagram who mix quick services and PMU.</p>
         <ArticleComparison

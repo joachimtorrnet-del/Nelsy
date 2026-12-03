@@ -55,7 +55,7 @@ export const PLANS: Record<PlanTier, Plan> = {
     tier: 'independent',
     name: 'Independent',
     tagline: 'Get booked and paid from your link in bio.',
-    monthly: 29,
+    monthly: 29.99,
     yearly: 25,
     yearlyTotal: 300,
     available: true,

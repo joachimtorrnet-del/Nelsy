@@ -27,7 +27,7 @@ function readDismissed(): string | null {
   try { return sessionStorage.getItem(DISMISS_KEY); } catch { return null; }
 }
 
-/** "$29/month" from Stripe when known, else from the profile plan (Independent monthly by default). */
+/** "$29.99/month" from Stripe when known, else from the profile plan (Independent monthly by default). */
 function planPriceLabel(details: TrialCardStatus | null, plan?: string | null): string {
   const fromStripe = formatPlanPrice(details?.price ?? null);
   if (fromStripe) return fromStripe;

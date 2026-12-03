@@ -46,7 +46,7 @@ registerArticle({
     { q: 'Should lash techs take deposits?', a: 'Most do, because full sets and volume sets take a long time and a no-show leaves a gap you cannot fill at short notice. Pick an app that lets you set a deposit, and state the policy clearly at booking.' },
     { q: 'Is there a free booking app for lash techs?', a: 'Square Appointments has a Free plan at $0 per location with an online booking site. No-show fees and cancellation policies are listed on the Plus plan at $49/month per location.' },
     { q: 'Do lash booking apps take a commission?', a: 'Booksy charges 30% of the first visit for new clients from Boost (max $100 in the US) and Fresha charges a one-time fee on new marketplace clients. GlossGenius and Square do not list a commission. Nelsy charges 0% Nelsy commission.' },
-    { q: 'How much do lash booking apps cost per month?', a: 'From the official pages: Nelsy $29 ($25 billed yearly), GlossGenius Standard $28 ($24 billed annually), Square Appointments Free $0 or Plus $49, Booksy US $29.99, Fresha Independent €14.95. Card fees come on top.' },
+    { q: 'How much do lash booking apps cost per month?', a: 'From the official pages: Nelsy $29.99 ($25 billed yearly), GlossGenius Standard $28 ($24 billed annually), Square Appointments Free $0 or Plus $49, Booksy US $29.99, Fresha Independent €14.95. Card fees come on top.' },
   ],
   relatedFeatureSlugs: ['bookings', 'deposits', 'payments'],
   relatedLinks: { tool: '/tools/booking-app-fee-calculator', pages: ['/use-cases/lash-techs', '/features/deposits', '/use-cases/reduce-no-shows'] },
@@ -71,7 +71,7 @@ registerArticle({
         <ArticleTable
           headers={['App', 'Monthly price', 'Card fees', 'Commission on new clients', 'Free trial']}
           rows={[
-            ['Nelsy', '$29, or $25 billed yearly', 'Standard Stripe fees', '0%', '14 days'],
+            ['Nelsy', '$29.99, or $25 billed yearly', 'Standard Stripe fees', '0%', '14 days'],
             ['GlossGenius', 'Standard $24 yearly or $28 monthly', '2.4% + $0.15 in person; 3.4% + $0.15 online', 'None mentioned', '14 days'],
             ['Square Appointments', 'Free $0; Plus $49 per location', 'Free: 2.6% + 15¢ in person, 3.3% + 30¢ online', 'None listed', '30 days on Plus'],
             ['Booksy (US)', '$29.99 + $20 per extra staff', '2.69% + $0.30 mobile payments', '30% of first visit with Boost, max $100', '14 days'],
@@ -84,7 +84,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store for independent beauty pros. For each service you choose how the client pays: on arrival, a deposit, or full payment upfront. So a full set can require a deposit while a quick lash lift is pay on arrival. You can record cash or card paid at the studio, and sell aftercare guides, a lash course or coaching on the same page. $29/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page and link-in-bio store for independent beauty pros. For each service you choose how the client pays: on arrival, a deposit, or full payment upfront. So a full set can require a deposit while a quick lash lift is pay on arrival. You can record cash or card paid at the studio, and sell aftercare guides, a lash course or coaching on the same page. $29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> solo lash techs whose bookings come from Instagram and TikTok.</p>
         <ArticleComparison

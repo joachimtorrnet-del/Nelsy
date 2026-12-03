@@ -164,7 +164,7 @@ registerArticle({
         <ArticleTable
           headers={['App', 'Price', 'Fee on new clients', 'Best for']}
           rows={[
-            ['Nelsy', '$29/month or $25/month yearly', '0%', 'Nail techs booking from Instagram and TikTok'],
+            ['Nelsy', '$29.99/month or $25/month yearly', '0%', 'Nail techs booking from Instagram and TikTok'],
             ['Booksy', '$29.99/month (US), £40 (UK)', '30% of first visit with Boost', 'Marketplace discovery in Booksy cities'],
             ['GlossGenius', 'From $24/month billed annually', 'None mentioned', 'US nail techs wanting a polished booking site'],
           ]}

@@ -51,7 +51,7 @@ export function ArticleMidCTA({ category, onClick }: { category: ArticleCategory
           >
             Start your free trial <ArrowRight size={15} aria-hidden />
           </Link>
-          <p className="mt-3 text-xs text-gray-500">14 days free, then $29/month. 0% Nelsy commission.</p>
+          <p className="mt-3 text-xs text-gray-500">14 days free, then $29.99/month. 0% Nelsy commission.</p>
         </div>
         <HeroMockupImage className="justify-self-center" />
       </div>
@@ -64,7 +64,7 @@ export function ArticleSidebarCTA({ onClick }: { onClick?: () => void }) {
     <div className="rounded-2xl bg-[#1A1A1A] p-5 text-white">
       <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F52B8C] mb-2">Nelsy</p>
       <p className="font-serif text-lg font-bold leading-snug mb-2">Bookings and deposits from your link in bio</p>
-      <p className="text-xs text-white/70 leading-relaxed mb-4">14-day free trial, then $29/month. 0% Nelsy commission.</p>
+      <p className="text-xs text-white/70 leading-relaxed mb-4">14-day free trial, then $29.99/month. 0% Nelsy commission.</p>
       <Link
         to={TRIAL_PATH}
         onClick={onClick}

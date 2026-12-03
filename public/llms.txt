@@ -12,7 +12,7 @@
 
 - Name: Nelsy
 - Website: https://getnelsy.com
-- Plan: one plan, "Independent". $29 per month, or $25 per month billed yearly
+- Plan: one plan, "Independent". $29.99 per month, or $25 per month billed yearly
 - Free trial: 14 days, no card needed to start
 - Commission: 0% Nelsy commission on bookings and sales. Standard payment processing fees apply to online payments
 - Payments: card payments through Stripe, paid to the nail tech's own Stripe account

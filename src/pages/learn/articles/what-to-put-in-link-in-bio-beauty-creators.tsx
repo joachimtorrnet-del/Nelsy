@@ -197,7 +197,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>If your main button is a booking, Nelsy can be the page behind your link: your services, prices, free slots and a deposit at booking, on the Independent plan ($29/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/link-in-bio" className={a}>link in bio</Link> and <Link to="/features/bookings" className={a}>bookings</Link>.</p>
+        <p className={p}>If your main button is a booking, Nelsy can be the page behind your link: your services, prices, free slots and a deposit at booking, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/link-in-bio" className={a}>link in bio</Link> and <Link to="/features/bookings" className={a}>bookings</Link>.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

@@ -75,7 +75,7 @@ registerArticle({
             ['GlossGenius', 'Standard $24 yearly or $28 monthly; Gold $48 / $56; Platinum $148 / $168', 'Forms and waivers on Gold', 'Not detailed on the pricing page', '14 days'],
             ['Mangomint', '$120 per location + $10 per user, per month', 'Forms and charting', 'Memberships and packages', 'Trial offered (length not stated)'],
             ['Square Appointments', 'Free $0; Plus $49; Premium $149 per location', 'Not listed', 'Not listed on the appointments page', '30 days on Plus and Premium'],
-            ['Nelsy', '$29, or $25 billed yearly', 'Not offered', 'Not offered', '14 days'],
+            ['Nelsy', '$29.99, or $25 billed yearly', 'Not offered', 'Not offered', '14 days'],
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed text-sm">
@@ -136,7 +136,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store. Each treatment can be set to pay on arrival, a deposit or full payment upfront, and you can record cash or card paid at the studio. On the same page you can sell a skincare routine guide, a course, virtual coaching or a membership. $29/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page and link-in-bio store. Each treatment can be set to pay on arrival, a deposit or full payment upfront, and you can record cash or card paid at the studio. On the same page you can sell a skincare routine guide, a course, virtual coaching or a membership. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> estheticians who build their client base on Instagram and sell education or digital products.</p>
         <ArticleComparison

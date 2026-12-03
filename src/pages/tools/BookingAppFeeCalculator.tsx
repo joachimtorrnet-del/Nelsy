@@ -60,10 +60,10 @@ export default function BookingAppFeeCalculator() {
       marketplaceNote: 'No marketplace fee mentioned on the pricing page.',
     },
     {
-      name: 'Nelsy', plan: yearly ? 'Billed yearly' : 'Billed monthly', cur: '$', subscription: yearly ? 25 : 29,
+      name: 'Nelsy', plan: yearly ? 'Billed yearly' : 'Billed monthly', cur: '$', subscription: yearly ? 25 : 29.99,
       // In person = pay on arrival: paid at the studio (cash or your own card reader), not processed by Nelsy
       online: fee(online, stripePct, stripeFixed), inPerson: 0, marketplace: 0,
-      rates: `${yearly ? '$25/month billed yearly' : '$29/month'} · 0% Nelsy commission · online: your Stripe rate ${stripePct}% + $${stripeFixed.toFixed(2)} · in person: paid at the studio, nothing charged by Nelsy`,
+      rates: `${yearly ? '$25/month billed yearly' : '$29.99/month'} · 0% Nelsy commission · online: your Stripe rate ${stripePct}% + $${stripeFixed.toFixed(2)} · in person: paid at the studio, nothing charged by Nelsy`,
       marketplaceNote: 'No marketplace fee: clients book from your own page.',
     },
   ];
@@ -89,7 +89,7 @@ export default function BookingAppFeeCalculator() {
           <div>
             <p className="block text-sm font-semibold text-gray-700 mb-2">Nelsy billing</p>
             <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Nelsy billing">
-              {([[false, 'Monthly ($29)'], [true, 'Yearly ($25/mo)']] as const).map(([key, label]) => (
+              {([[false, 'Monthly ($29.99)'], [true, 'Yearly ($25/mo)']] as const).map(([key, label]) => (
                 <button
                   key={label}
                   type="button"
@@ -171,9 +171,9 @@ export default function BookingAppFeeCalculator() {
         { q: 'How much does a booking app cost per month for a beauty pro?', a: 'It is the subscription plus the payment processing fees on every card payment, plus any marketplace fee on new clients found through the app. Payment fees grow with your appointments, so the total depends on your volume and prices, which is what this calculator works out.' },
         { q: 'Does Fresha charge a fee on new clients?', a: 'Fresha charges a fee on new clients who book through its marketplace, but the rate is not published on its pricing page, so this calculator shows it as not published and leaves it out of the Fresha total.' },
         { q: 'What is Booksy Boost?', a: 'Boost is Booksy’s marketplace promotion. According to Booksy’s US pricing page, it costs 30% of a new marketplace client’s first visit, capped at $100. The calculator applies it to the share of appointments you mark as first visits from new marketplace clients.' },
-        { q: 'What does Nelsy charge?', a: 'Nelsy costs $29 a month, or $25 a month billed yearly, with 0% Nelsy commission on bookings and sales. Payments go through Stripe at Stripe’s standard processing rates, which you can enter in the calculator.' },
+        { q: 'What does Nelsy charge?', a: 'Nelsy costs $29.99 a month, or $25 a month billed yearly, with 0% Nelsy commission on bookings and sales. Payments go through Stripe at Stripe’s standard processing rates, which you can enter in the calculator.' },
       ]}
-      cta={{ title: 'One flat price, 0% commission', text: 'Nelsy is $29 a month, or $25 a month billed yearly, with bookings, deposits and payments on one link-in-bio page. Try it free for 14 days.' }}
+      cta={{ title: 'One flat price, 0% commission', text: 'Nelsy is $29.99 a month, or $25 a month billed yearly, with bookings, deposits and payments on one link-in-bio page. Try it free for 14 days.' }}
       related={[
         { label: 'Fresha vs Booksy for nail techs', href: '/blog/fresha-vs-booksy-for-nail-techs' },
         { label: 'GlossGenius vs Booksy', href: '/blog/glossgenius-vs-booksy-nail-techs' },
@@ -195,7 +195,7 @@ export default function BookingAppFeeCalculator() {
             <li><strong>Fresha:</strong> €14.95 subscription + online 40 × (€60 × 1.29% + €0.15) = €36.96 + in person 40 × (€60 × 0.59% + €0.15) = €20.16. Total <strong>€72.07</strong>, plus marketplace fees (rate not published).</li>
             <li><strong>Booksy US:</strong> $29.99 subscription + online 40 × ($60 × 2.69% + $0.30) = $76.56 + in person 40 × ($60 × 2.49% + $0.10) = $63.76 + Boost 8 × ($60 × 30%) = $144.00. Total <strong>$314.31</strong>.</li>
             <li><strong>GlossGenius Standard:</strong> $24 subscription + online 40 × ($60 × 3.4% + $0.15) = $87.60 + in person 40 × ($60 × 2.4% + $0.15) = $63.60. Total <strong>$175.20</strong>.</li>
-            <li><strong>Nelsy (monthly):</strong> $29 subscription + Stripe online 40 × ($60 × 2.9% + $0.30) = $81.60; the 40 in-person payments are paid at the studio, nothing charged by Nelsy. Total <strong>$110.60</strong>, or $106.60 billed yearly.</li>
+            <li><strong>Nelsy (monthly):</strong> $29.99 subscription + Stripe online 40 × ($60 × 2.9% + $0.30) = $81.60; the 40 in-person payments are paid at the studio, nothing charged by Nelsy. Total <strong>$111.59</strong>, or $106.60 billed yearly.</li>
           </ul>
         </div>
         <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-2">
@@ -204,7 +204,7 @@ export default function BookingAppFeeCalculator() {
             <li><strong>Fresha:</strong> €14.95 subscription + online 40 × (€90 × 1.29% + €0.15) = €52.44. Total <strong>€67.39</strong>.</li>
             <li><strong>Booksy US:</strong> $29.99 subscription + online 40 × ($90 × 2.69% + $0.30) = $108.84. Total <strong>$138.83</strong>.</li>
             <li><strong>GlossGenius Standard:</strong> $24 subscription + online 40 × ($90 × 3.4% + $0.15) = $128.40. Total <strong>$152.40</strong>.</li>
-            <li><strong>Nelsy (monthly):</strong> $29 subscription + Stripe 40 × ($90 × 2.9% + $0.30) = $116.40. Total <strong>$145.40</strong>, or $141.40 billed yearly.</li>
+            <li><strong>Nelsy (monthly):</strong> $29.99 subscription + Stripe 40 × ($90 × 2.9% + $0.30) = $116.40. Total <strong>$146.39</strong>, or $141.40 billed yearly.</li>
           </ul>
         </div>
         <p>Both examples use the example Stripe rate of 2.9% + $0.30. Fresha totals are in euros and are not converted. The cheapest option depends on your own mix of online, in-person and marketplace bookings, so run your own numbers above.</p>

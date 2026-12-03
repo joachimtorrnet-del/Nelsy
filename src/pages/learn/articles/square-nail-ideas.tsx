@@ -206,7 +206,7 @@ registerArticle({
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Show a photo for every named look.</strong> Use your own work, shot on a real client, so the result matches what she will get. A clear photo next to the price and duration answers the questions clients usually send by message.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Take a deposit at booking for long sets.</strong> Full set art and long square extensions block a large part of your day. A deposit taken at the moment of booking means the client has committed before you hold that time. State your deposit and cancellation terms in the service description so nothing is a surprise. Our guide to <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">taking deposits as a nail tech</Link> covers how much to ask and how to word it.</p>
         <ArticleCallout variant="success" title="How this works with Nelsy">
-          With Nelsy, your booking page sits in your link in bio. Each service shows its photo, price and duration, and you can take a <Link to="/features/deposits" className="underline text-[#F52B8C]">deposit or full payment at booking</Link>. Your client gets an email reminder 24 hours before the appointment. Nelsy takes 0% commission: it is $29/month after a 14-day free trial.
+          With Nelsy, your booking page sits in your link in bio. Each service shows its photo, price and duration, and you can take a <Link to="/features/deposits" className="underline text-[#F52B8C]">deposit or full payment at booking</Link>. Your client gets an email reminder 24 hours before the appointment. Nelsy takes 0% commission: it is $29.99/month after a 14-day free trial.
         </ArticleCallout>
       </section>
 

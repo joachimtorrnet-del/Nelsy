@@ -171,7 +171,7 @@ registerArticle({
       <section id="alternative">
         <h2 className="font-serif text-2xl font-bold mb-4">An alternative with no commission</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page for nail techs who get clients from Instagram and TikTok: $29/month (or $25/month billed yearly), a 14-day free trial, and <strong>0% Nelsy commission</strong> on every booking. Standard Stripe fees apply to online payments. For each service you choose pay on arrival, a deposit, or full payment upfront, and you can record cash or card paid at the studio.
+          Nelsy is a booking page for nail techs who get clients from Instagram and TikTok: $29.99/month (or $25/month billed yearly), a 14-day free trial, and <strong>0% Nelsy commission</strong> on every booking. Standard Stripe fees apply to online payments. For each service you choose pay on arrival, a deposit, or full payment upfront, and you can record cash or card paid at the studio.
         </p>
         <p className="text-gray-700 leading-relaxed">
           More comparisons: <Link to="/blog/fresha-vs-booksy-for-nail-techs" className={ext}>Fresha vs Booksy</Link>, <Link to="/blog/glossgenius-vs-fresha-for-nail-techs" className={ext}>GlossGenius vs Fresha</Link>, <Link to="/best-booking-app-for-nail-techs" className={ext}>best booking app for nail techs</Link>.

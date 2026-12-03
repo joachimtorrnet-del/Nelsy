@@ -74,7 +74,7 @@ registerArticle({
             ['Teachable', 'Starter $39/month ($29 billed annually)', '7.5% on Starter; 0% on Builder and up with Teachable Payments', '5 published products', '7 days on Starter'],
             ['Stan', 'Creator $29/month ($25 billed yearly)', '0% transaction fees', 'Payment plans (Afterpay, Klarna) need Creator Pro', 'No free plan'],
             ['Beacons', 'Not shown on a public page we could check', 'Not verified', 'Not verified', 'Not verified'],
-            ['Nelsy', '$29/month ($25 billed yearly), Independent plan', '0% Nelsy commission', 'Bookings, deposits and payments today; courses: Creator plan (waitlist)', '14 days'],
+            ['Nelsy', '$29.99/month ($25 billed yearly), Independent plan', '0% Nelsy commission', 'Bookings, deposits and payments today; courses: Creator plan (waitlist)', '14 days'],
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed text-sm">Payment processing fees apply on every platform. Prices checked on November 27, 2026 on each vendor&apos;s official pricing page.</p>
@@ -127,7 +127,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is built for beauty pros who teach while still working with clients. Today, on the Independent plan, it handles the booking side: in-person training days or client appointments can each be set to pay on arrival, a deposit or full payment upfront, from your link in bio. $29/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply). Selling online courses, digital products and coaching is part of the upcoming Creator plan; you can <a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>.
+          Nelsy is built for beauty pros who teach while still working with clients. Today, on the Independent plan, it handles the booking side: in-person training days or client appointments can each be set to pay on arrival, a deposit or full payment upfront, from your link in bio. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply). Selling online courses, digital products and coaching is part of the upcoming Creator plan; you can <a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> nail techs, lash artists and makeup artists who want bookings and deposits for in-person training and clients, alongside a course sold elsewhere for now.</p>
         <ArticleComparison

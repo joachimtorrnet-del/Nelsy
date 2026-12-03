@@ -123,7 +123,7 @@ registerArticle({
         <ArticleTable
           headers={['App', 'Price', 'Fee on new clients', 'Best for']}
           rows={[
-            ['Nelsy', '$29/month or $25/month yearly', '0%', 'Beauty creators booking from Instagram and TikTok, selling services and digital products from one link'],
+            ['Nelsy', '$29.99/month or $25/month yearly', '0%', 'Beauty creators booking from Instagram and TikTok, selling services and digital products from one link'],
             ['Booksy', '$29.99/month (US)', '30% of first visit with Boost, max $100', 'Marketplace discovery'],
             ['Fresha', 'From €14.95/month', 'One-time marketplace fee', 'Low entry price, Europe and UK'],
           ]}

@@ -189,7 +189,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>Hybrid courses need a booking side: in-person practice days, 1:1 corrections, client services. You can set those up today on Nelsy as bookable services with a deposit or full payment, on the Independent plan ($29/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link> and <Link to="/features/payments" className={a}>payments</Link>.</p>
+        <p className={p}>Hybrid courses need a booking side: in-person practice days, 1:1 corrections, client services. You can set those up today on Nelsy as bookable services with a deposit or full payment, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link> and <Link to="/features/payments" className={a}>payments</Link>.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

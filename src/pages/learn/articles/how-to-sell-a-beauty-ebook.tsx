@@ -202,7 +202,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>Many beauty creators who sell guides also take clients. Nelsy today is a booking page for that side of the business: your services, deposits and payments behind your link in bio, on the Independent plan ($29/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/link-in-bio" className={a}>link in bio</Link> and <Link to="/features/deposits" className={a}>deposits</Link>.</p>
+        <p className={p}>Many beauty creators who sell guides also take clients. Nelsy today is a booking page for that side of the business: your services, deposits and payments behind your link in bio, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/link-in-bio" className={a}>link in bio</Link> and <Link to="/features/deposits" className={a}>deposits</Link>.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> and we will email you when it opens.</p>
       </section>
     </div>

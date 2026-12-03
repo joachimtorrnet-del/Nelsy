@@ -34,7 +34,7 @@ registerArticle({
   content: () => (
     <div className="space-y-12 text-[#1A1A1A]">
       <ArticleCallout variant="warning" title="Pricing and features change">
-        Prices checked on the official pricing pages on 23 November 2026: GlossGenius from $24/month billed annually ($28 monthly); Fresha from €14.95/month plus a one-time fee on new marketplace clients; Booksy $29.99/month in the US plus 30% of a Boost client&apos;s first visit; Nelsy $29/month or $25/month billed yearly with 0% commission.
+        Prices checked on the official pricing pages on 23 November 2026: GlossGenius from $24/month billed annually ($28 monthly); Fresha from €14.95/month plus a one-time fee on new marketplace clients; Booksy $29.99/month in the US plus 30% of a Boost client&apos;s first visit; Nelsy $29.99/month or $25/month billed yearly with 0% commission.
       </ArticleCallout>
 
       <section id="why-look">

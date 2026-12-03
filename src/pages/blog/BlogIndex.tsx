@@ -429,7 +429,7 @@ export default function BlogIndex() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] mb-3" style={{ color: PINK }}>Free tools</p>
               <h2 id="tools-band" className="font-serif text-[28px] sm:text-4xl font-bold leading-tight mb-4">Know your numbers before you change anything</h2>
               <p className="text-white/70 text-[15px] sm:text-sm leading-relaxed mb-6 max-w-md">
-                Free calculators for deposits, no-shows and booking app fees. When you are ready, try Nelsy free for 14 days: $29/month after, 0% Nelsy commission.
+                Free calculators for deposits, no-shows and booking app fees. When you are ready, try Nelsy free for 14 days: $29.99/month after, 0% Nelsy commission.
               </p>
               <Link
                 to={TRIAL_PATH}
