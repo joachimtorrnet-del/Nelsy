@@ -14,7 +14,7 @@ import type { Locale } from './locales';
  * without asking.
  */
 export interface SiteCopy {
-  nav: { home: string; pricing: string; blog: string; affiliates: string; login: string; cta: string; openMenu: string; closeMenu: string; homeAria: string; mainAria: string };
+  nav: { useCases: string; audiences: [string, string, string]; home: string; pricing: string; blog: string; affiliates: string; login: string; cta: string; openMenu: string; closeMenu: string; homeAria: string; mainAria: string };
   footer: {
     tagline: string;
     product: string;
@@ -62,7 +62,7 @@ export interface SiteCopy {
     };
     zero: { title: string; sub: string };
     allInOne: { title: string; sub: string; bubbles: [string, string, string, string, string] };
-    simpler: { title: string; sub: string; rows: [string, string, string, string]; replaces: string; otherwise: string; join: string; perMonth: string; note: string; cta: string };
+    simpler: { title: string; sub: string; rows: [string, string, string, string]; extras: [string, string, string, string]; included: string; replaces: string; otherwise: string; join: string; perMonth: string; note: string; cta: string };
     closing: { features: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }]; title: (days: number) => string; cta: string };
     plansTitle: string;
     faqTitle: string;
@@ -92,7 +92,7 @@ export interface SiteCopy {
 }
 
 const en: SiteCopy = {
-  nav: { home: 'Home', pricing: 'Pricing', blog: 'Blog', affiliates: 'Affiliates', login: 'Log in', cta: 'Start free trial', openMenu: 'Open menu', closeMenu: 'Close menu', homeAria: 'Nelsy home', mainAria: 'Main navigation' },
+  nav: { useCases: 'Use cases', audiences: ['Nail techs', 'Content creators', 'Nail salons'], home: 'Home', pricing: 'Pricing', blog: 'Blog', affiliates: 'Affiliates', login: 'Log in', cta: 'Start free trial', openMenu: 'Open menu', closeMenu: 'Close menu', homeAria: 'Nelsy home', mainAria: 'Main navigation' },
   footer: {
     tagline: 'Your all-in-one link for nail techs',
     product: 'Product',
@@ -124,7 +124,7 @@ const en: SiteCopy = {
       example: 'Example',
       seeHow: 'See how it works',
       personas: {
-        pro: { label: 'Nail tech · Bookings', offerType: 'Booking · Deposit', offer: 'Gel-X full set', photoAlt: 'Smiling nail tech with mint nails at her station, next to a UV nail lamp' },
+        pro: { label: 'Nail tech · Bookings', offerType: 'Booking · Deposit', offer: 'Gel-X full set', photoAlt: 'Nail tech in her studio checking a finished set of nails' },
         creator: { label: 'Nail tech · Creator', offerType: 'Digital guide', offer: 'Gel-X at home: the full guide', photoAlt: 'Smiling nail tech framing her face with her nail art for the camera' },
         salon: { label: 'Nail salon · Team', offerType: 'Team booking', offer: 'Book with your nail tech', photoAlt: 'Pink nail salon where a nail tech works while a client smiles' },
       },
@@ -156,6 +156,8 @@ const en: SiteCopy = {
       title: 'A Simpler Solution 💰',
       sub: 'No more paying for 4 different apps! Nelsy brings it all home.',
       rows: ['Link in bio', 'Booking page with deposits', 'Digital products store', 'Online video sessions'],
+      extras: ['Email reminders 24 hours before', 'Shop my kit with your affiliate links', 'Client list and booking history', 'Visits and revenue analytics'],
+      included: 'Included',
       replaces: 'Replaces',
       otherwise: 'What you’d spend otherwise',
       join: 'Join Nelsy',
@@ -217,7 +219,7 @@ const en: SiteCopy = {
 };
 
 const fr: SiteCopy = {
-  nav: { home: 'Accueil', pricing: 'Tarifs', blog: 'Blog', affiliates: 'Parrainage', login: 'Connexion', cta: 'Essai gratuit', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', homeAria: 'Accueil Nelsy', mainAria: 'Navigation principale' },
+  nav: { useCases: 'Pour qui', audiences: ['Prothésistes ongulaires', 'Créatrices de contenu', 'Salons'], home: 'Accueil', pricing: 'Tarifs', blog: 'Blog', affiliates: 'Parrainage', login: 'Connexion', cta: 'Essai gratuit', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', homeAria: 'Accueil Nelsy', mainAria: 'Navigation principale' },
   footer: {
     tagline: 'Ton lien tout-en-un de prothésiste ongulaire',
     product: 'Produit',
@@ -249,7 +251,7 @@ const fr: SiteCopy = {
       example: 'Exemple',
       seeHow: 'Voir comment ça marche',
       personas: {
-        pro: { label: 'Prothésiste ongulaire · Réservations', offerType: 'Réservation · Acompte', offer: 'Pose complète Gel-X', photoAlt: 'Prothésiste ongulaire souriante aux ongles vert menthe à son poste, à côté d’une lampe UV' },
+        pro: { label: 'Prothésiste ongulaire · Réservations', offerType: 'Réservation · Acompte', offer: 'Pose complète Gel-X', photoAlt: 'Prothésiste ongulaire dans son studio qui vérifie une pose terminée' },
         creator: { label: 'Prothésiste ongulaire · Créatrice', offerType: 'Guide numérique', offer: 'Le Gel-X à la maison : le guide complet', photoAlt: 'Prothésiste ongulaire souriante qui encadre son visage avec son nail art face à la caméra' },
         salon: { label: 'Salon d’ongles · Équipe', offerType: 'Réservation en équipe', offer: 'Réserve avec ta prothésiste', photoAlt: 'Salon d’ongles rose où une prothésiste travaille pendant qu’une cliente sourit' },
       },
@@ -281,6 +283,8 @@ const fr: SiteCopy = {
       title: 'Une solution plus simple 💰',
       sub: 'Fini de payer 4 applis différentes ! Nelsy réunit tout.',
       rows: ['Lien en bio', 'Page de réservation avec acomptes', 'Boutique de produits numériques', 'Séances vidéo en ligne'],
+      extras: ['Rappels par e-mail 24 h avant', 'Shop my kit avec tes liens d’affiliation', 'Fichier clientes et historique des rendez-vous', 'Statistiques de visites et de revenus'],
+      included: 'Inclus',
       replaces: 'Remplace',
       otherwise: 'Ce que tu paierais ailleurs',
       join: 'Rejoins Nelsy',
@@ -342,7 +346,7 @@ const fr: SiteCopy = {
 };
 
 const es: SiteCopy = {
-  nav: { home: 'Inicio', pricing: 'Precios', blog: 'Blog', affiliates: 'Afiliados', login: 'Iniciar sesión', cta: 'Prueba gratis', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', homeAria: 'Inicio de Nelsy', mainAria: 'Navegación principal' },
+  nav: { useCases: 'Para quién', audiences: ['Técnicas de uñas', 'Creadoras de contenido', 'Salones'], home: 'Inicio', pricing: 'Precios', blog: 'Blog', affiliates: 'Afiliados', login: 'Iniciar sesión', cta: 'Prueba gratis', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', homeAria: 'Inicio de Nelsy', mainAria: 'Navegación principal' },
   footer: {
     tagline: 'Tu link todo en uno para técnicas de uñas',
     product: 'Producto',
@@ -374,7 +378,7 @@ const es: SiteCopy = {
       example: 'Ejemplo',
       seeHow: 'Mira cómo funciona',
       personas: {
-        pro: { label: 'Técnica de uñas · Reservas', offerType: 'Reserva · Anticipo', offer: 'Set completo de Gel-X', photoAlt: 'Técnica de uñas sonriente con uñas color menta en su mesa, junto a una lámpara UV' },
+        pro: { label: 'Técnica de uñas · Reservas', offerType: 'Reserva · Anticipo', offer: 'Set completo de Gel-X', photoAlt: 'Técnica de uñas en su estudio revisando un set de uñas terminado' },
         creator: { label: 'Técnica de uñas · Creadora', offerType: 'Guía digital', offer: 'Gel-X en casa: la guía completa', photoAlt: 'Técnica de uñas sonriente que enmarca su rostro con su nail art frente a la cámara' },
         salon: { label: 'Salón de uñas · Equipo', offerType: 'Reserva en equipo', offer: 'Reserva con tu técnica de uñas', photoAlt: 'Salón de uñas rosa donde una técnica trabaja mientras una clienta sonríe' },
       },
@@ -406,6 +410,8 @@ const es: SiteCopy = {
       title: 'Una solución más simple 💰',
       sub: '¡Se acabó pagar 4 apps distintas! Nelsy lo reúne todo.',
       rows: ['Link en la bio', 'Página de reservas con anticipos', 'Tienda de productos digitales', 'Sesiones de video online'],
+      extras: ['Recordatorios por email 24 h antes', 'Shop my kit con tus links de afiliado', 'Lista de clientas e historial de citas', 'Estadísticas de visitas e ingresos'],
+      included: 'Incluido',
       replaces: 'Reemplaza a',
       otherwise: 'Lo que pagarías por separado',
       join: 'Únete a Nelsy',
@@ -467,7 +473,7 @@ const es: SiteCopy = {
 };
 
 const pt: SiteCopy = {
-  nav: { home: 'Início', pricing: 'Preços', blog: 'Blog', affiliates: 'Afiliados', login: 'Entrar', cta: 'Teste grátis', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', homeAria: 'Início da Nelsy', mainAria: 'Navegação principal' },
+  nav: { useCases: 'Para quem', audiences: ['Nail designers', 'Criadoras de conteúdo', 'Salões'], home: 'Início', pricing: 'Preços', blog: 'Blog', affiliates: 'Afiliados', login: 'Entrar', cta: 'Teste grátis', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', homeAria: 'Início da Nelsy', mainAria: 'Navegação principal' },
   footer: {
     tagline: 'Seu link completo de nail designer',
     product: 'Produto',
@@ -499,7 +505,7 @@ const pt: SiteCopy = {
       example: 'Exemplo',
       seeHow: 'Veja como funciona',
       personas: {
-        pro: { label: 'Nail designer · Agendamentos', offerType: 'Agendamento · Sinal', offer: 'Alongamento completo em Gel-X', photoAlt: 'Nail designer sorridente com unhas verde-menta em sua mesa, ao lado de uma cabine UV' },
+        pro: { label: 'Nail designer · Agendamentos', offerType: 'Agendamento · Sinal', offer: 'Alongamento completo em Gel-X', photoAlt: 'Nail designer no estúdio conferindo um alongamento finalizado' },
         creator: { label: 'Nail designer · Criadora', offerType: 'Guia digital', offer: 'Gel-X em casa: o guia completo', photoAlt: 'Nail designer sorridente emoldurando o rosto com sua nail art para a câmera' },
         salon: { label: 'Salão de unhas · Equipe', offerType: 'Agendamento em equipe', offer: 'Agende com sua nail designer', photoAlt: 'Salão de unhas rosa onde uma nail designer trabalha enquanto uma cliente sorri' },
       },
@@ -531,6 +537,8 @@ const pt: SiteCopy = {
       title: 'Uma solução mais simples 💰',
       sub: 'Chega de pagar 4 apps diferentes! A Nelsy junta tudo.',
       rows: ['Link na bio', 'Página de agendamento com sinal', 'Loja de produtos digitais', 'Sessões de vídeo online'],
+      extras: ['Lembretes por e-mail 24 h antes', 'Shop my kit com seus links de afiliado', 'Lista de clientes e histórico de agendamentos', 'Estatísticas de visitas e faturamento'],
+      included: 'Incluso',
       replaces: 'Substitui',
       otherwise: 'O que você gastaria por fora',
       join: 'Venha para a Nelsy',
@@ -592,7 +600,7 @@ const pt: SiteCopy = {
 };
 
 const de: SiteCopy = {
-  nav: { home: 'Start', pricing: 'Preise', blog: 'Blog', affiliates: 'Partnerprogramm', login: 'Anmelden', cta: 'Kostenlos testen', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', homeAria: 'Nelsy Startseite', mainAria: 'Hauptnavigation' },
+  nav: { useCases: 'Für wen', audiences: ['Nageldesignerinnen', 'Content Creatorinnen', 'Nagelstudios'], home: 'Start', pricing: 'Preise', blog: 'Blog', affiliates: 'Partnerprogramm', login: 'Anmelden', cta: 'Kostenlos testen', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', homeAria: 'Nelsy Startseite', mainAria: 'Hauptnavigation' },
   footer: {
     tagline: 'Dein All-in-one-Link als Nageldesignerin',
     product: 'Produkt',
@@ -624,7 +632,7 @@ const de: SiteCopy = {
       example: 'Beispiel',
       seeHow: 'So funktioniert es',
       personas: {
-        pro: { label: 'Nageldesignerin · Buchungen', offerType: 'Buchung · Anzahlung', offer: 'Gel-X Neumodellage', photoAlt: 'Lächelnde Nageldesignerin mit mintgrünen Nägeln an ihrem Arbeitsplatz neben einer UV-Lampe' },
+        pro: { label: 'Nageldesignerin · Buchungen', offerType: 'Buchung · Anzahlung', offer: 'Gel-X Neumodellage', photoAlt: 'Nageldesignerin in ihrem Studio prüft eine fertige Modellage' },
         creator: { label: 'Nageldesignerin · Creatorin', offerType: 'Digitaler Guide', offer: 'Gel-X zu Hause: der komplette Guide', photoAlt: 'Lächelnde Nageldesignerin, die ihr Gesicht mit ihrer Nail Art für die Kamera umrahmt' },
         salon: { label: 'Nagelstudio · Team', offerType: 'Team-Buchung', offer: 'Buche bei deiner Nageldesignerin', photoAlt: 'Rosa Nagelstudio, in dem eine Nageldesignerin arbeitet, während eine Kundin lächelt' },
       },
@@ -656,6 +664,8 @@ const de: SiteCopy = {
       title: 'Eine einfachere Lösung 💰',
       sub: 'Schluss mit 4 verschiedenen Apps! Nelsy bringt alles zusammen.',
       rows: ['Link in der Bio', 'Buchungsseite mit Anzahlungen', 'Shop für digitale Produkte', 'Online-Videositzungen'],
+      extras: ['E-Mail-Erinnerungen 24 Stunden vorher', 'Shop my kit mit deinen Affiliate-Links', 'Kundinnenliste und Buchungsverlauf', 'Statistiken zu Besuchen und Umsatz'],
+      included: 'Inklusive',
       replaces: 'Ersetzt',
       otherwise: 'Was du sonst zahlen würdest',
       join: 'Komm zu Nelsy',

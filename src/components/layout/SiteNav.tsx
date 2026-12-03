@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { trackSeoCTAClicked } from '@/lib/analytics';
-import { NAV_CTA } from '@/lib/navData';
+import { ChevronDown } from 'lucide-react';
+import { NAV_AUDIENCES, NAV_CTA } from '@/lib/navData';
 import { SITE_COPY } from '@/i18n/site';
 import { localeOfPath, localizePath, stripLocale } from '@/i18n/locales';
 
@@ -56,6 +57,22 @@ function MobileMenu({ onClose, onCta, drawerRef, pathname }: { onClose: () => vo
                 </li>
               );
             })}
+          </ul>
+
+          <p className="mt-4 px-3 text-[12px] font-bold uppercase tracking-wide text-gray-400">{t.useCases}</p>
+          <ul>
+            {NAV_AUDIENCES.map((a, i) => (
+              <li key={a.route}>
+                <Link
+                  to={a.route}
+                  onClick={onClose}
+                  aria-current={page === a.route ? 'page' : undefined}
+                  className={`flex min-h-[44px] items-center px-3 rounded-xl text-[17px] transition-colors ${FOCUS} ${page === a.route ? 'font-semibold text-[#1A1A1A]' : 'font-medium text-gray-600 hover:text-[#1A1A1A]'}`}
+                >
+                  {t.audiences[i]}
+                </Link>
+              </li>
+            ))}
           </ul>
 
           <div className="mt-5 space-y-2.5 px-2">
@@ -165,6 +182,38 @@ export default function SiteNav() {
                 {l.label}
               </Link>
             ))}
+            {/* Use cases: opens on hover or keyboard focus; the links are always in the HTML. */}
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="true"
+                className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${FOCUS} ${page.startsWith('/use-cases/') ? 'text-gray-900' : 'text-gray-500 hover:text-gray-900 group-hover:text-gray-900'}`}
+              >
+                {t.useCases}
+                <ChevronDown className="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+              </button>
+              <div className="invisible absolute left-0 top-full z-10 pt-3 opacity-0 transition duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <ul className="w-[300px] rounded-2xl bg-white p-2" style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.12)' }}>
+                  {NAV_AUDIENCES.map((a, i) => {
+                    const Icon = a.icon;
+                    return (
+                      <li key={a.route}>
+                        <Link
+                          to={a.route}
+                          aria-current={page === a.route ? 'page' : undefined}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[#FFF0F7] ${FOCUS}`}
+                        >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: '#FFE9F3' }}>
+                            <Icon className="h-[18px] w-[18px]" style={{ color: PINK }} aria-hidden="true" />
+                          </span>
+                          <span className="text-[14px] font-semibold text-gray-900">{t.audiences[i]}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
             <Link
               to="/pricing"
               aria-current={pricingActive ? 'page' : undefined}

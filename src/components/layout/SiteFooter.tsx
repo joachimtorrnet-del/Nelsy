@@ -32,7 +32,7 @@ const COLUMNS: { title: string; links: (NavLink & { subheading?: string })[] }[]
     title: 'Who it’s for',
     links: [
       ...NAV_AUDIENCES.map((a) => ({ label: a.title, to: a.route })),
-      ...liveCrafts().map((c) => ({ label: c.title, to: c.route })),
+      ...liveCrafts().filter((c) => !NAV_AUDIENCES.some((a) => a.route === c.route)).map((c) => ({ label: c.title, to: c.route })),
       ...USE_CASE_GOALS.map((g) => ({ label: g.title, to: g.route })),
     ],
   },
