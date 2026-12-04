@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { formatDay } from '../../../lib/agenda';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { dayOfWeek, formatDay } from '../../../lib/agenda';
 import type { DayKey } from '../../../lib/agenda';
+import MonthPicker from './MonthPicker';
 import { TIME_GRID_GUTTER } from './TimeGrid';
 
 export type AgendaView = 'day' | 'week' | 'list';
@@ -25,29 +26,52 @@ interface AgendaHeaderProps {
   counts: Map<DayKey, number>;
   closed: Set<DayKey>;
   onSelect: (day: DayKey) => void;
+  /** A date picked in the month calendar under the title. Omitted: the title is plain text. */
+  onJump?: (day: DayKey) => void;
   onShiftWeek: (direction: 1 | -1) => void;
   onToday: () => void;
   onView: (view: AgendaView) => void;
 }
 
 export default function AgendaHeader({
-  label, week, selected, today, view, columnDays, counts, closed, onSelect, onShiftWeek, onToday, onView,
+  label, week, selected, today, view, columnDays, counts, closed, onSelect, onJump, onShiftWeek, onToday, onView,
 }: AgendaHeaderProps) {
   const [direction, setDirection] = useState<1 | -1>(1);
   const dragged = useRef(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const shift = (d: 1 | -1) => {
     setDirection(d);
     onShiftWeek(d);
   };
   const onTodayView = selected === today;
+  const shortLabel = label.replace(/^(\p{L}{3})\p{L}+/u, '$1');
 
   return (
     <div data-agenda-header className="sticky top-[var(--agenda-top,0px)] z-20 border-b border-gray-100 bg-white">
       {/* Month + Today + view switch */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 pb-2 pt-2 lg:gap-x-3 lg:gap-y-3 lg:px-8 lg:pb-1 lg:pt-5">
-        <h2 className="min-w-0 flex-1 truncate text-[22px] font-bold leading-tight tracking-tight text-[#1A1A1A] lg:flex-none lg:text-2xl" aria-live="polite">
-          <span className="min-[400px]:hidden">{label.replace(/^(\p{L}{3})\p{L}+/u, '$1')}</span>
-          <span className="hidden min-[400px]:inline">{label}</span>
+        <h2 className={`min-w-0 flex-1 truncate text-[22px] font-bold leading-tight tracking-tight text-[#1A1A1A] lg:flex-none lg:text-2xl ${onJump ? '-ml-2' : ''}`} aria-live="polite">
+          {onJump ? (
+            // The title opens a month calendar to jump to any date.
+            <button
+              type="button"
+              data-month-picker-toggle
+              onClick={() => setPickerOpen((o) => !o)}
+              aria-haspopup="dialog"
+              aria-expanded={pickerOpen}
+              aria-label={`${label}, choose a date`}
+              className="inline-flex h-11 max-w-full items-center gap-1 rounded-full px-2 transition hover:bg-gray-100 active:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A]"
+            >
+              <span className="truncate min-[400px]:hidden">{shortLabel}</span>
+              <span className="hidden truncate min-[400px]:inline">{label}</span>
+              <ChevronDown className={`h-5 w-5 flex-shrink-0 text-gray-400 transition-transform ${pickerOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+          ) : (
+            <>
+              <span className="min-[400px]:hidden">{shortLabel}</span>
+              <span className="hidden min-[400px]:inline">{label}</span>
+            </>
+          )}
         </h2>
         <div className="flex flex-shrink-0 items-center">
           <button type="button" onClick={() => shift(-1)} aria-label="Previous week"
@@ -146,6 +170,18 @@ export default function AgendaHeader({
           </AnimatePresence>
         </div>
       </div>
+
+      {onJump && pickerOpen && (
+        <MonthPicker
+          selected={selected}
+          today={today}
+          weekStartsOn={dayOfWeek(week[0])}
+          counts={counts}
+          closed={closed}
+          onPick={(day) => { setPickerOpen(false); onJump(day); }}
+          onClose={() => setPickerOpen(false)}
+        />
+      )}
 
       {columnDays && (
         <div className="flex pb-2 pr-4" aria-hidden="true">

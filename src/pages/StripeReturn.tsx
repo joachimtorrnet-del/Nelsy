@@ -14,7 +14,32 @@ interface StripeAccountStatus {
   disabled_reason?: string | null;
 }
 
+/** Opened from the iPhone app: this browser has no Nelsy session, so only say what to do next. */
+function AppReturn({ expired }: { expired: boolean }) {
+  return (
+    <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-6">
+      <div className="max-w-sm w-full bg-white rounded-3xl p-8 text-center shadow-sm">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF0F7]">
+          {expired ? <Clock className="w-7 h-7 text-[#F52B8C]" /> : <CheckCircle className="w-7 h-7 text-[#F52B8C]" />}
+        </div>
+        <h1 className="text-[22px] font-extrabold text-[#1A1A1A]">{expired ? 'This link has expired' : 'You can go back to the app'}</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-gray-600">
+          {expired
+            ? 'Open the Nelsy app and tap the Stripe button again to continue where you stopped.'
+            : 'Your answers are saved on Stripe. Open the Nelsy app: your payment status updates there.'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function StripeReturn() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('app') === '1') return <AppReturn expired={params.get('expired') === '1'} />;
+  return <WebStripeReturn />;
+}
+
+function WebStripeReturn() {
   const [status, setStatus] = useState<Status>('loading');
   const [detail, setDetail] = useState<string | null>(null);
   const navigate = useNavigate();

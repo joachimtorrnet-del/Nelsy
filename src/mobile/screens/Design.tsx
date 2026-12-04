@@ -148,14 +148,16 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
             font_family: undefined,
           };
           return (
-            <button
+            // A div, not a button: the example page inside has its own buttons, and a button cannot hold another one.
+            <div
               key={t.id}
-              type="button"
               role="option"
+              tabIndex={0}
               aria-selected={focused}
               aria-label={`${t.name} template`}
               onClick={() => goTo(i)}
-              className="relative shrink-0 snap-start overflow-hidden rounded-[24px] bg-white text-left"
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(i); } }}
+              className="relative shrink-0 cursor-pointer snap-start overflow-hidden rounded-[24px] bg-white text-left"
               style={{
                 width: cardW,
                 height: cardH,
@@ -177,7 +179,7 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
                   <Check size={12} strokeWidth={3} /> Your template
                 </span>
               )}
-            </button>
+            </div>
           );
         })}
       </div>

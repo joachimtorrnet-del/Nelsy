@@ -58,7 +58,18 @@ const CURRENCY_LABELS: Record<string, string> = {
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function StripeSettings() {
+/** Pages Stripe sends her back to when the form was opened from the iPhone app (no web session there). */
+const APP_RETURN_URL = 'https://getnelsy.com/stripe/return?app=1';
+const APP_REFRESH_URL = 'https://getnelsy.com/stripe/return?app=1&expired=1';
+
+interface StripeSettingsProps {
+  /** Rendered inside the mobile app. Stripe opens in the phone's browser and the status reloads when she comes back. */
+  inApp?: boolean;
+  /** How the app hands a Stripe address to the phone's browser (see openExternalAfterWait in src/mobile/lib/native.ts). */
+  openInBrowser?: (url: string) => void;
+}
+
+export default function StripeSettings({ inApp = false, openInBrowser }: StripeSettingsProps = {}) {
   const [profile, setProfile] = useState<DbProfileRow | null>(null);
   const [accountStatus, setAccountStatus] = useState<StripeAccountStatus | null>(null);
   const [loading, setLoading] = useState(true);
@@ -92,9 +103,10 @@ export default function StripeSettings() {
     }
   }, [selectedCountry]);
 
-  const fetchAll = useCallback(async () => {
+  /** quiet: reload behind the screen she is looking at (coming back from Stripe), without the full-page spinner. */
+  const fetchAll = useCallback(async (quiet = false) => {
     if (!isSupabaseConfigured || !supabase) { setLoading(false); return; }
-    setLoading(true);
+    if (!quiet) setLoading(true);
     setStatusError(null);
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -117,6 +129,14 @@ export default function StripeSettings() {
 
   useEffect(() => { void fetchAll(); }, [fetchAll]);
 
+  // In the app: she comes back from Stripe in the browser, so reload the status when the app is shown again.
+  useEffect(() => {
+    if (!inApp) return;
+    const onVisible = () => { if (document.visibilityState === 'visible') void fetchAll(true); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [inApp, fetchAll]);
+
   const [businessType, setBusinessType] = useState<'individual' | 'company'>('individual');
 
   const handleConnectStripe = async (linkType: 'account_onboarding' | 'account_update' = 'account_onboarding') => {
@@ -130,8 +150,8 @@ export default function StripeSettings() {
     try {
       const body: Record<string, string> = {
         link_type: linkType,
-        refresh_url: window.location.href,
-        return_url: `${window.location.origin}/stripe/return`,
+        refresh_url: inApp ? APP_REFRESH_URL : window.location.href,
+        return_url: inApp ? APP_RETURN_URL : `${window.location.origin}/stripe/return`,
       };
       if (linkType === 'account_onboarding' && !accountStatus?.connected) {
         body.country = selectedCountry;
@@ -155,6 +175,12 @@ export default function StripeSettings() {
       }
       const url = (data as { url?: string } | null)?.url;
       if (!url) throw new Error('Stripe did not return a link');
+      if (inApp) {
+        // The app's web view cannot show Stripe: the phone's browser opens it, the app stays here.
+        if (openInBrowser) openInBrowser(url);
+        else window.open(url, '_blank', 'noopener');
+        return;
+      }
       window.location.href = url;
     } catch (e) {
       const detail = e instanceof Error ? e.message : 'unknown';
@@ -198,6 +224,27 @@ export default function StripeSettings() {
   const currency = (profile?.business_currency as string | undefined) ?? accountStatus?.default_currency;
   const allowedCurrencies = country ? (COUNTRY_ALLOWED_CURRENCIES[country] ?? []) : [];
 
+  // ── Status not loaded ────────────────────────────────────────────────────────
+  // Without an answer from Stripe we do not know whether she is connected: never show the
+  // "connect" form on a guess, offer to load again.
+
+  if (statusError && !accountStatus) {
+    return (
+      <div className="max-w-lg">
+        <PageHeader />
+        <StatusCard
+          icon={<AlertCircle className="w-6 h-6 text-red-500" />}
+          iconBg="bg-red-50"
+          title="We could not load your payment status"
+          desc="Check your connection and try again. Nothing has changed on your account."
+          state="none"
+        >
+          <ActionButton onClick={() => void fetchAll()} loading={false} label="Try again" />
+        </StatusCard>
+      </div>
+    );
+  }
+
   // ── State A — No account ─────────────────────────────────────────────────────
 
   if (state === 'none') {
@@ -213,7 +260,7 @@ export default function StripeSettings() {
         >
           {/* Stripe logo */}
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-12 h-12 bg-[#635BFF]/10 rounded-2xl flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 bg-[#635BFF]/10 rounded-2xl flex items-center justify-center">
               <CreditCard className="w-6 h-6 text-[#635BFF]" />
             </div>
             <div>
@@ -360,6 +407,8 @@ export default function StripeSettings() {
 
   if (state === 'incomplete') {
     const due = accountStatus?.requirements_due ?? [];
+    // Several Stripe fields share one label (day, month and year of birth): list each label once.
+    const dueLabels = [...new Set(due.map(humanizeRequirement))];
     return (
       <div className="max-w-lg">
         <PageHeader />
@@ -372,8 +421,8 @@ export default function StripeSettings() {
         >
           {due.length > 0 && (
             <ul className="text-xs text-amber-700 space-y-1 mb-4 bg-amber-50 rounded-xl p-3">
-              {due.slice(0, 5).map((r) => <li key={r}>· {humanizeRequirement(r)}</li>)}
-              {due.length > 5 && <li>· and {due.length - 5} more…</li>}
+              {dueLabels.slice(0, 5).map((r) => <li key={r}>· {r}</li>)}
+              {dueLabels.length > 5 && <li>· and {dueLabels.length - 5} more…</li>}
             </ul>
           )}
           {connectError && (
@@ -454,7 +503,7 @@ export default function StripeSettings() {
         className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm mb-4"
       >
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center">
+          <div className="w-12 h-12 shrink-0 bg-emerald-100 rounded-2xl flex items-center justify-center">
             <CheckCircle className="w-6 h-6 text-emerald-600" />
           </div>
           <div>
@@ -564,7 +613,7 @@ function StatusCard({ icon, iconBg, title, desc, children }: StatusCardProps) {
       className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm mb-4"
     >
       <div className="flex items-center gap-3 mb-4">
-        <div className={`w-12 h-12 ${iconBg} rounded-2xl flex items-center justify-center`}>{icon}</div>
+        <div className={`w-12 h-12 shrink-0 ${iconBg} rounded-2xl flex items-center justify-center`}>{icon}</div>
         <div>
           <h2 className="text-lg font-bold text-[#1A1A1A]">{title}</h2>
           <p className="text-xs text-gray-500">{desc}</p>
@@ -677,7 +726,7 @@ function humanizeRequirement(req: string): string {
     'individual.id_number': 'National ID number',
     'business_profile.mcc': 'Business category',
     'business_profile.url': 'Business website',
-    'external_account': 'Bank account (IBAN)',
+    'external_account': 'Bank account',
     'tos_acceptance.date': 'Terms of service acceptance',
     'tos_acceptance.ip': 'Terms of service acceptance',
   };

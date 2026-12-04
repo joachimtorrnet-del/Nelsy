@@ -18,7 +18,7 @@ import { agendaApi } from '../../lib/agendaApi';
 import type { AgendaApi, AgendaData } from '../../lib/agendaApi';
 import {
   addDays, dayBlocks, dayKeyInTz, defaultStartMinutes, formatDay, gridBounds, minutesInTz, monthLabel, nextFreeStart, rangeDays,
-  formatRange, safeTimezone, weekDays, workingWindow, BLOCKING_STATUSES, GRID_STATUSES,
+  formatRange, safeTimezone, weekDays, workingWindow, BLOCKING_STATUSES, GRID_STATUSES, SLOT_HEIGHT, SLOT_HEIGHT_PHONE,
 } from '../../lib/agenda';
 import type { AgendaBooking, DayKey } from '../../lib/agenda';
 import { deviceTimezone } from '../../lib/timezone';
@@ -277,6 +277,7 @@ export default function Calendar({ profile, api = agendaApi, initialView, onData
         counts={counts}
         closed={closed}
         onSelect={selectDay}
+        onJump={(day) => { selectDay(day); track('calendar_date_jumped', { view }); }}
         onShiftWeek={(d) => selectDay(addDays(selected, d * 7))}
         onToday={() => selectDay(today)}
         onView={changeView}
@@ -360,6 +361,7 @@ export default function Calendar({ profile, api = agendaApi, initialView, onData
             autoFocus={!isNewPro}
             onSlot={(day, minutes) => openAdd('slot', day, minutes)}
             onBooking={(b) => setOpenBookingId(b.id)}
+            slotHeight={desktop ? SLOT_HEIGHT : SLOT_HEIGHT_PHONE}
           />
         </>
       )}

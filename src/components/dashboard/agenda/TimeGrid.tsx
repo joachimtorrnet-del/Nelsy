@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Video } from 'lucide-react';
 import {
-  blockRect, dayBlocks, formatDay, formatHourLabel, formatMinutes, formatRange, gridHeight, gridSlots, layoutColumns,
+  blockRect, clientInitials, dayBlocks, formatDay, formatHourLabel, formatMinutes, formatRange, gridHeight, gridSlots, layoutColumns,
   minuteToY, workingWindow, GRID_STATUSES, SLOT_HEIGHT, STATUS_META,
 } from '../../../lib/agenda';
 import type { AgendaBooking, AvailabilityWindow, ClosedDate, DayKey, GridBounds, TimeBlock } from '../../../lib/agenda';
@@ -26,7 +26,12 @@ interface TimeGridProps {
   autoFocus?: boolean;
   onSlot: (day: DayKey, minutes: number) => void;
   onBooking: (booking: AgendaBooking) => void;
+  /** Height of a 30 minute row. Phones pass a tighter one so most of a working day fits on screen. */
+  slotHeight?: number;
 }
+
+/** Under this width a block cannot show a name ("Chl…"): it shows the client's initials instead. */
+const TINY_BLOCK_PX = 64;
 
 const GUTTER = 'w-12 sm:w-14';
 
@@ -49,9 +54,26 @@ const NO_BLOCKS: TimeBlock[] = [];
  */
 export default function TimeGrid({
   days, bounds, bookings, availability, closedDates, timeBlocks = NO_BLOCKS, onTimeBlock, timezone, today, nowMin, hour12, focusKey, autoFocus = true, onSlot, onBooking,
+  slotHeight = SLOT_HEIGHT,
 }: TimeGridProps) {
   const compact = days.length > 1;
-  const height = gridHeight(bounds);
+  const dense = slotHeight < SLOT_HEIGHT;
+  const height = gridHeight(bounds, slotHeight);
+  const y = (minute: number) => minuteToY(minute, bounds, slotHeight);
+  // Width of the day columns, to know when side by side appointments get too narrow for a name.
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [gridWidth, setGridWidth] = useState(0);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const measure = () => setGridWidth(el.clientWidth);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const columnWidth = gridWidth / days.length;
   const slots = useMemo(() => gridSlots(bounds), [bounds]);
   const hours = slots.filter((m) => m % 60 === 0);
   const visible = useMemo(() => bookings.filter((b) => GRID_STATUSES.has(b.status)), [bookings]);
@@ -85,14 +107,14 @@ export default function TimeGrid({
     if (!parent) return;
     const header = parent.querySelector<HTMLElement>('[data-agenda-header]');
     const headerHeight = header?.offsetHeight ?? 0;
-    const y = el.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop;
+    const offset = el.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop;
     const room = Math.max(0, parent.clientHeight - headerHeight);
-    parent.scrollTop = Math.max(0, y - headerHeight - room * 0.3);
+    parent.scrollTop = Math.max(0, offset - headerHeight - room * 0.3);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey, focusMinute]);
 
   const showNow = days.includes(today) && nowMin >= bounds.startMin && nowMin <= bounds.endMin;
-  const nowY = minuteToY(nowMin, bounds);
+  const nowY = y(nowMin);
 
   return (
     <div className="relative flex pt-3 pb-4 pr-4 lg:pr-8" data-testid="time-grid">
@@ -102,7 +124,7 @@ export default function TimeGrid({
           <span
             key={m}
             className="absolute right-2 -translate-y-1/2 whitespace-nowrap text-[11px] font-medium tabular-nums text-gray-400"
-            style={{ top: minuteToY(m, bounds) }}
+            style={{ top: y(m) }}
           >
             {formatHourLabel(m, hour12)}
           </span>
@@ -118,10 +140,11 @@ export default function TimeGrid({
       </div>
 
       <div
+        ref={gridRef}
         className="relative grid min-w-0 flex-1"
         style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))`, height }}
       >
-        <div ref={focusRef} className="pointer-events-none absolute left-0 h-px w-px" style={{ top: minuteToY(focusMinute, bounds) }} aria-hidden="true" />
+        <div ref={focusRef} className="pointer-events-none absolute left-0 h-px w-px" style={{ top: y(focusMinute) }} aria-hidden="true" />
 
         {columns.map(({ day, blocks, window, blocked }, index) => {
           const dayLabel = formatDay(day, { weekday: 'long', month: 'long', day: 'numeric' });
@@ -135,10 +158,10 @@ export default function TimeGrid({
               {window ? (
                 <>
                   {window.startMin > bounds.startMin && (
-                    <div className="absolute inset-x-0 top-0" style={{ height: minuteToY(window.startMin, bounds), ...OFF_HOURS }} aria-hidden="true" />
+                    <div className="absolute inset-x-0 top-0" style={{ height: y(window.startMin), ...OFF_HOURS }} aria-hidden="true" />
                   )}
                   {window.endMin < bounds.endMin && (
-                    <div className="absolute inset-x-0 bottom-0" style={{ top: minuteToY(window.endMin, bounds), ...OFF_HOURS }} aria-hidden="true" />
+                    <div className="absolute inset-x-0 bottom-0" style={{ top: y(window.endMin), ...OFF_HOURS }} aria-hidden="true" />
                   )}
                 </>
               ) : (
@@ -155,7 +178,7 @@ export default function TimeGrid({
                   className={`absolute inset-x-0 border-t transition-colors hover:bg-[#F52B8C]/5 focus-visible:z-10 focus-visible:bg-[#F52B8C]/10 focus-visible:outline-none active:bg-[#F52B8C]/10 ${
                     m % 60 === 0 ? 'border-gray-200' : 'border-gray-100'
                   }`}
-                  style={{ top: minuteToY(m, bounds), height: SLOT_HEIGHT }}
+                  style={{ top: y(m), height: slotHeight }}
                 />
               ))}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-gray-200" aria-hidden="true" />
@@ -165,8 +188,8 @@ export default function TimeGrid({
                 const from = Math.max(startMin, bounds.startMin);
                 const to = Math.min(endMin, bounds.endMin);
                 if (to <= from) return null;
-                const top = minuteToY(from, bounds);
-                const blockHeight = minuteToY(to, bounds) - top;
+                const top = y(from);
+                const blockHeight = y(to) - top;
                 const range = formatRange(startMin, endMin, hour12);
                 return (
                   <button
@@ -186,12 +209,20 @@ export default function TimeGrid({
 
               {/* Appointments */}
               {blocks.map((block) => {
-                const rect = blockRect(block, bounds);
+                const rect = blockRect(block, bounds, slotHeight);
                 const b = block.booking;
                 const tone = TONE[STATUS_META[b.status].tone];
                 const range = formatRange(block.startMin, block.endMin, hour12);
-                const short = rect.height < SLOT_HEIGHT * 1.5;
                 const narrow = compact || block.columns > 1;
+                // Side by side appointments in a narrow column: initials stay readable where a name would be cut to "Chl…".
+                const tiny = block.columns > 1 && columnWidth > 0 && columnWidth / block.columns < TINY_BLOCK_PX;
+                // How many lines of text fit. The roomy desktop rows keep their one or three lines.
+                const lines = dense
+                  ? (rect.height < (tiny ? 34 : 46) ? 1 : rect.height < 66 ? 2 : 3)
+                  : (rect.height < SLOT_HEIGHT * 1.5 ? 1 : 3);
+                const short = lines === 1;
+                const startLabel = formatMinutes(block.startMin, hour12);
+                const note = b.status === 'no_show' ? ' · No-show' : b.status === 'pending' ? ' · Pending' : '';
                 return (
                   <div
                     key={b.id}
@@ -202,32 +233,52 @@ export default function TimeGrid({
                       type="button"
                       onClick={() => onBooking(b)}
                       aria-label={`${b.clientName}, ${b.serviceName}, ${range}, ${STATUS_META[b.status].label}${b.online ? ', video call' : ''}`}
-                      className={`group relative flex h-full w-full overflow-hidden rounded-xl text-left transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-1 ${tone.block} ${
+                      className={`group relative flex h-full w-full overflow-hidden text-left transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-1 ${dense && short ? 'rounded-lg' : 'rounded-xl'} ${tone.block} ${
                         b.status === 'pending' ? 'outline-dashed outline-1 -outline-offset-1 outline-amber-300' : ''
                       }`}
                     >
                       <span className={`w-1 flex-shrink-0 ${tone.bar}`} aria-hidden="true" />
-                      <span className={`flex min-w-0 flex-1 flex-col ${narrow ? 'px-1.5' : 'px-2.5'} ${short ? 'justify-center py-0.5' : 'py-1.5'}`}>
-                        <span className="flex items-center gap-1.5">
-                          {!(compact && block.columns > 1) && <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${tone.dot}`} aria-hidden="true" />}
-                          <span className={`min-w-0 flex-1 truncate font-semibold leading-tight ${narrow ? 'text-[12px]' : 'text-[14px]'} ${b.status === 'no_show' ? 'line-through decoration-1' : ''}`}>
-                            {b.clientName || 'Client'}
+                      {tiny ? (
+                        <span className={`flex min-w-0 flex-1 flex-col px-1 ${short ? 'justify-center' : 'py-1'}`}>
+                          <span className={`whitespace-nowrap text-[12px] font-bold leading-tight tracking-wide ${b.status === 'no_show' ? 'line-through decoration-1' : ''}`}>
+                            {clientInitials(b.clientName)}
                           </span>
-                          {b.online && <Video className="h-3.5 w-3.5 flex-shrink-0 text-[#C2186F]" aria-hidden="true" />}
-                          {short && !narrow && (
-                            <span className="flex-shrink-0 text-[11px] font-medium tabular-nums opacity-70">{formatMinutes(block.startMin, hour12)}</span>
+                          {!short && (
+                            <span className="whitespace-nowrap text-[10px] font-medium tabular-nums leading-snug opacity-70">
+                              {startLabel.replace(/ (AM|PM)$/, (_, p: string) => p[0].toLowerCase())}
+                            </span>
                           )}
                         </span>
-                        {!short && (
-                          <>
-                            <span className={`truncate leading-snug opacity-80 ${narrow ? 'text-[11px]' : 'text-[13px]'}`}>{b.serviceName}</span>
-                            <span className={`truncate font-medium tabular-nums leading-snug opacity-60 ${narrow ? 'text-[10px]' : 'text-[12px]'}`}>
-                              {narrow ? formatMinutes(block.startMin, hour12) : range}
-                              {b.status === 'no_show' ? ' · No-show' : b.status === 'pending' ? ' · Pending' : ''}
+                      ) : (
+                        <span className={`flex min-w-0 flex-1 flex-col ${narrow ? 'px-1.5' : 'px-2.5'} ${short ? 'justify-center py-0.5' : dense ? 'py-1' : 'py-1.5'}`}>
+                          <span className="flex items-center gap-1.5">
+                            {!(compact && block.columns > 1) && <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${tone.dot}`} aria-hidden="true" />}
+                            <span className={`min-w-0 flex-1 truncate font-semibold leading-tight ${narrow ? 'text-[12px]' : dense && short ? 'text-[13px]' : 'text-[14px]'} ${b.status === 'no_show' ? 'line-through decoration-1' : ''}`}>
+                              {b.clientName || 'Client'}
                             </span>
-                          </>
-                        )}
-                      </span>
+                            {b.online && <Video className="h-3.5 w-3.5 flex-shrink-0 text-[#C2186F]" aria-hidden="true" />}
+                            {short && !narrow && (
+                              <span className="flex-shrink-0 text-[11px] font-medium tabular-nums opacity-70">{startLabel}</span>
+                            )}
+                          </span>
+                          {lines === 2 && (
+                            // Two lines: the time first, then as much of the service as fits.
+                            <span className={`truncate leading-snug opacity-70 ${narrow ? 'text-[11px]' : 'text-[12.5px]'}`}>
+                              <span className="font-medium tabular-nums">{narrow ? startLabel : range}</span>
+                              {note || (narrow ? '' : ` · ${b.serviceName}`)}
+                            </span>
+                          )}
+                          {lines === 3 && (
+                            <>
+                              <span className={`truncate leading-snug opacity-80 ${narrow ? 'text-[11px]' : 'text-[13px]'}`}>{b.serviceName}</span>
+                              <span className={`truncate font-medium tabular-nums leading-snug opacity-60 ${narrow ? 'text-[10px]' : 'text-[12px]'}`}>
+                                {narrow ? startLabel : range}
+                                {note}
+                              </span>
+                            </>
+                          )}
+                        </span>
+                      )}
                     </button>
                   </div>
                 );

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  addDays, blockRect, dayBlocks, dayBounds, dayKeyInTz, dayOfWeek, defaultStartMinutes, findConflicts,
+  addDays, addMonths, blockRect, clientInitials, monthGrid, monthKey, dayBlocks, dayBounds, dayKeyInTz, dayOfWeek, defaultStartMinutes, findConflicts,
   formatDuration, formatHourLabel, formatMinutes, formatRange, gridBounds, gridHeight, gridSlots, groupByDay,
   knownClients, layoutColumns, matchClients, minuteToY, minutesInTz, monthLabel, nextFreeStart, parseTimeInput, paymentSummary,
   rangeDays, relativeDayLabel, safeTimezone, weekDays, workingWindow, zonedToUtc, SLOT_HEIGHT,
@@ -347,5 +347,51 @@ describe('list and defaults', () => {
     expect(matchClients(clients, 'em').map((c) => c.name)).toEqual(['Emma Roy']);
     expect(matchClients(clients, '')).toEqual([]);
     expect(matchClients(clients, 'Emma Roy')).toEqual([]);
+  });
+});
+
+describe('month calendar', () => {
+  it('moves month keys across a year boundary', () => {
+    expect(monthKey('2026-12-04')).toBe('2026-12');
+    expect(addMonths('2026-12', 1)).toBe('2027-01');
+    expect(addMonths('2027-01', -1)).toBe('2026-12');
+    expect(addMonths('2026-03', -14)).toBe('2025-01');
+  });
+
+  it('builds full weeks that cover the month, Monday first', () => {
+    const weeks = monthGrid('2026-12', 1);
+    expect(weeks[0]).toEqual(['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06']);
+    expect(weeks).toHaveLength(5);
+    expect(weeks[4][6]).toBe('2027-01-03');
+    expect(weeks.every((w) => w.length === 7)).toBe(true);
+    expect(weeks.flat().filter((d) => d.startsWith('2026-12'))).toHaveLength(31);
+  });
+
+  it('starts on Sunday when the locale does', () => {
+    const weeks = monthGrid('2026-12', 0);
+    expect(weeks[0][0]).toBe('2026-11-29');
+    expect(weeks[weeks.length - 1][6]).toBe('2027-01-02');
+  });
+
+  it('needs no extra row for a month that fills its weeks exactly, and six rows for a long one', () => {
+    // February 2027 starts on a Monday and has 28 days.
+    expect(monthGrid('2027-02', 1)).toHaveLength(4);
+    // August 2026 starts on a Saturday: 6 rows with Monday first.
+    expect(monthGrid('2026-08', 1)).toHaveLength(6);
+  });
+});
+
+describe('client initials', () => {
+  it('takes the first and the last name', () => {
+    expect(clientInitials('Chloé Martin')).toBe('CM');
+    expect(clientInitials('jade')).toBe('J');
+    expect(clientInitials('Marie-Anne de la Tour')).toBe('MT');
+    expect(clientInitials('  Sofia   R. ')).toBe('SR');
+    expect(clientInitials('Élodie Öz')).toBe('ÉÖ');
+  });
+
+  it('never returns an empty label', () => {
+    expect(clientInitials('')).toBe('?');
+    expect(clientInitials(' . ')).toBe('?');
   });
 });

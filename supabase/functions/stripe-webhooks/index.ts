@@ -24,7 +24,7 @@ function createPostHogClient() {
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
 import { esc, row, layout } from '../_shared/email.ts'
-import { isLiveSubscription, isTrialEndCancellation, profileStatusFor, shouldApplySubscriptionEvent } from '../_shared/trial.ts'
+import { isAbandonedCardSetup, isLiveSubscription, isTrialEndCancellation, profileStatusFor, shouldApplySubscriptionEvent } from '../_shared/trial.ts'
 import type { SubscriptionLike } from '../_shared/trial.ts'
 import { markProductOrderPaid } from '../_shared/product-orders.ts'
 // Pro's own policy when stored, else neutral "contact the studio" wording (no invented policy).
@@ -302,7 +302,10 @@ serve(async (req) => {
 
       case 'customer.subscription.created':
       case 'customer.subscription.updated': {
-        const subscription = event.data.object as Stripe.Subscription
+        // Stripe does not guarantee the order of events and retries old ones: always work from the
+        // subscription as it is now, so a late "card still pending" event cannot unpublish a live page.
+        let subscription = event.data.object as Stripe.Subscription
+        try { subscription = await stripe.subscriptions.retrieve(subscription.id) } catch (e) { console.error('subscription refresh failed, using event payload:', e) }
         const customerId = subscription.customer as string
 
         const { data: profile } = await supabase
@@ -503,10 +506,13 @@ serve(async (req) => {
         const subscription = event.data.object as Stripe.Subscription
         const { data: profile } = await supabase
           .from('profiles')
-          .select('id, email, full_name')
+          .select('id, email, full_name, stripe_subscription_id')
           .eq('stripe_customer_id', subscription.customer as string)
           .single()
         if (!profile?.email || !subscription.trial_end) break
+        // Only the subscription her page runs on: not one she replaced, not a card form she never finished.
+        if (profile.stripe_subscription_id && profile.stripe_subscription_id !== subscription.id) break
+        if (isAbandonedCardSetup(subscription as unknown as SubscriptionLike)) break
         // She already cancelled: the trial simply ends, no reminder and no request for a card.
         if (subscription.cancel_at_period_end) break
 
@@ -564,6 +570,22 @@ serve(async (req) => {
         const priceId = setupIntent.metadata?.price_id
         const userId = setupIntent.metadata?.supabase_user_id
         const plan = setupIntent.metadata?.plan ?? 'pro'
+
+        // Card-first signup: the card was confirmed on the subscription's own pending SetupIntent (no
+        // price_id in its metadata). Stripe normally makes it the subscription's default card; make
+        // sure of it, so the trial is not cancelled at its end for "no payment method".
+        if (customerId && !priceId && setupIntent.payment_method) {
+          try {
+            const { data: owner } = await supabase.from('profiles').select('stripe_subscription_id').eq('stripe_customer_id', customerId).single()
+            if (owner?.stripe_subscription_id) {
+              const sub = await stripe.subscriptions.retrieve(owner.stripe_subscription_id)
+              if ((sub.status === 'trialing' || sub.status === 'active') && !sub.default_payment_method) {
+                await stripe.subscriptions.update(sub.id, { default_payment_method: setupIntent.payment_method as string })
+              }
+            }
+          } catch (e) { console.error('setup_intent.succeeded default card:', e) }
+          break
+        }
 
         // Only handle our onboarding SetupIntents (they have price_id in metadata)
         if (!customerId || !priceId || !userId) break

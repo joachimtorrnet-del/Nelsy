@@ -23,6 +23,17 @@ export function openExternal(url: string) {
   window.open(url, '_blank', 'noopener');
 }
 
+/**
+ * Same, for an address that only arrives after a request (a Stripe link made by the server).
+ * By then the tap is over, and the iPhone web view silently refuses window.open outside a tap.
+ * A plain navigation to an outside address is always handed to the phone's browser by Capacitor,
+ * and the app stays on its screen. In a desktop browser a new tab keeps the app open.
+ */
+export function openExternalAfterWait(url: string) {
+  if (isNative()) window.location.href = url;
+  else window.open(url, '_blank', 'noopener');
+}
+
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);

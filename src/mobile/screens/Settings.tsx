@@ -49,6 +49,8 @@ function Card({ icon, title, children, defaultOpen = false }: { icon: ReactNode;
   );
 }
 
+const FROM_SETTINGS = { from: '/settings', fromLabel: 'Settings' };
+
 function Row({ icon, label, value, onClick, to, external }: { icon?: ReactNode; label: string; value?: string; onClick?: () => void; to?: string; external?: boolean }) {
   const inner = (
     <>
@@ -62,7 +64,8 @@ function Row({ icon, label, value, onClick, to, external }: { icon?: ReactNode; 
   );
   const cls = 'flex min-h-[56px] w-full items-center gap-3 text-left';
   return to ? (
-    <Link to={to} className={cls}>
+    // Screens opened from here come back here, whatever their usual parent is.
+    <Link to={to} state={FROM_SETTINGS} className={cls}>
       {inner}
     </Link>
   ) : (
@@ -149,7 +152,7 @@ export default function Settings() {
             )}
             {/* iPhone, no live plan: the plan screen (Apple purchase or restore). */}
             {platform() === 'ios' && data.billingProvider !== 'apple' && !['active', 'trialing', 'trial', 'past_due'].includes(data.subscriptionStatus ?? '') && (
-              <Link to="/plan" className="mt-3 flex h-11 w-full items-center justify-center rounded-full text-[14px] font-bold text-white" style={{ backgroundColor: '#F52B8C' }}>
+              <Link to="/plan" state={FROM_SETTINGS} className="mt-3 flex h-11 w-full items-center justify-center rounded-full text-[14px] font-bold text-white" style={{ backgroundColor: '#F52B8C' }}>
                 See my plan
               </Link>
             )}
@@ -164,15 +167,15 @@ export default function Settings() {
               </button>
             )}
           </div>
-          <Row icon={<Banknote size={18} />} label="Income" value="What you collected, balance and payouts" to="/income" />
-          <Row icon={<Wallet size={18} />} label="Stripe payments" value={data.stripeConnected ? 'Connected: clients can pay online' : 'Not connected yet: set it up to take deposits'} onClick={() => openExternal(WEB.payouts)} external />
+          <Row icon={<Banknote size={18} />} label="Income" value="Collected, balance and payouts" to="/income" />
+          <Row icon={<Wallet size={18} />} label="Stripe payments" value={data.stripeConnected ? 'Connected: clients can pay online' : 'Not connected yet: tap to set it up'} to="/stripe-setup" />
           {data.mode !== 'demo' && <Row icon={<KeyRound size={18} />} label="Password" value="Change your password" onClick={() => setPasswordOpen(true)} />}
           {data.mode === 'demo' ? (
             <Row icon={<User size={18} />} label="Profile" value={`${data.fullName} · ${data.email}`} onClick={() => openExternal(WEB.settings)} external />
           ) : (
             <Row icon={<User size={18} />} label="Profile" value={`${data.fullName} · ${data.email}`} onClick={() => setProfileOpen(true)} />
           )}
-          <Row icon={<Clock size={18} />} label="Hours and booking rules" value="Opening hours, notice, time between clients" to="/settings/hours" />
+          <Row icon={<Clock size={18} />} label="Hours and booking rules" value="Hours, notice and time between clients" to="/settings/hours" />
           <Row icon={<Contact size={18} />} label="Clients" value="Visits, contact details and your notes" to="/customers" />
           <Row icon={<Users size={18} />} label="Audience" value="Your contacts list" to="/audience" />
           <Row icon={<Gift size={18} />} label="Refer a nail tech" value="Share your link and follow your referrals" to="/referrals" />

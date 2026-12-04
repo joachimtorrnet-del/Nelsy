@@ -133,7 +133,7 @@ export default function Home() {
         <div className={`mx-4 mt-4 p-5 ${card}`}>
           <p className="text-[18px] font-extrabold leading-snug">Get paid when clients book</p>
           <p className="mt-1 text-[13.5px] leading-relaxed text-gray-500">Connect Stripe to take deposits or full payments online. They go straight to you, with 0% Nelsy commission.</p>
-          <button type="button" onClick={() => openExternal(WEB.payouts)} className="mt-4 flex h-[52px] w-full items-center justify-center rounded-2xl text-[16px] font-bold text-white active:opacity-85" style={{ backgroundColor: PINK }}>
+          <button type="button" onClick={() => navigate('/stripe-setup', { state: { from: '/home', fromLabel: 'Home' } })} className="mt-4 flex h-[52px] w-full items-center justify-center rounded-2xl text-[16px] font-bold text-white active:opacity-85" style={{ backgroundColor: PINK }}>
             Connect Stripe
           </button>
           <button type="button" onClick={() => navigate('/income')} className="mt-1 flex h-11 w-full items-center justify-center text-[14px] font-semibold text-gray-500">

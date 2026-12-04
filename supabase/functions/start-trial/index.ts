@@ -73,13 +73,11 @@ serve(async (req) => {
       : []
     const decision = decideTrial(subs as unknown as SubscriptionLike[])
 
-    if (body.check) {
-      return json({ eligible: decision.action === 'start_trial', alreadySubscribed: decision.action === 'reuse' })
-    }
-
     if (decision.action === 'reuse') {
       const sub = subs.find((s) => s.id === decision.subscription.id)!
-      // Repair a profile that missed the earlier write (e.g. tab closed mid-request).
+      // Repair a profile that missed the earlier write (tab closed mid-request, webhook missed).
+      // Runs for the read-only check too: otherwise the dashboard and the signup page send her
+      // back and forth while her page stays offline.
       const status = profileStatusFor(sub as unknown as SubscriptionLike)
       if (profile?.stripe_subscription_id !== sub.id || profile?.subscription_status !== status) {
         await supabase.from('profiles').update({
@@ -91,8 +89,14 @@ serve(async (req) => {
           updated_at: new Date().toISOString(),
         }).eq('id', user.id)
       }
+      if (body.check) return json({ eligible: false, alreadySubscribed: true })
       return json({ alreadySubscribed: true, status: sub.status, subscriptionId: sub.id, trialEnd: iso(sub.trial_end) })
     }
+
+    if (body.check) {
+      return json({ eligible: decision.action === 'start_trial', alreadySubscribed: decision.action === 'reuse' })
+    }
+
 
     if (!customerId) {
       const customer = await stripe.customers.create(

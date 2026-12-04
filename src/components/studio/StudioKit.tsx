@@ -5,6 +5,7 @@ import { track } from '@/lib/analytics';
 import { KIT_DISCLOSURE, getPublicKit, recordKitClick } from '@/lib/kit';
 import type { PublicKit, PublicKitItem } from '@/lib/kit';
 import type { ProductsTone } from './StudioProducts';
+import { isExampleProfileId } from '@/lib/templateDemos';
 
 interface Props {
   profileId: string;
@@ -18,7 +19,7 @@ interface Props {
 function useStudioKit(profileId: string): PublicKit | null {
   const [kit, setKit] = useState<PublicKit | null>(null);
   useEffect(() => {
-    if (!profileId) return;
+    if (!profileId || isExampleProfileId(profileId)) return;
     let cancelled = false;
     getPublicKit(profileId).then((k) => { if (!cancelled) setKit(k); }).catch(() => undefined);
     return () => { cancelled = true; };

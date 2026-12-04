@@ -234,7 +234,14 @@ function CashOutModal({ currency, amount, onConfirm, onCancel, loading }: CashOu
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function Revenue({ onSetupPayments }: { /** The app opens the Stripe setup in the browser instead of following the dashboard link. */ onSetupPayments?: () => void } = {}) {
+interface RevenueProps {
+  /** The app opens the Stripe setup in the browser instead of following the dashboard link. */
+  onSetupPayments?: () => void;
+  /** How the app hands an outside address to the phone's browser (see openExternalAfterWait in src/mobile/lib/native.ts). */
+  openInBrowser?: (url: string) => void;
+}
+
+export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps = {}) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [balance, setBalance] = useState<StripeBalance | null>(null);
   const [balanceLoading, setBalanceLoading] = useState(true);
@@ -727,7 +734,8 @@ export default function Revenue({ onSetupPayments }: { /** The app opens the Str
               try {
                 const { data, error } = await supabase.functions.invoke('create-stripe-dashboard-link');
                 if (error || !data?.url) throw new Error('Could not open the Stripe dashboard');
-                window.open(data.url as string, '_blank', 'noopener');
+                if (openInBrowser) openInBrowser(data.url as string);
+                else window.open(data.url as string, '_blank', 'noopener');
               } catch (e) {
                 alert(e instanceof Error ? e.message : 'Something went wrong');
               }

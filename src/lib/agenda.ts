@@ -67,6 +67,8 @@ export const DEFAULT_TIMEZONE = 'Europe/Paris';
 export const SLOT_MINUTES = 30;
 /** Height of one 30 minute row. 48px keeps every tap target above 44px. */
 export const SLOT_HEIGHT = 48;
+/** Phones: a tighter row, so most of a working day fits on one screen (about 6 to 7 hours instead of 4). */
+export const SLOT_HEIGHT_PHONE = 28;
 
 // ── Timezone ─────────────────────────────────────────────────────────────────
 
@@ -193,6 +195,40 @@ export function monthLabel(days: DayKey[]): string {
   return sameYear
     ? `${a} / ${formatDay(last, { month: 'short', year: 'numeric' })}`
     : `${a} ${first.slice(0, 4)} / ${formatDay(last, { month: 'short', year: 'numeric' })}`;
+}
+
+/** "2026-12" of a day key. */
+export function monthKey(day: DayKey): string {
+  return day.slice(0, 7);
+}
+
+/** A month key moved by `n` months: addMonths('2026-12', 1) is '2027-01'. */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + n, 1));
+  return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}`;
+}
+
+/**
+ * The weeks of a month calendar: full rows of 7 day keys, with the last days of the month
+ * before and the first days of the month after filling the first and last rows.
+ */
+export function monthGrid(month: string, weekStartsOn = 1): DayKey[][] {
+  const first = `${month}-01`;
+  const start = weekDays(first, weekStartsOn)[0];
+  const weeks: DayKey[][] = [];
+  for (let day = start; weeks.length === 0 || monthKey(day) === month; day = addDays(day, 7)) {
+    weeks.push(rangeDays(day, 7));
+  }
+  return weeks;
+}
+
+/** "Chloé Martin" gives "CM", "Jade" gives "J": what a block shows when it is too narrow for a name. */
+export function clientInitials(name: string): string {
+  const words = name.trim().split(/[\s-]+/).filter((w) => /\p{L}|\p{N}/u.test(w));
+  if (words.length === 0) return '?';
+  const first = (w: string) => (w.match(/\p{L}|\p{N}/u)?.[0] ?? '').toUpperCase();
+  return words.length === 1 ? first(words[0]) : first(words[0]) + first(words[words.length - 1]);
 }
 
 /** "Today", "Tomorrow", "Yesterday" or "Sat, Nov 28". */

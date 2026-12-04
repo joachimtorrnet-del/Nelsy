@@ -8,8 +8,9 @@ import Products from '@/pages/dashboard/Products';
 import Kit from '@/pages/dashboard/Kit';
 import Revenue from '@/pages/dashboard/Revenue';
 import Referrals from '@/pages/dashboard/Referrals';
-import { openExternal } from '../lib/native';
-import { WEB, WEB_ORIGIN } from '../lib/constants';
+import StripeSettings from '@/pages/dashboard/StripeSettings';
+import { openExternal, openExternalAfterWait } from '../lib/native';
+import { WEB_ORIGIN } from '../lib/constants';
 import { useProData } from '../hooks/useProData';
 import { DemoBanner, EmptyState } from '../components/ui';
 
@@ -87,6 +88,7 @@ function useRefreshOnLeave() {
 
 export function ProductsScreen() {
   const { data } = useProData();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const wanted = params.get('new');
   useRefreshOnLeave();
@@ -99,8 +101,8 @@ export function ProductsScreen() {
         <Products
           initialNew={wanted === 'digital' || wanted === 'free' ? wanted : undefined}
           profile={{ id: data.profileId, slug: data.slug, plan: data.plan, business_currency: data.currency, stripe_onboarding_complete: data.stripeConnected }}
-          // The only place this page sends her elsewhere: connecting Stripe, which lives on the website.
-          onNavigate={(tab) => { if (tab === 'stripe') openExternal(WEB.payouts); }}
+          // Connecting Stripe has its own screen in the app.
+          onNavigate={(tab) => { if (tab === 'stripe') navigate('/stripe-setup', { state: { from: '/studio/products', fromLabel: 'Products' } }); }}
         />
       )}
     </Shell>
@@ -125,6 +127,7 @@ export function KitScreen() {
 
 export function IncomeScreen() {
   const { data } = useProData();
+  const navigate = useNavigate();
   if (!data) return null;
   return (
     <Shell back="/home" backLabel="Home">
@@ -132,8 +135,8 @@ export function IncomeScreen() {
         <DemoOnly what="See what you collected, your Stripe balance and your payouts" />
       ) : (
         <div className="px-4 pb-10 pt-3">
-          {/* Connecting Stripe happens on the website: Stripe requires its own hosted form. */}
-          <Revenue onSetupPayments={() => openExternal(WEB.payouts)} />
+          {/* Stripe setup has its own screen; Stripe's hosted form opens in the phone's browser from there. */}
+          <Revenue openInBrowser={openExternalAfterWait} onSetupPayments={() => navigate('/stripe-setup', { state: { from: '/income', fromLabel: 'Income' } })} />
         </div>
       )}
     </Shell>
@@ -149,6 +152,24 @@ export function ReferralsScreen() {
         <DemoOnly what="Share your link and follow your referrals" />
       ) : (
         <Referrals profile={{ id: data.profileId, slug: data.slug }} onOpenTerms={() => openExternal(`${WEB_ORIGIN}/affiliates/terms`)} />
+      )}
+    </Shell>
+  );
+}
+
+/** Connect or finish Stripe from the app: same screen as the website, Stripe's form opens in the browser. */
+export function StripeSetupScreen() {
+  const { data } = useProData();
+  useRefreshOnLeave();
+  if (!data) return null;
+  return (
+    <Shell back="/settings" backLabel="Settings">
+      {data.mode === 'demo' ? (
+        <DemoOnly what="Connect Stripe to take deposits and online payments" />
+      ) : (
+        <div className="px-4 pb-10 pt-3">
+          <StripeSettings inApp openInBrowser={openExternalAfterWait} />
+        </div>
       )}
     </Shell>
   );

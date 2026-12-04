@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProData } from '../hooks/useProData';
@@ -173,6 +174,34 @@ export default function Onboarding() {
     setAppleBusy(true);
     setAppleNote('');
     try { await afterApple(await restoreIap(), 'restore'); } finally { setAppleBusy(false); }
+  };
+
+  // Keyboard open (a text field has focus): the screen tightens so every field stays visible above
+  // the keyboard, and the button area scrolls with the page instead of covering the fields.
+  const [typing, setTyping] = useState(false);
+  const blurTimer = useRef<number | undefined>(undefined);
+  const onFocusIn = (e: React.FocusEvent) => {
+    if (!(e.target instanceof HTMLInputElement)) return;
+    window.clearTimeout(blurTimer.current);
+    setTyping(true);
+  };
+  // Moving from one field to the next blurs then focuses: wait a moment, then look at what really
+  // has focus (a field that was removed from the page never sends a blur).
+  const onFocusOut = () => {
+    window.clearTimeout(blurTimer.current);
+    blurTimer.current = window.setTimeout(() => setTyping(document.activeElement instanceof HTMLInputElement), 150);
+  };
+  useEffect(() => () => window.clearTimeout(blurTimer.current), []);
+  /** Keyboard "next" / "return": jump to the next field instead of closing the keyboard. */
+  const onFieldKey = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Enter' || !(e.target instanceof HTMLInputElement)) return;
+    // The country search has its own list: Return there must not submit the screen behind it.
+    if (e.target.closest('[data-country-picker]')) return;
+    e.preventDefault();
+    const fields = [...e.currentTarget.querySelectorAll<HTMLInputElement>('input:not([type=hidden])')].filter((f) => !f.closest('[data-country-picker]'));
+    const next = fields[fields.indexOf(e.target) + 1];
+    if (next) next.focus();
+    else { e.target.blur(); void onNext(); }
   };
 
   const name: StepName = STEPS[step];
@@ -503,7 +532,7 @@ export default function Onboarding() {
         <div className="mt-3 flex h-[30px] items-center justify-center">
           <Logo size={30} textSize={31} gap={10} />
         </div>
-        <div className="mt-[104px]">
+        <div className={`transition-[margin] duration-200 ${typing ? 'mt-6' : 'mt-[104px]'}`}>
           <Title sub="Let's get you booked!">Hey 👋</Title>
         </div>
         <div className="mt-[29px] space-y-4">
@@ -515,6 +544,7 @@ export default function Onboarding() {
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
+              enterKeyHint="next"
               value={form.username}
               onChange={(e) => set({ username: e.target.value.toLowerCase().replace(/\s/g, '-').replace(/[^a-z0-9-_]/g, '') })}
             />
@@ -528,6 +558,9 @@ export default function Onboarding() {
             inputMode="email"
             autoComplete="email"
             autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             value={form.email}
             onChange={(e) => set({ email: e.target.value.trim() })}
           />
@@ -540,17 +573,17 @@ export default function Onboarding() {
       <>
         <p className="mt-[15px] text-center text-[16.5px] font-medium" style={{ color: MUTED }}>
           Already have an account?{' '}
-          <button type="button" onClick={() => navigate('/login')} className="font-bold underline underline-offset-2" style={{ color: PINK }}>
+          <button type="button" onClick={() => navigate('/login')} className="-my-3 inline-flex h-11 items-center font-bold underline underline-offset-2" style={{ color: PINK }}>
             Log in
           </button>
         </p>
         <p className="mx-auto mt-[22px] max-w-[310px] text-center text-[12px] leading-[1.35] tracking-[0.01em]" style={{ color: MUTED }}>
           By signing up, you accept our{' '}
-          <button type="button" className="underline" onClick={() => openExternal(WEB.terms)}>
+          <button type="button" className="-my-3 py-3 underline" onClick={() => openExternal(WEB.terms)}>
             Terms and Conditions
           </button>
           , and acknowledge you have read our{' '}
-          <button type="button" className="underline" onClick={() => openExternal(WEB.privacy)}>
+          <button type="button" className="-my-3 py-3 underline" onClick={() => openExternal(WEB.privacy)}>
             Privacy Policy
           </button>
           .
@@ -560,7 +593,7 @@ export default function Onboarding() {
   } else if (name === 'details') {
     body = (
       <>
-        <div className="pt-[150px]">
+        <div className={`transition-[padding] duration-200 ${typing ? 'pt-8' : 'pt-[150px]'}`}>
           <Title sub={`@${form.username || 'you'}, we need a little more info!`}>Share your details</Title>
         </div>
         <div className="mt-[29px] space-y-4">
@@ -569,6 +602,8 @@ export default function Onboarding() {
             aria-label="Full name"
             placeholder="Full Name*"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
             value={form.fullName}
             onChange={(e) => set({ fullName: e.target.value })}
           />
@@ -624,7 +659,7 @@ export default function Onboarding() {
         <div className="pt-[36px]">
           <Title step="Step 5/5">Did someone refer you?</Title>
         </div>
-        <div className="mt-[76px]">
+        <div className={`transition-[margin] duration-200 ${typing ? 'mt-8' : 'mt-[76px]'}`}>
           <PillInput
             icon={<User size={19} strokeWidth={1.8} />}
             aria-label="Who referred you"
@@ -632,6 +667,7 @@ export default function Onboarding() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
+            enterKeyHint="go"
             value={form.referredBy}
             onChange={(e) => set({ referredBy: e.target.value })}
           />
@@ -681,9 +717,11 @@ export default function Onboarding() {
     name === 'signup' ? (busy ? 'Creating your account...' : 'Get Started') : name === 'referral' ? 'Finish' : busy ? 'Saving...' : 'Next';
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-white pt-safe">
+    <div className="flex min-h-[100dvh] flex-col bg-white pt-safe" onFocus={onFocusIn} onBlur={onFocusOut} onKeyDown={onFieldKey}>
       <div className="flex-1 px-8">{body}</div>
-      <div className="sticky bottom-0 bg-white px-8 pb-safe">
+      {/* Pinned to the bottom of a full-height screen only: with the keyboard open (a field has focus, or the
+          web view is short) it scrolls with the page so it never sits on top of the fields. */}
+      <div className={`${typing ? '' : '[@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0'} bg-white px-8 pb-safe`}>
         <div className="pt-3">
           {above}
           <PrimaryPill onClick={() => void onNext()} disabled={busy}>
@@ -745,13 +783,21 @@ function PasswordField({ value, onChange }: { value: string; onChange: (v: strin
         placeholder="Password*"
         type={show ? 'text' : 'password'}
         autoComplete="new-password"
+        enterKeyHint="go"
         value={value}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onChange={(e) => onChange(e.target.value)}
         right={
           value ? (
-            <button type="button" onClick={() => setShow((s) => !s)} className="h-11 px-2 text-[13px] font-semibold" style={{ color: MUTED }}>
+            <button
+              type="button"
+              // Keep the focus (and the keyboard) in the password field while she taps Show / Hide.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setShow((s) => !s)}
+              className="h-11 min-w-[44px] px-2 text-[13px] font-semibold"
+              style={{ color: MUTED }}
+            >
               {show ? 'Hide' : 'Show'}
             </button>
           ) : null
@@ -779,6 +825,13 @@ function PhoneField({ value, onChange }: { value: string; onChange: (v: string) 
   const [country, setCountry] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
+  const numberRef = useRef<HTMLInputElement>(null);
+  // Closing the list hands the focus back to the number, so the keyboard stays up for the next thing she types.
+  const close = () => {
+    setOpen(false);
+    setQ('');
+    numberRef.current?.focus();
+  };
   const digits = value.replace(/^\+\d+\s?/, '');
   const selected =
     COUNTRY_CODES.find((c) => c.code === code && (!country || c.name === country)) ??
@@ -796,7 +849,9 @@ function PhoneField({ value, onChange }: { value: string; onChange: (v: string) 
           <span className="text-[16px]" style={{ color: INK }}>{selected.code}</span>
         </button>
         <input
+          ref={numberRef}
           aria-label="Phone number"
+          enterKeyHint="go"
           inputMode="tel"
           autoComplete="tel-national"
           value={digits}
@@ -806,13 +861,13 @@ function PhoneField({ value, onChange }: { value: string; onChange: (v: string) 
         />
       </div>
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white pt-safe">
+        <div data-country-picker className="fixed inset-0 z-50 flex flex-col bg-white pt-safe" role="dialog" aria-label="Country code">
           <div className="flex items-center gap-2 px-safe py-2">
             <div className="flex h-11 flex-1 items-center gap-2 rounded-full px-4" style={{ backgroundColor: FIELD }}>
               <Search size={18} style={{ color: FAINT }} />
-              <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search country" className="min-w-0 flex-1 bg-transparent text-[16px] outline-none" />
+              <input autoFocus aria-label="Search country" enterKeyHint="search" autoCorrect="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search country" className="min-w-0 flex-1 bg-transparent text-[16px] outline-none" />
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="flex h-11 w-11 items-center justify-center" aria-label="Close">
+            <button type="button" onClick={close} className="flex h-11 w-11 items-center justify-center" aria-label="Close">
               <X size={22} />
             </button>
           </div>
@@ -825,8 +880,7 @@ function PhoneField({ value, onChange }: { value: string; onChange: (v: string) 
                   setCountry(c.name);
                   setCode(c.code);
                   onChange(`${c.code} ${digits}`.trim());
-                  setOpen(false);
-                  setQ('');
+                  close();
                 }}
                 className="flex min-h-[48px] w-full items-center gap-3 px-safe text-left text-[15px] active:bg-gray-50"
               >

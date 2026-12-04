@@ -79,6 +79,7 @@ serve(async (req) => {
     }
 
     let customerId = existingProfile?.stripe_customer_id ?? null
+    let staleSubId: string | null = null
 
     // If there's already a pending subscription with a live setup intent, reuse it.
     // This handles the case where the user abandoned the payment step and came back.
@@ -89,16 +90,41 @@ serve(async (req) => {
         })
         const psi = existingSub.pending_setup_intent as Stripe.SetupIntent | null
 
-        // Same plan only: if she went back and switched monthly/yearly, a new subscription is created below.
-        const samePrice = existingSub.items.data[0]?.price?.id === priceId
-        if (psi?.client_secret && existingSub.status === 'trialing' && samePrice) {
-          // Still a valid pending setup — return the existing intent, no new subscription
+        // Card already saved on it (the webhook that should have told us was missed or is late):
+        // repair the profile and stop here, never open a second subscription.
+        if (!psi && (existingSub.status === 'trialing' || existingSub.status === 'active')) {
+          await supabase.from('profiles').update({
+            subscription_status: existingSub.status,
+            trial_ends_at: existingSub.trial_end ? new Date(existingSub.trial_end * 1000).toISOString() : null,
+            current_period_end: new Date(existingSub.current_period_end * 1000).toISOString(),
+            updated_at: new Date().toISOString(),
+          }).eq('id', user.id)
           return new Response(
-            JSON.stringify({ clientSecret: psi.client_secret, type: 'setup', subscriptionId: existingSub.id }),
+            JSON.stringify({ alreadySubscribed: true, subscriptionId: existingSub.id, subscription_status: existingSub.status }),
             { headers: { 'Content-Type': 'application/json', ...corsHeaders } },
           )
         }
-      } catch {
+
+        // Same plan only: if she went back and switched monthly/yearly, a new subscription is created below.
+        const samePrice = existingSub.items.data[0]?.price?.id === priceId
+        if (psi?.client_secret && existingSub.status === 'trialing') {
+          if (samePrice) {
+            // She left the card form and came back later: the 14 days count from today, as the
+            // screen says, not from her first visit.
+            await stripe.subscriptions.update(existingSub.id, {
+              trial_end: Math.floor(Date.now() / 1000) + 14 * 24 * 60 * 60,
+              proration_behavior: 'none',
+            })
+            return new Response(
+              JSON.stringify({ clientSecret: psi.client_secret, type: 'setup', subscriptionId: existingSub.id }),
+              { headers: { 'Content-Type': 'application/json', ...corsHeaders } },
+            )
+          }
+          // Other plan chosen: this card-less subscription is replaced below and cancelled after.
+          staleSubId = existingSub.id
+        }
+      } catch (reuseErr) {
+        console.error('create-subscription-intent reuse:', reuseErr instanceof Error ? reuseErr.message : reuseErr)
         // Subscription not found or already expired — fall through to create a new one
       }
     }
@@ -157,6 +183,11 @@ serve(async (req) => {
       stripe_subscription_id: subscription.id,
     }).eq('id', user.id)
     if (dbError) console.error('create-subscription-intent DB write error:', dbError.message)
+
+    // The profile now points at the new subscription: the replaced one (no card on it) can go.
+    if (staleSubId && staleSubId !== subscription.id) {
+      try { await stripe.subscriptions.cancel(staleSubId) } catch (e) { console.error('create-subscription-intent cancel stale:', e) }
+    }
 
     return new Response(
       JSON.stringify({ clientSecret, type, subscriptionId: subscription.id }),

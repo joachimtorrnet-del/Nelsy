@@ -156,6 +156,9 @@ const PERSONAS: Record<string, Persona> = {
   },
 };
 
+/** Example personas (template gallery, app demo mode) have no rows in the database: nothing to load for them. */
+export const isExampleProfileId = (id: string) => id.startsWith('demo-');
+
 export const TEMPLATE_DEMOS: Record<string, Omit<Merchant, 'theme_preset' | 'color_accent'>> = Object.fromEntries(
   Object.entries(PERSONAS).map(([id, p]) => [id, toMerchant(id, p)]),
 );

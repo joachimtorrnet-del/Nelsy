@@ -7,6 +7,7 @@ import {
 } from '@/lib/supabase-queries';
 import type { GalleryPhoto, Testimonial, BusinessHour } from '@/lib/supabase-queries';
 import type { ServiceCollection } from '@/types';
+import { isExampleProfileId } from '@/lib/templateDemos';
 
 interface UseStudioPublicResult {
   photos: GalleryPhoto[];
@@ -22,7 +23,7 @@ export function useStudioPublic(profileId: string): UseStudioPublicResult {
   const [collections, setCollections] = useState<ServiceCollection[]>([]);
 
   useEffect(() => {
-    if (!profileId) return;
+    if (!profileId || isExampleProfileId(profileId)) return;
     void Promise.all([
       getGalleryPhotos(profileId).then(setPhotos),
       getApprovedTestimonials(profileId).then(setTestimonials),

@@ -205,7 +205,7 @@ export default function ServiceEditor() {
   const onlinePay = mode !== 'on_arrival';
 
   return (
-    <div className="min-h-[100dvh] animate-screen-in bg-white px-safe pt-safe">
+    <div className="min-h-[100dvh] animate-screen-in bg-white pt-safe">
       <div className="px-4 pb-36">
         <button type="button" onClick={() => navigate('/studio')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
           <ArrowLeft size={18} /> My Studio
@@ -232,7 +232,7 @@ export default function ServiceEditor() {
                 <p className="text-[15px] font-semibold">Photo</p>
                 <p className="text-[13px] text-gray-500">{imageUrl ? 'Tap the photo to change it.' : 'Optional. Shown on your page.'}</p>
                 {imageUrl && (
-                  <button type="button" onClick={() => { setImageUrl(null); setImageChanged(true); }} className="mt-0.5 h-9 text-[13px] font-semibold text-[#B42318]">
+                  <button type="button" onClick={() => { setImageUrl(null); setImageChanged(true); }} className="-mb-2 h-11 text-[13px] font-semibold text-[#B42318]">
                     Remove photo
                   </button>
                 )}

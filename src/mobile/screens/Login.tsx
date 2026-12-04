@@ -110,11 +110,11 @@ export default function Login() {
         </p>
         <p className="mx-auto mb-4 mt-[10px] max-w-[310px] text-center text-[12px] leading-[1.35] tracking-[0.01em]" style={{ color: MUTED }}>
           By logging in, you accept our{' '}
-          <button type="button" className="underline" onClick={() => openExternal(WEB.terms)}>
+          <button type="button" className="-my-3 py-3 underline" onClick={() => openExternal(WEB.terms)}>
             Terms and Conditions
           </button>
           , and acknowledge you have read our{' '}
-          <button type="button" className="underline" onClick={() => openExternal(WEB.privacy)}>
+          <button type="button" className="-my-3 py-3 underline" onClick={() => openExternal(WEB.privacy)}>
             Privacy Policy
           </button>
           .

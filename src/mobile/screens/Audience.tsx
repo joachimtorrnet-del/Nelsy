@@ -105,7 +105,7 @@ export default function Audience() {
                     <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none" style={{ backgroundColor: s.bg, color: s.fg }}>
                       {s.label}
                     </span>
-                    <a href={`mailto:${c.email}`} aria-label={`Email ${c.email}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100">
+                    <a href={`mailto:${c.email}`} aria-label={`Email ${c.email}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100">
                       <Mail size={15} />
                     </a>
                   </div>

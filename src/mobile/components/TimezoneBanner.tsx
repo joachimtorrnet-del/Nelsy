@@ -53,7 +53,7 @@ export function TimezoneBanner() {
         type="button"
         onClick={() => void update()}
         disabled={status === 'saving'}
-        className="ml-7 mt-2 h-10 rounded-full bg-[#1A1A1A] px-4 text-[13px] font-bold text-white disabled:opacity-60"
+        className="ml-7 mt-2 h-11 rounded-full bg-[#1A1A1A] px-4 text-[13px] font-bold text-white disabled:opacity-60"
       >
         {status === 'saving' ? 'Updating...' : `Use ${timezoneCity(device)}`}
       </button>

@@ -56,14 +56,16 @@ export default function Welcome() {
         onScroll={onScroll}
         onTouchStart={() => setTouched(true)}
         onPointerDown={() => setTouched(true)}
-        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
-        style={{ marginTop: 55 }}
+        // Short screens (iPhone SE): less air and a smaller drawing, so both buttons stay on screen.
+        className="no-scrollbar mt-[55px] flex snap-x snap-mandatory overflow-x-auto [@media(max-height:720px)]:mt-4"
         aria-roledescription="carousel"
       >
         {SLIDES.map(({ Art, title, sub }, i) => (
           <section key={title} className="w-full shrink-0 snap-center overflow-hidden" aria-label={`${i + 1} of ${SLIDES.length}`}>
-            <Art />
-            <h1 className="mt-[37px] text-center text-[29px] font-extrabold leading-[1.2] tracking-[-0.01em]" style={{ color: INK }}>
+            <div className="[@media(max-height:720px)]:[zoom:0.8]">
+              <Art />
+            </div>
+            <h1 className="mt-[37px] text-center [@media(max-height:720px)]:mt-6 text-[29px] font-extrabold leading-[1.2] tracking-[-0.01em]" style={{ color: INK }}>
               {title}
             </h1>
             <p className="mt-[10px] px-4 text-center text-[17px]" style={{ color: MUTED }}>
@@ -83,7 +85,12 @@ export default function Welcome() {
       </div>
 
       {/* Dots sit in the top of the home-indicator area, like the reference */}
-      <div className="flex justify-center pb-safe pt-[36px]" style={{ marginBottom: -14 }} role="tablist">
+      <div
+        className="flex justify-center pt-[36px] [@media(max-height:720px)]:pt-3"
+        // 14px into the home-indicator area when the phone has one, never past the bottom of the screen.
+        style={{ paddingBottom: 'max(0px, calc(env(safe-area-inset-bottom, 0px) - 14px))' }}
+        role="tablist"
+      >
         {SLIDES.map((s, i) => (
           <button
             key={s.title}

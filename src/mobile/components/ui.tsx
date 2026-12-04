@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronLeft, Video } from 'lucide-react';
+import { ArrowLeft, Video } from 'lucide-react';
 import type { BookingStatus } from '../lib/types';
 import { demoLabelHidden } from '../lib/demo';
 import { PINK } from '../lib/constants';
@@ -132,8 +132,8 @@ export function BackHeader({ to, label, title }: { to: string; label: string; ti
   const from = (state as { from?: string; fromLabel?: string } | null) ?? null;
   return (
     <div className="px-4">
-      <Link to={from?.from ?? to} className="-ml-2 mt-1 inline-flex h-11 items-center gap-1 px-2 text-[15px] font-semibold text-gray-600">
-        <ChevronLeft size={20} /> {from?.fromLabel ?? label}
+      <Link to={from?.from ?? to} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
+        <ArrowLeft size={18} /> {from?.fromLabel ?? label}
       </Link>
       {title && <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">{title}</h1>}
     </div>
