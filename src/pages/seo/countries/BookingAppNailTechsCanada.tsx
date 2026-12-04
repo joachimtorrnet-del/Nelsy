@@ -38,7 +38,7 @@ const FACTS: { label: string; value: string }[] = [
   { label: 'Time zones', value: 'Your opening hours follow your own zone, from Pacific to Newfoundland time. The Stripe setup starts on Toronto time: change it if you are elsewhere.' },
   { label: 'What the client receives', value: 'An email confirmation and an email reminder 24 hours before. Nelsy does not send texts.' },
   { label: 'What you pay Nelsy', value: `${MONTHLY} a month, or ${YEARLY} a month billed yearly (${YEARLY_TOTAL} a year). These are US dollars, not Canadian: your bank converts.` },
-  { label: 'Trial', value: `${TRIAL_DAYS} days free, no card needed to start.` },
+  { label: 'Trial', value: `${TRIAL_DAYS} days free, card required to start.` },
 ];
 
 // One list for the page and for the structured data, so the two can never disagree.
@@ -324,7 +324,7 @@ export default function BookingAppNailTechsCanada() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Subscription billed in USD · 0% Nelsy commission
+              $0 today · Subscription billed in USD · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -13,7 +13,7 @@ import { SIGNUP_COPY } from '@/i18n/signup';
 import type { SignupCopy } from '@/i18n/signup';
 import { SITE_COPY } from '@/i18n/site';
 import { usePreferredLocale } from '@/i18n/preference';
-import { checkTrialEligibility, openAddCard, startTrial } from '@/lib/trial';
+import { checkTrialEligibility, createTrialCardIntent, startTrial } from '@/lib/trial';
 import { claimStoredReferral } from '@/lib/referrals';
 
 // Plan picked on the landing / pricing page (?plan=independent_yearly, legacy ?plan=yearly). Unavailable tiers fall back to Independent.
@@ -24,6 +24,8 @@ const SELECTED = (() => {
 const SELECTED_PLAN = PLANS[SELECTED.tier];
 const YEARLY_SAVING_PCT = Math.round((1 - SELECTED_PLAN.yearlyTotal / (SELECTED_PLAN.monthly * 12)) * 100);
 const PINK = '#F52B8C';
+// Stripe.js loads only when she reaches the card form
+const TrialCardForm = lazy(() => import('@/components/onboarding/TrialCardForm'));
 // ?next=affiliates (from /affiliates): land on the Referrals tab once the account is ready.
 const AFTER_SIGNUP = (() => {
   try { return new URLSearchParams(window.location.search).get('next') === 'affiliates' ? '/dashboard/referrals' : '/dashboard'; }
@@ -113,6 +115,8 @@ export default function Onboarding() {
   const [resumed, setResumed] = useState(false);
   // false: this account already used its free trial, the last screen reactivates with a payment
   const [trialEligible, setTrialEligible] = useState(true);
+  // Set once the trial subscription exists: the last screen shows its card form
+  const [card, setCard] = useState<{ secret: string; type: 'setup' | 'payment' } | null>(null);
 
   const name: StepName = STEPS[step];
   const viewedSteps = useRef<Set<number>>(new Set());
@@ -301,38 +305,45 @@ export default function Onboarding() {
     }
   };
 
-  // ── Screen 5: start the trial (no card) ───────────────────────────────────
-  // Free trial: the main button saves a card on Stripe (nothing is charged today), the small link
-  // below starts the same trial without one. The trial itself always starts first.
-  const beginTrial = async (withCard = false) => {
+  // ── Screen 5: start the trial (card required) ─────────────────────────────
+  // Free trial: the button opens the card form on this page. The card is saved on Stripe, nothing
+  // is charged today, and the page goes live when Stripe confirms the card.
+  const trialStarted = () => {
+    track('subscription_trial_started', { plan: formData.plan, trial_type: 'card' });
+    track('onboarding_completed', { plan: formData.plan, trial_type: 'card' });
+    sessionStorage.setItem('nelsy_onboarding_just_completed', '1');
+    navigate(AFTER_SIGNUP);
+  };
+
+  const beginTrial = async () => {
     const plan = planKey(SELECTED.tier, formData.plan);
     try {
       // Account created earlier (app, another tab): the claim is a no-op when already done or too late
       await claimStoredReferral();
+      let eligible = trialEligible;
+      if (eligible && resumed) {
+        // Returning account: make sure the free trial was not used before opening a card-first trial
+        try {
+          const check = await checkTrialEligibility(plan);
+          if (check.alreadySubscribed) { navigate(AFTER_SIGNUP); return; }
+          eligible = check.eligible;
+          setTrialEligible(check.eligible);
+        } catch { /* keep the trial path */ }
+      }
+      if (eligible) {
+        const intent = await createTrialCardIntent(plan);
+        if (intent.kind === 'already_subscribed') { navigate(AFTER_SIGNUP); return; }
+        track('onboarding_step_completed', { step: 'start_trial', step_number: 5, plan: formData.plan });
+        track('trial_card_form_shown', { plan: formData.plan });
+        setCard({ secret: intent.clientSecret, type: intent.type });
+        return;
+      }
+      // Trial already used on this account: pay now on Stripe Checkout
       const result = await startTrial(plan);
-      track('onboarding_step_completed', { step: 'start_trial', step_number: 5, plan: formData.plan });
       if (result.kind === 'checkout') {
         track('reactivation_checkout_opened', { plan });
         window.location.href = result.url;
         return;
-      }
-      if (result.kind === 'trialing') {
-        track('subscription_trial_started', { plan: formData.plan, trial_type: 'no_card' });
-      }
-      track('onboarding_completed', { plan: formData.plan, trial_type: 'no_card' });
-      sessionStorage.setItem('nelsy_onboarding_just_completed', '1');
-      if (withCard && result.kind === 'trialing') {
-        track('trial_card_choice', { choice: 'card', plan: formData.plan });
-        try {
-          await openAddCard(); // leaves for Stripe; comes back to /dashboard?card_added=1
-          return;
-        } catch (cardErr) {
-          // The trial is running: a card can still be added from the dashboard.
-          console.error('[Onboarding] add card', cardErr instanceof Error ? cardErr.message : cardErr);
-          track('trial_card_choice', { choice: 'card_failed', plan: formData.plan });
-        }
-      } else if (result.kind === 'trialing') {
-        track('trial_card_choice', { choice: 'skip', plan: formData.plan });
       }
       navigate(AFTER_SIGNUP);
     } catch (err: unknown) {
@@ -393,27 +404,24 @@ export default function Onboarding() {
       }
       case 'start_trial':
         setBusy(true);
-        try { await beginTrial(trialEligible); } finally { setBusy(false); }
+        if (card) return;
+        setBusy(true);
+        try { await beginTrial(); } finally { setBusy(false); }
     }
-  };
-
-  const skipCard = async () => {
-    if (busy) return;
-    setBusy(true);
-    try { await beginTrial(false); } finally { setBusy(false); }
   };
 
   const skipPhone = () => advance({ skipped: true });
 
   const nextLabel =
     name === 'credentials' ? (busy ? t.creatingAccount : t.createAccount)
-    : name === 'start_trial' ? (busy ? t.starting : trialEligible ? t.addCard : t.continueToPayment)
+    : name === 'start_trial' ? (busy ? t.starting : trialEligible ? t.startTrial : t.continueToPayment)
     : busy ? t.saving : t.next;
   const nextDisabled =
     busy ||
     (name === 'claim_link' && (formData.username.length < 3 || slugState === 'checking' || slugState === 'taken' || slugState === 'reserved'));
   // No way back into screens whose data is already saved on the account
-  const showBack = !busy && !(resumed && name === 'start_trial') && !(accountCreated && name === 'phone');
+  const cardPhase = name === 'start_trial' && !!card;
+  const showBack = cardPhase || (!busy && !(resumed && name === 'start_trial') && !(accountCreated && name === 'phone'));
 
   if (booting) {
     return (
@@ -430,7 +438,7 @@ export default function Onboarding() {
         <div className="pt-2">
           <div className="flex h-11 items-center">
             {showBack && (
-              <button type="button" onClick={back} className="-ml-2 flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600 hover:text-gray-900">
+              <button type="button" onClick={cardPhase ? () => setCard(null) : back} className="-ml-2 flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600 hover:text-gray-900">
                 <span aria-hidden="true">←</span> {t.back}
               </button>
             )}
@@ -452,8 +460,25 @@ export default function Onboarding() {
             {name === 'name' && <StepFullName formData={formData} set={set} t={t} />}
             {name === 'credentials' && <StepCredentials formData={formData} set={set} t={t} />}
             {name === 'phone' && <StepPhone formData={formData} set={set} t={t} />}
-            {name === 'start_trial' && (
+            {name === 'start_trial' && !card && (
               <StepTrial formData={formData} set={set} eligible={trialEligible} t={t} money={money} />
+            )}
+            {cardPhase && card && (
+              <Suspense fallback={<div className="flex justify-center py-16"><div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F52B8C] border-t-transparent" /></div>}>
+                <TrialCardForm
+                  clientSecret={card.secret}
+                  intentType={card.type}
+                  plan={formData.plan}
+                  planName={SELECTED_PLAN.name}
+                  planPrice={formData.plan === 'yearly'
+                    ? `${t.trial.perMonth(money(SELECTED_PLAN.yearly))}, ${t.trial.billedYearly}`
+                    : t.trial.perMonth(money(SELECTED_PLAN.monthly))}
+                  zero={money(0)}
+                  locale={locale}
+                  copy={{ ...t.card, sub: t.card.sub(trialEndLabel(t.dateLocale).replace(/\.$/, '')), submit: t.startTrial }}
+                  onSuccess={trialStarted}
+                />
+              </Suspense>
             )}
             {error && (
               <p role="alert" className="mt-4 rounded-xl bg-[#FDECEC] px-3 py-2.5 text-[13px] font-medium text-[#B42318]">
@@ -464,34 +489,28 @@ export default function Onboarding() {
 
           {/* Bottom actions */}
           <div className="sticky bottom-0 bg-white pb-4 pt-2" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
-            <button
-              type="submit"
-              disabled={nextDisabled}
-              className="h-14 w-full rounded-full text-[16px] font-bold text-white transition active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#E0167A] bg-[#F52B8C]"
-            >
-              {nextLabel}
-            </button>
+            {!cardPhase && (
+              <button
+                type="submit"
+                disabled={nextDisabled}
+                className="h-14 w-full rounded-full text-[16px] font-bold text-white transition active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#E0167A] bg-[#F52B8C]"
+              >
+                {nextLabel}
+              </button>
+            )}
             {name === 'phone' && (
               <button type="button" onClick={skipPhone} disabled={busy} className="mt-1 h-11 w-full text-[15px] font-semibold disabled:opacity-50" style={{ color: PINK }}>
                 {t.skip}
               </button>
             )}
-            {name === 'start_trial' && trialEligible && (
-              <>
-                <button type="button" onClick={() => void skipCard()} disabled={busy} className="mt-1 h-11 w-full text-[14px] font-semibold text-gray-500 underline underline-offset-2 disabled:opacity-50">
-                  {t.skipCard}
-                </button>
-                <p className="text-center text-[12px] leading-relaxed text-gray-400">{t.skipCardNote}</p>
-              </>
-            )}
-            {name === 'start_trial' && (
+            {name === 'start_trial' && !card && (
               <p className="mt-3 text-center text-[12px] leading-relaxed text-gray-500">
                 {trialEligible ? t.agree.starting : t.agree.continuing}{' '}
                 <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline">{t.agree.terms}</a> {t.agree.and}{' '}
                 <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline">{t.agree.privacy}</a>{t.agree.end}
               </p>
             )}
-            {name === 'start_trial' && resumed && (
+            {name === 'start_trial' && resumed && !card && (
               <button type="button" onClick={() => navigate('/dashboard')} disabled={busy} className="mt-1 h-11 w-full text-[15px] font-semibold text-gray-500 disabled:opacity-50">
                 {t.notNow}
               </button>
@@ -714,17 +733,19 @@ function StepPhone({ formData, set, t }: StepProps) {
 
 // ─── Screen 5: start the free trial (no card) ─────────────────────────────────
 
+function trialEndLabel(dateLocale: string): string {
+  const d = new Date();
+  d.setDate(d.getDate() + TRIAL_DAYS);
+  return d.toLocaleDateString(dateLocale, { month: 'short', day: 'numeric' });
+}
+
 function StepTrial({ formData, set, eligible, t, money }: StepProps & { eligible: boolean; money: (n: number) => string }) {
-  const [endLabel] = useState(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + TRIAL_DAYS);
-    return d.toLocaleDateString(t.dateLocale, { month: 'short', day: 'numeric' });
-  });
+  const [endLabel] = useState(() => trialEndLabel(t.dateLocale));
   const yearly = formData.plan === 'yearly';
   const price = yearly ? t.trial.perYear(money(SELECTED_PLAN.yearlyTotal)) : t.trial.perMonth(money(SELECTED_PLAN.monthly));
 
-  // Free trial: nothing to pay and no card, so this is not a checkout. One promise, what she gets,
-  // and the price after the trial stated once.
+  // Free trial: nothing to pay today. One promise, what she gets, and the price after the trial
+  // stated once. The card form comes next, on the same screen.
   if (eligible) {
     return (
       <>

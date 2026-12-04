@@ -355,7 +355,7 @@ export default function NoShowProtectionNailTechs() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy booking commission
+              $0 today · Cancel anytime · 0% Nelsy booking commission
             </motion.p>
           </div>
         </section>

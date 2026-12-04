@@ -150,7 +150,7 @@ const SERVICE_EXAMPLES: { service: string; rule: string; why: string }[] = [
 const SETUP_STEPS: { title: string; detail: string }[] = [
   {
     title: 'Create your booking page',
-    detail: `Start the ${TRIAL_DAYS}-day Nelsy trial. No card is needed to begin. Pick a template, add your photos and colours.`,
+    detail: `Start the ${TRIAL_DAYS}-day Nelsy trial. You add a card to begin and nothing is charged during the trial. Pick a template, add your photos and colours.`,
   },
   {
     title: 'Add your services',
@@ -420,7 +420,7 @@ export default function CardPaymentsNailTechs() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · 0% Nelsy commission · Standard processing fees apply
+              $0 today · 0% Nelsy commission · Standard processing fees apply
             </motion.p>
           </div>
         </section>

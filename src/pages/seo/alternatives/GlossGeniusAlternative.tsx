@@ -41,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Does GlossGenius have a free plan?',
-    a: `No. Its own FAQ states that GlossGenius does not offer a free plan. It offers a 14-day free trial with no credit card required. Nelsy also has no free plan, and a ${TRIAL_DAYS}-day trial with no card needed to start.`,
+    a: `No. Its own FAQ states that GlossGenius does not offer a free plan. It offers a 14-day free trial with no credit card required. Nelsy also has no free plan. Its ${TRIAL_DAYS}-day free trial needs a card to start, and nothing is charged during the trial.`,
   },
   {
     q: 'Can I send text reminders with Nelsy like I do with GlossGenius?',
@@ -143,7 +143,7 @@ const COMPARISON_ROWS: { feature: string; competitor: string; nelsy: string }[] 
   {
     feature: 'Free plan or trial',
     competitor: 'No free plan. 14-day free trial, no credit card required',
-    nelsy: `No free plan. ${TRIAL_DAYS}-day free trial, no card needed to start`,
+    nelsy: `No free plan. ${TRIAL_DAYS}-day free trial, card required to start`,
   },
   {
     feature: 'Deposits',
@@ -450,7 +450,7 @@ export default function GlossGeniusAlternative() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy commission
+              $0 today · Cancel anytime · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

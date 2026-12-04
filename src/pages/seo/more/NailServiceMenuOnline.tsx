@@ -44,7 +44,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Can I put my service menu on Nelsy?',
-    a: `Yes. On your Nelsy booking page each service has a name, a duration and a price shown in your own currency, and you choose for each one between pay on arrival, a deposit or full payment at booking. You can try it free for ${TRIAL_DAYS} days without a card.`,
+    a: `Yes. On your Nelsy booking page each service has a name, a duration and a price shown in your own currency, and you choose for each one between pay on arrival, a deposit or full payment at booking. You can try it free for ${TRIAL_DAYS} days.`,
   },
 ];
 
@@ -448,7 +448,7 @@ export default function NailServiceMenuOnline() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy commission
+              $0 today · Cancel anytime · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

@@ -44,7 +44,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does a Nelsy booking page cost?',
-    a: `There is one plan: $${PLANS.independent.monthly} per month, or $${PLANS.independent.yearly} per month billed yearly, with a ${TRIAL_DAYS}-day free trial and no card needed to start. Nelsy takes 0% commission on bookings. Standard payment processing fees apply to online payments.`,
+    a: `There is one plan: $${PLANS.independent.monthly} per month, or $${PLANS.independent.yearly} per month billed yearly, with a ${TRIAL_DAYS}-day free trial. Nelsy takes 0% commission on bookings. Standard payment processing fees apply to online payments.`,
   },
 ];
 
@@ -226,7 +226,7 @@ export default function InstagramBooking() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.2 }}>
               <SeoCTA label="Create my booking page →" position="hero" />
             </motion.div>
-            <p className="mt-4 text-sm text-gray-400">14-day free trial · No credit card required</p>
+            <p className="mt-4 text-sm text-gray-400">14-day free trial · $0 today</p>
           </div>
         </section>
 

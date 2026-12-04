@@ -93,7 +93,7 @@ type CellValue = boolean | string | null;
 const COMPARISON_ROWS: { feature: string; fresha: CellValue; nelsy: CellValue; note?: string }[] = [
   { feature: 'Target user',            fresha: 'Salons & studios of all sizes', nelsy: 'Independent nail techs working alone' },
   { feature: 'Price for one person',   fresha: '€14.95/month (Independent)',    nelsy: NELSY_PRICE, note: 'Fresha rates are shown before sales tax.' },
-  { feature: 'Free trial',             fresha: '7 days, no credit card',        nelsy: `${TRIAL_DAYS} days, no card needed` },
+  { feature: 'Free trial',             fresha: '7 days, no credit card',        nelsy: `${TRIAL_DAYS} days, card required to start` },
   { feature: 'Team plan',              fresha: '€9.95/month per team member',   nelsy: 'Not available: one person only' },
   { feature: 'Fee on new clients',     fresha: 'One-time fee on new marketplace clients (amount not published)', nelsy: '0% commission' },
   { feature: 'Online card fee',        fresha: '1.29% + €0.15 per transaction', nelsy: 'Standard Stripe processing fees' },
@@ -273,7 +273,7 @@ export default function FreshaAlternative() {
                 <li><strong>Tax:</strong> rates are shown exclusive of sales tax.</li>
               </ul>
               <p className="text-gray-600 leading-relaxed mb-4">
-                Nelsy has a single plan at {NELSY_PRICE} (${PLANS.independent.yearlyTotal} a year), with a {TRIAL_DAYS}-day free trial and no card needed to start. So on the monthly subscription alone, Fresha's Independent plan is the lower price. See the <Link to="/pricing" className="font-semibold underline underline-offset-2" style={{ color: PINK }}>Nelsy pricing page</Link> for what the plan includes.
+                Nelsy has a single plan at {NELSY_PRICE} (${PLANS.independent.yearlyTotal} a year), with a {TRIAL_DAYS}-day free trial. So on the monthly subscription alone, Fresha's Independent plan is the lower price. See the <Link to="/pricing" className="font-semibold underline underline-offset-2" style={{ color: PINK }}>Nelsy pricing page</Link> for what the plan includes.
               </p>
               <p className="text-gray-600 leading-relaxed mb-4">
                 What Nelsy does differently is the fee structure around the subscription. There is no marketplace, so there is no fee on a new client, ever: Nelsy takes 0% commission. Online payments go through Stripe straight to you, at Stripe's standard processing fees.

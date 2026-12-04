@@ -139,7 +139,7 @@ const COMPARISON_ROWS: { feature: string; competitor: string; nelsy: string }[] 
   {
     feature: 'Free plan or trial',
     competitor: 'Free plan at $0. 30-day free trial on Plus and Premium',
-    nelsy: `No free plan. ${TRIAL_DAYS}-day free trial, no card required to start`,
+    nelsy: `No free plan. ${TRIAL_DAYS}-day free trial, card required to start`,
   },
   {
     feature: 'Deposits',
@@ -444,7 +444,7 @@ export default function SquareAppointmentsAlternative() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy commission
+              $0 today · Cancel anytime · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

@@ -48,6 +48,18 @@ export async function startTrial(plan: string): Promise<StartTrialResult> {
   throw new Error('[start-trial] Unexpected response');
 }
 
+export type TrialCardIntent =
+  | { kind: 'intent'; clientSecret: string; type: 'setup' | 'payment' }
+  | { kind: 'already_subscribed' };
+
+/** Card-first trial: creates (or reuses) the trial subscription and returns the secret of its card form. */
+export async function createTrialCardIntent(plan: string): Promise<TrialCardIntent> {
+  const data = await invoke<{ clientSecret?: string; type?: 'setup' | 'payment'; alreadySubscribed?: boolean }>('create-subscription-intent', { plan });
+  if (data.alreadySubscribed) return { kind: 'already_subscribed' };
+  if (!data.clientSecret) throw new Error('[create-subscription-intent] No client secret returned');
+  return { kind: 'intent', clientSecret: data.clientSecret, type: data.type ?? 'setup' };
+}
+
 /** Read only: can this signed-in account still get a free trial? */
 export async function checkTrialEligibility(plan: string): Promise<{ eligible: boolean; alreadySubscribed: boolean }> {
   return invoke('start-trial', { plan, check: true });
@@ -109,7 +121,15 @@ export async function openBillingPortal(): Promise<void> {
  * (first payment today, no new trial); an account that never had a live trial gets it now.
  */
 export async function reactivatePage(plan: string | null | undefined): Promise<'redirected' | 'live'> {
-  const result = await startTrial(plan || 'independent_monthly');
+  const key = plan || 'independent_monthly';
+  // Free trial still available: it starts with a card, on the last signup screen.
+  const check = await checkTrialEligibility(key);
+  if (check.alreadySubscribed) return 'live';
+  if (check.eligible) {
+    window.location.href = '/onboarding?resume=1';
+    return 'redirected';
+  }
+  const result = await startTrial(key);
   if (result.kind === 'checkout') {
     window.location.href = result.url;
     return 'redirected';

@@ -288,7 +288,7 @@ export default function BookingAppNailTechsSouthAfrica() {
                   Nelsy has one plan at one price worldwide: {MONTHLY} a month, or {YEARLY} a month billed yearly ({YEARLY_TOTAL} a year). It is billed in US dollars. Your bank converts each charge to rand, and because the rand moves against the dollar, the amount you pay in rand will not be the same every month.
                 </p>
                 <p className={P}>
-                  Be practical about it. Convert the price at today's rate, compare it with what a few appointments bring you, and remember that in South Africa you are paying for the booking page, reminders, client list and analytics, without online payments. The {TRIAL_DAYS}-day free trial needs no card to start, so you can test the page with real clients before any money leaves your account. Details are on the <Link to="/pricing" className={A}>pricing page</Link>.
+                  Be practical about it. Convert the price at today's rate, compare it with what a few appointments bring you, and remember that in South Africa you are paying for the booking page, reminders, client list and analytics, without online payments. You add a card to start the {TRIAL_DAYS}-day free trial and nothing is charged during it, so you can test the page with real clients before any money leaves your account. Details are on the <Link to="/pricing" className={A}>pricing page</Link>.
                 </p>
               </motion.div>
             </div>
@@ -367,7 +367,7 @@ export default function BookingAppNailTechsSouthAfrica() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Online deposits not available in South Africa yet · Plan billed in USD
+              $0 today · Online deposits not available in South Africa yet · Plan billed in USD
             </motion.p>
           </div>
         </section>

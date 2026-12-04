@@ -249,7 +249,7 @@ export function PausedPanel({ subscriptionStatus, plan, appleBilled = false }: {
           </h2>
           <p className="mt-2 text-[15px] text-white/80 leading-snug">
             {canTrial
-              ? 'Your page is not live yet. Start your free trial to put it online, no card needed.'
+              ? 'Your page is not live yet. Start your free trial to put it online.'
               : "Your page is paused and clients can't book you right now."}
           </p>
           <p className="mt-4 text-[13px] text-white/60 leading-relaxed">
@@ -265,7 +265,7 @@ export function PausedPanel({ subscriptionStatus, plan, appleBilled = false }: {
             {busy ? 'Opening...' : canTrial ? 'Start my free trial' : 'Reactivate my page'}
           </button>
           <p className="mt-2 text-center text-[12px] text-white/60">
-            {canTrial === null ? '' : canTrial ? 'No card needed. Free for 14 days.' : `${price}, starting today. Cancel anytime.`}
+            {canTrial === null ? '' : canTrial ? 'Free for 14 days. $0 today.' : `${price}, starting today. Cancel anytime.`}
           </p>
           {error && <p className="mt-2 text-center text-[12px] text-red-300">{error}</p>}
         </div>

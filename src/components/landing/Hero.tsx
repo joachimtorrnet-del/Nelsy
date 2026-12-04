@@ -133,7 +133,7 @@ export function Hero() {
 
             {/* Trust badges */}
             <div className="mt-6 flex flex-wrap gap-3 justify-center lg:justify-start">
-              {['Sans carte bancaire', 'Annulation libre', 'Support 7j/7'].map((badge) => (
+              {['0 € aujourd’hui', 'Annulation libre', 'Support 7j/7'].map((badge) => (
                 <div key={badge} className="flex items-center gap-1.5 text-sm text-gray-500">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                   {badge}

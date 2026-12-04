@@ -29,7 +29,7 @@ const fadeUp = (delay = 0) => ({
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'Is Nelsy a free booking app?',
-    a: `No. Nelsy is a paid app: ${MONTHLY} a month, or ${YEARLY} a month billed yearly. What is free is the trial: ${TRIAL_DAYS} days, with no card needed to start. If you need a tool that stays at $0 a month, a free plan from another provider is the honest answer, and this page lists two.`,
+    a: `No. Nelsy is a paid app: ${MONTHLY} a month, or ${YEARLY} a month billed yearly. What is free is the trial: ${TRIAL_DAYS} days,. If you need a tool that stays at $0 a month, a free plan from another provider is the honest answer, and this page lists two.`,
   },
   {
     q: 'Is there a truly free booking app for nail techs?',
@@ -80,7 +80,7 @@ const JSON_LD = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Free Booking App for Nail Techs: What "Free" Really Means',
-    description: `What free means in booking apps, two real $0 plans with sources, and an honest note: Nelsy is not free, it has a ${TRIAL_DAYS}-day free trial without a card.`,
+    description: `What free means in booking apps, two real $0 plans with sources, and an honest note: Nelsy is not free, it has a ${TRIAL_DAYS}-day free trial, card required to start.`,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
     dateModified: '2026-12-01',
@@ -204,7 +204,7 @@ export default function FreeBookingAppNailTechs() {
                 <h2 className={H2}>The straight answer first</h2>
                 <div className="rounded-2xl border-2 p-5 mb-5" style={{ borderColor: PINK, backgroundColor: '#FFF7FA' }}>
                   <p className="text-sm sm:text-base text-gray-800 leading-relaxed">
-                    <strong>Nelsy costs {MONTHLY} a month, or {YEARLY} a month billed yearly.</strong> It has a {TRIAL_DAYS}-day free trial, and you do not need a card to start it. After the trial you pay or you stop. There is no free plan.
+                    <strong>Nelsy costs {MONTHLY} a month, or {YEARLY} a month billed yearly.</strong> It has a {TRIAL_DAYS}-day free trial. You add a card to start it and nothing is charged during the trial. After the trial you pay, or you cancel before it ends. There is no free plan.
                   </p>
                 </div>
                 <p className={P}>
@@ -270,7 +270,7 @@ export default function FreeBookingAppNailTechs() {
                               Nelsy
                               <Link to="/pricing" className="mt-1 block text-xs font-normal text-gray-400 underline underline-offset-2">Source: our pricing page</Link>
                             </th>
-                            <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">No free plan. One paid plan with a {TRIAL_DAYS}-day free trial, no card needed</td>
+                            <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">No free plan. One paid plan with a {TRIAL_DAYS}-day free trial, card required to start</td>
                             <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">{MONTHLY} a month, or {YEARLY} a month billed yearly</td>
                             <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">Branded booking page, deposits or full payment online, email confirmations and reminders, client list</td>
                             <td className="px-3 py-3.5 text-xs sm:text-sm text-gray-600">Stripe's standard fees, which depend on country and card. 0% Nelsy commission</td>
@@ -399,7 +399,7 @@ export default function FreeBookingAppNailTechs() {
               Not free. Free to try.
             </motion.h2>
             <motion.p {...fadeUp(0.06)} className="text-base sm:text-lg text-white/80 mb-8 max-w-lg mx-auto">
-              {TRIAL_DAYS} days with the full product and no card. Judge it on your own bookings, then decide.
+              {TRIAL_DAYS} days with the full product and nothing charged. Judge it on your own bookings, then decide.
             </motion.p>
             <motion.div {...fadeUp(0.12)}>
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />

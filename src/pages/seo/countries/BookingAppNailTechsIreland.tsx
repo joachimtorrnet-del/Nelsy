@@ -62,7 +62,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How is the Nelsy subscription billed in Ireland?',
-    a: `In US dollars. The single plan costs ${MONTHLY} a month, or ${YEARLY} a month billed yearly (${YEARLY_TOTAL} a year), after a ${TRIAL_DAYS}-day free trial with no card needed to start. Your bank converts the charge to euro at its own rate, so the euro amount can vary a little.`,
+    a: `In US dollars. The single plan costs ${MONTHLY} a month, or ${YEARLY} a month billed yearly (${YEARLY_TOTAL} a year), after a ${TRIAL_DAYS}-day free trial. Your bank converts the charge to euro at its own rate, so the euro amount can vary a little.`,
   },
   {
     q: 'How do I stop my Christmas diary filling with bookings that do not turn up?',
@@ -271,7 +271,7 @@ export default function BookingAppNailTechsIreland() {
               <motion.div {...fadeUp()}>
                 <h2 className={H2}>The cost, in plain terms</h2>
                 <p className={P}>
-                  Nelsy has one plan and no commission. It is {MONTHLY} a month, or {YEARLY} a month if you pay for the year ({YEARLY_TOTAL} in total). You can try it free for {TRIAL_DAYS} days and you do not need a card to start.
+                  Nelsy has one plan and no commission. It is {MONTHLY} a month, or {YEARLY} a month if you pay for the year ({YEARLY_TOTAL} in total). You can try it free for {TRIAL_DAYS} days: you add a card to start and nothing is charged during the trial.
                 </p>
                 <p className={P}>
                   Those prices are in US dollars, not euro. The subscription is billed in USD wherever you live, and your bank converts it, so the figure leaving your account in euro depends on the rate your bank uses that day. Your clients are never involved in that: everything on your booking page is in euro. When a client pays you online, the standard Stripe processing fee applies to that payment. The <Link to="/pricing" className={A}>pricing page</Link> has the current details.
@@ -325,7 +325,7 @@ export default function BookingAppNailTechsIreland() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Billed in USD after the trial · 0% Nelsy commission
+              $0 today · Billed in USD after the trial · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

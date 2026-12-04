@@ -50,7 +50,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does Nelsy cost?',
-    a: `One plan: $${PLANS.independent.monthly} a month, or $${PLANS.independent.yearly} a month billed yearly ($${PLANS.independent.yearlyTotal} a year), with 0% commission on bookings. There is a ${TRIAL_DAYS}-day free trial and you do not need a card to start it.`,
+    a: `One plan: $${PLANS.independent.monthly} a month, or $${PLANS.independent.yearly} a month billed yearly ($${PLANS.independent.yearlyTotal} a year), with 0% commission on bookings. There is a ${TRIAL_DAYS}-day free trial: you add a card to start it and nothing is charged during the trial.`,
   },
 ];
 
@@ -162,7 +162,7 @@ export default function NailTechSchedulingApp() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
               <SeoCTA label="Set up my diary →" position="hero" />
             </motion.div>
-            <p className="mt-4 text-sm text-gray-400">{TRIAL_DAYS}-day free trial · No card needed to start</p>
+            <p className="mt-4 text-sm text-gray-400">{TRIAL_DAYS}-day free trial · $0 today</p>
           </div>
         </section>
 
@@ -377,7 +377,7 @@ export default function NailTechSchedulingApp() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · Built for nail techs working alone
+              $0 today · Cancel anytime · Built for nail techs working alone
             </motion.p>
           </div>
         </section>

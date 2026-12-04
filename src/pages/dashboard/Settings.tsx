@@ -231,7 +231,7 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
       desc: loadingPortal ? 'Redirecting…' : (() => {
         const s = profile?.subscription_status as string | undefined;
         return (s === 'active' || s === 'trialing' || s === 'past_due') ? 'Change plan or update payment'
-          : (s === 'cancelled' || s === 'canceled') ? 'Reactivate your page' : 'Start your 14-day free trial, no card needed';
+          : (s === 'cancelled' || s === 'canceled') ? 'Reactivate your page' : 'Start your 14-day free trial';
       })(),
       action: () => void handleSubscription(),
     },

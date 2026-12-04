@@ -42,7 +42,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does Nelsy cost for a solo nail tech?',
-    a: `There is one plan: $${PLANS.independent.monthly} a month, or $${PLANS.independent.yearly} a month billed yearly ($${PLANS.independent.yearlyTotal} a year). You can try it free for ${TRIAL_DAYS} days and no card is needed to start.`,
+    a: `There is one plan: $${PLANS.independent.monthly} a month, or $${PLANS.independent.yearly} a month billed yearly ($${PLANS.independent.yearlyTotal} a year). You can try it free for ${TRIAL_DAYS} days.`,
   },
   {
     q: 'What happens if my solo studio grows into a salon with staff?',
@@ -321,7 +321,7 @@ export default function NailSalonBookingSoftware() {
                   Clients receive a confirmation email and an email reminder 24 hours before the appointment. Nelsy does not send SMS. They can reschedule or cancel from a link in that email, within the cancellation window and minimum notice you choose. You get a client list with visit history and private notes, and simple analytics: page visits, bookings, money collected and where your traffic came from.
                 </p>
                 <p className="text-gray-600 leading-relaxed">
-                  There is one plan: ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with a {TRIAL_DAYS}-day free trial and no card needed to start. Details are on the{' '}
+                  There is one plan: ${PLANS.independent.monthly} a month, or ${PLANS.independent.yearly} a month billed yearly, with a {TRIAL_DAYS}-day free trial. Details are on the{' '}
                   <Link to="/pricing" className="underline underline-offset-2 text-gray-900 font-medium">pricing page</Link>, and you can click through a sample page in the{' '}
                   <Link to="/demo" className="underline underline-offset-2 text-gray-900 font-medium">demo</Link>.
                 </p>
@@ -359,7 +359,7 @@ export default function NailSalonBookingSoftware() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy booking commission
+              $0 today · Cancel anytime · 0% Nelsy booking commission
             </motion.p>
           </div>
         </section>

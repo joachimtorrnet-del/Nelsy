@@ -100,7 +100,7 @@ const COMPARISON_ROWS = [
 
 const REASSURANCE: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: CalendarCheck, title: `${TRIAL_DAYS} days free`, text: 'Full access, and your page goes live right away.' },
-  { icon: WalletCards, title: 'No card to start', text: 'Add a card before the trial ends to keep your page live.' },
+  { icon: WalletCards, title: '$0 today', text: 'Your card is saved at signup and charged only after the 14 days.' },
   { icon: ShieldCheck, title: 'Cancel anytime', text: 'From your dashboard. Your page stays active until the end of your billing period.' },
   { icon: Percent, title: '0% Nelsy commission', text: 'Standard payment processing fees apply.' },
 ];
@@ -108,11 +108,11 @@ const REASSURANCE: { icon: LucideIcon; title: string; text: string }[] = [
 const FAQ_ITEMS = [
   {
     q: 'How does the 14-day free trial work?',
-    a: 'When you sign up for Independent, you get 14 days of full access at no cost and your page goes live right away. No card is needed to start. Add a card before the trial ends to keep your page live.',
+    a: 'When you sign up for Independent, you get 14 days of full access at no cost and your page goes live right away. You add a card at signup and nothing is charged during the trial. Cancel before it ends and you pay nothing.',
   },
   {
     q: 'Do I need a credit card to start?',
-    a: 'No. You start your 14-day free trial without a card and your booking page is live from day one. We remind you 3 days before the trial ends so you can add a card.',
+    a: 'Yes. You add a card when you start your 14-day free trial, and nothing is charged today. Your booking page is live from day one, and we email you 3 days before the trial ends.',
   },
   {
     q: 'Does Nelsy charge booking commission?',
@@ -128,7 +128,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What happens when my trial ends?',
-    a: 'If you added a card, your subscription starts and your card is charged. If you did not, your page simply pauses and nothing is charged. Add a card anytime to reactivate it.',
+    a: 'Your subscription starts and the card you added at signup is charged. To avoid it, cancel in Settings before the trial ends: nothing is charged and your page pauses.',
   },
   {
     q: 'Is Nelsy only for nail techs?',
@@ -223,7 +223,7 @@ export default function Pricing() {
       '@type': 'WebPage',
       name: 'Nelsy pricing',
       description:
-        'One Nelsy plan for nail techs: bookings, deposits, online payments and email reminders, free for 14 days with no card needed.',
+        'One Nelsy plan for nail techs: bookings, deposits, online payments and email reminders, free for 14 days.',
       url: 'https://getnelsy.com/pricing',
     },
     {
@@ -241,7 +241,7 @@ export default function Pricing() {
     <div className="font-sans min-h-screen antialiased" style={{ background: '#FFF0F6' }}>
       <SEOMeta
         title="Pricing: $29.99/month, 0% Booking Commission"
-        description="Nelsy pricing: one plan at $29.99/month ($25 billed yearly). Free for 14 days, no card needed, 0% Nelsy commission on your bookings."
+        description="Nelsy pricing: one plan at $29.99/month ($25 billed yearly). Free for 14 days, 0% Nelsy commission on your bookings."
         canonical="/pricing"
         jsonLd={jsonLd}
       />
@@ -260,7 +260,7 @@ export default function Pricing() {
                 Simple pricing for beauty professionals.
               </h1>
               <p className="mx-auto mt-5 max-w-[560px] text-[16px] lg:text-lg leading-relaxed text-gray-600">
-                One plan with everything you need to get booked and paid. Free for {TRIAL_DAYS} days, no card needed.
+                One plan with everything you need to get booked and paid. Free for {TRIAL_DAYS} days, $0 today.
               </p>
               <div className="mt-8 lg:mt-11">
                 <BillingToggle interval={interval} onChange={setBilling} />

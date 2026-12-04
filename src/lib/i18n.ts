@@ -132,7 +132,7 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.pro.period': '/mois',
     'pricing.pro.desc': 'Pour les professionnelles',
     'pricing.pro.cta': 'Essayer 14 jours gratuits →',
-    'pricing.pro.trial_note': 'Sans carte bancaire requise',
+    'pricing.pro.trial_note': 'Rien à payer aujourd’hui',
     'pricing.pro.annual_note': 'Soit 276€/an au lieu de 348€',
     'pricing.pro.feature1': 'Réservations illimitées',
     'pricing.pro.feature2': 'Paiements en ligne',
@@ -189,7 +189,7 @@ const translations: Record<Language, Record<string, string>> = {
     'final_cta.subtitle': 'Rejoignez 500+ nail artists qui ont dit adieu aux DMs et bonjour à la sérénité.',
     'final_cta.primary': 'Commencer gratuitement →',
     'final_cta.secondary': 'Réserver une démo',
-    'final_cta.guarantee1': 'Sans carte bancaire',
+    'final_cta.guarantee1': 'Rien à payer aujourd’hui',
     'final_cta.guarantee2': 'Annulation à tout moment',
     'final_cta.guarantee3': 'Configuration en 10 min',
     'final_cta.urgency': 'Offre early bird : -20% sur le plan Pro',
@@ -197,7 +197,7 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.title': 'Prête à vous lancer ?',
     'cta.subtitle': 'Rejoignez +500 nail artists qui ont transformé leur activité avec Nelsy.',
     'cta.button': 'Créer mon salon gratuitement',
-    'cta.note': 'Aucune carte bancaire requise · Annulation à tout moment',
+    'cta.note': 'Rien à payer aujourd’hui · Annulation à tout moment',
 
     // ── Footer ──────────────────────────────────────────────────
     'footer.product': 'Produit',
@@ -367,7 +367,7 @@ const translations: Record<Language, Record<string, string>> = {
     'pricing.pro.period': '/month',
     'pricing.pro.desc': 'For professionals',
     'pricing.pro.cta': '14-day free trial →',
-    'pricing.pro.trial_note': 'No credit card required',
+    'pricing.pro.trial_note': 'Nothing to pay today',
     'pricing.pro.annual_note': '$276/year instead of $348',
     'pricing.pro.feature1': 'Unlimited bookings',
     'pricing.pro.feature2': 'Online payments',
@@ -424,7 +424,7 @@ const translations: Record<Language, Record<string, string>> = {
     'final_cta.subtitle': 'Join 500+ nail artists who said goodbye to DMs and hello to peace of mind.',
     'final_cta.primary': 'Start for free →',
     'final_cta.secondary': 'Book a demo',
-    'final_cta.guarantee1': 'No credit card',
+    'final_cta.guarantee1': 'Nothing to pay today',
     'final_cta.guarantee2': 'Cancel anytime',
     'final_cta.guarantee3': 'Setup in 10 min',
     'final_cta.urgency': 'Early bird offer: -20% on Pro plan',
@@ -432,7 +432,7 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.title': 'Ready to get started?',
     'cta.subtitle': 'Join 500+ nail artists who transformed their business with Nelsy.',
     'cta.button': 'Create my salon for free',
-    'cta.note': 'No credit card required · Cancel anytime',
+    'cta.note': 'Nothing to pay today · Cancel anytime',
 
     // ── Footer ──────────────────────────────────────────────────
     'footer.product': 'Product',

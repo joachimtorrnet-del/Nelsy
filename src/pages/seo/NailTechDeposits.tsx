@@ -311,7 +311,7 @@ export default function NailTechDeposits() {
               ))}
             </div>
             <motion.p {...fadeUp(0.2)} className="mt-8 text-sm text-gray-500 leading-relaxed">
-              Stripe is not available in every country. Where it is not, clients still book on your page and pay at the studio. You can see the client's side of the flow on the <Link to="/demo" className="underline underline-offset-2">demo booking page</Link>, and what the plan costs on the <Link to="/pricing" className="underline underline-offset-2">pricing page</Link>. The trial is {TRIAL_DAYS} days, with no card needed to start.
+              Stripe is not available in every country. Where it is not, clients still book on your page and pay at the studio. You can see the client's side of the flow on the <Link to="/demo" className="underline underline-offset-2">demo booking page</Link>, and what the plan costs on the <Link to="/pricing" className="underline underline-offset-2">pricing page</Link>. The trial is {TRIAL_DAYS} days,.
             </motion.p>
           </div>
         </section>

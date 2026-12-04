@@ -24,7 +24,7 @@ Fields you must fill yourself: company legal name and address, founding year, fo
 
 ## Medium description (about 60 words)
 
-Nelsy is a booking link made for independent nail technicians. Put it in your Instagram or TikTok bio: clients choose a service, pick a time and pay a deposit or the full price online. Nelsy sends an email reminder 24 hours before and keeps your client list. One plan, $29.99 per month, 0% Nelsy commission, 14 days free with no card.
+Nelsy is a booking link made for independent nail technicians. Put it in your Instagram or TikTok bio: clients choose a service, pick a time and pay a deposit or the full price online. Nelsy sends an email reminder 24 hours before and keeps your client list. One plan, $29.99 per month, 0% Nelsy commission, 14 days free.
 
 ## Long description (about 130 words)
 
@@ -34,7 +34,7 @@ A nail tech sets up her page in a few minutes: photos, services, prices, duratio
 
 The same page can sell digital guides, offer a free resource in exchange for an email, take bookings for online video sessions and list recommended products with affiliate links.
 
-Nelsy takes no commission on bookings or sales: standard payment processing fees apply. There is one plan at $29.99 per month, or $25 per month billed yearly, with a 14-day free trial and no card needed to start.
+Nelsy takes no commission on bookings or sales: standard payment processing fees apply. There is one plan at $29.99 per month, or $25 per month billed yearly, with a 14-day free trial.
 
 ## Key features (pick the ones the form offers)
 
@@ -69,7 +69,7 @@ Independent nail technicians: solo nail techs, home-based nail techs, nail techs
 - Pricing model: flat monthly subscription
 - Starting price: $29.99 per month
 - Yearly option: $25 per month, billed yearly
-- Free trial: yes, 14 days, no card needed
+- Free trial: yes, 14 days, card required to start
 - Free plan: no
 - Commission: 0% Nelsy commission. Standard payment processing fees apply
 

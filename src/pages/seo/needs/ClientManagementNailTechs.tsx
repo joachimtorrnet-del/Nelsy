@@ -51,7 +51,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Is client management included in the price?',
-    a: `Yes. There is one plan, $${PLANS.independent.monthly} a month or $${PLANS.independent.yearly} a month billed yearly, and the client list, visit history, notes and export are part of it. The free trial lasts ${TRIAL_DAYS} days with no card needed to start.`,
+    a: `Yes. There is one plan, $${PLANS.independent.monthly} a month or $${PLANS.independent.yearly} a month billed yearly, and the client list, visit history, notes and export are part of it. The free trial lasts ${TRIAL_DAYS} days.`,
   },
 ];
 
@@ -354,7 +354,7 @@ export default function ClientManagementNailTechs() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · Export your clients whenever you like
+              $0 today · Cancel anytime · Export your clients whenever you like
             </motion.p>
           </div>
         </section>

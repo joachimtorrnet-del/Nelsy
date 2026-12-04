@@ -275,7 +275,7 @@ export default function BookingAppNailTechsAustralia() {
                   Everything your client sees is in Australian dollars. The one item in a different currency is your own Nelsy subscription. There is a single plan: {MONTHLY} a month, or {YEARLY} a month when billed yearly ({YEARLY_TOTAL} a year). It is billed in US dollars, so your bank converts each charge and the amount in Australian dollars depends on the exchange rate that day. Some cards add an international transaction fee, which is worth checking with your bank.
                 </p>
                 <p className={P}>
-                  The trial lasts {TRIAL_DAYS} days and needs no card to start, which is enough time to build your page and run a few real bookings through it. See the <Link to="/pricing" className={A}>pricing page</Link> for what is included.
+                  The trial lasts {TRIAL_DAYS} days and nothing is charged during it, which is enough time to build your page and run a few real bookings through it. See the <Link to="/pricing" className={A}>pricing page</Link> for what is included.
                 </p>
               </motion.div>
             </div>
@@ -335,7 +335,7 @@ export default function BookingAppNailTechsAustralia() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Plan billed in USD · 0% Nelsy commission
+              $0 today · Plan billed in USD · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

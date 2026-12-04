@@ -162,7 +162,7 @@ export default function TikTokBookingNailTechs() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
               <SeoCTA label="Create my booking link →" position="hero" />
             </motion.div>
-            <p className="mt-4 text-sm text-gray-400">{TRIAL_DAYS}-day free trial · No card needed to start</p>
+            <p className="mt-4 text-sm text-gray-400">{TRIAL_DAYS}-day free trial · $0 today</p>
           </div>
         </section>
 
@@ -390,7 +390,7 @@ export default function TikTokBookingNailTechs() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Then {MONTHLY} a month, or {YEARLY} a month billed yearly · 0% Nelsy commission
+              $0 today · Then {MONTHLY} a month, or {YEARLY} a month billed yearly · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

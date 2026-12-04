@@ -108,7 +108,7 @@ export default function DashboardLayout({ profile, activeTab, setActiveTab, pend
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {isDraft && (
           <div className="bg-[#1A1A1A] text-white px-4 py-2 flex items-center justify-between gap-3 flex-shrink-0">
-            <p className="text-[13px] font-medium leading-snug flex-1 min-w-0">Your page is not live yet. Start your 14-day free trial, no card needed.</p>
+            <p className="text-[13px] font-medium leading-snug flex-1 min-w-0">Your page is not live yet. Start your 14-day free trial.</p>
             <a href="/onboarding?step=plan" className="flex-shrink-0 px-4 py-1.5 rounded-lg text-[12px] font-bold text-[#1A1A1A] bg-white hover:bg-gray-100 transition whitespace-nowrap">
               Start free trial
             </a>

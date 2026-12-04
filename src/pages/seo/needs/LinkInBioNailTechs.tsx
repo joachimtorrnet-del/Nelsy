@@ -47,7 +47,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much does a Nelsy link cost?',
-    a: `One plan at $${PLANS.independent.monthly} a month, or $${PLANS.independent.yearly} a month billed yearly, with a ${TRIAL_DAYS}-day free trial and no card needed to start. Nelsy takes 0% commission on bookings; standard payment processing fees apply to online payments.`,
+    a: `One plan at $${PLANS.independent.monthly} a month, or $${PLANS.independent.yearly} a month billed yearly, with a ${TRIAL_DAYS}-day free trial. Nelsy takes 0% commission on bookings; standard payment processing fees apply to online payments.`,
   },
 ];
 
@@ -360,7 +360,7 @@ export default function LinkInBioNailTechs() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy booking commission
+              $0 today · Cancel anytime · 0% Nelsy booking commission
             </motion.p>
           </div>
         </section>

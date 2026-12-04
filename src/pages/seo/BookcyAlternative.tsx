@@ -93,7 +93,7 @@ type CellValue = boolean | string | null;
 const COMPARISON_ROWS: { feature: string; booksy: CellValue; nelsy: CellValue; note?: string }[] = [
   { feature: 'Built for',              booksy: 'Beauty and wellness professionals, solo or with staff', nelsy: 'Independent nail techs working alone' },
   { feature: 'Monthly price',          booksy: '$29.99 + tax (US)',               nelsy: NELSY_PRICE },
-  { feature: 'Free trial',             booksy: '14 days',                         nelsy: `${TRIAL_DAYS} days, no card needed` },
+  { feature: 'Free trial',             booksy: '14 days',                         nelsy: `${TRIAL_DAYS} days, card required to start` },
   { feature: 'Extra staff',            booksy: '$20/month per extra user',        nelsy: 'Not available: one person only' },
   { feature: 'Fee on new clients',     booksy: '30% of a Boost client\'s first visit, max $100', nelsy: '0% commission', note: 'Boost is optional. Booksy says it is free to turn on, with no monthly fee.' },
   { feature: 'Card fee online',        booksy: '2.69% + $0.30 per transaction',   nelsy: 'Standard Stripe processing fees', note: 'Booksy figure is for mobile payments and keyed-in entry.' },
@@ -108,7 +108,7 @@ const COMPARISON_ROWS: { feature: string; booksy: CellValue; nelsy: CellValue; n
 const SWITCH_STEPS: { title: string; desc: string }[] = [
   {
     title: 'Start your Nelsy trial before you cancel anything',
-    desc: `The trial lasts ${TRIAL_DAYS} days and needs no card, so you can build your page while Booksy keeps running. Do not close your Booksy account yet.`,
+    desc: `The trial lasts ${TRIAL_DAYS} days and nothing is charged during it, so you can build your page while Booksy keeps running. Do not close your Booksy account yet.`,
   },
   {
     title: 'Get your client list out of Booksy',
@@ -271,7 +271,7 @@ export default function BookcyAlternative() {
                 <li><strong>Card fees:</strong> 2.69% + $0.30 per transaction for mobile payments and keyed-in entry, 2.49% + $0.10 with the Booksy card reader, 2.49% + $0.20 with Tap to Pay.</li>
               </ul>
               <p className="text-gray-600 leading-relaxed mb-4">
-                Nelsy has one plan: {NELSY_PRICE} (${PLANS.independent.yearlyTotal} a year). The trial lasts {TRIAL_DAYS} days and you do not need a card to start. Nelsy takes 0% commission on your bookings. Online payments go through Stripe, directly to you, and standard payment processing fees apply. The current details are on the <Link to="/pricing" className="font-semibold underline underline-offset-2" style={{ color: PINK }}>Nelsy pricing page</Link>.
+                Nelsy has one plan: {NELSY_PRICE} (${PLANS.independent.yearlyTotal} a year). The trial lasts {TRIAL_DAYS} days: you add a card to start and nothing is charged during the trial. Nelsy takes 0% commission on your bookings. Online payments go through Stripe, directly to you, and standard payment processing fees apply. The current details are on the <Link to="/pricing" className="font-semibold underline underline-offset-2" style={{ color: PINK }}>Nelsy pricing page</Link>.
               </p>
               <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
                 <p className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-2">Worked example, not a statistic</p>

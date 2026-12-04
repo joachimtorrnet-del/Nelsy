@@ -38,7 +38,7 @@ const FACTS: { label: string; value: string }[] = [
   { label: 'Time zone', value: 'UK time (Europe/London). Your opening hours follow it.' },
   { label: 'Client reminders', value: 'An email confirmation, then an email reminder 24 hours before. No text message reminders.' },
   { label: 'Nelsy subscription', value: `${MONTHLY} a month, or ${YEARLY} a month billed yearly (${YEARLY_TOTAL} a year). Billed in US dollars: your bank converts it to pounds.` },
-  { label: 'Free trial', value: `${TRIAL_DAYS} days, no card needed to start.` },
+  { label: 'Free trial', value: `${TRIAL_DAYS} days, card required to start.` },
 ];
 
 // One list for the page and for the structured data, so the two can never disagree.
@@ -259,7 +259,7 @@ export default function BookingAppNailTechsUK() {
               <motion.div {...fadeUp()}>
                 <h2 className={H2}>What it costs, and why it is in dollars</h2>
                 <p className={P}>
-                  There is one plan. It costs {MONTHLY} a month, or {YEARLY} a month if you pay yearly ({YEARLY_TOTAL} a year), after a {TRIAL_DAYS}-day free trial that needs no card to start. Nelsy takes 0% commission on your bookings. When a client pays online, standard Stripe processing fees apply, as with any card payment.
+                  There is one plan. It costs {MONTHLY} a month, or {YEARLY} a month if you pay yearly ({YEARLY_TOTAL} a year), after a {TRIAL_DAYS}-day free trial. Nelsy takes 0% commission on your bookings. When a client pays online, standard Stripe processing fees apply, as with any card payment.
                 </p>
                 <p className={P}>
                   The subscription is billed in US dollars for every country, the UK included. Your card is charged in dollars and your bank converts it to pounds at its own rate, so the figure on your statement can move a little from one month to the next. Ask your bank whether it adds a charge for payments in a foreign currency.
@@ -322,7 +322,7 @@ export default function BookingAppNailTechsUK() {
               <SeoCTA label={`Start your ${TRIAL_DAYS}-day free trial →`} position="footer_cta" variant="primary-dark" />
             </motion.div>
             <motion.p {...fadeUp(0.18)} className="mt-5 text-xs text-white/60">
-              No card needed to start · Cancel anytime · 0% Nelsy commission
+              $0 today · Cancel anytime · 0% Nelsy commission
             </motion.p>
           </div>
         </section>

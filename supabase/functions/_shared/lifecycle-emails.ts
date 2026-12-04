@@ -257,8 +257,8 @@ export function lifecycleEmailContent(key: LifecycleKey, input: LifecycleEmailIn
   switch (key) {
     case 'day0_welcome': {
       const live = link
-        ? `Welcome to Nelsy. Your booking page is live at ${link} and your 14-day free trial has started. No card needed for now.`
-        : 'Welcome to Nelsy. Your booking page is live and your 14-day free trial has started. No card needed for now.'
+        ? `Welcome to Nelsy. Your booking page is live at ${link} and your 14-day free trial has started. Nothing is charged during the trial.`
+        : 'Welcome to Nelsy. Your booking page is live and your 14-day free trial has started. Nothing is charged during the trial.'
       const hasService = facts.services > 0
       return {
         key,
@@ -374,13 +374,13 @@ export function signupNudgeContent(input: { fullName?: string | null; slug?: str
   return {
     key: SIGNUP_NUDGE_KEY,
     subject: 'Your Nelsy page is one tap away',
-    preheader: 'One step is left: start your free trial. No card needed.',
+    preheader: 'One step is left: start your free trial.',
     greeting: name ? `Hi ${name},` : 'Hi,',
     paragraphs: [
       slug
         ? `You created your Nelsy account, and your booking page ${displayLink(slug)} is reserved for you.`
         : 'You created your Nelsy account, and your booking page is reserved for you.',
-      `One step is left: start your ${TRIAL_LENGTH_DAYS}-day free trial. It is free and you do not need a card.`,
+      `One step is left: start your ${TRIAL_LENGTH_DAYS}-day free trial. You pay nothing today.`,
     ],
     cta: { label: 'Start my free trial', url: `${SITE_URL}/onboarding?resume=1` },
   }

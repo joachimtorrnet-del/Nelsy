@@ -89,7 +89,9 @@ serve(async (req) => {
         })
         const psi = existingSub.pending_setup_intent as Stripe.SetupIntent | null
 
-        if (psi?.client_secret && existingSub.status === 'trialing') {
+        // Same plan only: if she went back and switched monthly/yearly, a new subscription is created below.
+        const samePrice = existingSub.items.data[0]?.price?.id === priceId
+        if (psi?.client_secret && existingSub.status === 'trialing' && samePrice) {
           // Still a valid pending setup — return the existing intent, no new subscription
           return new Response(
             JSON.stringify({ clientSecret: psi.client_secret, type: 'setup', subscriptionId: existingSub.id }),
