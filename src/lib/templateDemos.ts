@@ -17,6 +17,14 @@ interface Persona {
   /** Large header photo; defaults to the avatar portrait. */
   cover?: string;
   services: [string, string, number, number, number, string, CardStyle][]; // name, description, price, min, deposit, photo, card style
+  /** Category of each entry in `services`, same order. */
+  categories?: string[];
+  /** Index in `services` shown as the featured card. */
+  featured?: number;
+  /** A full menu after `services`: category, name, description, price, min, deposit, photo (optional). */
+  menu?: [string, string, string, number, number, number, string?][];
+  /** Category order on the page. */
+  categoryOrder?: string[];
 }
 
 function toMerchant(id: string, p: Persona): Omit<Merchant, 'theme_preset' | 'color_accent'> {
@@ -35,10 +43,30 @@ function toMerchant(id: string, p: Persona): Omit<Merchant, 'theme_preset' | 'co
     cover_url: u(p.cover ?? p.avatar, 900),
     rating: 0,
     review_count: 0,
-    services: p.services.map(([name, description, price, duration, deposit, photo, card_style], i) => ({
-      id: `${id}-${i}`, name, description, price, duration, deposit, image_url: u(photo, 600, 440), card_style,
-    })) as Service[],
+    services: withDisplayOrder(p, [
+      // Ids `${id}-0`, `${id}-1`, ... stay stable: the app demo bookings point at the first ones.
+      ...p.services.map(([name, description, price, duration, deposit, photo, card_style], i) => ({
+        id: `${id}-${i}`, name, description, price, duration, deposit, image_url: u(photo, 600, 440), card_style,
+        category: p.categories?.[i], is_featured: p.featured === i || undefined,
+      })),
+      ...(p.menu ?? []).map(([category, name, description, price, duration, deposit, photo], i) => ({
+        id: `${id}-${p.services.length + i}`, name, description, price, duration, deposit, category,
+        image_url: photo ? u(photo, 600, 440) : undefined, card_style: 'callout' as const,
+      })),
+    ]),
   };
+}
+
+/** display_order follows the persona's category order, then the order written in the persona. */
+function withDisplayOrder(p: Persona, services: Service[]): Service[] {
+  if (!p.categoryOrder) return services;
+  const rank = (s: Service) => {
+    const r = p.categoryOrder!.indexOf(s.category ?? '');
+    return r < 0 ? p.categoryOrder!.length : r;
+  };
+  const sorted = services.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i);
+  const order = new Map(sorted.map(({ s }, i) => [s.id, i]));
+  return services.map((s) => ({ ...s, display_order: order.get(s.id) }));
 }
 
 // One persona per template, all within Nelsy's categories:
@@ -52,6 +80,37 @@ const PERSONAS: Record<string, Persona> = {
       ['Gel manicure', 'Builder gel, cuticle care and a glossy finish.', 45, 60, 15, '1610992015762-45dca7fa3a85', 'button'],
       ['Signature set', 'Long-lasting gel with your choice of soft colours.', 55, 75, 15, '1612887390768-fb02affea7a6', 'callout'],
       ['Minimal nail art', 'Fine lines, dots and tiny botanical details.', 65, 90, 20, '1769687209448-025548dfca8b', 'preview'],
+    ],
+    // A full nail menu, so the demo shows the category bar, sections and search.
+    categories: ['Gel manicure', 'Gel manicure', 'Nail art'],
+    featured: 1,
+    categoryOrder: ['Gel manicure', 'Gel-X extensions', 'Acrylic', 'Builder gel', 'Nail art', 'Pedicure', 'Removal and repairs'],
+    menu: [
+      ['Gel manicure', 'Russian manicure with gel', 'Dry e-file cuticle work for a clean, close finish, then gel colour.', 60, 90, 15, '1632345031435-8727f6897d53'],
+      ['Gel manicure', 'French gel manicure', 'Classic or skinny French on your natural nails.', 55, 75, 15],
+      ['Gel manicure', 'Gel polish change', '', 30, 30, 0],
+      ['Gel-X extensions', 'Gel-X set, short', 'Soft gel tips in your shape, one solid colour included.', 65, 90, 20, '1777287216954-2b4b22bb6bf2'],
+      ['Gel-X extensions', 'Gel-X set, medium', 'Soft gel tips in your shape, one solid colour included.', 75, 105, 20],
+      ['Gel-X extensions', 'Gel-X set, long', 'Soft gel tips in your shape, one solid colour included.', 85, 120, 25],
+      ['Gel-X extensions', 'Gel-X set, extra long', 'For XL coffin and stiletto shapes. Please book nail art separately.', 95, 135, 25],
+      ['Acrylic', 'Acrylic full set, short', 'Sculpted or tipped acrylic with gel polish.', 60, 90, 20, '1758178309407-6562d1687b01'],
+      ['Acrylic', 'Acrylic full set, medium', 'Sculpted or tipped acrylic with gel polish.', 70, 105, 20],
+      ['Acrylic', 'Acrylic full set, long', 'Sculpted or tipped acrylic with gel polish.', 80, 120, 25],
+      ['Acrylic', 'Acrylic fill', 'Up to three weeks of growth. Over three weeks, book a new set.', 50, 75, 15],
+      ['Builder gel', 'Builder gel overlay', 'Strength on your natural nails, shaped and glossy.', 55, 75, 15, '1607779097040-26e80aa78e66'],
+      ['Builder gel', 'Builder gel with tips', 'Extra length with a builder gel structure.', 70, 105, 20],
+      ['Builder gel', 'Builder gel fill', 'Rebalance and refill within four weeks.', 50, 75, 15],
+      ['Nail art', 'French tips add-on', 'Any colour, on any set.', 15, 15, 0],
+      ['Nail art', 'Chrome finish', 'Mirror or pearl chrome over your colour.', 15, 10, 0, '1604654894610-df63bc536371'],
+      ['Nail art', 'Hand-painted design, per nail', 'Florals, lines, characters: send your inspiration photo when you book.', 5, 5, 0],
+      ['Nail art', '3D charms, per nail', '', 4, 5, 0],
+      ['Nail art', 'Full custom art set', 'A full design made with you, on top of any set. Bring two or three inspiration photos and we sketch the set together before starting.', 35, 45, 10],
+      ['Pedicure', 'Classic pedicure', 'Soak, shape, cuticle care and regular polish.', 45, 45, 0],
+      ['Pedicure', 'Gel pedicure', 'Classic pedicure with gel polish that lasts up to four weeks.', 55, 60, 15],
+      ['Pedicure', 'Spa pedicure', 'Everything in the gel pedicure, plus a sugar scrub, a hydrating mask, hot towels and a longer massage for tired feet.', 70, 75, 20],
+      ['Removal and repairs', 'Gel removal', 'Gentle soak off and a nourishing oil finish.', 15, 20, 0],
+      ['Removal and repairs', 'Acrylic or Gel-X removal', 'Safe removal without damaging your natural nails.', 25, 30, 0],
+      ['Removal and repairs', 'Nail repair, per nail', '', 8, 10, 0],
     ],
   },
   gallery: {

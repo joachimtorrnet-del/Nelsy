@@ -17,6 +17,7 @@ function dbServiceToService(s: DbService): Service {
     duration: s.duration_minutes,
     deposit: Number(s.deposit_amount),
     category: s.category ?? undefined,
+    display_order: s.display_order ?? undefined,
     image_url: s.image_url ?? undefined,
     is_featured: s.is_featured,
     card_style: s.card_style ?? undefined,

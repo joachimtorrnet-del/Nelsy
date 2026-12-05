@@ -6,6 +6,7 @@
 //   /dev/products?empty=1      same, starting with no products
 //   /dev/products?gated=1      the locked (Creator upgrade) state
 //   /dev/studio?preset=c_blush public studio page with demo products, any template
+//   /dev/studio?preset=c_noir&menu=full  same, with the example 28 service nail menu (categories)
 //   /dev/audience              dashboard Audience page (?empty=1, ?gated=1)
 // ─────────────────────────────────────────────────────────────────────────────
 import { useMemo, useState } from 'react';
@@ -19,6 +20,7 @@ import { createDemoProductsApi } from '@/lib/productsDemo';
 import Kit from '@/pages/dashboard/Kit';
 import { createDemoKitApi } from '@/lib/kitDemo';
 import { getMerchantBySlug } from '@/lib/mockData';
+import { TEMPLATE_DEMOS } from '@/lib/templateDemos';
 import { BookingModal } from '@/components/studio/BookingModal';
 import { CurrencyProvider } from '@/lib/currency';
 import type { Merchant } from '@/types';
@@ -69,7 +71,8 @@ export function AudienceSandbox() {
 // /dev/studio?preset=soft&pay=on_arrival   every service set to pay on arrival (or pay=full)
 export function StudioSandbox() {
   const [params] = useSearchParams();
-  const base = getMerchantBySlug('studio-maya')!;
+  const maya = getMerchantBySlug('studio-maya')!;
+  const base = params.get('menu') === 'full' ? { ...maya, currency: TEMPLATE_DEMOS.classic.currency, services: TEMPLATE_DEMOS.classic.services } : maya;
   const pay = params.get('pay');
   const merchant: Merchant = {
     ...base,

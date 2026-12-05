@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 /* ── App look: one set of tokens for every screen ─────────────────────────────
-   Pale warm page, white floating cards with a soft wide shadow and no border, mauve grey for
+   Near white, faintly warm page (#FAF8FA), white floating cards with a soft wide shadow and no border, mauve grey for
    secondary text. Ink #1A1A1A and pink #F52B8C stay the brand colours. This file is loaded by
    the app only, so nothing here reaches getnelsy.com. */
 :root {
-  --m-bg: #f7f5f7;
+  --m-bg: #faf8fa;
   --m-card: #ffffff;
   --m-radius: 24px;
   --m-shadow: 0 1px 2px rgba(64, 36, 56, 0.04), 0 6px 24px rgba(64, 36, 56, 0.06);

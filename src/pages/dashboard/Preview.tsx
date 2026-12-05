@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Plus, Pencil, Trash2, EyeOff, GripVertical, MoreVertical,
   ChevronLeft, ChevronRight, Camera, Loader2, Star, Sparkles, FileDown, Package,
   UserRound, BookOpen, Users, Gift, Link2, Instagram, Check, Copy,
   Layers, ArrowUpRight, SlidersHorizontal,
-  Eye, Monitor, Smartphone, X as XIcon, Info, Search, ChevronDown,
+  Eye, Monitor, Smartphone, X as XIcon, Info, Search, ChevronDown, ChevronUp,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { THEMES } from '../../lib/themes';
@@ -25,6 +25,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { StudioPhonePreview } from '../../components/dashboard/StudioPhonePreview';
 import { TEMPLATE_DEMOS } from '../../lib/templateDemos';
 import { STUDIO_TEMPLATES } from '@/lib/templateDemos';
+import { displayOrderUpdates, flattenGroups, groupServicesByCategory, moveCategory, moveServiceInCategory } from '@/lib/serviceCategories';
+import type { CategoryGroup } from '@/lib/serviceCategories';
 import { PublicStudioView } from '../../components/studio/PublicStudioView';
 import type { Merchant, Service } from '../../types';
 
@@ -926,8 +928,8 @@ export default function Preview({ profile }: { profile: Profile | null }) {
   const legacyTemplate = selectedTplIdx < 0;
 
   // Drag state
-  const dragSrcIdx = useRef<number | null>(null);
-  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
+  const dragSrcId = useRef<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
 
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean; title: string; message: string; onConfirm: () => void;
@@ -1016,14 +1018,34 @@ export default function Preview({ profile }: { profile: Profile | null }) {
     finally { setSettingFeatured(null); }
   };
 
-  const handleReorder = async (from: number, to: number) => {
-    if (from === to) return;
-    const reordered = [...services];
-    const [moved] = reordered.splice(from, 1);
-    reordered.splice(to, 0, moved);
-    setServices(reordered);
-    try { await reorderServices(reordered.map((s, i) => ({ id: s.id, display_order: i }))); }
-    catch { void loadServices(); }
+  // Services grouped by category (services.category), in page order
+  const serviceGroups = useMemo(() => groupServicesByCategory(services), [services]);
+  const groupedList = serviceGroups.length > 1;
+
+  /** Stores a new order: display_order = position in the flattened groups (changed rows only). */
+  const saveOrder = async (groups: CategoryGroup<DbService>[]) => {
+    const flat = flattenGroups(groups);
+    const updates = displayOrderUpdates(flat);
+    setServices(flat.map((s, i) => ({ ...s, display_order: i })));
+    if (updates.length === 0) return;
+    try {
+      const results = await reorderServices(updates);
+      if (results.some((r) => r.error)) throw new Error('reorder failed');
+    } catch { showError('Could not save the new order'); void loadServices(); }
+  };
+
+  /** Drop a service on another one of the same category: it takes that place. */
+  const handleReorder = (fromId: string, toId: string) => {
+    if (fromId === toId) return;
+    const group = serviceGroups.find((g) => g.services.some((s) => s.id === fromId));
+    const to = group?.services.findIndex((s) => s.id === toId) ?? -1;
+    if (!group || to < 0) return; // another category: services move only inside their own
+    void saveOrder(moveServiceInCategory(serviceGroups, fromId, to));
+  };
+
+  const handleMoveCategory = (key: string, dir: -1 | 1) => {
+    const from = serviceGroups.findIndex((g) => g.key === key);
+    void saveOrder(moveCategory(serviceGroups, key, from + dir));
   };
 
   const saveDesign = async () => {
@@ -1237,31 +1259,71 @@ export default function Preview({ profile }: { profile: Profile | null }) {
                       {visibleServices.length === 0 && (
                         <p className="text-sm text-gray-400 text-center py-6">No offer matches "{offerQuery}".</p>
                       )}
-                      {visibleServices.map((service) => {
-                        const idx = services.indexOf(service);
+                      {serviceGroups.map((group, gi) => {
+                        const rows = group.services.filter((sv) => visibleServices.includes(sv));
+                        if (rows.length === 0) return null;
                         return (
-                          <OfferRow
-                            key={service.id}
-                            service={service}
-                            isDragOver={dragOverIdx === idx}
-                            dragRowProps={offerQuery ? {} : {
-                              draggable: true,
-                              onDragStart: () => { dragSrcIdx.current = idx; },
-                              onDragOver: (e) => { e.preventDefault(); setDragOverIdx(idx); },
-                              onDrop: (e) => {
-                                e.preventDefault();
-                                if (dragSrcIdx.current !== null) { void handleReorder(dragSrcIdx.current, idx); dragSrcIdx.current = null; }
-                                setDragOverIdx(null);
-                              },
-                              onDragEnd: () => { dragSrcIdx.current = null; setDragOverIdx(null); },
-                            }}
-                            onEdit={() => handleEdit(service)}
-                            onDuplicate={() => void handleDuplicate(service)}
-                            onToggleVisibility={() => void handleToggleVisibility(service)}
-                            onDelete={() => handleDelete(service)}
-                            onToggleFeatured={() => void handleToggleFeatured(service)}
-                            settingFeatured={settingFeatured === service.id}
-                          />
+                          <section key={group.key} aria-label={groupedList ? group.name : undefined} className={groupedList ? 'pt-3 first:pt-0' : undefined}>
+                            {groupedList && (
+                              <div className="flex items-center gap-2 mb-2 pl-1">
+                                <h3 className="text-[13px] font-semibold text-gray-500 tracking-wide">{group.name}</h3>
+                                <span className="text-xs text-gray-400">{group.services.length}</span>
+                                {!offerQuery && (
+                                  <div className="ml-auto flex items-center">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleMoveCategory(group.key, -1)}
+                                      disabled={gi === 0}
+                                      aria-label={`Move ${group.name} up`}
+                                      className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:hover:bg-transparent transition"
+                                    >
+                                      <ChevronUp className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleMoveCategory(group.key, 1)}
+                                      disabled={gi === serviceGroups.length - 1}
+                                      aria-label={`Move ${group.name} down`}
+                                      className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:hover:bg-transparent transition"
+                                    >
+                                      <ChevronDown className="w-4 h-4" />
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                            <div className="space-y-2.5">
+                              {rows.map((service) => (
+                                <OfferRow
+                                  key={service.id}
+                                  service={service}
+                                  isDragOver={dragOverId === service.id}
+                                  dragRowProps={offerQuery ? {} : {
+                                    draggable: true,
+                                    onDragStart: () => { dragSrcId.current = service.id; },
+                                    onDragOver: (e) => {
+                                      // Only rows of the same category accept the drop
+                                      if (!dragSrcId.current || !group.services.some((s) => s.id === dragSrcId.current)) return;
+                                      e.preventDefault();
+                                      setDragOverId(service.id);
+                                    },
+                                    onDrop: (e) => {
+                                      e.preventDefault();
+                                      if (dragSrcId.current) { handleReorder(dragSrcId.current, service.id); dragSrcId.current = null; }
+                                      setDragOverId(null);
+                                    },
+                                    onDragEnd: () => { dragSrcId.current = null; setDragOverId(null); },
+                                  }}
+                                  onEdit={() => handleEdit(service)}
+                                  onDuplicate={() => void handleDuplicate(service)}
+                                  onToggleVisibility={() => void handleToggleVisibility(service)}
+                                  onDelete={() => handleDelete(service)}
+                                  onToggleFeatured={() => void handleToggleFeatured(service)}
+                                  settingFeatured={settingFeatured === service.id}
+                                />
+                              ))}
+                            </div>
+                          </section>
                         );
                       })}
                     </div>

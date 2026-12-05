@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
 import { Globe, ArrowRight } from 'lucide-react';
-import type { Merchant } from '@/types';
+import type { Merchant, Service } from '@/types';
 import type { NelsyTheme } from '@/lib/themes';
 import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { useMoney } from '@/lib/currency';
 import { PoweredByNelsy } from '../PlgCTA';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
+import { ServiceMenu } from '../ServiceMenu';
+import type { MenuTone } from '../ServiceMenu';
+import { shouldUseCategoryMenu } from '@/lib/serviceCategories';
 
 interface GalleryPhoto { image_url: string; }
 
@@ -78,131 +81,15 @@ export function LayoutSpotlight({ merchant, theme, isPreview, photos, onBook, pr
 
   const hasSocials = !!(merchant.instagram || merchant.tiktok || merchant.pinterest_url || merchant.website_url);
 
-  return (
-    <div style={{
-      backgroundColor: bg,
-      minHeight: isPreview ? '100%' : '100dvh',
-      fontFamily: font,
-      WebkitFontSmoothing: 'antialiased',
-    }}>
+  const menu = shouldUseCategoryMenu(services);
+  const menuTone: MenuTone = {
+    text: textWhite, muted: textSoft, cardBg: cardSurface, cardBorder, accent: ctaBg, accentText: ctaText,
+    barBg: bg, chipBg: 'rgba(255,255,255,0.14)', chipActiveBg: '#FFFFFF', chipActiveText: ctaText, font, shadow: 'none', radius: 16,
+  };
 
-      {/* ── Profile section ─────────────────────────────────────────────── */}
-      <div style={{ textAlign: 'center', padding: '32px 24px 0' }}>
-
-        {/* Large circular portrait */}
-        <div style={{
-          width: 164, height: 164, borderRadius: '50%',
-          margin: '0 auto 20px',
-          overflow: 'hidden',
-          border: '3px solid rgba(255,255,255,0.5)',
-          boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
-          flexShrink: 0,
-        }}>
-          {portraitUrl ? (
-            <img
-              src={portraitUrl}
-              alt=""
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
-            />
-          ) : (
-            <div style={{
-              width: '100%', height: '100%',
-              background: 'rgba(255,255,255,0.2)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-              <span style={{ fontSize: 52, fontWeight: 900, color: textWhite, opacity: 0.8 }}>
-                {merchant.salon_name.split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2)}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* Name */}
-        <StudioTitle style={{
-          fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em',
-          color: textWhite, margin: '0 0 12px', lineHeight: 1.15,
-        }}>
-          {merchant.salon_name}
-        </StudioTitle>
-
-        {/* Bio */}
-        {merchant.bio && (
-          <p style={{
-            fontSize: 17, color: textSoft, lineHeight: '23px',
-            margin: '0 auto 20px', maxWidth: 280,
-          }}>
-            {merchant.bio}
-          </p>
-        )}
-
-        {/* Social icons row */}
-        {hasSocials && (
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginBottom: 28 }}>
-            {merchant.instagram && (
-              <a
-                href={isPreview ? '#' : `https://instagram.com/${merchant.instagram}`}
-                onClick={isPreview ? (e) => e.preventDefault() : undefined}
-                style={{
-                  width: 40, height: 40, borderRadius: '50%',
-                  backgroundColor: socialBg,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: textWhite, textDecoration: 'none', flexShrink: 0,
-                }}
-              >
-                <InstagramIcon />
-              </a>
-            )}
-            {merchant.tiktok && (
-              <a
-                href={isPreview ? '#' : `https://tiktok.com/@${merchant.tiktok}`}
-                onClick={isPreview ? (e) => e.preventDefault() : undefined}
-                style={{
-                  width: 40, height: 40, borderRadius: '50%',
-                  backgroundColor: socialBg,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: textWhite, textDecoration: 'none', flexShrink: 0,
-                }}
-              >
-                <TikTokIcon />
-              </a>
-            )}
-            {merchant.pinterest_url && (
-              <a
-                href={isPreview ? '#' : merchant.pinterest_url}
-                onClick={isPreview ? (e) => e.preventDefault() : undefined}
-                style={{
-                  width: 40, height: 40, borderRadius: '50%',
-                  backgroundColor: socialBg,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: textWhite, textDecoration: 'none', flexShrink: 0,
-                }}
-              >
-                <PinterestIcon />
-              </a>
-            )}
-            {merchant.website_url && (
-              <a
-                href={isPreview ? '#' : merchant.website_url}
-                onClick={isPreview ? (e) => e.preventDefault() : undefined}
-                style={{
-                  width: 40, height: 40, borderRadius: '50%',
-                  backgroundColor: socialBg,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: textWhite, textDecoration: 'none', flexShrink: 0,
-                }}
-              >
-                <Globe size={18} />
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* ── Service cards ─────────────────────────────────────────────────── */}
-      <div style={{ padding: '0 14px 36px' }}>
-        {services.map((service, idx) => {
+  const renderService = (service: Service, idx: number, forceFeatured = false) => {
           const thumb = service.image_url ?? servicePhotos[idx]?.image_url;
-          const isFeatured = !!service.is_featured;
+          const isFeatured = forceFeatured || (!menu && !!service.is_featured);
 
           if (isFeatured) {
             // Image-led card: large full-width image at top, content + CTA below
@@ -344,7 +231,133 @@ export function LayoutSpotlight({ merchant, theme, isPreview, photos, onBook, pr
               </div>
             </div>
           );
-        })}
+  };
+
+  return (
+    <div style={{
+      backgroundColor: bg,
+      minHeight: isPreview ? '100%' : '100dvh',
+      fontFamily: font,
+      WebkitFontSmoothing: 'antialiased',
+    }}>
+
+      {/* ── Profile section ─────────────────────────────────────────────── */}
+      <div style={{ textAlign: 'center', padding: '32px 24px 0' }}>
+
+        {/* Large circular portrait */}
+        <div style={{
+          width: 164, height: 164, borderRadius: '50%',
+          margin: '0 auto 20px',
+          overflow: 'hidden',
+          border: '3px solid rgba(255,255,255,0.5)',
+          boxShadow: '0 4px 24px rgba(0,0,0,0.25)',
+          flexShrink: 0,
+        }}>
+          {portraitUrl ? (
+            <img
+              src={portraitUrl}
+              alt=""
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
+            />
+          ) : (
+            <div style={{
+              width: '100%', height: '100%',
+              background: 'rgba(255,255,255,0.2)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>
+              <span style={{ fontSize: 52, fontWeight: 900, color: textWhite, opacity: 0.8 }}>
+                {merchant.salon_name.split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2)}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Name */}
+        <StudioTitle style={{
+          fontSize: 30, fontWeight: 700, letterSpacing: '-0.02em',
+          color: textWhite, margin: '0 0 12px', lineHeight: 1.15,
+        }}>
+          {merchant.salon_name}
+        </StudioTitle>
+
+        {/* Bio */}
+        {merchant.bio && (
+          <p style={{
+            fontSize: 17, color: textSoft, lineHeight: '23px',
+            margin: '0 auto 20px', maxWidth: 280,
+          }}>
+            {merchant.bio}
+          </p>
+        )}
+
+        {/* Social icons row */}
+        {hasSocials && (
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginBottom: 28 }}>
+            {merchant.instagram && (
+              <a
+                href={isPreview ? '#' : `https://instagram.com/${merchant.instagram}`}
+                onClick={isPreview ? (e) => e.preventDefault() : undefined}
+                style={{
+                  width: 40, height: 40, borderRadius: '50%',
+                  backgroundColor: socialBg,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: textWhite, textDecoration: 'none', flexShrink: 0,
+                }}
+              >
+                <InstagramIcon />
+              </a>
+            )}
+            {merchant.tiktok && (
+              <a
+                href={isPreview ? '#' : `https://tiktok.com/@${merchant.tiktok}`}
+                onClick={isPreview ? (e) => e.preventDefault() : undefined}
+                style={{
+                  width: 40, height: 40, borderRadius: '50%',
+                  backgroundColor: socialBg,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: textWhite, textDecoration: 'none', flexShrink: 0,
+                }}
+              >
+                <TikTokIcon />
+              </a>
+            )}
+            {merchant.pinterest_url && (
+              <a
+                href={isPreview ? '#' : merchant.pinterest_url}
+                onClick={isPreview ? (e) => e.preventDefault() : undefined}
+                style={{
+                  width: 40, height: 40, borderRadius: '50%',
+                  backgroundColor: socialBg,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: textWhite, textDecoration: 'none', flexShrink: 0,
+                }}
+              >
+                <PinterestIcon />
+              </a>
+            )}
+            {merchant.website_url && (
+              <a
+                href={isPreview ? '#' : merchant.website_url}
+                onClick={isPreview ? (e) => e.preventDefault() : undefined}
+                style={{
+                  width: 40, height: 40, borderRadius: '50%',
+                  backgroundColor: socialBg,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: textWhite, textDecoration: 'none', flexShrink: 0,
+                }}
+              >
+                <Globe size={18} />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ── Service cards ─────────────────────────────────────────────────── */}
+      <div style={{ padding: '0 14px 36px' }}>
+        {menu ? (
+          <ServiceMenu services={services} tone={menuTone} bleed={14} isPreview={isPreview} onBook={onBook} renderFeatured={(s) => renderService(s, services.indexOf(s), true)} />
+        ) : services.map((service, idx) => renderService(service, idx))}
       </div>
 
       {/* Service collections */}

@@ -29,6 +29,7 @@ interface ServiceLike {
   duration?: number | null;
   deposit_amount?: number | string | null;
   category?: string | null;
+  display_order?: number | null;
   image_url?: string | null;
   is_featured?: boolean | null;
   active?: boolean | null;
@@ -75,6 +76,7 @@ export function buildLiveMerchant(
         duration: s.duration_minutes ?? s.duration ?? 60,
         deposit: parseFloat(String(s.deposit_amount ?? 0)),
         category: s.category ?? undefined,
+        display_order: s.display_order ?? undefined,
         image_url: s.image_url ?? undefined,
         is_featured: s.is_featured ?? false,
         active: s.active ?? true,

@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, Globe } from 'lucide-react';
-import type { Merchant } from '@/types';
+import type { Merchant, Service } from '@/types';
 import type { NelsyTheme } from '@/lib/themes';
 import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { useMoney } from '@/lib/currency';
 import { PoweredByNelsy } from '../PlgCTA';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
+import { ServiceMenu } from '../ServiceMenu';
+import type { MenuTone } from '../ServiceMenu';
+import { shouldUseCategoryMenu } from '@/lib/serviceCategories';
 
 interface GalleryPhoto { image_url: string; }
 
@@ -197,6 +200,45 @@ export function LayoutEditorial({ merchant, theme, isPreview, photos, onBook, pr
 
   const heroHeight = 300;
 
+  const menu = shouldUseCategoryMenu(services);
+  const menuTone: MenuTone = {
+    text: '#1A1A1A', muted: '#7A706A', cardBg: '#FDF8F3', cardBorder: 'rgba(26,26,26,0.07)', accent, accentText,
+    barBg: theme.backgroundOverride ?? '#F7F4F0', chipBg: '#FFFFFF', pageText: '#1A1A1A', pageMuted: '#7A706A',
+    font: theme.fontFamily ?? 'Inter, sans-serif', headingFont: theme.fontFamily ?? 'Playfair Display, Georgia, serif',
+  };
+
+  const renderService = (service: Service, idx: number, forceFeatured = false) => {
+        const thumb = service.image_url ?? galleryThumbs[idx]?.image_url;
+        const isFeatured = forceFeatured || (!menu && !!service.is_featured);
+
+        if (isFeatured) {
+          return (
+            <ImageLedCard
+              key={service.id}
+              service={service}
+              thumb={thumb}
+              accent={accent}
+              accentText={accentText}
+              isPreview={isPreview}
+              onBook={onBook}
+            />
+          );
+        }
+
+        return (
+          <OverlapCard
+            key={service.id}
+            service={service}
+            thumb={thumb}
+            accent={accent}
+            accentText={accentText}
+            isPreview={isPreview}
+            onBook={onBook}
+            isFirst={idx === 0}
+          />
+        );
+  };
+
   return (
     <div style={{
       minHeight: isPreview ? '100%' : '100dvh',
@@ -306,37 +348,11 @@ export function LayoutEditorial({ merchant, theme, isPreview, photos, onBook, pr
       </div>
 
       {/* ── Service cards ─────────────────────────────────────────────────── */}
-      {services.map((service, idx) => {
-        const thumb = service.image_url ?? galleryThumbs[idx]?.image_url;
-        const isFeatured = !!service.is_featured;
-
-        if (isFeatured) {
-          return (
-            <ImageLedCard
-              key={service.id}
-              service={service}
-              thumb={thumb}
-              accent={accent}
-              accentText={accentText}
-              isPreview={isPreview}
-              onBook={onBook}
-            />
-          );
-        }
-
-        return (
-          <OverlapCard
-            key={service.id}
-            service={service}
-            thumb={thumb}
-            accent={accent}
-            accentText={accentText}
-            isPreview={isPreview}
-            onBook={onBook}
-            isFirst={idx === 0}
-          />
-        );
-      })}
+      {menu ? (
+        <div style={{ padding: '22px 16px 0' }}>
+          <ServiceMenu services={services} tone={menuTone} isPreview={isPreview} onBook={onBook} renderFeatured={(s) => <div style={{ margin: '0 -16px' }}>{renderService(s, services.indexOf(s), true)}</div>} />
+        </div>
+      ) : services.map((service, idx) => renderService(service, idx))}
 
       {/* Service collections */}
       {(merchant.collections ?? []).filter((c) => c.active && c.members.length > 0).map((col) => (

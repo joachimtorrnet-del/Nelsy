@@ -7,6 +7,8 @@ export interface ProDataValue {
   error: string | null;
   refresh: () => Promise<void>;
   setServiceActive: (id: string, active: boolean) => Promise<void>;
+  /** Saves a new service order (every service id, in page order) to services.display_order. Resolves false if it could not be saved. */
+  reorderServices: (orderedIds: string[]) => Promise<boolean>;
   /** Writes one key of profiles.notification_preferences. Resolves false if it could not be saved. */
   setNotificationPref: (key: string, value: boolean) => Promise<boolean>;
   /** Saves profiles.timezone. */

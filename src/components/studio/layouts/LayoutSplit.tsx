@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
 import { Globe } from 'lucide-react';
-import type { Merchant } from '@/types';
+import type { Merchant, Service } from '@/types';
 import type { NelsyTheme } from '@/lib/themes';
 import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { useMoney } from '@/lib/currency';
 import { PoweredByNelsy } from '../PlgCTA';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
+import { ServiceMenu } from '../ServiceMenu';
+import type { MenuTone } from '../ServiceMenu';
+import { shouldUseCategoryMenu } from '@/lib/serviceCategories';
 
 interface GalleryPhoto { image_url: string; }
 
@@ -50,6 +53,119 @@ export function LayoutSplit({ merchant, theme, isPreview, photos, onBook, produc
   const serviceThumbs = photos.filter((p) => p.image_url !== portraitUrl);
 
   const services = merchant.services;
+
+  const menu = shouldUseCategoryMenu(services);
+  const menuTone: MenuTone = {
+    text: theme.textPrimary, muted: theme.textSecondary, cardBg: theme.cardBg, cardBorder: theme.cardBorder,
+    accent, accentText: theme.accentText, barBg: theme.pageBg, pageText: theme.textPrimary, font, shadow: 'none', radius: 16,
+  };
+
+  const renderService = (service: Service, idx: number, forceFeatured = false) => {
+          const thumb = service.image_url ?? serviceThumbs[idx]?.image_url;
+          const isFeatured = forceFeatured || (!menu && (service.is_featured ?? idx === 1));
+
+          if (isFeatured) {
+            // Featured card: large image left, text right
+            return (
+              <div key={service.id} style={{
+                display: 'flex',
+                backgroundColor: theme.cardBg,
+                border: `1px solid ${theme.cardBorder}`,
+                borderRadius: 16,
+                overflow: 'hidden',
+                marginBottom: 12,
+              }}>
+                {/* Large image */}
+                <div style={{ width: 120, flexShrink: 0, minHeight: 120, position: 'relative' }}>
+                  {thumb ? (
+                    <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                  ) : (
+                    <div style={{ width: '100%', height: '100%', minHeight: 120, background: `linear-gradient(135deg, ${accent}25, ${accent}55)` }} />
+                  )}
+                </div>
+                {/* Text */}
+                <div style={{ flex: 1, minWidth: 0, padding: '14px 14px' }}>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: theme.textPrimary, margin: '0 0 5px', lineHeight: 1.2 }}>
+                    {service.name}
+                  </p>
+                  {service.description && (
+                    <p style={{
+                      fontSize: 12, color: theme.textSecondary, margin: '0 0 10px', lineHeight: 1.45,
+                      display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                    }}>
+                      {service.description}
+                    </p>
+                  )}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <div>
+                      <span style={{ fontSize: 15, fontWeight: 800, color: accentText }}>{fmt(service.price)}</span>
+                      {service.duration > 0 && <span style={{ fontSize: 12, color: theme.textSecondary, marginLeft: 6 }}>{service.duration} min</span>}
+                      {service.location_type === 'online' && <span style={{ marginLeft: 6 }}><VideoCallBadge color={theme.textPrimary} background="rgba(128,128,128,0.14)" /></span>}
+                    </div>
+                    <button
+                      onClick={isPreview ? undefined : () => onBook?.(service.id)}
+                      disabled={isPreview}
+                      style={{
+                        padding: '8px 14px', borderRadius: 10,
+                        backgroundColor: accent, color: theme.accentText,
+                        border: 'none', fontSize: 12, fontWeight: 700,
+                        cursor: isPreview ? 'default' : 'pointer', whiteSpace: 'nowrap',
+                      }}
+                    >
+                      Book now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          // Compact card
+          return (
+            <div key={service.id} style={{
+              display: 'flex', alignItems: 'center', gap: 12,
+              backgroundColor: theme.cardBg,
+              border: `1px solid ${theme.cardBorder}`,
+              borderRadius: 14, padding: '12px 14px',
+              marginBottom: 10,
+            }}>
+              {/* Thumbnail */}
+              <div style={{
+                width: 56, height: 56, borderRadius: 10, flexShrink: 0, overflow: 'hidden',
+              }}>
+                {thumb ? (
+                  <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${accent}20, ${accent}45)` }} />
+                )}
+              </div>
+              {/* Text */}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <p style={{ fontSize: 14, fontWeight: 600, color: theme.textPrimary, margin: 0 }}>
+                  {service.name}
+                </p>
+                <p style={{ fontSize: 13, margin: '3px 0 0' }}>
+                  <span style={{ color: accentText, fontWeight: 700 }}>{fmt(service.price)}</span>
+                  {service.duration > 0 && <span style={{ color: theme.textSecondary, marginLeft: 8 }}>{service.duration} min</span>}
+                  {service.location_type === 'online' && <span style={{ marginLeft: 8 }}><VideoCallBadge color={theme.textPrimary} background="rgba(128,128,128,0.14)" /></span>}
+                </p>
+              </div>
+              <button
+                onClick={isPreview ? undefined : () => onBook?.(service.id)}
+                disabled={isPreview}
+                style={{
+                  flexShrink: 0, padding: '8px 13px', borderRadius: 10,
+                  backgroundColor: theme.cardBg,
+                  border: `1.5px solid ${accentText}`,
+                  color: accentText, fontSize: 12, fontWeight: 700,
+                  cursor: isPreview ? 'default' : 'pointer',
+                }}
+              >
+                Book
+              </button>
+            </div>
+          );
+  };
 
   return (
     <div style={{
@@ -182,112 +298,9 @@ export function LayoutSplit({ merchant, theme, isPreview, photos, onBook, produc
 
       {/* ── SERVICES — all full width ── */}
       <div style={{ padding: '16px 16px 32px' }}>
-        {services.map((service, idx) => {
-          const thumb = service.image_url ?? serviceThumbs[idx]?.image_url;
-          const isFeatured = service.is_featured ?? idx === 1;
-
-          if (isFeatured) {
-            // Featured card: large image left, text right
-            return (
-              <div key={service.id} style={{
-                display: 'flex',
-                backgroundColor: theme.cardBg,
-                border: `1px solid ${theme.cardBorder}`,
-                borderRadius: 16,
-                overflow: 'hidden',
-                marginBottom: 12,
-              }}>
-                {/* Large image */}
-                <div style={{ width: 120, flexShrink: 0, minHeight: 120, position: 'relative' }}>
-                  {thumb ? (
-                    <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-                  ) : (
-                    <div style={{ width: '100%', height: '100%', minHeight: 120, background: `linear-gradient(135deg, ${accent}25, ${accent}55)` }} />
-                  )}
-                </div>
-                {/* Text */}
-                <div style={{ flex: 1, minWidth: 0, padding: '14px 14px' }}>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: theme.textPrimary, margin: '0 0 5px', lineHeight: 1.2 }}>
-                    {service.name}
-                  </p>
-                  {service.description && (
-                    <p style={{
-                      fontSize: 12, color: theme.textSecondary, margin: '0 0 10px', lineHeight: 1.45,
-                      display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
-                    }}>
-                      {service.description}
-                    </p>
-                  )}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                    <div>
-                      <span style={{ fontSize: 15, fontWeight: 800, color: accentText }}>{fmt(service.price)}</span>
-                      {service.duration > 0 && <span style={{ fontSize: 12, color: theme.textSecondary, marginLeft: 6 }}>{service.duration} min</span>}
-                      {service.location_type === 'online' && <span style={{ marginLeft: 6 }}><VideoCallBadge color={theme.textPrimary} background="rgba(128,128,128,0.14)" /></span>}
-                    </div>
-                    <button
-                      onClick={isPreview ? undefined : () => onBook?.(service.id)}
-                      disabled={isPreview}
-                      style={{
-                        padding: '8px 14px', borderRadius: 10,
-                        backgroundColor: accent, color: theme.accentText,
-                        border: 'none', fontSize: 12, fontWeight: 700,
-                        cursor: isPreview ? 'default' : 'pointer', whiteSpace: 'nowrap',
-                      }}
-                    >
-                      Book now
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          }
-
-          // Compact card
-          return (
-            <div key={service.id} style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              backgroundColor: theme.cardBg,
-              border: `1px solid ${theme.cardBorder}`,
-              borderRadius: 14, padding: '12px 14px',
-              marginBottom: 10,
-            }}>
-              {/* Thumbnail */}
-              <div style={{
-                width: 56, height: 56, borderRadius: 10, flexShrink: 0, overflow: 'hidden',
-              }}>
-                {thumb ? (
-                  <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : (
-                  <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${accent}20, ${accent}45)` }} />
-                )}
-              </div>
-              {/* Text */}
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: 14, fontWeight: 600, color: theme.textPrimary, margin: 0 }}>
-                  {service.name}
-                </p>
-                <p style={{ fontSize: 13, margin: '3px 0 0' }}>
-                  <span style={{ color: accentText, fontWeight: 700 }}>{fmt(service.price)}</span>
-                  {service.duration > 0 && <span style={{ color: theme.textSecondary, marginLeft: 8 }}>{service.duration} min</span>}
-                  {service.location_type === 'online' && <span style={{ marginLeft: 8 }}><VideoCallBadge color={theme.textPrimary} background="rgba(128,128,128,0.14)" /></span>}
-                </p>
-              </div>
-              <button
-                onClick={isPreview ? undefined : () => onBook?.(service.id)}
-                disabled={isPreview}
-                style={{
-                  flexShrink: 0, padding: '8px 13px', borderRadius: 10,
-                  backgroundColor: theme.cardBg,
-                  border: `1.5px solid ${accentText}`,
-                  color: accentText, fontSize: 12, fontWeight: 700,
-                  cursor: isPreview ? 'default' : 'pointer',
-                }}
-              >
-                Book
-              </button>
-            </div>
-          );
-        })}
+{menu ? (
+          <ServiceMenu services={services} tone={menuTone} isPreview={isPreview} onBook={onBook} renderFeatured={(s) => renderService(s, services.indexOf(s), true)} />
+        ) : services.map((service, idx) => renderService(service, idx))}
       </div>
 
       {/* Service collections */}

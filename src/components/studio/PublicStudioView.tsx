@@ -24,6 +24,8 @@ import type { ProductsTone } from './StudioProducts';
 import { ProductCheckoutModal } from './ProductCheckoutModal';
 import type { PublicProduct } from '@/lib/products';
 import { StudioKit } from './StudioKit';
+import { ServiceMenu } from './ServiceMenu';
+import { shouldUseCategoryMenu } from '@/lib/serviceCategories';
 
 // Theme presets that use a standalone layout component (no StudioHeroV2 sections)
 const LAYOUT_PRESETS: Record<string, 'split' | 'editorial' | 'spotlight'> = {
@@ -224,6 +226,19 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
       {/* ── Services ─────────────────────────────────────────── */}
       {merchant.services.length > 0 && (
         <div id="nelsy-services" style={{ padding: '0 16px' }}>
+          {shouldUseCategoryMenu(merchant.services) ? (
+            <ServiceMenu
+              services={merchant.services}
+              isPreview={isPreview}
+              onBook={onBook}
+              renderFeatured={(s) => <FeaturedService service={s} theme={theme} isPreview={isPreview} />}
+              tone={{
+                text: theme.textPrimary, muted: theme.textSecondary, cardBg: theme.cardBg, cardBorder: theme.cardBorder,
+                cardBlur: theme.cardBlur, accent, accentText: theme.accentText, barBg: theme.pageBg,
+                font: theme.fontFamily, shadow: '0 1px 6px rgba(0,0,0,0.04)', showDeposit: true,
+              }}
+            />
+          ) : (<>
           {featuredService && (
             <FeaturedService
               service={featuredService}
@@ -238,6 +253,7 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
               isPreview={isPreview}
             />
           )}
+          </>)}
         </div>
       )}
 

@@ -17,6 +17,10 @@ import type { Merchant } from '@/types';
 import { hasFeature } from '@/lib/plans';
 import { isProductsDemo } from '@/lib/productsDemo';
 import { isValidVideoUrl, fetchVideoLink, saveVideoLink } from '@/lib/onlineSessions';
+import { CategoryField } from '@/components/dashboard/CategoryField';
+import { normalizeCategory, readLastCategory, rememberLastCategory } from '@/lib/serviceCategories';
+import type { CategorizedService } from '@/lib/serviceCategories';
+import { TEMPLATE_DEMOS } from '@/lib/templateDemos';
 import type { LocationType } from '@/lib/onlineSessions';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -81,11 +85,11 @@ export interface OfferEditorSandbox {
   profile: ProfileRow;
   service?: Partial<ServiceRow>;
   videoUrl?: string | null;
+  /** Her other services (category picker). Defaults to the example nail menu. */
+  services?: CategorizedService[];
 }
 
 // ── Constants ──────────────────────────────────────────────────────────────────
-
-const CATEGORIES = ['Nails', 'Hair', 'Makeup', 'Lashes', 'Brows', 'Skin Care', 'Massage', 'Other'];
 
 const DURATIONS = [
   { label: '15 min', value: 15 }, { label: '30 min', value: 30 },
@@ -442,7 +446,10 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
   const [paymentMode, setPaymentMode] = useState<PaymentMode>('deposit');
   const [onSiteMethods, setOnSiteMethods] = useState<OnSiteMethod[]>(['cash', 'card']);
   const [durationMinutes, setDurationMinutes] = useState(60);
-  const [category, setCategory] = useState('Nails');
+  // New services start in the category she used last (or none)
+  const [category, setCategory] = useState(() => (isNew ? readLastCategory() : ''));
+  // Her services, for the category picker and the position of a new service
+  const [ownServices, setOwnServices] = useState<(CategorizedService & { id: string })[]>([]);
 
   // Location (online video sessions are a Creator plan feature)
   const [locationType, setLocationType] = useState<LocationType>(() =>
@@ -479,7 +486,7 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
     setPaymentMode(row.payment_mode ?? (row.deposit_amount > 0 ? 'deposit' : 'full'));
     setOnSiteMethods(row.on_arrival_methods?.length ? row.on_arrival_methods : ['cash', 'card']);
     setDurationMinutes(row.duration_minutes ?? 60);
-    setCategory(row.category ?? 'Nails');
+    setCategory(normalizeCategory(row.category));
     setIsActive(row.active ?? true);
     setIsFeatured(row.is_featured ?? false);
     setHasLocationColumn('location_type' in row && row.location_type != null);
@@ -493,6 +500,7 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
     if (sandbox) {
       setProfileId(sandbox.profile.id);
       setProfile(sandbox.profile);
+      setOwnServices((sandbox.services ?? TEMPLATE_DEMOS.classic.services).map((s, i) => ({ id: `s${i}`, ...s })));
       if (sandbox.service) {
         hydrate({
           id: 'sandbox', profile_id: sandbox.profile.id, name: '', description: null, category: 'Other',
@@ -512,6 +520,8 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
 
     const { data: prof } = await supabase.from('profiles').select('*').eq('id', user.id).single();
     setProfile(prof);
+    const { data: mine } = await supabase.from('services').select('id, name, category, display_order').eq('profile_id', user.id);
+    setOwnServices((mine ?? []) as (CategorizedService & { id: string })[]);
 
     if (!isNew && serviceId) {
       const { data: svc, error } = await supabase
@@ -658,7 +668,7 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
       payment_mode: paymentMode,
       on_arrival_methods: onSiteMethods,
       duration_minutes: durationMinutes,
-      category,
+      category: normalizeCategory(category) || null,
       active: publish,
       is_featured: isFeatured,
       // Card presentation — saved to DB when migration is applied
@@ -687,8 +697,12 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
       return;
     }
 
+    rememberLastCategory(category);
     try {
       if (isNew) {
+        // A new service goes last: at the end of its category, and a new category comes last on the page
+        const orders = ownServices.map((s) => s.display_order ?? 0);
+        payload.display_order = orders.length ? Math.max(...orders) + 1 : 0;
         const { data, error } = await createService(payload);
         if (error) throw error;
         const newId = (data as ServiceRow).id;
@@ -1319,13 +1333,9 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
                             {DURATIONS.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
                           </select>
                         </div>
-                        <div>
-                          <label className="text-sm font-medium text-gray-700 block mb-1.5">Category</label>
-                          <select value={category} onChange={(e) => setCategory(e.target.value)}
-                            className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#F52B8C] focus:border-transparent outline-none bg-white">
-                            {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                          </select>
-                        </div>
+                      </div>
+                      <div className="mt-4">
+                        <CategoryField value={category} onChange={setCategory} services={ownServices.filter((s) => s.id !== serviceId)} variant="web" />
                       </div>
                     </section>
                   </>

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { DbBooking, DbProfile, DbService } from '@/lib/supabase';
-import { calculateStats, getBookings, getPageViewStats, getServices, toggleServiceActive, updateProfile } from '@/lib/supabase-queries';
+import { calculateStats, getBookings, getPageViewStats, getServices, reorderServices as saveServiceOrder, toggleServiceActive, updateProfile } from '@/lib/supabase-queries';
+import { displayOrderUpdates } from '@/lib/serviceCategories';
 import { dbProfileToMerchant } from '@/hooks/useStudio';
 import { CurrencyProvider } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
@@ -152,6 +153,34 @@ export function ProDataProvider({ demo, userId, email, onSignedOut, children }: 
     [demo, refresh],
   );
 
+  const reorderServices = useCallback(
+    async (orderedIds: string[]): Promise<boolean> => {
+      if (!data) return false;
+      const byId = new Map(data.services.map((s) => [s.id, s]));
+      const ordered = orderedIds.map((id) => byId.get(id)).filter((s): s is NonNullable<typeof s> => !!s);
+      // Services missing from the list (should not happen) keep their place at the end
+      for (const s of data.services) if (!orderedIds.includes(s.id)) ordered.push(s);
+      const updates = displayOrderUpdates(ordered);
+      const next = ordered.map((s, i) => ({ ...s, display_order: i }));
+      const rank = new Map(next.map((s, i) => [s.id, i]));
+      setData((d) => d && {
+        ...d,
+        services: next,
+        merchant: { ...d.merchant, services: [...d.merchant.services].sort((a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0)).map((s) => ({ ...s, display_order: rank.get(s.id) })) },
+      });
+      if (demo || updates.length === 0) return true;
+      try {
+        const results = await saveServiceOrder(updates);
+        if (results.some((r) => r.error)) throw new Error('reorder failed');
+        return true;
+      } catch {
+        await refresh();
+        return false;
+      }
+    },
+    [demo, data, refresh],
+  );
+
   /** Same storage as the website Settings: profiles.notification_preferences (merged, absent = on). */
   const setNotificationPref = useCallback(
     async (key: string, value: boolean): Promise<boolean> => {
@@ -192,8 +221,8 @@ export function ProDataProvider({ demo, userId, email, onSignedOut, children }: 
   }, [demo, onSignedOut]);
 
   const value = useMemo<ProDataValue>(
-    () => ({ data, loading, error, refresh, setServiceActive, setNotificationPref, setTimezone, signOut }),
-    [data, loading, error, refresh, setServiceActive, setNotificationPref, setTimezone, signOut],
+    () => ({ data, loading, error, refresh, setServiceActive, reorderServices, setNotificationPref, setTimezone, signOut }),
+    [data, loading, error, refresh, setServiceActive, reorderServices, setNotificationPref, setTimezone, signOut],
   );
 
   return (

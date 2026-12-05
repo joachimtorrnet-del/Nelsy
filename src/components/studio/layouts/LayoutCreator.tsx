@@ -9,6 +9,9 @@ import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { PoweredByNelsy } from '../PlgCTA';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
+import { ServiceMenu } from '../ServiceMenu';
+import type { MenuTone } from '../ServiceMenu';
+import { shouldUseCategoryMenu } from '@/lib/serviceCategories';
 
 interface GalleryPhoto { image_url: string }
 
@@ -390,6 +393,28 @@ export function LayoutCreator({ merchant, theme, variant, isPreview, photos, onB
     );
   };
 
+  // Long menus (more than 6 services, or several categories): category bar and compact rows
+  const menu = shouldUseCategoryMenu(merchant.services);
+  const menuTone: MenuTone = {
+    text: cardText,
+    muted: cardMuted,
+    cardBg: theme.cardBg,
+    cardBorder: onColoredCards ? 'rgba(255,255,255,0.22)' : theme.cardBorder,
+    cardBlur: theme.cardBlur,
+    // Outline templates get a solid Book button in compact rows: an outline pill reads as a tag there
+    accent: onColoredCards ? '#FFFFFF' : accent,
+    accentText: onColoredCards ? accent : accentText,
+    barBg: variant.header === 'photo-bg' ? 'rgba(0,0,0,0.55)' : theme.pageBg,
+    pageText: variant.header === 'photo-bg' ? '#FFFFFF' : pageText,
+    pageMuted: variant.header === 'photo-bg' ? 'rgba(255,255,255,0.8)' : pageMuted,
+    chipBg: onColoredCards ? '#FFFFFF' : variant.header === 'photo-bg' ? 'rgba(255,255,255,0.16)' : undefined,
+    chipActiveBg: onColoredCards ? accent : undefined,
+    chipActiveText: onColoredCards ? accentText : undefined,
+    font: baseFont,
+    headingFont: variant.nameStyle === 'sans' ? baseFont : nameFont,
+    shadow: variant.shadow ? undefined : 'none',
+  };
+
   const photoBg = variant.header === 'photo-bg' && photo;
   const wrapper: CSSProperties = photoBg
     ? { backgroundImage: `linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.4)), url(${photo})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: isPreview ? 'scroll' : 'fixed' }
@@ -405,7 +430,9 @@ export function LayoutCreator({ merchant, theme, variant, isPreview, photos, onB
           {merchant.services.length === 0 && (
             <p style={{ textAlign: 'center', fontSize: 14, color: footerColor, padding: '24px 0' }}>No services available yet.</p>
           )}
-          {merchant.services.map(renderCard)}
+          {menu ? (
+            <ServiceMenu services={merchant.services} tone={menuTone} isPreview={isPreview} onBook={onBook} renderFeatured={renderCard} bleed={14} />
+          ) : merchant.services.map(renderCard)}
           {(merchant.collections ?? []).map((col) => (
             <ServiceCollectionCard key={col.id} collection={col} theme={theme} isPreview={isPreview} onBook={onBook} />
           ))}

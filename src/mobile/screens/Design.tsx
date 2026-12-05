@@ -211,7 +211,7 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
                   haptic('tap');
                   setAccents((a) => ({ ...a, [tpl.themeId]: c }));
                 }}
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 ${on ? 'ring-2 ring-[#F52B8C] ring-offset-2 ring-offset-[#F7F5F7]' : ''}`}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 ${on ? 'ring-2 ring-[#F52B8C] ring-offset-2 ring-offset-[#FAF8FA]' : ''}`}
                 style={{ backgroundColor: c }}
               >
                 {on && <Check size={18} strokeWidth={3} style={{ color: light ? '#1A1A1A' : '#FFFFFF' }} />}

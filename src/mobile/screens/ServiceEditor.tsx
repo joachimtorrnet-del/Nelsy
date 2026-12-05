@@ -6,6 +6,8 @@ import { createService, deleteService, updateService, uploadImage } from '@/lib/
 import { currencySymbol } from '@/lib/currency';
 import { track } from '@/lib/analytics';
 import { validatePrice } from '@/utils/validation';
+import { normalizeCategory, readLastCategory, rememberLastCategory } from '@/lib/serviceCategories';
+import { CategoryField } from '@/components/dashboard/CategoryField';
 import { useProData } from '../hooks/useProData';
 import { Toggle } from '../components/ui';
 import { PINK } from '../lib/constants';
@@ -47,6 +49,8 @@ export default function ServiceEditor() {
   const [loading, setLoading] = useState(!isNew);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
+  // New services start in the category she used last (or none)
+  const [category, setCategory] = useState(() => (isNew ? readLastCategory() : ''));
   const [duration, setDuration] = useState(60);
   const [price, setPrice] = useState('');
   const [mode, setMode] = useState<PaymentMode>('on_arrival');
@@ -64,10 +68,11 @@ export default function ServiceEditor() {
   useEffect(() => {
     if (isNew || !data) return;
     let cancelled = false;
-    const fill = (row: { name: string; description?: string | null; duration_minutes: number; price_total: number; deposit_amount?: number | null; payment_mode?: string | null; active?: boolean | null; image_url?: string | null }) => {
+    const fill = (row: { name: string; description?: string | null; category?: string | null; duration_minutes: number; price_total: number; deposit_amount?: number | null; payment_mode?: string | null; active?: boolean | null; image_url?: string | null }) => {
       setImageUrl(row.image_url ?? null);
       setName(row.name);
       setDescription(row.description ?? '');
+      setCategory(normalizeCategory(row.category));
       setDuration(row.duration_minutes || 60);
       setPrice(String(row.price_total ?? ''));
       const dep = Number(row.deposit_amount) || 0;
@@ -79,13 +84,13 @@ export default function ServiceEditor() {
     (async () => {
       if (demo || !supabase) {
         const s = data.services.find((x) => x.id === serviceId);
-        if (s) fill({ name: s.name, description: s.description, duration_minutes: s.duration, price_total: s.price, deposit_amount: s.deposit, active: s.active, image_url: s.image_url ?? null });
+        if (s) fill({ name: s.name, description: s.description, category: s.category, duration_minutes: s.duration, price_total: s.price, deposit_amount: s.deposit, active: s.active, image_url: s.image_url ?? null });
         if (!cancelled) setLoading(false);
         return;
       }
       const { data: row, error } = await supabase
         .from('services')
-        .select('name, description, duration_minutes, price_total, deposit_amount, payment_mode, active, image_url')
+        .select('name, description, category, duration_minutes, price_total, deposit_amount, payment_mode, active, image_url')
         .eq('id', serviceId)
         .eq('profile_id', data.profileId)
         .maybeSingle();
@@ -120,6 +125,7 @@ export default function ServiceEditor() {
   const save = async () => {
     if (saving || uploading || !validate()) return;
     setSaveError('');
+    rememberLastCategory(category);
     if (demo) {
       navigate('/studio');
       return;
@@ -130,6 +136,7 @@ export default function ServiceEditor() {
     const fields: Record<string, unknown> = {
       name: name.trim(),
       description: description.trim(),
+      category: normalizeCategory(category) || null,
       duration_minutes: duration,
       price_total: p,
       payment_mode: mode,
@@ -140,7 +147,10 @@ export default function ServiceEditor() {
     if (imageChanged) fields.image_url = imageUrl;
     try {
       if (isNew) {
-        const { error } = await createService({ ...fields, profile_id: data.profileId, category: 'Nails', on_arrival_methods: ['cash', 'card'] });
+        // A new service goes last: at the end of its category, and a new category comes last on the page
+        const orders = data.services.map((s, i) => s.display_order ?? i);
+        const display_order = orders.length ? Math.max(...orders) + 1 : 0;
+        const { error } = await createService({ ...fields, profile_id: data.profileId, display_order, on_arrival_methods: ['cash', 'card'] });
         if (error) throw error;
         if (data.services.length === 0) track('first_service_created', { source: 'app' });
       } else {
@@ -244,6 +254,10 @@ export default function ServiceEditor() {
               <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Gel manicure" maxLength={80} aria-invalid={!!errors.name} />
               {errors.name && <span className="mt-1.5 block text-[15px] font-medium text-[#B42318]">{errors.name}</span>}
             </label>
+
+            <div className="mt-5">
+              <CategoryField value={category} onChange={setCategory} services={data.services.filter((s) => s.id !== serviceId)} variant="app" />
+            </div>
 
             <label className="mt-5 block">
               <span className={labelCls}>

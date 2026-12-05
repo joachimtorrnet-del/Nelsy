@@ -163,9 +163,11 @@ export function buildDemoSnapshot(): ProSnapshot {
   ];
 
   const now = new Date();
-  const bookings: ProBooking[] = EXAMPLE_BOOKINGS.filter(([, , , , si]) => si < services.length).map(([day, h, m, client, si, status], i) => {
+  // Example bookings use the first three services, plus the online session (index 3) on the Creator plan.
+  const bookable: ProService[] = [...services.slice(0, 3), ...(creator ? [ONLINE_SERVICE] : [])];
+  const bookings: ProBooking[] = EXAMPLE_BOOKINGS.filter(([, , , , si]) => si < bookable.length).map(([day, h, m, client, si, status], i) => {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + day, h, m);
-    const svc = services[si];
+    const svc = bookable[si];
     const first = client.split(' ')[0].toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
     return {
       id: `demo-b${i}`,

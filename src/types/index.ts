@@ -6,6 +6,8 @@ export interface Service {
   duration: number;
   deposit: number;
   category?: string;
+  /** services.display_order: position on the page (lower first). */
+  display_order?: number;
   image_url?: string;
   is_featured?: boolean;
   active?: boolean;
