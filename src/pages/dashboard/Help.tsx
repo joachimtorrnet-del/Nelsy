@@ -150,10 +150,10 @@ export default function Help({ onNavigate }: { onNavigate?: (tab: string) => voi
           <p className="text-sm text-white/60">Write to us and we'll help you get set up.</p>
         </div>
         <a
-          href="mailto:support@getnelsy.com"
+          href="mailto:hello@getnelsy.com"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-[#1A1A1A] text-sm font-bold hover:bg-gray-100 transition"
         >
-          <Mail className="w-4 h-4" /> support@getnelsy.com
+          <Mail className="w-4 h-4" /> hello@getnelsy.com
         </a>
       </div>
     </div>

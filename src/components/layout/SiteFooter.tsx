@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { LEGAL, legalNoticeReady } from '@/lib/legal';
 import { track } from '@/lib/analytics';
 import { SITE_COPY } from '@/i18n/site';
 import type { SiteCopy } from '@/i18n/site';
@@ -232,7 +233,8 @@ export default function SiteFooter() {
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 text-sm text-gray-400">
             <Link to="/privacy" className={LINK}>{c.privacy}</Link>
             <Link to="/terms" className={LINK}>{c.terms}</Link>
-            <a href="mailto:support@getnelsy.com" className={LINK}>support@getnelsy.com</a>
+            {legalNoticeReady() && <Link to="/legal" className={LINK}>Legal notice</Link>}
+            <a href={`mailto:${LEGAL.email}`} className={LINK}>{LEGAL.email}</a>
           </nav>
         </div>
       </div>

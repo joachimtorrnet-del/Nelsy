@@ -13,6 +13,7 @@ import { captureReferral } from './lib/referrals';
 import LandingPremium from './pages/LandingPremium';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
+import LegalNotice from './pages/LegalNotice';
 import Studio from './pages/Studio';
 import NailTechDeposits from './pages/seo/NailTechDeposits';
 import InstagramBooking from './pages/seo/InstagramBooking';
@@ -151,7 +152,7 @@ function AppFallback() {
 // Stripe.js (~1 MB) is only needed where money moves (studio pages, onboarding, dashboard, checkout).
 // Marketing pages skip it; Elements accepts going from null to a promise once, on first navigation
 // to a page that needs it.
-const NO_STRIPE_PREFIXES = ['/blog', '/tools', '/features', '/glossary', '/use-cases', '/pricing', '/affiliates', '/best-', '/contact', '/privacy', '/terms'];
+const NO_STRIPE_PREFIXES = ['/blog', '/tools', '/features', '/glossary', '/use-cases', '/pricing', '/affiliates', '/best-', '/contact', '/privacy', '/terms', '/legal'];
 function needsStripe(pathname: string): boolean {
   if (pathname === '/') return false;
   if (/-alternative-|-for-nail-techs$/.test(pathname)) return false;
@@ -182,6 +183,7 @@ export default function App() {
             {['/fr', '/es', '/pt', '/de'].map((p) => <Route key={p} path={p} element={<LandingPremium />} />)}
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/legal" element={<LegalNotice />} />
             <Route path="/studio/:slug" element={<Studio />} />
 
             {/* ── SEO content pages (Wave 1) ─────────────────────────────── */}

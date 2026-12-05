@@ -17,15 +17,15 @@ const JSON_LD = {
     name: 'Nelsy',
     url: 'https://getnelsy.com',
     contactPoint: [
-      { '@type': 'ContactPoint', email: 'support@getnelsy.com', contactType: 'customer support', availableLanguage: ['English', 'French'] },
-      { '@type': 'ContactPoint', email: 'privacy@getnelsy.com', contactType: 'privacy' },
+      { '@type': 'ContactPoint', email: 'hello@getnelsy.com', contactType: 'customer support', availableLanguage: ['English', 'French'] },
+      { '@type': 'ContactPoint', email: 'hello@getnelsy.com', contactType: 'privacy' },
     ],
   },
 };
 
 const CHANNELS = [
-  { Icon: Mail, title: 'Support and questions', text: 'Help with your account, bookings, payments or your page.', email: 'support@getnelsy.com' },
-  { Icon: ShieldCheck, title: 'Privacy and data', text: 'Requests about your personal data or your clients’ data.', email: 'privacy@getnelsy.com' },
+  { Icon: Mail, title: 'Support and questions', text: 'Help with your account, bookings, payments or your page.', email: 'hello@getnelsy.com' },
+  { Icon: ShieldCheck, title: 'Privacy and data', text: 'Requests about your personal data or your clients’ data.', email: 'hello@getnelsy.com' },
 ];
 
 export default function Contact() {

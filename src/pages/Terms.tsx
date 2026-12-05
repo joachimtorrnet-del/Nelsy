@@ -1,122 +1,186 @@
 import { Link } from 'react-router-dom';
-import SEOMeta from '@/components/SEOMeta';
+import { LegalPage, Section, Bullets, Mail } from '@/components/legal/LegalPage';
+import { LEGAL } from '@/lib/legal';
+import { PLANS, TRIAL_DAYS } from '@/lib/plans';
+
+const P = PLANS.independent;
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
-      <SEOMeta title="Terms of Service" description="The terms that govern the use of Nelsy, the booking and online store platform for beauty creators." canonical="/terms" />
-      <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-8">
-        <Link to="/" className="text-[#F52B8C] hover:opacity-80 mb-6 inline-block">
-          ← Back to Home
-        </Link>
+    <LegalPage
+      title="Terms of Service"
+      description="The terms that govern the use of Nelsy, the booking link and online store for independent nail techs."
+      canonical="/terms"
+    >
+      <Section n={1} title="Who we are">
+        <p>
+          Nelsy ({LEGAL.website}, and the Nelsy app for iPhone) is operated by {LEGAL.operator}, an {LEGAL.status}
+          {LEGAL.siren ? <> (SIREN {LEGAL.siren})</> : null}. In these terms, "Nelsy", "we" and "us" mean the operator.
+          "You" means the professional who creates a Nelsy account. "Clients" means the people who book or buy from your page.
+        </p>
+        <p>By creating an account or using Nelsy, you accept these terms. If you do not accept them, do not use Nelsy.</p>
+      </Section>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Terms of Service</h1>
+      <Section n={2} title="The service">
+        <p>
+          Nelsy gives you a public page with your own link, where clients can see your services and products, book an
+          appointment and pay online. It also includes a calendar, a client list, reminders, analytics and tools to sell
+          digital products. Features can change over time; we describe the current ones on our website.
+        </p>
+        <p>
+          Nelsy is a tool for professionals. You use it for your business, not as a consumer. You must be at least 18 years
+          old and able to enter into a contract.
+        </p>
+      </Section>
 
-        <div className="prose prose-gray max-w-none">
-          <p className="text-sm text-gray-500 mb-6">Last updated: June 21, 2026</p>
+      <Section n={3} title="Your account">
+        <Bullets
+          items={[
+            'Give accurate information and keep it up to date.',
+            'Keep your password private. You are responsible for what happens under your account.',
+            <>Tell us at <Mail /> if you think someone else has access to your account.</>,
+            'One account per person or business, unless we agree otherwise.',
+          ]}
+        />
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">1. Agreement to Terms</h2>
-            <p className="text-gray-600 mb-4">
-              By accessing and using Nelsy, you agree to be bound by these Terms of Service and all applicable laws and regulations.
-              If you do not agree with any of these terms, you are prohibited from using this service.
-            </p>
-          </section>
+      <Section n={4} title="Free trial and subscription">
+        <p>
+          New accounts get a {TRIAL_DAYS}-day free trial. When you start it on our website, you add a payment card; nothing
+          is charged during the trial.
+        </p>
+        <p>
+          <strong>At the end of the trial, your subscription starts automatically</strong> and your card is charged
+          ${P.monthly} per month, or ${P.yearlyTotal} per year if you chose yearly billing (prices in US dollars,
+          plus any tax that applies). The subscription then <strong>renews automatically</strong> at the start of each new
+          month or year until you cancel. We email you before the end of your trial.
+        </p>
+        <p>
+          We may change our prices. A new price applies to you only from your next renewal after we have told you by email
+          at least 30 days in advance; you can cancel before it applies.
+        </p>
+        <p>
+          The free trial is offered once per person or business. If a trial was already used, a new subscription starts
+          with a payment.
+        </p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">2. Use License</h2>
-            <p className="text-gray-600 mb-4">
-              Permission is granted to temporarily use Nelsy for personal, non-commercial transitory viewing only.
-              This is the grant of a license, not a transfer of title, and under this license you may not:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 mb-4">
-              <li>Modify or copy the materials</li>
-              <li>Use the materials for any commercial purpose</li>
-              <li>Attempt to decompile or reverse engineer any software contained in Nelsy</li>
-              <li>Remove any copyright or other proprietary notations from the materials</li>
-            </ul>
-          </section>
+      <Section n={5} title="Subscriptions bought in the iPhone app">
+        <p>
+          If you subscribe from the Nelsy app on iPhone, the purchase is made with your Apple Account and handled by Apple.
+          Apple charges you, renews the subscription and processes any refund request under its own terms. To cancel, go to
+          your Apple Account subscriptions on your device (Settings, your name, Subscriptions); deleting the app does not
+          cancel it.
+        </p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">3. Subscription and Payment</h2>
-            <p className="text-gray-600 mb-4">
-              Nelsy offers a 14-day free trial for new users. After the trial period, you will be charged
-              according to the plan you selected. You can cancel at any time before the trial ends to avoid charges.
-            </p>
-            <p className="text-gray-600 mb-4">
-              All payments are processed securely through Stripe. We do not store your payment information.
-            </p>
-          </section>
+      <Section n={6} title="Cancelling">
+        <p>
+          You can cancel at any time in your Nelsy dashboard (Settings) for subscriptions bought on our website, or in your
+          Apple Account for subscriptions bought in the app. Cancelling stops the next renewal: your page stays live until
+          the end of the trial or of the period you already paid for, then it is paused. Your data is kept so you can come
+          back, unless you ask us to delete your account (see our <Link to="/privacy" className="text-[#F52B8C] hover:opacity-80">Privacy Policy</Link>).
+        </p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">4. User Accounts</h2>
-            <p className="text-gray-600 mb-4">
-              You are responsible for maintaining the confidentiality of your account and password.
-              You agree to accept responsibility for all activities that occur under your account.
-            </p>
-          </section>
+      <Section n={7} title="Refunds">
+        <p>
+          Subscription fees already paid are not refunded, including for a period you did not use in full, except where
+          the law requires a refund or where we decide otherwise. If you think you were charged by mistake, write to us at{' '}
+          <Mail /> and we will look at it. Refunds for purchases made through Apple are handled by Apple.
+        </p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">5. Prohibited Uses</h2>
-            <p className="text-gray-600 mb-4">
-              You may not use Nelsy:
-            </p>
-            <ul className="list-disc pl-6 text-gray-600 mb-4">
-              <li>For any unlawful purpose</li>
-              <li>To solicit others to perform or participate in any unlawful acts</li>
-              <li>To violate any international, federal, provincial or state regulations</li>
-              <li>To infringe upon or violate our intellectual property rights</li>
-              <li>To harass, abuse, insult, harm, defame, slander, or otherwise violate the rights of others</li>
-            </ul>
-          </section>
+      <Section n={8} title="Payments from your clients">
+        <Bullets
+          items={[
+            <>Online payments from your clients (deposits, full payments, products) go through Stripe, to your own Stripe account. To accept them you create or connect a Stripe account and accept Stripe's terms, including the <a href="https://stripe.com/legal/connect-account" target="_blank" rel="noopener noreferrer" className="text-[#F52B8C] hover:opacity-80">Stripe Connected Account Agreement</a>.</>,
+            'Nelsy takes 0% commission on your bookings and sales. Stripe charges its own processing fees, which are deducted by Stripe.',
+            'Money paid by your clients is yours. Nelsy does not hold it. Payout timing is set by Stripe.',
+            'You set your prices, deposits, cancellation and refund rules, and you are responsible for refunds, chargebacks and disputes with your clients.',
+            'You are responsible for your own taxes, licences, insurance and the services you provide to your clients.',
+          ]}
+        />
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">6. Disclaimer</h2>
-            <p className="text-gray-600 mb-4">
-              The materials on Nelsy are provided on an 'as is' basis. Nelsy makes no warranties, expressed or implied,
-              and hereby disclaims and negates all other warranties including, without limitation, implied warranties
-              or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual
-              property or other violation of rights.
-            </p>
-          </section>
+      <Section n={9} title="Your content and your clients' data">
+        <p>
+          You keep ownership of everything you put on Nelsy (photos, texts, prices, products). You give us the right to
+          host, copy and display it only to run and show your page and to provide the service. You confirm you have the
+          rights to it.
+        </p>
+        <p>
+          When your clients book or buy, Nelsy stores their details (such as name, email, phone number, booking and notes)
+          for you. For this data, you are the controller and Nelsy processes it on your behalf. We:
+        </p>
+        <Bullets
+          items={[
+            'use it only to provide the service to you (bookings, reminders, receipts, your client list);',
+            'keep it confidential and protect it with appropriate security measures;',
+            'use only the providers listed in our Privacy Policy to process it;',
+            'help you answer your clients\' requests to access or delete their data;',
+            'tell you without undue delay if we become aware of a breach affecting it;',
+            'delete it when you delete your account, except what the law requires us to keep.',
+          ]}
+        />
+        <p>You are responsible for having a valid reason to collect it and for informing your clients.</p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">7. Limitations</h2>
-            <p className="text-gray-600 mb-4">
-              In no event shall Nelsy or its suppliers be liable for any damages (including, without limitation,
-              damages for loss of data or profit, or due to business interruption) arising out of the use or
-              inability to use Nelsy.
-            </p>
-          </section>
+      <Section n={10} title="What you must not do">
+        <Bullets
+          items={[
+            'Sell illegal products or services, or anything that infringes someone else\'s rights.',
+            'Publish false, misleading or offensive content, or fake reviews.',
+            'Send spam or contact clients who did not agree to be contacted.',
+            'Try to break, overload, copy or reverse engineer Nelsy, or access other accounts.',
+            'Use Nelsy for fraud or to collect payments for someone else.',
+          ]}
+        />
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">8. Termination</h2>
-            <p className="text-gray-600 mb-4">
-              We may terminate or suspend your account and bar access to Nelsy immediately, without prior notice
-              or liability, under our sole discretion, for any reason whatsoever and without limitation,
-              including but not limited to a breach of the Terms.
-            </p>
-          </section>
+      <Section n={11} title="Availability">
+        <p>
+          We work to keep Nelsy available and to protect your data, but we cannot promise it will always be available or
+          free of errors. We may suspend it for maintenance or for security reasons. Nelsy is provided as it is.
+        </p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">9. Changes to Terms</h2>
-            <p className="text-gray-600 mb-4">
-              Nelsy reserves the right to revise these terms of service at any time without notice.
-              By using Nelsy you are agreeing to be bound by the then current version of these terms of service.
-            </p>
-          </section>
+      <Section n={12} title="Liability">
+        <p>
+          To the extent the law allows, we are not liable for indirect losses (such as lost profits, lost bookings or lost
+          data), and our total liability to you for any claim is limited to the amount you paid us in the 12 months before
+          the claim. Nothing in these terms limits liability that cannot be limited by law.
+        </p>
+      </Section>
 
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-4">10. Contact Us</h2>
-            <p className="text-gray-600 mb-4">
-              If you have any questions about these Terms, please contact us at:
-            </p>
-            <p className="text-gray-600">
-              Email: <a href="mailto:support@getnelsy.com" className="text-[#F52B8C] hover:opacity-80">support@getnelsy.com</a>
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+      <Section n={13} title="Suspension and termination">
+        <p>
+          You can stop using Nelsy and delete your account at any time. We may suspend or close an account that breaks
+          these terms, puts others at risk or is used for fraud. When possible we will tell you first and give you a chance
+          to fix the problem.
+        </p>
+      </Section>
+
+      <Section n={14} title="Changes to these terms">
+        <p>
+          We may update these terms. If a change matters, we will tell you by email or in the app before it applies. The
+          date at the top shows the latest version.
+        </p>
+      </Section>
+
+      <Section n={15} title="Applicable law">
+        <p>
+          These terms are governed by French law. If we disagree, we will first try to solve it together; write to us at{' '}
+          <Mail />. If we cannot, the competent courts of France will decide, unless the law of your country gives you the
+          right to go to another court.
+        </p>
+      </Section>
+
+      <Section n={16} title="Contact">
+        <p>
+          Questions about these terms: <Mail />.
+        </p>
+      </Section>
+    </LegalPage>
   );
 }
