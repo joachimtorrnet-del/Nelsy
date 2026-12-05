@@ -136,7 +136,7 @@ export function IncomeScreen() {
       ) : (
         <div className="px-4 pb-10 pt-3">
           {/* Stripe setup has its own screen; Stripe's hosted form opens in the phone's browser from there. */}
-          <Revenue openInBrowser={openExternalAfterWait} onSetupPayments={() => navigate('/stripe-setup', { state: { from: '/income', fromLabel: 'Income' } })} />
+          <Revenue currency={data.currency} openInBrowser={openExternalAfterWait} onSetupPayments={() => navigate('/stripe-setup', { state: { from: '/income', fromLabel: 'Income' } })} />
         </div>
       )}
     </Shell>

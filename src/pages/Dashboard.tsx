@@ -157,7 +157,7 @@ export default function Dashboard() {
       {activeTab === 'analytics' && <Analytics profile={profile} />}
       {activeTab === 'revenue'   && (
         <div className="px-4 py-6 lg:px-8">
-          <Revenue />
+          <Revenue currency={profile?.business_currency} />
         </div>
       )}
       {activeTab === 'stripe'    && (

@@ -75,6 +75,8 @@ serve(async (req) => {
       limit: Math.min(limit, 100),
       ...(starting_after ? { starting_after } : {}),
       ...(stripeTypes.length === 1 ? { type: stripeTypes[0] as Stripe.BalanceTransactionListParams['type'] } : {}),
+      // The charge behind each payment carries the booking / product ids, to name the row
+      expand: ['data.source'],
     }
 
     const txList = await stripe.balanceTransactions.list(
@@ -86,6 +88,42 @@ serve(async (req) => {
     let txs = txList.data
     if (stripeTypes.length > 1) {
       txs = txs.filter((tx) => stripeTypes.includes(tx.type))
+    }
+
+    // What was paid for (display only): the booked service or the product sold. Any failure here
+    // leaves the rows unnamed, never blocks the list.
+    const metaOf = (tx: Stripe.BalanceTransaction): Record<string, string> => {
+      const src = tx.source
+      return src && typeof src === 'object' && 'metadata' in src ? ((src as { metadata?: Record<string, string> | null }).metadata ?? {}) : {}
+    }
+    const sourceId = (tx: Stripe.BalanceTransaction): string | null => {
+      const src = tx.source
+      return typeof src === 'string' ? src : src && typeof src === 'object' && 'id' in src ? String((src as { id: string }).id) : null
+    }
+    const bookingIds = [...new Set(txs.map((tx) => metaOf(tx).booking_id).filter(Boolean))]
+    const productIds = [...new Set(txs.map((tx) => metaOf(tx).product_id).filter(Boolean))]
+    const serviceByBooking = new Map<string, string>()
+    const titleByProduct = new Map<string, string>()
+    try {
+      if (bookingIds.length) {
+        const { data: rows } = await supabase.from('bookings').select('id, services(name)').eq('profile_id', user.id).in('id', bookingIds)
+        for (const r of (rows ?? []) as { id: string; services: { name?: string } | { name?: string }[] | null }[]) {
+          const svc = Array.isArray(r.services) ? r.services[0] : r.services
+          if (svc?.name) serviceByBooking.set(r.id, svc.name)
+        }
+      }
+      if (productIds.length) {
+        const { data: rows } = await supabase.from('products').select('id, title').eq('profile_id', user.id).in('id', productIds)
+        for (const r of (rows ?? []) as { id: string; title: string | null }[]) if (r.title) titleByProduct.set(r.id, r.title)
+      }
+    } catch (e) {
+      console.error('get-stripe-transactions labels:', e instanceof Error ? e.message : e)
+    }
+    const itemOf = (tx: Stripe.BalanceTransaction): { name: string; kind: 'booking' | 'product' } | null => {
+      const m = metaOf(tx)
+      if (m.booking_id && serviceByBooking.has(m.booking_id)) return { name: serviceByBooking.get(m.booking_id)!, kind: 'booking' }
+      if (m.product_id && titleByProduct.has(m.product_id)) return { name: titleByProduct.get(m.product_id)!, kind: 'product' }
+      return null
     }
 
     return new Response(
@@ -101,7 +139,8 @@ serve(async (req) => {
           description: tx.description,
           created: tx.created,          // unix timestamp
           available_on: tx.available_on,
-          source: tx.source,            // Stripe object ID (pi_, po_, re_…)
+          source: sourceId(tx),         // Stripe object ID (ch_, po_, re_…)
+          item: itemOf(tx),             // { name, kind } of what was paid for, when known
         })),
         has_more: txList.has_more,
         last_id: txs.length > 0 ? txs[txs.length - 1].id : null,

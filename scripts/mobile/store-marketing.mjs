@@ -1,7 +1,8 @@
 // App Store marketing screenshots. One system for the five slides: a calm vertical gradient, a big
 // two-line title, a large thin-framed phone cut by the bottom edge, and ONE piece of the interface
 // lifted out of the phone as a card wider than the phone. Screens come from the example studio
-// (demo data, nothing real). Each screen is captured once, then composed in two colour variants.
+// (demo data, nothing real); the two money screens need an account, so they run on a mocked
+// backend with example figures. Each screen is captured once, then composed in two colour variants.
 //
 //   npx vite --config vite.mobile.config.ts --port 5198 --strictPort     (in another terminal)
 //   node scripts/mobile/store-marketing.mjs [outDir]
@@ -30,26 +31,108 @@ const SCREEN_X = PHONE_X + FRAME, SCREEN_Y = PHONE_Y + FRAME;
 const VISIBLE_PT = Math.ceil((H - SCREEN_Y - BAR) / K); // app points visible under the status bar
 const LIFT_W = 1200;                  // lifted card: 93% of the width
 const TITLE_W = 0.8 * W;              // widest title line
+const WHOLE_MARGIN_PT = 26;          // a whole-screen slide ends this far above the bottom edge
 const DPR = 4;                        // capture scale: the lifted card is never upscaled
 
 const THEMES = {
-  pink: { bg: 'linear-gradient(180deg, #FFFAFB 0%, #FFEDF3 34%, #FBD3E2 70%, #F7B5CF 100%)', ink: '#2D0A20', shadow: '74, 12, 48' },
+  pink: { bg: 'linear-gradient(180deg, #FFF8FA 0%, #FFE6EE 32%, #FCC7DA 68%, #F6A6C5 100%)', ink: '#2B0719', shadow: '96, 14, 60' },
   cool: { bg: 'linear-gradient(180deg, #F7FAFF 0%, #E9EEFF 34%, #D5D5FA 70%, #C3BDF3 100%)', ink: '#0F1440', shadow: '24, 22, 84' },
 };
 
+// One reference slide = one real screen of the app, in the same order as the reference set.
 // lift: the element taken out of the phone. text = start of a text inside it, up = how many parents
-// to climb from that text node, card = put it on a white card (for rows that have no background).
-// click = a button to press first, top = the element scrolled to the top of the screen, noFloat = keep
-// the app's floating button out of the picture when it would sit on a line of text.
+// to climb from that text node, card = put it on a white card (for rows that have no background),
+// overlay = a sheet that floats over the screen (it is placed by its bottom edge, not in the flow),
+// inPlace = an element the app positions itself (lifted where it stands, no room made around it).
+// steps, in order: click = press the button with this label, wait = until this text is on screen,
+// top = scroll this element to the top of the screen, pause = milliseconds to let an animation end,
+// whole = no lifted element, the screen stops a little above the bottom edge. clearFloat = keep the app's floating button
+// off the lines of text around it. live = the screen needs an account: it runs on a signed-in
+// session with a mocked backend (see MOCK below), since the demo studio has no money screens.
 const SLIDES = [
-  { name: '1-store', collage: ['Inès Nails', 'Studio Nacre', 'Noir Nail Club', 'Glow Skin'], title: ['Your All-in-One', 'Nail Tech Store'] },
-  { name: '2-bookings', route: '/bookings', title: ['Every Booking', 'in One Place'], click: 'List', lift: { text: 'Confirmed', up: 4 } },
-  { name: '3-studio', route: '/studio', title: ['Keep Your Page', 'Up to Date'], noFloat: true, lift: { text: 'Minimal nail art', up: 2, card: true } },
+  {
+    name: '1-store', title: ['Your All-in-One', 'Nail Tech Store'],
+    // top left, lifted, the page under the lifted one, second row, third row (cut by the bottom
+    // edge): nail studios first
+    collage: ['Inès Nails', 'Studio Nacre', 'Noir Nail Club', 'Glow Skin', 'Glow by Amara', 'Atelier Awa', 'Lina Brows'],
+  },
+  // Bookings in List view: its rows say everything about a booking (time, client, service, status,
+  // amount), where a block of the Day agenda is mostly an empty tint once lifted. A paid booking is
+  // preferred; which ones are still to come depends on the time of day.
+  { name: '2-bookings', route: '/bookings', title: ['Get Booked', 'While You Work'], steps: [{ click: 'List' }], lift: { text: ['· Paid', 'Confirmed'], up: 4 } },
+  { name: '3-studio', route: '/studio', title: ['Build Your Page', 'in Minutes'], steps: [{ top: { text: 'My page', up: 1, gap: 2 } }], clearFloat: true, lift: { text: 'Minimal nail art', up: 2, card: true } },
   { name: '4-home', route: '/home', title: ['Watch Your', 'Bookings Grow'], lift: { text: 'Page visits', up: 2 } },
-  { name: '5-analytics', route: '/analytics', title: ['Know What', 'Brings Clients'], top: { text: 'Money collected', up: 1 }, lift: { text: 'Where do my clients come from', up: 1 } },
+  {
+    // The closer: the celebration screen shown right after a cash out. The whole screen is the
+    // visual: nothing is lifted, and the screen ends above the bottom edge so its button stays in view.
+    name: '5-payout', route: '/income', live: true, whole: true, title: ['Get Paid', 'When You Want'],
+    steps: [{ wait: 'Withdraw my funds' }, { click: 'Withdraw my funds' }, { wait: 'Confirm withdrawal' }, { click: 'Confirm' }, { wait: 'Congrats!' }, { pause: 3000 }],
+  },
 ];
 
-const liftPad = (s) => (s.lift.card ? { x: 40, y: 24 } : { x: 0, y: 0 });
+// ---------- mocked backend for the "live" screens ----------
+// Nothing leaves the machine: every request to the backend is answered here, and analytics hosts
+// are blocked. The figures are the example studio's (same balance as its Home screen), in USD.
+const MOCK = (() => {
+  const now = Math.floor(Date.now() / 1000);
+  const user = { id: '00000000-0000-4000-8000-000000000001', aud: 'authenticated', role: 'authenticated', email: 'ines@example.com', app_metadata: { provider: 'email' }, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' };
+  const part = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const token = `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ sub: user.id, role: 'authenticated', aud: 'authenticated', exp: now + 86400 })}.example`;
+  const session = { access_token: token, token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, refresh_token: 'example', user };
+  const profile = {
+    id: user.id, email: user.email, full_name: 'Inès', salon_name: 'Inès Nails', slug: 'inesnails', bio: null, logo_url: null, plan: 'creator',
+    business_country: 'US', business_currency: 'usd', timezone: 'America/New_York', stripe_account_id: 'acct_example', stripe_onboarding_complete: true,
+    subscription_status: 'active', notification_preferences: null, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z',
+  };
+  const at = (daysAgo, hour) => now - (now % 86400) - daysAgo * 86400 + hour * 3600;
+  // a card payment: Stripe's usual 2.9% + 30 cents
+  const charge = (n, cents, daysAgo, hour) => {
+    const fee = Math.round(cents * 0.029 + 30);
+    return { id: `txn_${n}`, type: 'charge', amount: cents, fee, net: cents - fee, currency: 'usd', status: 'available', description: null, created: at(daysAgo, hour), available_on: at(daysAgo - 2, hour), source: null };
+  };
+  const transactions = [
+    charge(1, 6500, 0, 15),  // Minimal nail art
+    charge(2, 4500, 1, 16),  // Gel manicure
+    charge(3, 900, 1, 14),   // Aftercare guide (PDF)
+    charge(4, 6000, 2, 17),  // 1:1 nail art coaching
+    { id: 'txn_5', type: 'payout', amount: -12000, fee: 0, net: -12000, currency: 'usd', status: 'available', description: null, created: at(3, 13), available_on: at(3, 13), source: null },
+    charge(6, 5500, 4, 15),  // Signature set
+    charge(7, 1500, 5, 18),  // Price list template (PDF)
+    charge(8, 2000, 7, 16),  // deposit
+    charge(9, 4500, 8, 15),  // Gel manicure
+  ];
+  const balance = { connected: true, charges_enabled: true, payouts_enabled: true, available: [{ amount: 45000, currency: 'usd' }], pending: [{ amount: 9000, currency: 'usd' }], default_currency: 'usd', payout_schedule: { interval: 'daily' } };
+  const payouts = [{ id: 'payout-1', stripe_payout_id: 'po_example', amount: 120, currency: 'usd', status: 'paid', estimated_arrival: null, paid_at: new Date(at(1, 12) * 1000).toISOString(), failure_message: null, created_at: new Date(at(3, 13) * 1000).toISOString() }];
+  return { session, user, profile, transactions, balance, payouts };
+})();
+
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' };
+
+async function mockBackend(p) {
+  await p.setRequestInterception(true);
+  p.on('request', (req) => {
+    const u = new URL(req.url());
+    const local = u.hostname === new URL(BASE).hostname;
+    if (/posthog|sentry|google-analytics|googletagmanager/.test(u.hostname)) return req.abort();
+    if (local || !/supabase/.test(u.hostname)) return req.continue();
+    if (req.method() === 'OPTIONS') return req.respond({ status: 204, headers: CORS });
+    const json = (body) => req.respond({ status: 200, headers: { ...CORS, 'content-type': 'application/json', 'content-range': '0-0/*' }, body: JSON.stringify(body) });
+    const path = u.pathname;
+    if (path.startsWith('/auth/v1/user')) return json(MOCK.user);
+    if (path.startsWith('/auth/v1/')) return json(MOCK.session);
+    if (path === '/functions/v1/get-stripe-balance') return json(MOCK.balance);
+    if (path === '/functions/v1/get-stripe-transactions') return json({ transactions: MOCK.transactions, has_more: false, last_id: null });
+    if (path === '/functions/v1/create-payout') return json({ success: true });
+    if (path.startsWith('/functions/v1/')) return json({});
+    if (path === '/rest/v1/profiles') return json((req.headers().accept ?? '').includes('vnd.pgrst.object') ? MOCK.profile : [MOCK.profile]);
+    if (path === '/rest/v1/payouts') return json(MOCK.payouts);
+    return json([]);
+  });
+  // the session the app finds on start (same storage key as src/lib/supabase.ts)
+  await p.evaluateOnNewDocument((value) => localStorage.setItem('nelsy-auth-token', value), JSON.stringify(MOCK.session));
+}
+
+const liftPad = (s) => (s.lift?.card ? { x: 40, y: 24 } : { x: 0, y: 0 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Google Fonts or the dev server can stall once in a while: every step is tried up to three times.
 const retry = async (label, fn) => {
@@ -66,64 +149,149 @@ const b64 = (buf) => `data:image/png;base64,${Buffer.from(buf).toString('base64'
 const browser = await puppeteer.launch({ headless: true });
 
 // ---------- capture ----------
-async function appPage(route, height) {
+async function appPage(route, height, live = false) {
   const ctx = await browser.createBrowserContext();
   const p = await ctx.newPage();
   await p.setViewport({ width: 393, height, deviceScaleFactor: DPR, isMobile: true, hasTouch: true });
+  if (live) await mockBackend(p);
   const sep = route.includes('?') ? '&' : '?';
+  const url = live ? `${BASE}#${route}` : `${BASE}#${route}${sep}${Q}`;
   // A slow image or a dev-server reload must not stop the run: wait for a quiet network when it
   // comes, otherwise for the app itself to be on screen.
-  await p.goto(`${BASE}#${route}${sep}${Q}`, { waitUntil: 'networkidle0', timeout: 45000 }).catch(() => {});
+  await p.goto(url, { waitUntil: 'networkidle0', timeout: 45000 }).catch(() => {});
   await p.waitForFunction(() => (document.querySelector('#root')?.innerText ?? '').trim().length > 20, { timeout: 30000 });
   await sleep(1500);
   return { p, ctx };
 }
 
 // Runs in the page: the element whose own text starts with `text`, climbed `up` parents.
-const FIND = `(text, up) => {
-  let el = [...document.querySelectorAll('body *')].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().startsWith(text)));
-  for (let i = 0; el && i < up; i++) el = el.parentElement;
+// `text` may be a list: the first one found wins. `closest` climbs instead to the nearest ancestor
+// with that CSS position.
+const FIND = `(text, up, closest) => {
+  let el = null;
+  for (const t of [].concat(text)) {
+    el = [...document.querySelectorAll('body *')].find((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().startsWith(t)));
+    if (el) break;
+  }
+  if (closest) while (el && getComputedStyle(el).position !== closest) el = el.parentElement;
+  else for (let i = 0; el && i < up; i++) el = el.parentElement;
   return el;
 }`;
 
 async function captureScreen(s) {
   // The viewport is as tall as what the phone shows plus the app's tab bar, so the tab bar falls
   // just below the bottom edge of the image and floating buttons stay in view.
-  const { p, ctx } = await appPage(s.route, 900);
+  const { p, ctx } = await appPage(s.route, 900, s.live);
   const navH = await p.evaluate(() => Math.ceil(document.querySelector('nav.fixed')?.getBoundingClientRect().height ?? 0));
-  await p.setViewport({ width: 393, height: VISIBLE_PT + navH + 2 + (s.noFloat ? 160 : 0), deviceScaleFactor: DPR, isMobile: true, hasTouch: true });
+  await p.setViewport({ width: 393, height: s.whole ? VISIBLE_PT - WHOLE_MARGIN_PT : VISIBLE_PT + navH + 2, deviceScaleFactor: DPR, isMobile: true, hasTouch: true });
   await sleep(500);
-  if (s.click) {
-    await p.evaluate((label) => [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === label)?.click(), s.click);
-    await sleep(900);
-  }
-  if (s.top) {
-    await p.evaluate(`(${FIND})(${JSON.stringify(s.top.text)}, ${s.top.up})?.scrollIntoView({ block: 'start' }); window.scrollBy(0, -14);`);
-    await sleep(600);
-  }
-  const bar = await p.evaluate(() => {
-    for (let e = document.elementFromPoint(6, 3); e; e = e.parentElement) {
-      const c = getComputedStyle(e).backgroundColor;
-      if (c && !/rgba\(.*, 0\)$/.test(c) && c !== 'transparent') return c;
+  for (const step of s.steps ?? []) {
+    if (step.wait) {
+      await p.waitForFunction((t) => document.body.innerText.includes(t), { timeout: 20000 }, step.wait);
+      await sleep(400);
     }
-    return '#fff';
-  });
-  const handle = (await p.evaluateHandle(`(${FIND})(${JSON.stringify(s.lift.text)}, ${s.lift.up})`)).asElement();
+    if (step.click) {
+      await p.evaluate((label) => [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === label)?.click(), step.click);
+      await sleep(900);
+    }
+    if (step.pause) await sleep(step.pause);
+    if (step.top) {
+      // room to scroll that far even when the page is short
+      await p.evaluate(`document.body.style.paddingBottom = '700px'; (${FIND})(${JSON.stringify(step.top.text)}, ${step.top.up})?.scrollIntoView({ block: 'start' }); window.scrollBy(0, -${step.top.gap ?? 14});`);
+      await sleep(600);
+    }
+  }
+  // The app's own error screen must never end up in a store image.
+  if (await p.evaluate(() => /something went wrong/i.test(document.body.innerText))) throw new Error(`${s.name}: the app shows its error screen`);
+  if (!s.lift) {
+    await p.evaluate(() => document.activeElement?.blur()); // no keyboard focus ring on the button
+    await sleep(200);
+    // The confetti keeps falling: of five frames, the one where it is best spread over the screen
+    // and least on top of the words is kept (cells of a 4 x 6 grid holding a piece, minus the
+    // pieces that sit on a line of text).
+    let best = null;
+    for (let f = 0; f < 5; f++) {
+      const score = await p.evaluate(() => {
+        const dialog = document.querySelector('[role=dialog]');
+        if (!dialog) return 0;
+        const lines = [...dialog.querySelectorAll('h1, h2, h3, p')].filter((e) => e.innerText.trim() && !e.closest('[aria-hidden=true]')).map((e) => {
+          const range = document.createRange();
+          range.selectNodeContents(e);
+          return range.getBoundingClientRect();
+        });
+        const cells = new Set();
+        let onText = 0;
+        for (const e of dialog.querySelectorAll('[aria-hidden=true] *')) {
+          const r = e.getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          if (r.width === 0 || r.width > 60 || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight || Number(getComputedStyle(e).opacity) < 0.5) continue;
+          cells.add(`${Math.floor((x / innerWidth) * 4)}-${Math.floor((y / innerHeight) * 6)}`);
+          if (lines.some((l) => x > l.left - 4 && x < l.right + 4 && y > l.top - 4 && y < l.bottom + 4)) onText++;
+        }
+        return cells.size - onText * 1.5;
+      });
+      const shot = b64(await p.screenshot());
+      if (!best || score > best.score) best = { score, shot };
+      await sleep(700);
+    }
+    await ctx.close();
+    return { shot: best.shot };
+  }
+  const handle = (await p.evaluateHandle(`(${FIND})(${JSON.stringify(s.lift.text)}, ${s.lift.up ?? 0}, ${JSON.stringify(s.lift.closest ?? null)})`)).asElement();
   if (!handle) throw new Error(`${s.name}: nothing to lift ("${s.lift.text}")`);
   // Make room around the element for its magnified version, so the lifted card never slices the
-  // text of its neighbours.
-  const box = await handle.evaluate((n, K, LIFT_W, pad) => {
+  // text of its neighbours. An overlay floats over the screen: nothing to push apart.
+  let box = await handle.evaluate((n, K, LIFT_W, pad, overlay, clearFloat) => {
+    const rect = () => { const r = n.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; };
+    if (overlay) return rect();
     const r0 = n.getBoundingClientRect();
     const g = (LIFT_W - pad.x * 2) / (r0.width * K);
     const extra = ((r0.height * K * g + pad.y * 2) / K - r0.height) / 2 + 5;
-    for (const where of ['beforebegin', 'afterend']) {
+    const spacers = ['beforebegin', 'afterend'].map((where) => {
       const spacer = document.createElement(n.tagName === 'LI' ? 'li' : 'div');
       spacer.style.cssText = `height:${extra}px;margin:0!important;padding:0;border:0;list-style:none`;
       n.insertAdjacentElement(where, spacer);
+      return spacer;
+    });
+    let lower = 0;
+    if (clearFloat) {
+      // The app's floating button must not sit on a line of text. Two small moves are tried, the
+      // smallest that works wins: a little more air around the lifted card (the rows under it go
+      // down), and a slightly taller screen (the button goes down, it hangs from the bottom).
+      const textRects = (root, skip) => {
+        const out = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+          if (!t.textContent.trim() || skip.some((e) => e.contains(t))) continue;
+          const range = document.createRange();
+          range.selectNodeContents(t);
+          for (const r of range.getClientRects()) if (r.width > 0) out.push(r);
+        }
+        return out;
+      };
+      const floats = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).position === 'fixed' && e.tagName !== 'NAV' && e.innerText?.trim());
+      const pills = floats.map((f) => (f.tagName === 'BUTTON' ? f : f.querySelector('button') ?? f).getBoundingClientRect());
+      const hit = (down) => {
+        const texts = textRects(document.body, floats);
+        return pills.some((b) => texts.some((r) => r.left < b.right + 2 && r.right > b.left - 2 && r.top < b.bottom + down + 3 && r.bottom > b.top + down - 3));
+      };
+      let best = null;
+      for (let more = 0; more <= 14; more++) {
+        for (const sp of spacers) sp.style.height = `${extra + more}px`;
+        for (let down = 0; down <= 16; down += 2) {
+          if (!hit(down) && (!best || more * 2 + down < best.more * 2 + best.down)) best = { more, down };
+        }
+      }
+      for (const sp of spacers) sp.style.height = `${extra + (best?.more ?? 0)}px`;
+      lower = best?.down ?? 0;
     }
-    const r = n.getBoundingClientRect();
-    return { x: r.x, y: r.y, w: r.width, h: r.height };
-  }, K, LIFT_W, liftPad(s));
+    return { ...rect(), lower };
+  }, K, LIFT_W, liftPad(s), !!(s.lift.overlay || s.lift.inPlace), !!s.clearFloat);
+  if (box.lower) {
+    await p.setViewport({ width: 393, height: VISIBLE_PT + navH + 2 + box.lower, deviceScaleFactor: DPR, isMobile: true, hasTouch: true });
+    await sleep(300);
+    box = await handle.evaluate((n) => { const r = n.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+  }
   await sleep(200);
   // 1. the screen, with a hole where the lifted element was
   await handle.evaluate((n, bare) => {
@@ -136,40 +304,46 @@ async function captureScreen(s) {
     }
   }, !!s.lift.card);
   const shot = b64(await p.screenshot());
-  // 2. the element alone on a transparent ground: no page colour in its rounded corners
+  // 2. the element alone on a transparent ground: no page colour in its rounded corners, nothing
+  //    of the screen behind it
   await handle.evaluate((n) => {
-    n.style.visibility = '';
+    document.body.style.visibility = 'hidden';
+    n.style.visibility = 'visible';
+    n.style.boxShadow = 'none';
+    // a tinted, see-through block keeps the colour it has on the white screen
+    const m = getComputedStyle(n).backgroundColor.match(/rgba\((\d+), (\d+), (\d+), ([\d.]+)\)/);
+    if (m && Number(m[4]) > 0 && Number(m[4]) < 1) n.style.backgroundColor = `rgb(${[1, 2, 3].map((k) => Math.round(Number(m[k]) * m[4] + 255 * (1 - m[4]))).join(', ')})`;
     for (let a = n.parentElement; a; a = a.parentElement) a.style.setProperty('background', 'transparent', 'important');
-    for (const f of document.querySelectorAll('*')) if (getComputedStyle(f).position === 'fixed') f.style.visibility = 'hidden';
     if (getComputedStyle(n).backgroundColor === 'rgba(0, 0, 0, 0)') n.style.borderColor = 'transparent';
   });
   await sleep(150);
   const img = b64(await handle.screenshot({ omitBackground: true }));
   await ctx.close();
-  return { shot, bar, box, img };
+  return { shot, box, img };
 }
 
 // Example studio pages from the template gallery.
 async function captureCollage(names) {
   const { p, ctx } = await appPage('/studio/design', 1000);
-  const count = await p.$$eval('button[role=option]', (els) => els.length);
+  const count = await p.$$eval('[role=option]', (els) => els.length);
   const found = {};
   for (let i = 0; i < count; i++) {
     // a page only renders once its card has been brought into view
-    await (await p.$$('button[role=option]'))[i].click();
+    await (await p.$$('[role=option]'))[i].click();
     await sleep(900);
-    const label = await p.$$eval('button[role=option]', (els, n) => els[n].innerText, i);
+    const label = await p.$$eval('[role=option]', (els, n) => els[n].innerText, i);
     const name = names.find((n) => label.trim().startsWith(n));
     if (!name) continue;
-    const radius = await p.evaluate((n) => {
-      const el = document.querySelectorAll('button[role=option]')[n];
+    const shape = await p.evaluate((n) => {
+      const el = document.querySelectorAll('[role=option]')[n];
       el.style.transform = 'none'; el.style.opacity = '1'; el.style.boxShadow = 'none'; el.style.transition = 'none';
       // keep only the page itself: hide the "your template" badge and similar overlays
       [...el.children].slice(1).forEach((x) => { x.style.display = 'none'; });
-      return parseFloat(getComputedStyle(el).borderTopLeftRadius) / el.getBoundingClientRect().width;
+      const box = el.getBoundingClientRect();
+      return { radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) / box.width, ratio: box.height / box.width };
     }, i);
     await sleep(300);
-    found[name] = { img: b64(await (await p.$$('button[role=option]'))[i].screenshot()), radius };
+    found[name] = { img: b64(await (await p.$$('[role=option]'))[i].screenshot()), ...shape };
   }
   await ctx.close();
   const missing = names.filter((n) => !found[n]);
@@ -212,7 +386,7 @@ const page = (theme, title, size, screenBg, body, over) => `<!doctype html><html
   .lift { position: absolute; filter: drop-shadow(0 44px 70px rgba(${theme.shadow}, .20)) drop-shadow(0 8px 18px rgba(${theme.shadow}, .08)); }
   .lift img { display: block; width: 100%; }
   .lift.card { background: #fff; filter: none; box-shadow: 0 44px 90px rgba(${theme.shadow}, .22), 0 8px 22px rgba(${theme.shadow}, .08); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 8px 36px; }
+  .grid { display: grid; }
   .grid img, .grid span { display: block; width: 100%; box-shadow: 0 14px 34px rgba(${theme.shadow}, .13); }
   .grid span { box-shadow: none; }
 </style></head><body>
@@ -263,40 +437,46 @@ async function render(file, html) {
 }
 
 function composeScreen(c, s) {
+  const body = `<div class="bar">${STATUS}</div><img class="shot" src="${c.shot}">`;
+  if (!s.lift) return { screenBg: '#fff', body, over: '' };
   const pad = liftPad(s);
   const g = (LIFT_W - pad.x * 2) / (c.box.w * K);          // magnification of the lifted element
   const w = LIFT_W, h = c.box.h * K * g + pad.y * 2;
   const cy = SCREEN_Y + BAR + (c.box.y + c.box.h / 2) * K;  // same vertical position as in the screen
-  const style = `left:${(W - w) / 2}px;top:${cy - h / 2}px;width:${w}px;` + (s.lift.card ? `padding:${pad.y}px ${pad.x}px;border-radius:52px;` : '');
+  // a sheet sits at the bottom of the real screen, which the image cuts off: it is shown whole,
+  // just above the bottom edge
+  const top = s.lift.overlay ? H - 110 - h : cy - h / 2;
+  const style = `left:${(W - w) / 2}px;top:${top}px;width:${w}px;` + (s.lift.card ? `padding:${pad.y}px ${pad.x}px;border-radius:52px;` : '');
   return {
-    screenBg: c.bar,
-    body: `<div class="bar">${STATUS}</div><img class="shot" src="${c.shot}">`,
+    screenBg: '#fff',
+    body,
     over: `<div class="lift${s.lift.card ? ' card' : ''}" style="${style}"><img src="${c.img}"></div>`,
   };
 }
 
+// Slide 1: example studio pages in two columns inside the phone, and one of them lifted: bigger,
+// over the phone's top right corner and right edge, to the right of the dynamic island.
 function composeCollage(cards) {
-  const [a, lifted, c, d] = cards;
-  const GAP = 36, RATIO = 469 / 244;
-  const colW = (SCREEN_W - GAP * 3) / 2;
-  const rowTop = SCREEN_Y + BAR + 8;
-  // the lifted page: bigger, over the phone's right edge, starting level with the first row
-  const liftW = 604, liftRight = 1252, liftTop = rowTop - 16;
-  const liftBottom = liftTop + liftW * RATIO;
-  // the page under it starts below it, so nothing is half hidden
-  const drop = Math.max(0, liftBottom + GAP - (rowTop + colW * RATIO + GAP));
+  const [first, lifted, under, ...rest] = cards;
+  const GAP = 48, COL = 384;
+  const padX = (SCREEN_W - COL * 2 - GAP) / 2;
+  const islandRight = SCREEN_X + (SCREEN_W + 350) / 2;
+  const liftLeft = islandRight + 14, liftW = 1280 - liftLeft, liftTop = PHONE_Y - 12;
   const r = (card, w) => `border-radius:${Math.round(card.radius * w)}px`;
+  const cell = (card) => `<img src="${card.img}" style="${r(card, COL)}">`;
   return {
     screenBg: '#F4F4F7',
-    body: `<div class="bar">${STATUS}</div><div class="grid"><img src="${a.img}" style="${r(a, colW)}"><span></span><img src="${c.img}" style="${r(c, colW)}"><img src="${d.img}" style="${r(d, colW)};margin-top:${drop}px"></div>`,
-    over: `<div class="lift" style="left:${liftRight - liftW}px;top:${liftTop}px;width:${liftW}px"><img src="${lifted.img}" style="${r(lifted, liftW)}"></div>`,
+    body: `<div class="bar">${STATUS}</div><div class="grid" style="grid-template-columns:${COL}px ${COL}px;gap:${GAP}px;padding:8px ${padX}px">${[first, under, ...rest].map(cell).join('')}</div>`,
+    over: `<div class="lift" style="left:${liftLeft}px;top:${liftTop}px;width:${liftW}px"><img src="${lifted.img}" style="${r(lifted, liftW)}"></div>`,
   };
 }
 
 // ---------- run ----------
 const size = await retry('title', titleSize);
 for (const name of Object.keys(THEMES)) mkdirSync(`${out}/${name}`, { recursive: true });
+const only = (process.env.ONLY ?? '').split(',').filter(Boolean); // ONLY=2-bookings,5-payout redoes just those
 for (const s of SLIDES) {
+  if (only.length && !only.includes(s.name)) continue;
   const parts = await retry(s.name, async () => (s.collage ? composeCollage(await captureCollage(s.collage)) : composeScreen(await captureScreen(s), s)));
   for (const [name, theme] of Object.entries(THEMES)) {
     await retry(s.name, () => render(`${out}/${name}/${s.name}.png`, page(theme, s.title, size, parts.screenBg, parts.body, parts.over)));

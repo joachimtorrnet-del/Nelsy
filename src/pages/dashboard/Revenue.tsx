@@ -8,6 +8,7 @@ import {
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { formatAmount } from '@/lib/stripe-countries';
 import CollectedSummary from '../../components/dashboard/CollectedSummary';
+import PayoutCelebration from '../../components/dashboard/PayoutCelebration';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -39,6 +40,8 @@ interface StripeTransaction {
   created: number;     // unix
   available_on: number;
   source: string | null;
+  /** What was paid for, when the server could tell: the booked service or the product sold. */
+  item?: { name: string; kind: 'booking' | 'product' } | null;
 }
 
 interface Payout {
@@ -221,7 +224,7 @@ function CashOutModal({ currency, amount, onConfirm, onCancel, loading }: CashOu
           <button
             onClick={onConfirm}
             disabled={loading}
-            className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white text-sm font-bold disabled:opacity-50 flex items-center justify-center gap-2"
+            className="flex-1 py-3 rounded-xl bg-[#F52B8C] hover:bg-[#E0167A] text-white text-sm font-bold disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             {loading ? 'Sending...' : 'Confirm'}
@@ -235,15 +238,19 @@ function CashOutModal({ currency, amount, onConfirm, onCancel, loading }: CashOu
 // ── Main component ────────────────────────────────────────────────────────────
 
 interface RevenueProps {
+  /** The pro's own currency (profiles.business_currency), for the "collected" summary. */
+  currency?: string | null;
   /** The app opens the Stripe setup in the browser instead of following the dashboard link. */
   onSetupPayments?: () => void;
   /** How the app hands an outside address to the phone's browser (see openExternalAfterWait in src/mobile/lib/native.ts). */
   openInBrowser?: (url: string) => void;
 }
 
-export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps = {}) {
+export default function Revenue({ onSetupPayments, openInBrowser, currency }: RevenueProps = {}) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [balance, setBalance] = useState<StripeBalance | null>(null);
+  // Her own currency when the caller knows it, else the currency of her Stripe balance
+  const summaryCurrency = (currency ?? balance?.available[0]?.currency ?? balance?.pending[0]?.currency ?? 'EUR').toUpperCase();
   const [balanceLoading, setBalanceLoading] = useState(true);
   const [balanceError, setBalanceError] = useState<string | null>(null);
 
@@ -263,6 +270,8 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
   const [showCashOutModal, setShowCashOutModal] = useState(false);
   const [cashOutLoading, setCashOutLoading] = useState(false);
   const [cashOutResult, setCashOutResult] = useState<{ success: boolean; message: string } | null>(null);
+  /** The payout that just started: shows the full-screen celebration. */
+  const [celebration, setCelebration] = useState<{ amount: number; currency: string } | null>(null);
 
   const fetchBalance = useCallback(async () => {
     if (!isSupabaseConfigured || !supabase) { setBalanceLoading(false); return; }
@@ -332,7 +341,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
 
   const handleCashOut = (currency: string) => {
     setCashOutCurrency(currency);
-    // Generate a stable request_id for this UI action — prevents double-submit
+    // Generate a stable request_id for this UI action: prevents double-submit
     setCashOutRequestId(crypto.randomUUID());
     setCashOutResult(null);
     setShowCashOutModal(true);
@@ -341,6 +350,8 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
   const handleCashOutConfirm = async () => {
     if (!cashOutCurrency || !supabase) return;
     setCashOutLoading(true);
+    // The amount she is cashing out, read before the balance refreshes to zero
+    const paidOut = balance?.available.find((e) => e.currency === cashOutCurrency)?.amount ?? 0;
     try {
       const { data, error } = await supabase.functions.invoke('create-payout', {
         body: { currency: cashOutCurrency, request_id: cashOutRequestId },
@@ -351,6 +362,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
       }
       setShowCashOutModal(false);
       setCashOutResult({ success: true, message: 'Payout started. It should reach your bank within 1 to 4 business days.' });
+      if (paidOut > 0) setCelebration({ amount: paidOut, currency: cashOutCurrency });
       // Refresh balance and payouts
       await fetchBalance();
       void fetchPayouts();
@@ -368,7 +380,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
     return (
       <div className="max-w-2xl">
         <h1 className="text-2xl font-black text-espresso mb-6">Income</h1>
-        <CollectedSummary />
+        <CollectedSummary currency={summaryCurrency} />
         <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm text-center">
           <AlertCircle className="w-10 h-10 text-amber-400 mx-auto mb-3" />
           <h2 className="text-lg font-bold text-gray-900 mb-2">Take deposits online</h2>
@@ -410,7 +422,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
         </button>
       </div>
 
-      <CollectedSummary />
+      <CollectedSummary currency={summaryCurrency} />
 
       {/* Cash-out result banner */}
       {cashOutResult && (
@@ -499,7 +511,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
                   {entry.amount > 0 && balance.payouts_enabled ? (
                     <button
                       onClick={() => handleCashOut(entry.currency)}
-                      className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white font-bold text-sm hover:opacity-90 transition flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-2xl bg-[#F52B8C] hover:bg-[#E0167A] text-white font-bold text-sm hover:opacity-90 transition flex items-center justify-center gap-2"
                     >
                       <ArrowDownToLine className="w-4 h-4" />
                       Withdraw my funds
@@ -565,7 +577,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
                       </div>
                       <div>
                         <p className="text-gray-400 text-xs mb-0.5">Refunds</p>
-                        <p className="font-bold text-amber-600">{s.refunds > 0 ? `- ${fmt(s.refunds, c)}` : '—'}</p>
+                        <p className="font-bold text-amber-600">{s.refunds > 0 ? `- ${fmt(s.refunds, c)}` : 'None'}</p>
                       </div>
                       <div>
                         <p className="text-gray-400 text-xs mb-0.5">Net received</p>
@@ -573,7 +585,7 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
                       </div>
                     </div>
                     <p className="text-[10px] text-gray-400 mt-3">
-                      Fees and net amounts from Stripe balance transactions — exact, not estimated.
+                      Fees and net amounts from Stripe balance transactions: exact, not estimated.
                       Load more transactions in the History tab to extend the range.
                     </p>
                   </div>
@@ -629,11 +641,18 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
                 {txIcon(tx.type)}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-900 truncate">{txLabel(tx.type)}</p>
-                <p className="text-xs text-gray-400">{fmtDate(tx.created)}</p>
+                <p className="text-sm font-semibold text-gray-900 truncate">{tx.item?.name ?? txLabel(tx.type)}</p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-400">
+                  {tx.item && (
+                    <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${tx.item.kind === 'product' ? 'bg-[#FFF1E6] text-[#B4540A]' : 'bg-[#FFE9F3] text-[#C2186F]'}`}>
+                      {tx.type === 'refund' || tx.type === 'payment_refund' ? 'Refund' : tx.item.kind === 'product' ? 'Digital product' : 'Booking'}
+                    </span>
+                  )}
+                  {fmtDate(tx.created)}
+                </p>
               </div>
               <div className="text-right flex-shrink-0">
-                <p className={`text-sm font-bold ${tx.net >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
+                <p className={`text-sm font-bold ${tx.net >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                   {tx.net >= 0 ? '+' : ''}{fmt(tx.net, tx.currency)}
                 </p>
                 {tx.fee > 0 && (
@@ -723,6 +742,10 @@ export default function Revenue({ onSetupPayments, openInBrowser }: RevenueProps
             loading={cashOutLoading}
           />
         )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {celebration && <PayoutCelebration value={celebration.amount} format={(v) => fmt(v, celebration.currency)} onClose={() => setCelebration(null)} />}
       </AnimatePresence>
 
       {/* Stripe dashboard link */}
