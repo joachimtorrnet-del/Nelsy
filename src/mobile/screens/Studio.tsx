@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Download, Eye, EyeOff, FileText, Gift, ImageIcon, MoreVertical, Pencil, Plus, Scissors, SquarePen, Tag } from 'lucide-react';
+import { Download, Eye, EyeOff, FileText, Gift, ImageIcon, Instagram, MoreVertical, Music2, Pencil, Plus, Scissors, SquarePen, Tag } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { hasFeature } from '@/lib/plans';
 import { formatProductPrice, isFreeResource } from '@/lib/products';
@@ -12,8 +12,8 @@ import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import Design from './Design';
 import Preview from './Preview';
 import { useProData } from '../hooks/useProData';
-import { Avatar, DemoBanner, ScreenTitle, Sheet, SheetAction, VideoBadge } from '../components/ui';
-import { PINK, WEB, pageUrl } from '../lib/constants';
+import { DemoBanner, Sheet, SheetAction, VideoBadge } from '../components/ui';
+import { PINK, WEB } from '../lib/constants';
 import { openExternal } from '../lib/native';
 import type { ProService } from '../lib/types';
 
@@ -34,16 +34,17 @@ const ADD_CHOICES: { id: string; label: string; sub: string; icon: ReactNode; to
 
 /** One card per item, like the rest of the app's lists. */
 const LIST = 'space-y-3';
-const ROW = 'm-card flex min-h-[92px] items-center gap-4 py-4 pl-4 pr-1.5';
-const SECTION = 'm-section mb-4';
+const ROW = 'm-card flex min-h-[88px] items-center gap-4 py-4 pl-4 pr-1.5';
+/** Item title in the list: larger than other rows, like a product name on the page. */
+const ITEM_TITLE = 'truncate text-[18px] font-semibold leading-snug tracking-tight text-[#1A1A1A]';
 
 function FloatingPill({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="fixed left-1/2 z-30 flex h-[52px] -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#F52B8C] px-7 text-[17px] font-bold text-white shadow-[0_8px_24px_rgba(245,43,140,0.35)] active:scale-[0.98]"
-      style={{ bottom: 'calc(60px + env(safe-area-inset-bottom, 0px) + 16px)' }}
+      className="fixed right-5 z-30 flex h-[54px] items-center gap-2 whitespace-nowrap rounded-full bg-[#F52B8C] px-7 text-[18px] font-bold text-white shadow-[0_10px_28px_rgba(245,43,140,0.38)] active:scale-[0.98]"
+      style={{ bottom: 'calc(60px + env(safe-area-inset-bottom, 0px) + 18px)' }}
     >
       {label} <Plus size={18} strokeWidth={2.5} />
     </button>
@@ -52,9 +53,9 @@ function FloatingPill({ label, onClick }: { label: string; onClick: () => void }
 
 function Thumb({ src, icon }: { src?: string | null; icon: ReactNode }) {
   return src ? (
-    <img src={src} alt="" className="h-[60px] w-[60px] shrink-0 rounded-2xl object-cover" />
+    <img src={src} alt="" className="h-[56px] w-[56px] shrink-0 rounded-xl object-cover" />
   ) : (
-    <div className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-2xl bg-[#FFF0F7] text-[#F52B8C]">{icon}</div>
+    <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-xl bg-[#FFF0F7] text-[#F52B8C]">{icon}</div>
   );
 }
 
@@ -90,7 +91,7 @@ export default function Studio() {
     <li key={p.id} className={`${ROW} ${p.is_active ? '' : 'opacity-50'}`}>
       <Thumb src={p.cover_url} icon={isFreeResource(p) ? <Gift size={20} /> : <FileText size={20} />} />
       <div className="min-w-0 flex-1">
-        <p className="m-row-title truncate">{p.title}</p>
+        <p className={ITEM_TITLE}>{p.title}</p>
         <p className="m-row-sub mt-0.5 truncate">
           {isFreeResource(p) ? 'Free download' : formatProductPrice(p.price_cents, p.currency)}
           {p.file_name && ` · ${p.file_name.split('.').pop()?.toUpperCase()}`}
@@ -103,10 +104,8 @@ export default function Studio() {
 
   return (
     <div className="pb-28">
-      <ScreenTitle>My Studio</ScreenTitle>
-
-      {/* Top tabs (scroll sideways on narrow phones) */}
-      <div className="no-scrollbar m-gutter flex gap-7 overflow-x-auto" role="tablist">
+      {/* Tabs at the very top, no screen title (the tab bar already says Studio). Scroll sideways on narrow phones. */}
+      <div className="no-scrollbar m-gutter flex gap-7 overflow-x-auto pt-3" role="tablist" aria-label="My Studio">
         {TABS.map(([id, label]) => (
           <button
             key={id}
@@ -114,7 +113,7 @@ export default function Studio() {
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`relative h-12 shrink-0 whitespace-nowrap text-[17px] font-semibold ${tab === id ? 'text-[#1A1A1A]' : 'text-gray-400'}`}
+            className={`relative h-12 shrink-0 whitespace-nowrap text-[19px] font-semibold tracking-tight ${tab === id ? 'text-[#1A1A1A]' : 'text-gray-400'}`}
           >
             {label}
             {tab === id && <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full" style={{ backgroundColor: PINK }} />}
@@ -126,26 +125,44 @@ export default function Studio() {
 
       {tab === 'services' && (
         <>
-          {/* Profile card */}
-          <div className="m-card mx-5 flex items-center gap-4 p-5">
-            <Avatar src={m.logo_url} name={m.salon_name} size={64} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[19px] font-bold tracking-tight">{m.salon_name}</p>
-              <p className="m-row-sub truncate">{m.specialty || pageUrl(m.slug)}</p>
-              {m.bio && <p className="mt-0.5 line-clamp-1 text-[15px] text-gray-400">{m.bio}</p>}
+          {/* Profile card: big square photo, name, handle, socials, edit pencil (like the page header) */}
+          <div className="m-card relative mx-5 flex gap-4 p-4">
+            {m.logo_url ? (
+              <img src={m.logo_url} alt="" className="h-[100px] w-[100px] shrink-0 rounded-2xl object-cover" />
+            ) : (
+              <div className="flex h-[100px] w-[100px] shrink-0 items-center justify-center rounded-2xl bg-[#FFF0F7] text-[34px] font-bold text-[#F52B8C]">
+                {(m.salon_name || '?').trim().charAt(0).toUpperCase()}
+              </div>
+            )}
+            <div className="flex min-w-0 flex-1 flex-col pr-9">
+              <p className="truncate text-[20px] font-bold leading-tight tracking-tight">{m.salon_name}</p>
+              <p className="m-row-sub mt-1 truncate">@{m.slug}</p>
+              {(m.instagram || m.tiktok) && (
+                <div className="mt-auto flex gap-2 pt-3">
+                  {m.instagram && (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-[#1A1A1A]" aria-label="Instagram">
+                      <Instagram size={19} />
+                    </span>
+                  )}
+                  {m.tiktok && (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-[#1A1A1A]" aria-label="TikTok">
+                      <Music2 size={19} />
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
             <button
               type="button"
               onClick={() => (data.mode === 'demo' ? openExternal(WEB.settings) : setEditProfile(true))}
               aria-label="Edit profile"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100"
+              className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-gray-500 active:bg-gray-100"
             >
-              <Pencil size={17} />
+              <Pencil size={19} />
             </button>
           </div>
 
-          <div className="m-gutter mt-8">
-            <h2 className={SECTION}>Services <span className="font-normal text-gray-400">{data.services.length}</span></h2>
+          <div className="m-gutter mt-4">
             {data.services.length === 0 && (
               <p className="m-card m-row-sub p-6 text-center">Add your first service so clients can book you.</p>
             )}
@@ -154,7 +171,7 @@ export default function Studio() {
                 <li key={s.id} className={`${ROW} ${s.active ? '' : 'opacity-50'}`}>
                   <Thumb src={s.image_url} icon={<ImageIcon size={20} />} />
                   <div className="min-w-0 flex-1">
-                    <p className="m-row-title truncate">{s.name}</p>
+                    <p className={ITEM_TITLE}>{s.name}</p>
                     <p className="m-row-sub mt-0.5 truncate">
                       {money(s.price)} · {s.duration} min{!s.active && ' · Hidden'}
                     </p>
@@ -170,28 +187,25 @@ export default function Studio() {
             </ul>
           </div>
 
-          {/* Everything else she offers, in the same list: no empty tabs */}
+          {/* Everything else she offers, in the same list (each kind has its own thumbnail icon) */}
           {productsOn && paid.length > 0 && (
-            <div className="m-gutter mt-8">
-              <h2 className={SECTION}>Digital products <span className="font-normal text-gray-400">{paid.length}</span></h2>
+            <div className="m-gutter mt-3">
               <ul className={LIST}>{paid.map(productRow)}</ul>
             </div>
           )}
           {productsOn && free.length > 0 && (
-            <div className="m-gutter mt-8">
-              <h2 className={SECTION}>Free resources <span className="font-normal text-gray-400">{free.length}</span></h2>
+            <div className="m-gutter mt-3">
               <ul className={LIST}>{free.map(productRow)}</ul>
             </div>
           )}
           {kitOn && data.kit.length > 0 && (
-            <div className="m-gutter mt-8">
-              <h2 className={SECTION}>Shop my kit <span className="font-normal text-gray-400">{data.kit.length}</span></h2>
+            <div className="m-gutter mt-3">
               <ul className={LIST}>
                 {data.kit.map((k) => (
                   <li key={k.id} className={`${ROW} ${k.is_active ? '' : 'opacity-50'}`}>
                     <Thumb src={k.image_url} icon={<Tag size={20} />} />
                     <div className="min-w-0 flex-1">
-                      <p className="m-row-title truncate">{k.title}</p>
+                      <p className={ITEM_TITLE}>{k.title}</p>
                       <p className="m-row-sub mt-0.5 truncate">
                         {[k.brand, k.category].filter(Boolean).join(' · ') || kitLinkHost(k.url)}
                       </p>
