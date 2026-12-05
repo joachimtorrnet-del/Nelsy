@@ -47,7 +47,7 @@ const MAX_SERVICE_CARDS = 6;
 
 const LABEL = 'mb-1.5 block text-sm font-semibold text-[#1A1A1A]';
 const fieldClass = (invalid?: boolean) =>
-  `h-12 w-full rounded-xl border bg-white px-3.5 text-base text-[#1A1A1A] placeholder:text-gray-400 transition focus:outline-none focus:ring-1 ${
+  `h-12 w-full min-w-0 appearance-none rounded-xl border bg-white px-3.5 text-base text-[#1A1A1A] placeholder:text-gray-400 transition focus:outline-none focus:ring-1 ${
     invalid ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-gray-200 focus:border-[#1A1A1A] focus:ring-[#1A1A1A]'
   }`;
 
@@ -317,7 +317,7 @@ export default function AddBookingSheet({
             {/* When */}
             <fieldset>
               <legend className="mb-2 text-[17px] font-bold tracking-tight text-[#1A1A1A]">When</legend>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                 <div>
                   <label htmlFor="ab-date" className={LABEL}>Date</label>
                   <input id="ab-date" data-field="date" type="date" value={date}
@@ -403,7 +403,7 @@ export default function AddBookingSheet({
                   </ul>
                 )}
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                 <div>
                   <label htmlFor="ab-phone" className={LABEL}>Phone <span className="font-normal text-gray-400">optional</span></label>
                   <input id="ab-phone" type="tel" inputMode="tel" autoComplete="off" placeholder="Phone" value={clientPhone}
@@ -500,7 +500,7 @@ export default function AddBookingSheet({
                       className={fieldClass(!!errors.serviceName)} />
                     <FieldError id="ab-svc-name-error" message={errors.serviceName} />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                     <div>
                       <label htmlFor="ab-svc-duration" className={LABEL}>Duration</label>
                       <select id="ab-svc-duration" value={newDuration} onChange={(e) => setNewDuration(Number(e.target.value))} className={fieldClass()}>
@@ -551,7 +551,7 @@ export default function AddBookingSheet({
 
             {!allDay ? (
               <>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3">
                   <div>
                     <label htmlFor="ab-off-from" className={LABEL}>From</label>
                     <input id="ab-off-from" type="time" step={300} value={time}

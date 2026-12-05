@@ -162,3 +162,15 @@ textarea.rounded-lg:focus {
 .m-fade {
   animation: m-fade 0.18s ease-out;
 }
+
+/* iPhone: native date and time fields keep a fixed minimum width and push forms sideways.
+   Let them shrink to their column and keep the value aligned left like other fields. */
+input[type='date'],
+input[type='time'] {
+  min-width: 0;
+  -webkit-appearance: none;
+}
+input[type='date']::-webkit-date-and-time-value,
+input[type='time']::-webkit-date-and-time-value {
+  text-align: left;
+}
