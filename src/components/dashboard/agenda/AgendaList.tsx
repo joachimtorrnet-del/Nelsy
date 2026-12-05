@@ -54,7 +54,7 @@ export default function AgendaList({ bookings, timezone, today, now, currency, h
   const groups = useMemo(() => groupByDay(items.slice(0, limit), timezone), [items, limit, timezone]);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 lg:px-8">
+    <div data-agenda-list className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 lg:px-8">
       <div role="group" aria-label="Filter bookings" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {FILTERS.map((f) => (
           <button

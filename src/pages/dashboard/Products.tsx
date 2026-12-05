@@ -250,7 +250,7 @@ function ProductsManager({ profile, api, onNavigate, initialNew, initialTab = 'p
         products.length === 0 ? (
           <EmptyProducts onCreate={() => setEditing('new')} />
         ) : (
-          <ul className="space-y-3">
+          <ul data-app-list className="space-y-3">
             {products.map((p, i) => (
               <ProductRow
                 key={p.id}
@@ -390,7 +390,7 @@ function OrdersList({ orders, products }: { orders: ProductOrder[]; products: Pr
   );
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white overflow-hidden">
+    <div data-app-list-wrap className="rounded-2xl border border-gray-100 bg-white overflow-hidden">
       <table className="hidden md:table w-full text-sm">
         <thead className="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
           <tr>
@@ -418,7 +418,7 @@ function OrdersList({ orders, products }: { orders: ProductOrder[]; products: Pr
           ))}
         </tbody>
       </table>
-      <ul className="md:hidden divide-y divide-gray-100">
+      <ul data-app-list className="md:hidden divide-y divide-gray-100">
         {orders.map((o) => (
           <li key={o.id} className="p-4 flex items-start gap-3">
             <div className="flex-1 min-w-0">

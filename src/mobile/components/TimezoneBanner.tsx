@@ -37,10 +37,10 @@ export function TimezoneBanner() {
   };
 
   return (
-    <div className="mx-4 mb-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5">
+    <div className="mx-5 mb-4 rounded-[20px] border border-amber-200 bg-amber-50 p-4">
       <div className="flex gap-2.5">
         <Globe size={18} className="mt-0.5 shrink-0 text-amber-600" aria-hidden />
-        <p className="flex-1 text-[13px] leading-snug text-amber-900">
+        <p className="flex-1 text-[15px] leading-snug text-amber-900">
           Your page uses the <strong>{timezoneCity(saved)}</strong> time zone, but this phone is in <strong>{timezoneCity(device)}</strong>. Your hours, same-day
           slots and client reminders follow your page time zone.
         </p>
@@ -48,12 +48,12 @@ export function TimezoneBanner() {
           <X size={18} />
         </button>
       </div>
-      {status === 'error' && <p className="mt-1 pl-7 text-[12.5px] text-[#B42318]">Could not update. Please try again.</p>}
+      {status === 'error' && <p className="mt-1 pl-7 text-[14px] text-[#B42318]">Could not update. Please try again.</p>}
       <button
         type="button"
         onClick={() => void update()}
         disabled={status === 'saving'}
-        className="ml-7 mt-2 h-11 rounded-full bg-[#1A1A1A] px-4 text-[13px] font-bold text-white disabled:opacity-60"
+        className="ml-7 mt-3 h-11 rounded-full bg-[#1A1A1A] px-5 text-[15px] font-bold text-white disabled:opacity-60"
       >
         {status === 'saving' ? 'Updating...' : `Use ${timezoneCity(device)}`}
       </button>

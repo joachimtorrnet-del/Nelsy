@@ -260,7 +260,7 @@ export default function Customers({ profile, initialQuery }: { profile: Customer
       </div>
 
       {/* List */}
-      <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+      <div data-app-list className="bg-white border border-gray-100 rounded-2xl overflow-hidden">
         <div className="hidden md:grid grid-cols-[2fr_2fr_1fr_1fr_1fr] gap-4 px-5 py-3 border-b border-gray-100 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
           <span>Customer</span><span>Contact</span><span>Visits</span><span>Total booked</span><span>Last visit</span>
         </div>

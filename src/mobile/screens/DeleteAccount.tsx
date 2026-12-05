@@ -44,7 +44,7 @@ export default function DeleteAccount() {
 
   if (state === 'done') {
     return (
-      <div className="flex min-h-[100dvh] flex-col bg-white px-safe pb-safe pt-safe">
+      <div className="m-gutter flex min-h-[100dvh] flex-col bg-[var(--m-bg)] pb-safe pt-safe">
         <div className="flex-1 pt-16">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E3F7EC] text-[#11733F]">
             <CircleCheck size={28} />
@@ -69,43 +69,43 @@ export default function DeleteAccount() {
   )}`;
 
   return (
-    <div className="min-h-[100dvh] bg-white px-safe pb-safe pt-safe">
-      <Link to="/settings" className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
-        <ArrowLeft size={18} /> Settings
+    <div className="m-gutter min-h-[100dvh] bg-[var(--m-bg)] pb-safe pt-safe">
+      <Link to="/settings" className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[17px] font-medium text-gray-600">
+        <ArrowLeft size={20} /> Settings
       </Link>
       <div className="mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#FDECEC] text-[#B42318]">
         <TriangleAlert size={26} />
       </div>
-      <h1 className="mt-4 text-[26px] font-extrabold tracking-tight">Delete your account</h1>
+      <h1 className="m-title mt-4">Delete your account</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-gray-600">
         This removes your Nelsy page, services, products, contacts, bookings history and login. Clients will no longer be able to book you. Any active plan is cancelled. This
         cannot be undone.
       </p>
 
       <label className="mt-6 block">
-        <span className="mb-1.5 block text-[13px] font-semibold text-gray-700">Why are you leaving? (optional)</span>
+        <span className="mb-2 block text-[15px] font-semibold text-[#1A1A1A]">Why are you leaving? (optional)</span>
         <textarea
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           rows={2}
           maxLength={500}
-          className="w-full resize-none rounded-2xl border-2 border-gray-200 px-4 py-3 text-[16px] outline-none focus:border-gray-400"
+          className="w-full resize-none rounded-2xl border-2 border-[#ECE6EC] bg-white px-4 py-3 text-[17px] outline-none focus:border-gray-400"
         />
       </label>
 
       <label className="mt-4 block">
-        <span className="mb-1.5 block text-[13px] font-semibold text-gray-700">Type DELETE to confirm</span>
+        <span className="mb-2 block text-[15px] font-semibold text-[#1A1A1A]">Type DELETE to confirm</span>
         <input
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
           autoCapitalize="characters"
           autoComplete="off"
-          className="h-14 w-full rounded-2xl border-2 border-gray-200 px-4 text-[16px] outline-none focus:border-[#B42318]"
+          className="h-14 w-full rounded-2xl border-2 border-[#ECE6EC] bg-white px-4 text-[17px] outline-none focus:border-[#B42318]"
         />
       </label>
 
       {state === 'error' && (
-        <p role="alert" className="mt-4 rounded-xl bg-[#FDECEC] px-3 py-2.5 text-[13px] font-medium text-[#B42318]">
+        <p role="alert" className="mt-4 rounded-2xl bg-[#FDECEC] px-4 py-3 text-[15px] font-medium text-[#B42318]">
           We could not send your request. Check your connection and try again, or{' '}
           <a href={mailto} className="underline">
             email {SUPPORT_EMAIL}
@@ -118,11 +118,11 @@ export default function DeleteAccount() {
         type="button"
         onClick={() => void submit()}
         disabled={!ok || state === 'sending'}
-        className="mt-5 flex h-14 w-full items-center justify-center rounded-full bg-[#B42318] text-[16px] font-bold text-white disabled:opacity-30"
+        className="mt-6 flex h-14 w-full items-center justify-center rounded-full bg-[#B42318] text-[17px] font-bold text-white disabled:opacity-30"
       >
         {state === 'sending' ? 'Sending...' : 'Delete my account'}
       </button>
-      <p className="mt-3 pb-6 text-center text-[12.5px] text-gray-400">Your data is deleted within {DELETION_DAYS} days. We confirm by email.</p>
+      <p className="mt-3 pb-6 text-center text-[13px] text-gray-400">Your data is deleted within {DELETION_DAYS} days. We confirm by email.</p>
     </div>
   );
 }

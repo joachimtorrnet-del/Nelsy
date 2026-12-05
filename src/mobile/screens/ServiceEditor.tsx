@@ -21,8 +21,8 @@ const PAYMENT_MODES: { id: PaymentMode; label: string; hint: string }[] = [
 ];
 
 const inputCls =
-  'h-14 w-full rounded-2xl border-2 border-gray-200 bg-white px-4 text-[16px] outline-none transition placeholder:text-gray-400 focus:border-[#F52B8C]';
-const labelCls = 'mb-1.5 block text-[13px] font-semibold text-gray-700';
+  'h-14 w-full rounded-2xl border-2 border-[#ECE6EC] bg-white px-4 text-[17px] outline-none transition placeholder:text-gray-400 focus:border-[#F52B8C]';
+const labelCls = 'mb-2 block text-[15px] font-semibold text-[#1A1A1A]';
 
 function durationLabel(min: number): string {
   if (min < 60) return `${min} min`;
@@ -205,12 +205,12 @@ export default function ServiceEditor() {
   const onlinePay = mode !== 'on_arrival';
 
   return (
-    <div className="min-h-[100dvh] animate-screen-in bg-white pt-safe">
-      <div className="px-4 pb-36">
-        <button type="button" onClick={() => navigate('/studio')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
-          <ArrowLeft size={18} /> My Studio
+    <div className="min-h-[100dvh] animate-screen-in bg-[var(--m-bg)] pt-safe">
+      <div className="m-gutter pb-40">
+        <button type="button" onClick={() => navigate('/studio')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[17px] font-medium text-gray-600">
+          <ArrowLeft size={20} /> My Studio
         </button>
-        <h1 className="mt-2 text-[26px] font-extrabold tracking-tight">{isNew ? 'New service' : 'Edit service'}</h1>
+        <h1 className="m-title mt-2">{isNew ? 'New service' : 'Edit service'}</h1>
 
         {loading ? (
           <div className="flex justify-center pt-16 text-gray-400">
@@ -218,8 +218,8 @@ export default function ServiceEditor() {
           </div>
         ) : (
           <>
-            <div className="mt-6 flex items-center gap-4">
-              <label className="relative flex h-[84px] w-[84px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 text-gray-400">
+            <div className="m-card mt-6 flex items-center gap-4 p-5">
+              <label className="relative flex h-[84px] w-[84px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-[#E2D9E2] bg-[var(--m-bg)] text-gray-400">
                 {imageUrl ? <img src={imageUrl} alt="" className="h-full w-full object-cover" /> : <Camera size={24} aria-hidden="true" />}
                 {uploading && (
                   <span className="absolute inset-0 flex items-center justify-center bg-white/70">
@@ -229,23 +229,23 @@ export default function ServiceEditor() {
                 <input type="file" accept="image/*" className="sr-only" aria-label="Service photo" onChange={(e) => { void pickPhoto(e.target.files?.[0]); e.target.value = ''; }} />
               </label>
               <div className="min-w-0">
-                <p className="text-[15px] font-semibold">Photo</p>
-                <p className="text-[13px] text-gray-500">{imageUrl ? 'Tap the photo to change it.' : 'Optional. Shown on your page.'}</p>
+                <p className="m-row-title">Photo</p>
+                <p className="m-row-sub mt-0.5">{imageUrl ? 'Tap the photo to change it.' : 'Optional. Shown on your page.'}</p>
                 {imageUrl && (
-                  <button type="button" onClick={() => { setImageUrl(null); setImageChanged(true); }} className="-mb-2 h-11 text-[13px] font-semibold text-[#B42318]">
+                  <button type="button" onClick={() => { setImageUrl(null); setImageChanged(true); }} className="-mb-2 h-11 text-[15px] font-medium text-[#B42318]">
                     Remove photo
                   </button>
                 )}
               </div>
             </div>
 
-            <label className="mt-5 block">
+            <label className="mt-7 block">
               <span className={labelCls}>Name</span>
               <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Gel manicure" maxLength={80} aria-invalid={!!errors.name} />
-              {errors.name && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.name}</span>}
+              {errors.name && <span className="mt-1.5 block text-[15px] font-medium text-[#B42318]">{errors.name}</span>}
             </label>
 
-            <label className="mt-4 block">
+            <label className="mt-5 block">
               <span className={labelCls}>
                 Description <span className="font-normal text-gray-400">optional</span>
               </span>
@@ -258,7 +258,7 @@ export default function ServiceEditor() {
               />
             </label>
 
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-5 grid grid-cols-2 gap-3">
               <label className="block">
                 <span className={labelCls}>Duration</span>
                 <select className={`${inputCls} appearance-none`} value={duration} onChange={(e) => setDuration(Number(e.target.value))}>
@@ -274,11 +274,11 @@ export default function ServiceEditor() {
                 <input className={inputCls} value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" placeholder="45" aria-invalid={!!errors.price} />
               </label>
             </div>
-            {errors.price && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.price}</span>}
+            {errors.price && <span className="mt-1.5 block text-[15px] font-medium text-[#B42318]">{errors.price}</span>}
 
-            <fieldset className="mt-6">
+            <fieldset className="mt-7">
               <legend className={labelCls}>How clients pay</legend>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {PAYMENT_MODES.map((m) => {
                   const on = mode === m.id;
                   return (
@@ -288,14 +288,14 @@ export default function ServiceEditor() {
                       role="radio"
                       aria-checked={on}
                       onClick={() => setMode(m.id)}
-                      className={`flex min-h-[60px] w-full items-center gap-3 rounded-2xl border-2 px-4 py-2.5 text-left transition ${on ? 'border-[#F52B8C] bg-[#FFF0F7]' : 'border-gray-200 bg-white'}`}
+                      className={`flex min-h-[72px] w-full items-center gap-4 rounded-[20px] border-2 px-4 py-3 text-left [box-shadow:var(--m-shadow)] transition ${on ? 'border-[#F52B8C] bg-[#FFF7FB]' : 'border-transparent bg-white'}`}
                     >
                       <span className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-[#F52B8C]' : 'border-gray-300'}`}>
                         {on && <span className="h-2.5 w-2.5 rounded-full bg-[#F52B8C]" />}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[15px] font-semibold text-[#1A1A1A]">{m.label}</span>
-                        <span className="block text-[13px] text-gray-500">{m.hint}</span>
+                        <span className="m-row-title block">{m.label}</span>
+                        <span className="m-row-sub mt-0.5 block">{m.hint}</span>
                       </span>
                     </button>
                   );
@@ -304,62 +304,62 @@ export default function ServiceEditor() {
             </fieldset>
 
             {mode === 'deposit' && (
-              <label className="mt-4 block">
+              <label className="mt-5 block">
                 <span className={labelCls}>Deposit ({cur})</span>
                 <input className={inputCls} value={deposit} onChange={(e) => setDeposit(e.target.value)} inputMode="decimal" placeholder="15" aria-invalid={!!errors.deposit} />
-                {errors.deposit && <span className="mt-1.5 block text-[13px] font-medium text-[#B42318]">{errors.deposit}</span>}
+                {errors.deposit && <span className="mt-1.5 block text-[15px] font-medium text-[#B42318]">{errors.deposit}</span>}
               </label>
             )}
 
             {onlinePay && !data.stripeConnected && (
-              <p className="mt-3 rounded-2xl bg-[#FFF7E6] px-4 py-3 text-[13.5px] leading-relaxed text-[#8A5A00]">
+              <p className="mt-4 rounded-[20px] bg-[#FFF7E6] px-5 py-4 text-[15px] leading-relaxed text-[#8A5A00]">
                 Online payments need your Stripe account. Until it is connected (Settings, Payment methods), clients cannot pay online for this service.
               </p>
             )}
 
-            <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl border-2 border-gray-200 px-4 py-3.5">
+            <div className="m-card mt-7 flex items-center justify-between gap-4 py-4 pl-5 pr-3">
               <div className="min-w-0">
-                <p className="text-[15px] font-semibold">Show on my page</p>
-                <p className="text-[13px] text-gray-500">{active ? 'Clients can book it.' : 'Hidden from clients.'}</p>
+                <p className="m-row-title">Show on my page</p>
+                <p className="m-row-sub mt-0.5">{active ? 'Clients can book it.' : 'Hidden from clients.'}</p>
               </div>
               <Toggle checked={active} onChange={setActive} label="Show on my page" />
             </div>
 
             {!isNew && (
-              <div className="mt-6">
+              <div className="mt-7">
                 {confirmDelete ? (
-                  <div className="rounded-2xl bg-[#FDECEC] p-4">
-                    <p className="text-[14px] font-semibold text-[#B42318]">Delete this service for good?</p>
+                  <div className="rounded-[20px] bg-[#FDECEC] p-5">
+                    <p className="text-[16px] font-semibold text-[#B42318]">Delete this service for good?</p>
                     <div className="mt-3 grid grid-cols-2 gap-2">
-                      <button type="button" onClick={() => setConfirmDelete(false)} className="h-11 rounded-full bg-white text-[14px] font-bold text-[#1A1A1A]">
+                      <button type="button" onClick={() => setConfirmDelete(false)} className="h-12 rounded-full bg-white text-[16px] font-semibold text-[#1A1A1A]">
                         Keep it
                       </button>
-                      <button type="button" onClick={() => void remove()} disabled={deleting} className="h-11 rounded-full bg-[#B42318] text-[14px] font-bold text-white disabled:opacity-60">
+                      <button type="button" onClick={() => void remove()} disabled={deleting} className="h-12 rounded-full bg-[#B42318] text-[16px] font-semibold text-white disabled:opacity-60">
                         {deleting ? 'Deleting' : 'Delete'}
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setConfirmDelete(true)} className="flex h-11 items-center gap-2 text-[14px] font-semibold text-[#B42318]">
+                  <button type="button" onClick={() => setConfirmDelete(true)} className="flex h-11 items-center gap-2 text-[16px] font-medium text-[#B42318]">
                     <Trash2 size={17} /> Delete service
                   </button>
                 )}
               </div>
             )}
 
-            <p className="mt-6 text-[12.5px] leading-relaxed text-gray-400">Card style and online sessions are edited on getnelsy.com.</p>
+            <p className="mt-6 text-[13px] leading-relaxed text-gray-400">Card style and online sessions are edited on getnelsy.com.</p>
           </>
         )}
       </div>
 
       {!loading && (
-        <div className="fixed inset-x-0 bottom-0 border-t border-gray-100 bg-white px-4 pt-3" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
-          {saveError && <p className="mb-2 text-center text-[13px] font-medium text-[#B42318]" role="alert">{saveError}</p>}
+        <div className="fixed inset-x-0 bottom-0 bg-white px-5 pt-3 shadow-[0_-6px_24px_rgba(64,36,56,0.06)]" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}>
+          {saveError && <p className="mb-2 text-center text-[15px] font-medium text-[#B42318]" role="alert">{saveError}</p>}
           <button
             type="button"
             onClick={() => void save()}
             disabled={saving || uploading}
-            className="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[16px] font-bold text-white transition disabled:opacity-60"
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[17px] font-bold text-white transition disabled:opacity-60"
             style={{ backgroundColor: PINK }}
           >
             {saving && <Loader2 className="animate-spin" size={18} />}

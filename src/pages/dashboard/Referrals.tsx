@@ -246,7 +246,7 @@ export default function Referrals({ profile, api = referralsApi, onOpenTerms }: 
           {data && data.payouts.length > 0 && (
             <>
               <h3 className="text-sm font-bold text-[#1A1A1A] mt-8 mb-3">Payouts</h3>
-              <ul className="rounded-2xl border border-gray-100 bg-white divide-y divide-gray-100">
+              <ul data-app-list className="rounded-2xl border border-gray-100 bg-white divide-y divide-gray-100">
                 {data.payouts.map((p) => (
                   <li key={p.id} className="flex items-center gap-3 px-4 py-3 text-sm">
                     <span className="font-semibold text-[#1A1A1A]">{formatUsd(p.total_cents)}</span>
@@ -308,7 +308,7 @@ function StatusBadge({ status }: { status: ReferralStatus }) {
 function ReferralsTable({ referrals, earned }: { referrals: ReferralRow[]; earned: Map<string, number> }) {
   const name = (r: ReferralRow) => r.first_name || r.slug || 'A pro';
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white overflow-hidden">
+    <div data-app-list-wrap className="rounded-2xl border border-gray-100 bg-white overflow-hidden">
       <table className="hidden md:table w-full text-sm">
         <thead className="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
           <tr>
@@ -332,7 +332,7 @@ function ReferralsTable({ referrals, earned }: { referrals: ReferralRow[]; earne
           ))}
         </tbody>
       </table>
-      <ul className="md:hidden divide-y divide-gray-100">
+      <ul data-app-list className="md:hidden divide-y divide-gray-100">
         {referrals.map((r) => (
           <li key={r.id} className="p-4 flex items-start gap-3">
             <div className="flex-1 min-w-0">

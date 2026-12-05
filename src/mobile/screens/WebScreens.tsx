@@ -23,16 +23,16 @@ function Shell({ title, back, backLabel, children }: { title?: string; back: str
   const { state } = useLocation();
   const from = (state as { from?: string; fromLabel?: string } | null) ?? null;
   return (
-    <div className="web-screen min-h-[100dvh] animate-screen-in bg-white pb-safe pt-safe">
-      <div className="px-4">
+    <div className="web-screen min-h-[100dvh] animate-screen-in bg-[var(--m-bg)] pb-safe pt-safe">
+      <div className="m-gutter">
         <button
           type="button"
           onClick={() => navigate(from?.from ?? back)}
-          className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600"
+          className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[17px] font-medium text-gray-600"
         >
-          <ArrowLeft size={18} /> {from?.fromLabel ?? backLabel}
+          <ArrowLeft size={20} /> {from?.fromLabel ?? backLabel}
         </button>
-        {title && <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">{title}</h1>}
+        {title && <h1 className="mt-2">{title}</h1>}
       </div>
       {children}
     </div>
@@ -72,7 +72,7 @@ export function HoursScreen() {
       {data.mode === 'demo' ? (
         <DemoOnly what="Set your opening hours and booking rules" />
       ) : (
-        <div className="px-4 pb-10 pt-5">
+        <div className="m-gutter pb-10 pt-5">
           <AvailabilitySection profileId={data.profileId} />
         </div>
       )}
@@ -134,7 +134,7 @@ export function IncomeScreen() {
       {data.mode === 'demo' ? (
         <DemoOnly what="See what you collected, your Stripe balance and your payouts" />
       ) : (
-        <div className="px-4 pb-10 pt-3">
+        <div className="m-gutter pb-10 pt-3">
           {/* Stripe setup has its own screen; Stripe's hosted form opens in the phone's browser from there. */}
           <Revenue currency={data.currency} openInBrowser={openExternalAfterWait} onSetupPayments={() => navigate('/stripe-setup', { state: { from: '/income', fromLabel: 'Income' } })} />
         </div>
@@ -167,7 +167,7 @@ export function StripeSetupScreen() {
       {data.mode === 'demo' ? (
         <DemoOnly what="Connect Stripe to take deposits and online payments" />
       ) : (
-        <div className="px-4 pb-10 pt-3">
+        <div className="m-gutter pb-10 pt-3">
           <StripeSettings inApp openInBrowser={openExternalAfterWait} />
         </div>
       )}

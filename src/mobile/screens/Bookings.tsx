@@ -27,7 +27,7 @@ export default function Bookings() {
 
   return (
     // --agenda-top keeps the sticky agenda header below the status bar / notch.
-    <div style={{ ['--agenda-top' as string]: 'env(safe-area-inset-top, 0px)' }}>
+    <div className="app-agenda min-h-[calc(100dvh-60px)] bg-white" style={{ ['--agenda-top' as string]: 'env(safe-area-inset-top, 0px)' }}>
       {demo && <div className="pt-2"><DemoBanner /></div>}
       <TimezoneBanner />
       <Calendar

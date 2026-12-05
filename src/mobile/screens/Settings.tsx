@@ -38,31 +38,33 @@ const STATUS_LABEL: Record<string, string> = {
 function Card({ icon, title, children, defaultOpen = false }: { icon: ReactNode; title: string; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="mx-4 mb-3 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-[56px] w-full items-center gap-3 px-4 text-left">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0F7] text-[#F52B8C]">{icon}</span>
-        <span className="flex-1 text-[16px] font-bold">{title}</span>
-        <ChevronDown size={20} className={`text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} />
+    <section className="m-card mx-5 mb-5 overflow-hidden">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-[76px] w-full items-center gap-4 px-5 text-left">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF0F7] text-[#F52B8C]">{icon}</span>
+        <span className="flex-1 text-[20px] font-semibold tracking-tight">{title}</span>
+        <ChevronDown size={22} className={`text-gray-500 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && <div className="border-t border-gray-100 px-4 py-1">{children}</div>}
+      {open && <div className="px-5 pb-3">{children}</div>}
     </section>
   );
 }
+
+const GROUP_LABEL = 'pb-1 pt-1 text-[13px] font-semibold uppercase tracking-wide text-gray-400';
 
 const FROM_SETTINGS = { from: '/settings', fromLabel: 'Settings' };
 
 function Row({ icon, label, value, onClick, to, external }: { icon?: ReactNode; label: string; value?: string; onClick?: () => void; to?: string; external?: boolean }) {
   const inner = (
     <>
-      {icon && <span className="text-gray-400">{icon}</span>}
+      {icon && <span className="shrink-0 text-gray-400">{icon}</span>}
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold">{label}</span>
-        {value && <span className="block truncate text-[13px] text-gray-500">{value}</span>}
+        <span className="m-row-title block">{label}</span>
+        {value && <span className="m-row-sub mt-0.5 block break-words">{value}</span>}
       </span>
-      {external ? <ExternalLink size={16} className="text-gray-300" /> : <ChevronRight size={18} className="text-gray-300" />}
+      {external ? <ExternalLink size={18} className="shrink-0 text-gray-400" /> : <ChevronRight size={20} className="shrink-0 text-gray-400" />}
     </>
   );
-  const cls = 'flex min-h-[56px] w-full items-center gap-3 text-left';
+  const cls = 'flex min-h-[64px] w-full items-center gap-4 py-3 text-left';
   return to ? (
     // Screens opened from here come back here, whatever their usual parent is.
     <Link to={to} state={FROM_SETTINGS} className={cls}>
@@ -77,10 +79,10 @@ function Row({ icon, label, value, onClick, to, external }: { icon?: ReactNode; 
 
 function ToggleRow({ label, sub, checked, onChange }: { label: string; sub: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <div className="flex min-h-[60px] items-center gap-3">
-      <div className="flex-1">
-        <p className="text-[15px] font-semibold">{label}</p>
-        <p className="text-[13px] text-gray-500">{sub}</p>
+    <div className="flex min-h-[64px] items-center gap-3 py-3">
+      <div className="min-w-0 flex-1">
+        <p className="m-row-title">{label}</p>
+        <p className="m-row-sub mt-0.5">{sub}</p>
       </div>
       <Toggle checked={checked} onChange={onChange} label={label} />
     </div>
@@ -110,35 +112,36 @@ export default function Settings() {
   const creator = hasFeature(data.plan, 'digital_products');
 
   return (
-    <div className="pb-8">
+    <div className="pb-10">
       <ScreenTitle>Settings</ScreenTitle>
+      <div className="h-3" />
       {data.mode === 'demo' && <DemoBanner />}
       <TimezoneBanner />
 
       <Card icon={<Bell size={18} />} title="Notifications" defaultOpen>
-        <p className="pt-3 text-[12px] font-bold uppercase tracking-wide text-gray-400">Push notifications</p>
+        <p className={GROUP_LABEL}>Push notifications</p>
         {PUSH_KINDS.filter((k) => !k.creator || creator).map((k) => (
           <ToggleRow key={k.id} label={k.label} sub={k.sub} checked={on(PUSH_PREF_KEY[k.id])} onChange={(v) => void set(PUSH_PREF_KEY[k.id], v)} />
         ))}
-        <p className="pt-3 text-[12px] font-bold uppercase tracking-wide text-gray-400">Emails to your clients</p>
+        <p className={`${GROUP_LABEL} mt-3`}>Emails to your clients</p>
         <ToggleRow
           label="Client reminders"
           sub="Email your clients a reminder 24 hours before each appointment"
           checked={on('client_reminders')}
           onChange={(v) => void set('client_reminders', v)}
         />
-        {saveError && <p className="pb-2 text-[13px] text-[#B42318]">Could not save. Check your connection and try again.</p>}
-        {isNative() && <p className="pb-3 pt-1 text-[12px] text-gray-400">To receive push notifications, allow them for Nelsy in your phone settings.</p>}
+        {saveError && <p className="pb-2 text-[15px] text-[#B42318]">Could not save. Check your connection and try again.</p>}
+        {isNative() && <p className="pb-3 pt-1 text-[13px] text-gray-400">To receive push notifications, allow them for Nelsy in your phone settings.</p>}
       </Card>
 
       <Card icon={<User size={18} />} title="Account" defaultOpen>
-        <div className="divide-y divide-gray-100">
+        <div>
           <div className="py-3">
-            <div className="flex items-center gap-3">
-              <CreditCard size={18} className="text-gray-400" />
-              <div className="flex-1">
-                <p className="text-[15px] font-semibold">Plan</p>
-                <p className="text-[13px] text-gray-500">
+            <div className="flex items-center gap-4">
+              <CreditCard size={18} className="shrink-0 text-gray-400" />
+              <div className="min-w-0 flex-1">
+                <p className="m-row-title">Plan</p>
+                <p className="m-row-sub mt-0.5">
                   {planName} · {status}
                   {renew && ` · ${renew}`}
                 </p>
@@ -146,13 +149,13 @@ export default function Settings() {
             </div>
             {/* Plan bought in the app: it is changed or cancelled in her Apple subscriptions. */}
             {data.billingProvider === 'apple' && (
-              <button type="button" onClick={() => void manageIap()} className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-gray-100 text-[14px] font-bold">
+              <button type="button" onClick={() => void manageIap()} className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-gray-100 text-[16px] font-semibold">
                 Manage in Apple subscriptions
               </button>
             )}
             {/* iPhone, no live plan: the plan screen (Apple purchase or restore). */}
             {platform() === 'ios' && data.billingProvider !== 'apple' && !['active', 'trialing', 'trial', 'past_due'].includes(data.subscriptionStatus ?? '') && (
-              <Link to="/plan" state={FROM_SETTINGS} className="mt-3 flex h-11 w-full items-center justify-center rounded-full text-[14px] font-bold text-white" style={{ backgroundColor: '#F52B8C' }}>
+              <Link to="/plan" state={FROM_SETTINGS} className="mt-4 flex h-12 w-full items-center justify-center rounded-full text-[16px] font-bold text-white" style={{ backgroundColor: '#F52B8C' }}>
                 See my plan
               </Link>
             )}
@@ -161,7 +164,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => openExternal(WEB.plan)}
-                className="mt-3 flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-gray-100 text-[14px] font-bold"
+                className="mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-full bg-gray-100 text-[16px] font-semibold"
               >
                 Manage plan on getnelsy.com <ExternalLink size={15} />
               </button>
@@ -179,41 +182,41 @@ export default function Settings() {
           <Row icon={<Contact size={18} />} label="Clients" value="Visits, contact details and your notes" to="/customers" />
           <Row icon={<Users size={18} />} label="Audience" value="Your contacts list" to="/audience" />
           <Row icon={<Gift size={18} />} label="Refer a nail tech" value="Share your link and follow your referrals" to="/referrals" />
-          <div className="flex min-h-[56px] items-center gap-3">
-            <Globe size={18} className="text-gray-400" />
-            <div className="flex-1">
-              <p className="text-[15px] font-semibold">Time zone</p>
-              <p className="text-[13px] text-gray-500">{timezoneCity(data.timezone)}: all times in the app use it</p>
+          <div className="flex min-h-[64px] items-center gap-4 py-3">
+            <Globe size={18} className="shrink-0 text-gray-400" />
+            <div className="min-w-0 flex-1">
+              <p className="m-row-title">Time zone</p>
+              <p className="m-row-sub mt-0.5">{timezoneCity(data.timezone)}: all times in the app use it</p>
             </div>
           </div>
         </div>
       </Card>
 
       <Card icon={<LifeBuoy size={18} />} title="Help">
-        <div className="divide-y divide-gray-100">
+        <div>
           <Row label="Contact support" value={SUPPORT_EMAIL} onClick={() => (window.location.href = `mailto:${SUPPORT_EMAIL}`)} />
         </div>
       </Card>
 
       <Card icon={<FileText size={18} />} title="Legal">
-        <div className="divide-y divide-gray-100">
+        <div>
           <Row label="Terms of service" onClick={() => openExternal(WEB.terms)} external />
           <Row label="Privacy policy" onClick={() => openExternal(WEB.privacy)} external />
         </div>
       </Card>
 
-      <div className="mx-4 mt-6">
+      <div className="mx-5 mt-8">
         <button
           type="button"
           onClick={() => void signOut()}
-          className="h-12 w-full rounded-full border-2 border-[#1A1A1A] text-[15px] font-bold text-[#1A1A1A] active:bg-gray-50"
+          className="h-[52px] w-full rounded-full border-2 border-[#1A1A1A] bg-white text-[17px] font-semibold text-[#1A1A1A] active:bg-gray-50"
         >
           Log out
         </button>
-        <Link to="/settings/delete" className="mt-2 flex h-11 items-center justify-center text-[14px] font-semibold text-[#B42318]">
+        <Link to="/settings/delete" className="mt-3 flex h-11 items-center justify-center text-[16px] font-medium text-[#B42318]">
           Delete account
         </Link>
-        <p className="mt-2 text-center text-[12px] text-gray-400">
+        <p className="mt-3 text-center text-[13px] text-gray-400">
           Nelsy for pros · Version {APP_VERSION} ({APP_BUILD})
         </p>
       </div>

@@ -115,17 +115,17 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
   const sidePad = `calc(50vw - ${cardW / 2}px)`;
 
   return (
-    <div className={embedded ? 'bg-[#F6F4F5] pt-3' : 'min-h-[100dvh] animate-screen-in bg-[#F6F4F5] pt-safe'}>
-      <div className="px-4">
+    <div className={embedded ? 'pt-3' : 'min-h-[100dvh] animate-screen-in bg-[var(--m-bg)] pt-safe'}>
+      <div className="m-gutter">
         {!embedded && (
           <>
-            <button type="button" onClick={() => navigate('/studio?tab=design')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
+            <button type="button" onClick={() => navigate('/studio?tab=design')} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[17px] font-medium text-gray-600">
               <ArrowLeft size={18} /> My Studio
             </button>
-            <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">Templates</h1>
+            <h1 className="m-title mt-2">Templates</h1>
           </>
         )}
-        <p className="mt-1 text-[14px] text-gray-500">Swipe to browse. Your services, photos and prices stay the same.</p>
+        <p className="mt-1 text-[15px] text-gray-500">Swipe to browse. Your services, photos and prices stay the same.</p>
       </div>
 
       {/* Gallery: one example studio per template. The middle card is the one she is looking at. */}
@@ -185,8 +185,8 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
       </div>
 
       {/* Name of the template in view + position */}
-      <div className="px-4 text-center">
-        <p className="text-[20px] font-extrabold tracking-tight">{tpl.name}</p>
+      <div className="m-gutter text-center">
+        <p className="text-[21px] font-bold tracking-tight">{tpl.name}</p>
         <div className="mt-2 flex justify-center gap-1.5" aria-hidden="true">
           {STUDIO_TEMPLATES.map((t, i) => (
             <span key={t.id} className="h-1.5 rounded-full transition-all" style={{ width: i === idx ? 18 : 6, backgroundColor: i === idx ? PINK : '#D9D4D7' }} />
@@ -195,8 +195,8 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
       </div>
 
       <div className="mt-5 pb-36">
-        <h2 className="px-4 text-[13px] font-bold uppercase tracking-wide text-gray-400">Accent colour</h2>
-        <div className="no-scrollbar mt-2 flex items-center gap-3 overflow-x-auto px-4 py-1" role="radiogroup" aria-label="Accent colour">
+        <h2 className="m-gutter m-section">Accent colour</h2>
+        <div className="no-scrollbar m-gutter mt-3 flex items-center gap-3 overflow-x-auto py-1" role="radiogroup" aria-label="Accent colour">
           {swatches.map((c) => {
             const on = c === accent.toUpperCase();
             const light = c === '#FFFFFF' || c === '#FFE3F1';
@@ -211,7 +211,7 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
                   haptic('tap');
                   setAccents((a) => ({ ...a, [tpl.themeId]: c }));
                 }}
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 ${on ? 'ring-2 ring-[#F52B8C] ring-offset-2 ring-offset-[#F6F4F5]' : ''}`}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 ${on ? 'ring-2 ring-[#F52B8C] ring-offset-2 ring-offset-[#F7F5F7]' : ''}`}
                 style={{ backgroundColor: c }}
               >
                 {on && <Check size={18} strokeWidth={3} style={{ color: light ? '#1A1A1A' : '#FFFFFF' }} />}
@@ -219,19 +219,19 @@ export default function Design({ embedded = false }: { /** Shown inside the Stud
             );
           })}
         </div>
-        <p className="mt-3 px-4 text-[12.5px] leading-relaxed text-gray-400">Background colour and fonts are edited on getnelsy.com.</p>
+        <p className="m-gutter mt-3 text-[13px] leading-relaxed text-gray-400">Background colour and fonts are edited on getnelsy.com.</p>
       </div>
 
       <div
-        className="fixed inset-x-0 z-30 border-t border-gray-100 bg-white px-4 pt-3"
+        className="fixed inset-x-0 z-30 bg-white px-5 pt-3 shadow-[0_-6px_24px_rgba(64,36,56,0.06)]"
         style={embedded ? { bottom: 'calc(env(safe-area-inset-bottom, 0px) + 60px)', paddingBottom: 12 } : { bottom: 0, paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
       >
-        {error && <p className="mb-2 text-center text-[13px] font-medium text-[#B42318]" role="alert">{error}</p>}
+        {error && <p className="mb-2 text-center text-[15px] font-medium text-[#B42318]" role="alert">{error}</p>}
         <button
           type="button"
           onClick={() => void save()}
           disabled={saving || !dirty}
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[16px] font-bold text-white transition disabled:opacity-40"
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[17px] font-bold text-white transition disabled:opacity-40"
           style={{ backgroundColor: PINK }}
         >
           {saving && <Loader2 className="animate-spin" size={18} />}

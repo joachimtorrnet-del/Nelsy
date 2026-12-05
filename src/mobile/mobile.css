@@ -2,6 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── App look: one set of tokens for every screen ─────────────────────────────
+   Pale warm page, white floating cards with a soft wide shadow and no border, mauve grey for
+   secondary text. Ink #1A1A1A and pink #F52B8C stay the brand colours. This file is loaded by
+   the app only, so nothing here reaches getnelsy.com. */
+:root {
+  --m-bg: #f7f5f7;
+  --m-card: #ffffff;
+  --m-radius: 24px;
+  --m-shadow: 0 1px 2px rgba(64, 36, 56, 0.04), 0 6px 24px rgba(64, 36, 56, 0.06);
+  /* Secondary text: 5.4:1 on the page, 5.9:1 on a card (WCAG AA) */
+  --m-text-2: #6b616d;
+  /* Tertiary text (dates, hints): 4.6:1 on the page, 5:1 on a card */
+  --m-text-3: #766c78;
+  /* Icons, chevrons and hairlines only, never text */
+  --m-icon: #b3a9b5;
+  --m-line: #efe9ef;
+  --m-tint: #efeaf0;
+}
+
 @layer base {
   html,
   body,
@@ -12,7 +31,7 @@
   body {
     margin: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #ffffff;
+    background-color: var(--m-bg);
     color: #1a1a1a;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -23,6 +42,46 @@
   button,
   a {
     -webkit-touch-callout: none;
+  }
+}
+
+@layer components {
+  /* A floating white card. Padding is set where it is used. */
+  .m-card {
+    background-color: var(--m-card);
+    border-radius: var(--m-radius);
+    box-shadow: var(--m-shadow);
+  }
+  /* Side margin of every screen */
+  .m-gutter {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .m-title {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #1a1a1a;
+  }
+  .m-section {
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #1a1a1a;
+  }
+  /* Row title and secondary line, on the iOS scale */
+  .m-row-title {
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .m-row-sub {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--m-text-2);
   }
 }
 
@@ -59,17 +118,105 @@ textarea {
    the app's own style (pink pill buttons, soft fields, roomy touch targets) without changing
    anything on getnelsy.com. */
 
+/* Greys: the app's warm mauve greys replace Tailwind's neutral ones, on the app's own screens
+   and on the website pages it reuses. Tailwind's utilities come first in this file, so these
+   later rules of the same weight win. */
+.text-gray-600 {
+  color: #5c535e;
+}
+.text-gray-500 {
+  color: var(--m-text-2);
+}
+.text-gray-400 {
+  color: var(--m-text-3);
+}
+.text-gray-300 {
+  color: var(--m-icon);
+}
+.bg-gray-50 {
+  background-color: #f9f6f9;
+}
+.bg-gray-100 {
+  background-color: var(--m-tint);
+}
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+.border-gray-100 {
+  border-color: var(--m-line);
+}
+
 /* Titles of the reused pages */
 .web-screen h1 {
-  font-size: 26px;
-  line-height: 1.2;
+  color: #1a1a1a;
+  font-size: 32px;
+  line-height: 1.15;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 .web-screen h2.text-2xl {
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+}
+/* Same 20px side margin as the app's own screens */
+.web-screen > .px-4 {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Body text of the reused pages on the iOS scale: 15px secondary text */
+.web-screen .text-sm {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Cards of the reused pages float like the app's own: white, soft wide shadow, no border */
+.web-screen :is(div, section, li, article, ul, form).bg-white.border-gray-100:is(.rounded-xl, .rounded-2xl, .rounded-3xl),
+.web-screen :is(div, section, li, article, ul, form).bg-white.border-gray-200:is(.rounded-2xl, .rounded-3xl):not(.border-dashed) {
+  border-color: transparent;
+  border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow);
+}
+/* Dashed "add your first" boxes sit on the page, not on white */
+.web-screen .border-dashed.border-gray-200 {
+  border-color: #e2d9e2;
+}
+
+/* Lists of the reused pages (clients, orders, referrals): one card per item instead of rows
+   inside a single card. The pages mark them with data-app-list; nothing changes on the website. */
+.web-screen [data-app-list] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.web-screen [data-app-list] > :is(button, li, a, div):not([hidden]) {
+  background-color: #fff;
+  border: 0 !important;
+  border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow);
+  padding: 16px 18px;
+  min-height: 76px;
+  margin: 0 !important;
+}
+.web-screen [data-app-list] > :is(button, li, a, div) .text-sm.font-semibold,
+.web-screen [data-app-list] > :is(button, li, a, div) .text-\[15px\].font-semibold {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.web-screen [data-app-list] > :is(button, li, a, div) .text-xs,
+.web-screen [data-app-list] > :is(button, li, a, div) .text-\[13px\] {
+  font-size: 15px;
+  line-height: 1.35;
+}
+/* The wrapper around a list (and its desktop table) loses its own card */
+.web-screen [data-app-list-wrap] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
 }
 
 /* Main action: pink pill, wherever the website draws a pink or an ink rounded button */
@@ -106,10 +253,17 @@ a.rounded-xl.border.border-gray-200 {
 }
 
 /* A row of share buttons (Share, WhatsApp, Email) stays on one line on a phone */
+.web-screen .flex.flex-wrap.gap-2.self-start {
+  align-self: stretch;
+}
+.web-screen .flex.flex-wrap.gap-2 > button.bg-\[\#F52B8C\],
 .web-screen .flex.flex-wrap.gap-2 > .rounded-xl.border.border-gray-200 {
   flex: 1 1 auto;
   padding-left: 12px;
   padding-right: 12px;
+}
+.web-screen .flex.flex-wrap.gap-2 > .rounded-xl.border.border-gray-200 {
+  font-size: 14px;
 }
 
 /* Fields: same soft, thick-bordered fields as the app's own forms */
@@ -121,7 +275,7 @@ textarea.rounded-xl,
 textarea.rounded-lg {
   border-radius: 16px;
   border-width: 2px;
-  border-color: #e5e7eb;
+  border-color: #ece6ec;
   min-height: 48px;
   box-shadow: none !important;
 }
@@ -146,6 +300,105 @@ textarea.rounded-lg:focus {
 .web-screen .text-xs,
 [role='dialog'] .text-xs {
   font-size: 13px;
+}
+/* Sheets: helper paragraphs and section titles on the iOS scale */
+[role='dialog'] p.text-\[13px\].leading-relaxed,
+[role='dialog'] p.text-\[14px\].leading-relaxed {
+  font-size: 15px;
+}
+[role='dialog'] h3.text-\[17px\].font-bold {
+  font-size: 19px;
+}
+
+/* ── Bookings tab (the website agenda) ─────────────────────────────────────
+   Day and Week stay on white like a paper agenda. The List view sits on the app's pale page,
+   one floating card per appointment, under the white header. */
+.app-agenda [data-agenda-header] h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 399px) {
+  .app-agenda [data-agenda-header] h2 {
+    font-size: 24px;
+  }
+}
+/* The status bar area above the sticky header stays white with it */
+.app-agenda [data-agenda-header]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: env(safe-area-inset-top, 0px);
+  background-color: #fff;
+}
+.app-agenda [data-agenda-header] > div:first-child {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.app-agenda:has([data-agenda-list]),
+.app-agenda:has([data-agenda-list]) .min-h-full.bg-white {
+  background-color: var(--m-bg);
+}
+/* Day heading above the time grid ("Today  Dec 5  7 bookings") */
+.app-agenda h3.text-\[17px\] {
+  font-size: 20px;
+}
+.app-agenda [data-agenda-list] {
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 20px;
+}
+.app-agenda [data-agenda-list] [role='group'] > button {
+  font-size: 15px;
+}
+/* Filter pills: white on the pale page (no shadow: the scrolling row would clip it) */
+.app-agenda [data-agenda-list] [role='group'] > button[aria-pressed='false'] {
+  border-color: transparent;
+}
+.app-agenda [data-agenda-list] section h3 > span:first-child {
+  font-size: 20px;
+}
+.app-agenda [data-agenda-list] section h3 > span:not(:first-child) {
+  font-size: 15px;
+}
+.app-agenda [data-agenda-list] ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.app-agenda [data-agenda-list] ul > li {
+  margin: 0 !important;
+}
+.app-agenda [data-booking-card] {
+  border-color: transparent;
+  border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow);
+  padding: 16px 18px;
+  min-height: 88px;
+  gap: 12px;
+}
+.app-agenda [data-booking-card]:hover {
+  border-color: transparent;
+}
+/* Time column as wide as its time ("16:00" or "10:30 AM"), so the middle keeps its room */
+.app-agenda [data-booking-card] > span:first-child {
+  width: auto;
+  min-width: 52px;
+}
+.app-agenda [data-booking-card] .text-\[15px\] {
+  font-size: 17px;
+}
+.app-agenda [data-booking-card] .text-\[13px\] {
+  font-size: 15px;
+  margin-top: 2px;
+}
+.app-agenda [data-booking-card] .text-\[12px\] {
+  font-size: 13px;
+}
+.app-agenda [data-booking-card] > span:first-child .text-\[15px\] {
+  font-size: 16px;
 }
 
 @keyframes m-sheet-up {

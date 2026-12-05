@@ -64,45 +64,45 @@ export default function Audience() {
         <EmptyState icon={<Users size={24} />} title="No contacts yet" sub="Share a free resource from your page to start your list." />
       ) : (
         <>
-          <div className="mx-4 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-gray-100 p-3.5">
-              <p className="text-[12px] text-gray-500">Contacts</p>
-              <p className="text-[24px] font-extrabold">{contacts.length}</p>
+          <div className="mx-5 grid grid-cols-2 gap-4">
+            <div className="m-card px-5 py-4">
+              <p className="text-[15px] text-gray-500">Contacts</p>
+              <p className="text-[28px] font-extrabold tracking-tight">{contacts.length}</p>
             </div>
-            <div className="rounded-2xl border border-gray-100 p-3.5">
-              <p className="text-[12px] text-gray-500">Subscribed</p>
-              <p className="text-[24px] font-extrabold">{subscribed}</p>
+            <div className="m-card px-5 py-4">
+              <p className="text-[15px] text-gray-500">Subscribed</p>
+              <p className="text-[28px] font-extrabold tracking-tight">{subscribed}</p>
             </div>
           </div>
 
-          <label className="mx-4 mt-4 flex h-11 items-center gap-2 rounded-full bg-gray-100 px-4">
-            <Search size={16} className="text-gray-400" />
+          <label className="m-card mx-5 mt-5 flex h-12 items-center gap-2.5 !rounded-full px-5">
+            <Search size={18} className="text-gray-400" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search by name or email"
-              className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none"
+              className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none"
               type="search"
             />
           </label>
 
-          <ul className="mt-2 divide-y divide-gray-100 px-4">
+          <ul className="m-gutter mt-5 space-y-3">
             {filtered.map((c) => {
               const s = CONSENT[consentState(c)];
               return (
-                <li key={c.id} className="flex min-h-[64px] items-center gap-3 py-2.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF0F7] text-[14px] font-bold text-[#F52B8C]">
+                <li key={c.id} className="m-card flex min-h-[84px] items-center gap-4 py-4 pl-5 pr-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF0F7] text-[16px] font-bold text-[#F52B8C]">
                     {(c.first_name || c.email)[0].toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15px] font-semibold">{c.first_name || c.email.split('@')[0]}</p>
-                    <p className="truncate text-[13px] text-gray-500">{c.email}</p>
-                    <p className="text-[12px] text-gray-400">
+                    <p className="m-row-title truncate">{c.first_name || c.email.split('@')[0]}</p>
+                    <p className="m-row-sub truncate">{c.email}</p>
+                    <p className="truncate text-[14px] text-gray-400">
                       {CONTACT_SOURCE_LABEL[c.source] ?? c.source} · {fmtShortDate(c.created_at)}
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none" style={{ backgroundColor: s.bg, color: s.fg }}>
+                    <span className="rounded-full px-2.5 py-1 text-[12px] font-semibold leading-none" style={{ backgroundColor: s.bg, color: s.fg }}>
                       {s.label}
                     </span>
                     <a href={`mailto:${c.email}`} aria-label={`Email ${c.email}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100">
@@ -113,8 +113,8 @@ export default function Audience() {
               );
             })}
           </ul>
-          {filtered.length === 0 && <p className="mx-4 mt-4 text-center text-[14px] text-gray-500">No contact matches this search.</p>}
-          <p className="mx-4 mt-4 text-center text-[12px] text-gray-400">Export your list as a CSV on getnelsy.com.</p>
+          {filtered.length === 0 && <p className="mx-5 mt-5 text-center text-[15px] text-gray-500">No contact matches this search.</p>}
+          <p className="mx-5 mt-5 text-center text-[13px] text-gray-400">Export your list as a CSV on getnelsy.com.</p>
         </>
       )}
     </div>

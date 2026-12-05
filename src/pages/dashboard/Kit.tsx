@@ -226,7 +226,7 @@ function KitManager({ profile, api, startAdding }: { profile: KitProfile; api: K
             </div>
           </div>
 
-          <ul className="space-y-3">
+          <ul data-app-list className="space-y-3">
             {items.map((k, i) => {
               const c = clicksById.get(k.id);
               return (

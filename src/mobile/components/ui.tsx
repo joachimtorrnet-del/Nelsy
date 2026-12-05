@@ -21,7 +21,7 @@ export function StatusChip({ status }: { status: BookingStatus }) {
   const s = STATUS[status] ?? STATUS.pending;
   return (
     <span
-      className="inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none"
+      className="inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[12px] font-semibold leading-none"
       style={{ backgroundColor: s.bg, color: s.fg }}
     >
       {s.label}
@@ -52,7 +52,7 @@ export function Avatar({ src, name, size = 44 }: { src?: string | null; name: st
 export function DemoBanner() {
   if (demoLabelHidden()) return null;
   return (
-    <div className="mx-4 mb-3 rounded-xl bg-[#FFF0F7] px-3 py-2 text-center text-[12px] font-medium text-[#B0125E]">
+    <div className="mx-5 mb-4 rounded-2xl bg-[#FFF0F7] px-4 py-2.5 text-center text-[13px] font-medium text-[#B0125E]">
       Demo mode: example studio and example data
     </div>
   );
@@ -93,9 +93,9 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end">
       <button type="button" aria-label="Close" className="m-fade absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="m-sheet relative max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-3xl bg-white px-4 pb-safe pt-2">
+      <div className="m-sheet relative max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[28px] bg-white px-5 pb-safe pt-2">
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-gray-300" />
-        {title && <h3 className="mb-2 px-1 text-[17px] font-bold">{title}</h3>}
+        {title && <h3 className="mb-2 px-1 text-[20px] font-bold leading-snug tracking-tight">{title}</h3>}
         <div className="pb-4">{children}</div>
       </div>
     </div>
@@ -107,7 +107,7 @@ export function SheetAction({ icon, label, onClick, danger }: { icon?: ReactNode
     <button
       type="button"
       onClick={onClick}
-      className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl px-2 text-left text-[15px] font-medium active:bg-gray-100 ${
+      className={`flex min-h-[54px] w-full items-center gap-3.5 rounded-2xl px-2 text-left text-[17px] font-medium active:bg-gray-100 ${
         danger ? 'text-[#B42318]' : 'text-[#1A1A1A]'
       }`}
     >
@@ -119,8 +119,8 @@ export function SheetAction({ icon, label, onClick, danger }: { icon?: ReactNode
 
 export function ScreenTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
-    <div className="flex min-h-[52px] items-center justify-between px-4">
-      <h1 className="text-[26px] font-extrabold tracking-tight">{children}</h1>
+    <div className="m-gutter flex min-h-[60px] items-center justify-between gap-3 pb-1 pt-2">
+      <h1 className="m-title min-w-0 truncate">{children}</h1>
       {right}
     </div>
   );
@@ -131,11 +131,11 @@ export function BackHeader({ to, label, title }: { to: string; label: string; ti
   const { state } = useLocation();
   const from = (state as { from?: string; fromLabel?: string } | null) ?? null;
   return (
-    <div className="px-4">
-      <Link to={from?.from ?? to} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[15px] font-semibold text-gray-600">
-        <ArrowLeft size={18} /> {from?.fromLabel ?? label}
+    <div className="m-gutter">
+      <Link to={from?.from ?? to} className="-ml-2 mt-2 inline-flex h-11 items-center gap-1.5 px-2 text-[17px] font-medium text-gray-600">
+        <ArrowLeft size={20} /> {from?.fromLabel ?? label}
       </Link>
-      {title && <h1 className="mt-1 text-[26px] font-extrabold tracking-tight">{title}</h1>}
+      {title && <h1 className="m-title mt-2">{title}</h1>}
     </div>
   );
 }
@@ -151,10 +151,10 @@ export function VideoBadge() {
 
 export function EmptyState({ icon, title, sub, children }: { icon: ReactNode; title: string; sub?: string; children?: ReactNode }) {
   return (
-    <div className="mx-4 mt-2 flex flex-col items-center rounded-2xl bg-gray-50 px-6 py-9 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#F52B8C]">{icon}</div>
-      <p className="mt-3 text-[16px] font-bold">{title}</p>
-      {sub && <p className="mt-1 text-[14px] text-gray-500">{sub}</p>}
+    <div className="m-card mx-5 mt-2 flex flex-col items-center px-6 py-10 text-center">
+      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF0F7] text-[#F52B8C]">{icon}</div>
+      <p className="m-row-title mt-4">{title}</p>
+      {sub && <p className="m-row-sub mt-1">{sub}</p>}
       {children}
     </div>
   );

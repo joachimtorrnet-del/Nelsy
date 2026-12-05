@@ -34,14 +34,14 @@ function TabShell() {
   }, [pathname]);
 
   return (
-    <div className="min-h-[100dvh] bg-white">
+    <div className="min-h-[100dvh] bg-[var(--m-bg)]">
       <main className="pt-safe" style={{ paddingBottom: 'calc(60px + env(safe-area-inset-bottom, 0px))' }}>
         {loading && !data ? (
           <Spinner />
         ) : error && !data ? (
           <div className="px-6 pt-24 text-center">
             <p className="text-[17px] font-bold">We could not load your studio</p>
-            <p className="mt-1 text-[14px] text-gray-500">{error}</p>
+            <p className="mt-1 text-[15px] text-gray-500">{error}</p>
             <button type="button" onClick={() => void refresh()} className="mt-5 h-12 rounded-full px-6 font-bold text-white" style={{ backgroundColor: PINK }}>
               Try again
             </button>

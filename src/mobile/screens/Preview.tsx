@@ -26,16 +26,16 @@ export default function Preview({ embedded = false }: { /** Shown as a tab of My
   };
 
   return (
-    <div className={embedded ? 'bg-[#F2F2F2] pb-6 pt-4' : 'min-h-full bg-[#F2F2F2] pb-6'}>
+    <div className={embedded ? 'pb-6 pt-4' : 'min-h-full pb-6'}>
       {!embedded && (
-        <ScreenTitle right={<span className="truncate pl-3 text-[13px] font-semibold text-gray-500">{pageUrl(data.slug)}</span>}>
+        <ScreenTitle right={<span className="truncate pl-3 text-[15px] font-medium text-gray-500">{pageUrl(data.slug)}</span>}>
           Preview
         </ScreenTitle>
       )}
       {!embedded && data.mode === 'demo' && <DemoBanner />}
-      <div className="mx-4 flex items-center gap-2 rounded-xl bg-[#1A1A1A] px-3 py-2.5 text-white">
+      <div className="mx-5 flex items-center gap-2.5 rounded-2xl bg-[#1A1A1A] px-4 py-3 text-white">
         <Info size={16} className="shrink-0" />
-        <p className="text-[13px] font-medium">
+        <p className="text-[14px] font-medium">
           <span className="font-bold">Preview mode</span> · Buttons and links are not clickable
         </p>
       </div>

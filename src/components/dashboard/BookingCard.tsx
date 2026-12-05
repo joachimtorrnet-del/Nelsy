@@ -23,6 +23,7 @@ export function BookingCard({ booking, timezone, currency, hour12, onOpen }: Boo
   return (
     <button
       type="button"
+      data-booking-card
       onClick={() => onOpen(booking)}
       className="flex min-h-[76px] w-full items-center gap-3 rounded-2xl border border-gray-100 bg-white px-4 py-3 text-left transition hover:border-gray-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] active:scale-[0.99]"
     >

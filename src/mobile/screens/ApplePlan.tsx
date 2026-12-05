@@ -58,16 +58,16 @@ export default function ApplePlan() {
   };
 
   return (
-    <div className="min-h-[100dvh] animate-screen-in bg-white pt-safe">
+    <div className="min-h-[100dvh] animate-screen-in bg-[var(--m-bg)] pt-safe">
       <BackHeader to="/home" label="Home" />
       <div className="px-5 pb-10">
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">Put your page live</h1>
+        <h1 className="m-title mt-3">Put your page live</h1>
         <p className="mt-2 text-[16px] leading-snug text-gray-500">One plan, everything included. Cancel anytime in your Apple subscriptions.</p>
 
         {offers === undefined ? (
           <div className="mt-10 flex justify-center"><Spinner /></div>
         ) : offers === null ? (
-          <p className="mt-8 rounded-2xl bg-gray-50 p-4 text-[14px] leading-relaxed text-gray-600">
+          <p className="m-card mt-8 p-5 text-[15px] leading-relaxed text-gray-600">
             The App Store is not reachable right now. Check your connection and open this screen again.
           </p>
         ) : (
@@ -88,15 +88,15 @@ export default function ApplePlan() {
               ))}
             </div>
 
-            <div className="mt-4 rounded-3xl border-2 p-5" style={{ borderColor: PINK }}>
+            <div className="m-card mt-5 border-2 p-6" style={{ borderColor: PINK }}>
               <p className="text-[30px] font-extrabold leading-none tracking-tight">
                 {offer?.price}
                 <span className="text-[16px] font-semibold text-gray-500"> / {offer?.per}</span>
               </p>
-              <p className="mt-2 text-[14px] text-gray-500">First {TRIAL_DAYS} days free for new subscribers.</p>
-              <ul className="mt-4 space-y-2.5">
+              <p className="mt-2 text-[15px] text-gray-500">First {TRIAL_DAYS} days free for new subscribers.</p>
+              <ul className="mt-5 space-y-3">
                 {INCLUDED.map((line) => (
-                  <li key={line} className="flex items-start gap-2.5 text-[15px]">
+                  <li key={line} className="flex items-start gap-2.5 text-[17px]">
                     <Check size={18} className="mt-0.5 shrink-0" style={{ color: PINK }} strokeWidth={3} />
                     {line}
                   </li>
@@ -104,7 +104,7 @@ export default function ApplePlan() {
               </ul>
             </div>
 
-            {note && <p className="mt-4 rounded-2xl bg-[#FFF0F7] px-4 py-3 text-center text-[14px] leading-snug" role="status">{note}</p>}
+            {note && <p className="mt-4 rounded-2xl bg-[#FFF0F7] px-4 py-3 text-center text-[15px] leading-snug" role="status">{note}</p>}
 
             <button
               type="button"
@@ -115,13 +115,13 @@ export default function ApplePlan() {
             >
               {busy ? 'One moment...' : 'Continue with Apple'}
             </button>
-            <p className="mt-3 text-center text-[12.5px] leading-relaxed text-gray-500">
+            <p className="mt-3 text-center text-[13px] leading-relaxed text-gray-500">
               The plan renews automatically at {offer?.price} per {offer?.per} until you cancel. Manage or cancel it in your Apple subscriptions, at least a day before it renews.
             </p>
           </>
         )}
 
-        <div className="mt-5 flex items-center justify-center gap-5 text-[13.5px] text-gray-500">
+        <div className="mt-5 flex items-center justify-center gap-5 text-[15px] text-gray-500">
           <button type="button" className="h-11 underline underline-offset-2" onClick={() => openExternal(WEB.terms)}>Terms</button>
           <button type="button" className="h-11 underline underline-offset-2" onClick={() => openExternal(WEB.privacy)}>Privacy Policy</button>
           <button type="button" className="h-11 underline underline-offset-2" onClick={() => void run('restore')} disabled={busy}>Restore</button>
