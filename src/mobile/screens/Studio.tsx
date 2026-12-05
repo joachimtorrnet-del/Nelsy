@@ -34,16 +34,16 @@ const ADD_CHOICES: { id: string; label: string; sub: string; icon: ReactNode; to
 
 /** One card per item, like the rest of the app's lists. */
 const LIST = 'space-y-3';
-const ROW = 'm-card flex min-h-[88px] items-center gap-4 py-4 pl-4 pr-1.5';
+const ROW = 'm-card flex min-h-[86px] items-center gap-4 py-3.5 pl-5 pr-1.5';
 /** Item title in the list: larger than other rows, like a product name on the page. */
-const ITEM_TITLE = 'truncate text-[18px] font-semibold leading-snug tracking-tight text-[#1A1A1A]';
+const ITEM_TITLE = 'truncate text-[17px] font-semibold leading-snug text-[#1A1A1A]';
 
 function FloatingPill({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="fixed right-5 z-30 flex h-[54px] items-center gap-2 whitespace-nowrap rounded-full bg-[#F52B8C] px-7 text-[18px] font-bold text-white shadow-[0_10px_28px_rgba(245,43,140,0.38)] active:scale-[0.98]"
+      className="fixed right-5 z-30 flex h-[50px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#F52B8C] px-6 text-[17px] font-semibold text-white shadow-[0_10px_28px_rgba(245,43,140,0.35)] active:scale-[0.98]"
       style={{ bottom: 'calc(60px + env(safe-area-inset-bottom, 0px) + 18px)' }}
     >
       {label} <Plus size={18} strokeWidth={2.5} />
@@ -53,9 +53,9 @@ function FloatingPill({ label, onClick }: { label: string; onClick: () => void }
 
 function Thumb({ src, icon }: { src?: string | null; icon: ReactNode }) {
   return src ? (
-    <img src={src} alt="" className="h-[56px] w-[56px] shrink-0 rounded-xl object-cover" />
+    <img src={src} alt="" className="h-[48px] w-[48px] shrink-0 rounded-[10px] object-cover" />
   ) : (
-    <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-xl bg-[#FFF0F7] text-[#F52B8C]">{icon}</div>
+    <div className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[10px] bg-[#FFF0F7] text-[#F52B8C]">{icon}</div>
   );
 }
 
@@ -105,7 +105,7 @@ export default function Studio() {
   return (
     <div className="pb-28">
       {/* Tabs at the very top, no screen title (the tab bar already says Studio). Scroll sideways on narrow phones. */}
-      <div className="no-scrollbar m-gutter flex gap-7 overflow-x-auto pt-3" role="tablist" aria-label="My Studio">
+      <div className="no-scrollbar m-gutter flex gap-8 overflow-x-auto pt-4" role="tablist" aria-label="My Studio">
         {TABS.map(([id, label]) => (
           <button
             key={id}
@@ -113,7 +113,7 @@ export default function Studio() {
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`relative h-12 shrink-0 whitespace-nowrap text-[19px] font-semibold tracking-tight ${tab === id ? 'text-[#1A1A1A]' : 'text-gray-400'}`}
+            className={`relative h-12 shrink-0 whitespace-nowrap text-[17px] ${tab === id ? 'font-semibold text-[#1A1A1A]' : 'font-medium text-gray-400'}`}
           >
             {label}
             {tab === id && <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full" style={{ backgroundColor: PINK }} />}
@@ -126,7 +126,7 @@ export default function Studio() {
       {tab === 'services' && (
         <>
           {/* Profile card: big square photo, name, handle, socials, edit pencil (like the page header) */}
-          <div className="m-card relative mx-5 flex gap-4 p-4">
+          <div className="m-card relative mx-5 flex gap-5 p-5">
             {m.logo_url ? (
               <img src={m.logo_url} alt="" className="h-[100px] w-[100px] shrink-0 rounded-2xl object-cover" />
             ) : (
@@ -135,17 +135,17 @@ export default function Studio() {
               </div>
             )}
             <div className="flex min-w-0 flex-1 flex-col pr-9">
-              <p className="truncate text-[20px] font-bold leading-tight tracking-tight">{m.salon_name}</p>
-              <p className="m-row-sub mt-1 truncate">@{m.slug}</p>
+              <p className="truncate text-[19px] font-semibold leading-tight text-[#1A1A1A]">{m.salon_name}</p>
+              <p className="mt-1.5 truncate text-[16px] text-gray-500">@{m.slug}</p>
               {(m.instagram || m.tiktok) && (
                 <div className="mt-auto flex gap-2 pt-3">
                   {m.instagram && (
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-[#1A1A1A]" aria-label="Instagram">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gray-100 text-[#1A1A1A]" aria-label="Instagram">
                       <Instagram size={19} />
                     </span>
                   )}
                   {m.tiktok && (
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-[#1A1A1A]" aria-label="TikTok">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gray-100 text-[#1A1A1A]" aria-label="TikTok">
                       <Music2 size={19} />
                     </span>
                   )}
@@ -156,9 +156,9 @@ export default function Studio() {
               type="button"
               onClick={() => (data.mode === 'demo' ? openExternal(WEB.settings) : setEditProfile(true))}
               aria-label="Edit profile"
-              className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-gray-500 active:bg-gray-100"
+              className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-gray-400 active:bg-gray-100"
             >
-              <Pencil size={19} />
+              <Pencil size={20} strokeWidth={2.2} />
             </button>
           </div>
 
@@ -222,7 +222,7 @@ export default function Studio() {
             </div>
           )}
           <div className="h-24" />
-          <FloatingPill label="Add" onClick={() => setAddOpen(true)} />
+          <FloatingPill label="New item" onClick={() => setAddOpen(true)} />
         </>
       )}
 
