@@ -822,6 +822,10 @@ export default function Onboarding() {
                 <div className="mt-[min(50px,5.9dvh)]">
                   <TrialTimeline t={t.trial} chargedPrice={money(yearly ? SELECTED_PLAN.yearlyTotal : SELECTED_PLAN.monthly)} />
                 </div>
+                {/* Reassurance before the button: the price read against her own work, not in the abstract */}
+                <p className="mx-auto mt-5 max-w-[340px] rounded-2xl bg-[#FFF0F7] px-4 py-3 text-center text-[14.5px] leading-snug [text-wrap:balance]" style={{ color: INK }}>
+                  {t.trial.covers(money(0), money(Math.ceil(SELECTED_PLAN.monthly / 5) * 5))}
+                </p>
               </>
             ) : (
               <>

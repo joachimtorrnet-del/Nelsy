@@ -1,14 +1,18 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import {
   CheckCircle, AlertCircle, Loader2, Clock, ShieldAlert,
-  Settings, CreditCard, Building2,
+  Settings, CreditCard, Building2, X,
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { DbProfileRow } from '@/lib/supabase';
 import { track } from '@/lib/analytics';
 import { deviceCountry } from '@/lib/region';
 import { STRIPE_COUNTRIES, STRIPE_COUNTRIES_VERIFIED, STRIPE_COUNTRIES_PREVIEW } from '@/lib/stripe-countries';
+import { buildAccountSessionBody, isEmbeddedOnboardingConfigured, readClientSecret } from '@/lib/stripe-connect-embedded';
+
+// Stripe's embedded form (Connect.js) is only downloaded when she opens it on this screen.
+const EmbeddedStripeOnboarding = lazy(() => import('@/components/dashboard/EmbeddedStripeOnboarding'));
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -63,7 +67,10 @@ const APP_RETURN_URL = 'https://getnelsy.com/stripe/return?app=1';
 const APP_REFRESH_URL = 'https://getnelsy.com/stripe/return?app=1&expired=1';
 
 interface StripeSettingsProps {
-  /** Rendered inside the mobile app. Stripe opens in the phone's browser and the status reloads when she comes back. */
+  /**
+   * Rendered inside the mobile app. Stripe opens in the phone's browser and the status reloads when she comes back.
+   * The embedded form is website only: Stripe does not support Connect embedded components in app web views.
+   */
   inApp?: boolean;
   /** How the app hands a Stripe address to the phone's browser (see openExternalAfterWait in src/mobile/lib/native.ts). */
   openInBrowser?: (url: string) => void;
@@ -129,52 +136,60 @@ export default function StripeSettings({ inApp = false, openInBrowser }: StripeS
 
   useEffect(() => { void fetchAll(); }, [fetchAll]);
 
-  // In the app: she comes back from Stripe in the browser, so reload the status when the app is shown again.
+  // Website: Stripe's form is embedded in this page. App: the hosted Stripe page in the phone's browser.
+  const embedded = !inApp && isEmbeddedOnboardingConfigured;
+  const [embeddedOpen, setEmbeddedOpen] = useState(false);
+  const [embeddedVisible, setEmbeddedVisible] = useState(false);
+  const [embeddedError, setEmbeddedError] = useState<string | null>(null);
+  const [hostedTabOpened, setHostedTabOpened] = useState(false);
+
+  // In the app, or after the "new tab" fallback on the website: she comes back from Stripe in
+  // another tab or the browser, so reload the status when this page is shown again.
   useEffect(() => {
-    if (!inApp) return;
+    if (!inApp && !hostedTabOpened) return;
     const onVisible = () => { if (document.visibilityState === 'visible') void fetchAll(true); };
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [inApp, fetchAll]);
+  }, [inApp, hostedTabOpened, fetchAll]);
 
   const [businessType, setBusinessType] = useState<'individual' | 'company'>('individual');
 
+  /** Validates the choices that must be made before her Stripe account exists. */
+  const checkPreAccountChoices = (): boolean => {
+    if (!selectedCountry) { setConnectError('Please select the country of your business.'); return false; }
+    if (!selectedTimezone.trim()) { setConnectError('Please confirm your timezone.'); return false; }
+    return true;
+  };
+
+  /** Asks create-connect-account for a hosted Stripe page (app, fallback link, account management). */
+  const requestAccountLink = async (linkType: 'account_onboarding' | 'account_update'): Promise<string> => {
+    if (!supabase) throw new Error('Supabase is not configured');
+    const body: Record<string, string> = {
+      link_type: linkType,
+      refresh_url: inApp ? APP_REFRESH_URL : window.location.href,
+      return_url: inApp ? APP_RETURN_URL : `${window.location.origin}/stripe/return`,
+    };
+    if (linkType === 'account_onboarding' && !accountStatus?.connected) {
+      body.country = selectedCountry;
+      body.timezone = selectedTimezone.trim();
+      if (selectedCurrency) body.currency = selectedCurrency;
+      body.business_type = businessType;
+    }
+    const { data, error } = await supabase.functions.invoke('create-connect-account', { body });
+    if (error) throw new Error(await functionErrorMessage(error));
+    const url = (data as { url?: string } | null)?.url;
+    if (!url) throw new Error('Stripe did not return a link');
+    return url;
+  };
+
   const handleConnectStripe = async (linkType: 'account_onboarding' | 'account_update' = 'account_onboarding') => {
     if (!isSupabaseConfigured || !supabase) return;
-    if (linkType === 'account_onboarding') {
-      if (!selectedCountry) { setConnectError('Please select the country of your business.'); return; }
-      if (!selectedTimezone.trim()) { setConnectError('Please confirm your timezone.'); return; }
-    }
+    if (linkType === 'account_onboarding' && !accountStatus?.connected && !checkPreAccountChoices()) return;
     setConnectLoading(true);
     setConnectError(null);
     try {
-      const body: Record<string, string> = {
-        link_type: linkType,
-        refresh_url: inApp ? APP_REFRESH_URL : window.location.href,
-        return_url: inApp ? APP_RETURN_URL : `${window.location.origin}/stripe/return`,
-      };
-      if (linkType === 'account_onboarding' && !accountStatus?.connected) {
-        body.country = selectedCountry;
-        body.timezone = selectedTimezone.trim();
-        if (selectedCurrency) body.currency = selectedCurrency;
-        body.business_type = businessType;
-      }
       track('stripe_setup_started', { source: 'dashboard', link_type: linkType, country: selectedCountry || undefined, business_type: businessType });
-      const { data, error } = await supabase.functions.invoke('create-connect-account', { body });
-      if (error) {
-        // The function's own message is in the response body; error.message is only a generic status line
-        let msg = error.message;
-        const ctx = (error as unknown as { context?: Response }).context;
-        if (ctx) {
-          const text = await ctx.clone().text().catch(() => '');
-          if (text) {
-            try { msg = (JSON.parse(text) as { error?: string }).error ?? text; } catch { msg = text; }
-          }
-        }
-        throw new Error(msg);
-      }
-      const url = (data as { url?: string } | null)?.url;
-      if (!url) throw new Error('Stripe did not return a link');
+      const url = await requestAccountLink(linkType);
       if (inApp) {
         // The app's web view cannot show Stripe: the phone's browser opens it, the app stays here.
         if (openInBrowser) openInBrowser(url);
@@ -185,6 +200,77 @@ export default function StripeSettings({ inApp = false, openInBrowser }: StripeS
     } catch (e) {
       const detail = e instanceof Error ? e.message : 'unknown';
       track('stripe_setup_failed', { source: 'dashboard', link_type: linkType, country: selectedCountry || undefined, error_type: 'backend_error', detail: detail.slice(0, 200) });
+      setConnectError('We could not open Stripe right now. Please try again in a moment, or write to hello@getnelsy.com and we will set it up with you.');
+    } finally {
+      setConnectLoading(false);
+    }
+  };
+
+  /** Website: start or resume onboarding in Stripe's embedded form, on this page. */
+  const openEmbeddedOnboarding = () => {
+    if (!isSupabaseConfigured || !supabase) return;
+    if (!accountStatus?.connected && !checkPreAccountChoices()) return;
+    setConnectError(null);
+    setEmbeddedError(null);
+    setEmbeddedVisible(false);
+    track('stripe_setup_started', { source: 'dashboard', link_type: 'account_onboarding', mode: 'embedded', country: selectedCountry || undefined, business_type: businessType });
+    setEmbeddedOpen(true);
+  };
+
+  // Connect.js calls this on open and again whenever the session expires: always a new session.
+  // The first call creates her account when she has none, with the choices made above.
+  const hasAccount = !!accountStatus?.connected;
+  const fetchClientSecret = useCallback(async (): Promise<string> => {
+    if (!supabase) throw new Error('Supabase is not configured');
+    try {
+      const body = buildAccountSessionBody(hasAccount, {
+        country: selectedCountry, timezone: selectedTimezone, currency: selectedCurrency, businessType,
+      });
+      const { data, error } = await supabase.functions.invoke('create-account-session', { body });
+      if (error) throw new Error(await functionErrorMessage(error));
+      return readClientSecret(data);
+    } catch (e) {
+      const detail = e instanceof Error ? e.message : 'unknown';
+      track('stripe_setup_failed', { source: 'dashboard', link_type: 'account_onboarding', mode: 'embedded', country: selectedCountry || undefined, error_type: 'backend_error', detail: detail.slice(0, 200) });
+      setEmbeddedError('We could not open the Stripe form right now. Try again in a moment, or use the link below to open Stripe in a new tab.');
+      throw e;
+    }
+  }, [hasAccount, selectedCountry, selectedTimezone, selectedCurrency, businessType]);
+
+  /** She closed or finished the embedded form: show her status again. */
+  const handleEmbeddedExit = useCallback(() => {
+    track('stripe_embedded_exited', { source: 'dashboard' });
+    setEmbeddedOpen(false);
+    void fetchAll(true);
+  }, [fetchAll]);
+
+  const handleEmbeddedLoadError = useCallback((message: string) => {
+    track('stripe_setup_failed', { source: 'dashboard', link_type: 'account_onboarding', mode: 'embedded', error_type: 'embedded_load_error', detail: message.slice(0, 200) });
+    setEmbeddedError('The Stripe form did not load. Try again in a moment, or use the link below to open Stripe in a new tab.');
+  }, []);
+
+  /** Fallback: the hosted Stripe page in a new tab, as before the embedded form. */
+  const openHostedInNewTab = async () => {
+    if (!isSupabaseConfigured || !supabase) return;
+    if (!accountStatus?.connected && !checkPreAccountChoices()) return;
+    // Opened before the request so the browser does not block it as a pop-up.
+    const tab = window.open('', '_blank');
+    setConnectLoading(true);
+    setConnectError(null);
+    try {
+      track('stripe_setup_started', { source: 'dashboard', link_type: 'account_onboarding', mode: 'hosted_fallback', country: selectedCountry || undefined, business_type: businessType });
+      const url = await requestAccountLink('account_onboarding');
+      if (tab) {
+        tab.opener = null;
+        tab.location.href = url;
+      } else {
+        window.location.href = url;
+      }
+      setHostedTabOpened(true);
+    } catch (e) {
+      tab?.close();
+      const detail = e instanceof Error ? e.message : 'unknown';
+      track('stripe_setup_failed', { source: 'dashboard', link_type: 'account_onboarding', mode: 'hosted_fallback', country: selectedCountry || undefined, error_type: 'backend_error', detail: detail.slice(0, 200) });
       setConnectError('We could not open Stripe right now. Please try again in a moment, or write to hello@getnelsy.com and we will set it up with you.');
     } finally {
       setConnectLoading(false);
@@ -223,6 +309,76 @@ export default function StripeSettings({ inApp = false, openInBrowser }: StripeS
   const country = profile?.business_country as string | undefined;
   const currency = (profile?.business_currency as string | undefined) ?? accountStatus?.default_currency;
   const allowedCurrencies = country ? (COUNTRY_ALLOWED_CURRENCIES[country] ?? []) : [];
+
+  // ── Embedded Stripe form (website) ───────────────────────────────────────────
+  // Start (after the choices below) or resume: a new Account Session on her existing account
+  // opens the form where she left off.
+
+  if (embeddedOpen) {
+    return (
+      <div className="max-w-2xl">
+        <PageHeader />
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-3xl p-4 sm:p-6 border border-gray-100 shadow-sm mb-4"
+        >
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <h2 className="text-lg font-bold text-[#1A1A1A]">Set up your payments</h2>
+              <p className="mt-1 text-sm text-gray-600 leading-relaxed">
+                Have your ID and your bank details ready. It takes about 5 minutes and you can stop and finish later.
+                Nelsy takes 0% commission on your sales.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleEmbeddedExit}
+              aria-label="Close the Stripe form"
+              className="shrink-0 w-11 h-11 -mr-2 -mt-2 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-50 hover:text-gray-700"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <p className="mb-4 text-xs text-gray-400">
+            Your details go straight to Stripe, our payment partner. Stripe may first ask you to confirm your email or phone with a code.
+          </p>
+
+          {embeddedError && (
+            <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-4 text-sm text-red-700" role="alert">{embeddedError}</div>
+          )}
+
+          <div className="min-h-[320px]" data-testid="stripe-embedded-onboarding">
+            {!embeddedVisible && !embeddedError && (
+              <div className="flex items-center justify-center gap-2 py-16 text-sm text-gray-500">
+                <Loader2 className="w-5 h-5 animate-spin text-[#F52B8C]" /> Loading the secure form...
+              </div>
+            )}
+            <Suspense fallback={null}>
+              <EmbeddedStripeOnboarding
+                fetchClientSecret={fetchClientSecret}
+                onExit={handleEmbeddedExit}
+                onLoadError={handleEmbeddedLoadError}
+                onLoaderStart={() => setEmbeddedVisible(true)}
+                onStepChange={(step) => track('stripe_embedded_step', { step })}
+              />
+            </Suspense>
+          </div>
+
+          {connectError && (
+            <div className="bg-red-50 border border-red-200 rounded-xl p-3 mt-4 text-sm text-red-700">{connectError}</div>
+          )}
+          <p className="mt-4 text-center text-xs text-gray-400">
+            Having trouble?{' '}
+            <button type="button" onClick={() => void openHostedInNewTab()} disabled={connectLoading}
+              className="min-h-[44px] font-semibold text-gray-500 underline disabled:opacity-50"
+            >
+              {connectLoading ? 'Opening Stripe...' : 'Open Stripe in a new tab'}
+            </button>
+          </p>
+        </motion.div>
+        <FeeCard />
+      </div>
+    );
+  }
 
   // ── Status not loaded ────────────────────────────────────────────────────────
   // Without an answer from Stripe we do not know whether she is connected: never show the
@@ -386,16 +542,20 @@ export default function StripeSettings({ inApp = false, openInBrowser }: StripeS
           )}
 
           <motion.button
-            onClick={() => void handleConnectStripe('account_onboarding')}
+            onClick={() => (embedded ? openEmbeddedOnboarding() : void handleConnectStripe('account_onboarding'))}
             disabled={connectLoading || !selectedCountry || !selectedTimezone.trim()}
             whileHover={{ scale: connectLoading ? 1 : 1.01 }}
             whileTap={{ scale: connectLoading ? 1 : 0.98 }}
             className="w-full py-4 bg-[#1A1A1A] text-white rounded-2xl font-bold text-sm hover:opacity-90 transition disabled:opacity-40 flex items-center justify-center gap-2"
           >
             {connectLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
-            {connectLoading ? 'Redirecting to Stripe...' : 'Connect your Stripe account'}
+            {connectLoading ? 'Redirecting to Stripe...' : embedded ? 'Set up payments' : 'Connect your Stripe account'}
           </motion.button>
-          <p className="text-xs text-gray-400 mt-3 text-center">It takes about 5 minutes on Stripe's secure page. You can stop and finish later.</p>
+          <p className="text-xs text-gray-400 mt-3 text-center">
+            {embedded
+              ? 'It takes about 5 minutes, right here on Nelsy. You can stop and finish later.'
+              : "It takes about 5 minutes on Stripe's secure page. You can stop and finish later."}
+          </p>
         </motion.div>
 
         <FeeCard />
@@ -428,7 +588,19 @@ export default function StripeSettings({ inApp = false, openInBrowser }: StripeS
           {connectError && (
             <div className="bg-red-50 border border-red-200 rounded-xl p-3 mb-3 text-sm text-red-700">{connectError}</div>
           )}
-          <ActionButton onClick={() => void handleConnectStripe('account_onboarding')} loading={connectLoading} label="Complete setup" />
+          <ActionButton
+            onClick={() => (embedded ? openEmbeddedOnboarding() : void handleConnectStripe('account_onboarding'))}
+            loading={connectLoading}
+            label="Complete setup"
+          />
+          {embedded && (
+            <p className="mt-2 text-center text-xs text-gray-400">
+              Having trouble?{' '}
+              <button type="button" onClick={() => void openHostedInNewTab()} disabled={connectLoading} className="min-h-[44px] font-semibold text-gray-500 underline disabled:opacity-50">
+                Open Stripe in a new tab
+              </button>
+            </p>
+          )}
         </StatusCard>
         <AccountInfoCard profile={profile} accountStatus={accountStatus} />
         <FeeCard />
@@ -585,6 +757,21 @@ export default function StripeSettings({ inApp = false, openInBrowser }: StripeS
       <FeeCard />
     </div>
   );
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/** The function's own message is in the response body; error.message is only a generic status line. */
+async function functionErrorMessage(error: { message: string }): Promise<string> {
+  let msg = error.message;
+  const ctx = (error as unknown as { context?: Response }).context;
+  if (ctx) {
+    const text = await ctx.clone().text().catch(() => '');
+    if (text) {
+      try { msg = (JSON.parse(text) as { error?: string }).error ?? text; } catch { msg = text; }
+    }
+  }
+  return msg;
 }
 
 // ── Sub-components ────────────────────────────────────────────────────────────

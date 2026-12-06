@@ -71,6 +71,8 @@ export interface SignupCopy {
     reminderText: string;
     /** Third line of the timeline: [before, bold part, after]. */
     charged: (price: string) => [string, string, string];
+    /** Reassurance under the timeline: nothing today, 0% commission, one appointment pays the plan (example price). */
+    covers: (zero: string, example: string) => string;
     start: string;
     starting: string;
     terms: string;
@@ -193,6 +195,7 @@ const en: SignupCopy = {
     inDays: (d) => `In ${d} days`,
     reminderText: "We'll remind you your trial is almost over.",
     charged: (p) => [`You'll be charged ${p}, `, 'cancel anytime', ' before.'],
+    covers: (z, e) => `${z} today. Nelsy takes 0% of your bookings: one ${e} appointment a month covers your plan.`,
     start: 'Start my free trial',
     starting: 'Starting your trial...',
     terms: 'Terms',
@@ -316,6 +319,7 @@ const fr: SignupCopy = {
     inDays: (d) => `Dans ${d} jours`,
     reminderText: 'On te prévient que ton essai est bientôt terminé.',
     charged: (p) => [`Tu seras débitée de ${p}, `, 'annule quand tu veux', ' avant.'],
+    covers: (z, e) => `${z} aujourd’hui. Nelsy ne prend aucune commission sur tes réservations : un seul rendez-vous à ${e} par mois paie ton abonnement.`,
     start: 'Commencer mon essai gratuit',
     starting: 'Démarrage de ton essai...',
     terms: 'Conditions',
@@ -439,6 +443,7 @@ const es: SignupCopy = {
     inDays: (d) => `En ${d} días`,
     reminderText: 'Te avisaremos de que tu prueba está por terminar.',
     charged: (p) => [`Se te cobrarán ${p}, `, 'cancela cuando quieras', ' antes.'],
+    covers: (z, e) => `${z} hoy. Nelsy no cobra comisión por tus reservas: una sola cita de ${e} al mes paga tu plan.`,
     start: 'Empezar mi prueba gratis',
     starting: 'Iniciando tu prueba...',
     terms: 'Términos',
@@ -562,6 +567,7 @@ const pt: SignupCopy = {
     inDays: (d) => `Em ${d} dias`,
     reminderText: 'A gente avisa que seu teste está quase no fim.',
     charged: (p) => [`Você será cobrada em ${p}, `, 'cancele quando quiser', ' antes disso.'],
+    covers: (z, e) => `${z} hoje. A Nelsy não cobra comissão sobre seus agendamentos: um único atendimento de ${e} por mês paga o seu plano.`,
     start: 'Começar meu teste grátis',
     starting: 'Iniciando seu teste...',
     terms: 'Termos',
@@ -685,6 +691,7 @@ const de: SignupCopy = {
     inDays: (d) => `In ${d} Tagen`,
     reminderText: 'Wir erinnern dich daran, dass dein Test bald endet.',
     charged: (p) => [`Dir werden ${p} berechnet, `, 'jederzeit vorher kündbar', '.'],
+    covers: (z, e) => `Heute ${z}. Nelsy nimmt 0 % Provision auf deine Buchungen: Ein einziger Termin für ${e} im Monat bezahlt deinen Tarif.`,
     start: 'Kostenlosen Test starten',
     starting: 'Dein Test wird gestartet...',
     terms: 'AGB',

@@ -30,6 +30,14 @@ const CANCEL_REASONS: { key: CancelReasonKey; label: string }[] = [
   { key: 'price', label: 'It is too expensive for me' },
   { key: 'other', label: 'Another reason' },
 ];
+/** Free-text follow-up shown with the offer: what we most need to learn from each cancellation. */
+const CANCEL_QUESTIONS: Record<CancelReasonKey, string | null> = {
+  setup: 'What got in the way? (optional)',
+  missing: 'What is missing for you? (optional)',
+  other_app: 'Which app do you use, and what does it do better? (optional)',
+  price: 'What price would feel fair to you? (optional)',
+  other: 'Tell us more (optional)',
+};
 const mailto = (subject: string, body: string) => `mailto:hello@getnelsy.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const CANCEL_OFFERS: Record<CancelReasonKey, { title: string; text: string; cta: string; href: string }> = {
   setup: {
@@ -86,6 +94,7 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [cancelLoading, setCancelLoading] = useState(false);
   const [cancelReason, setCancelReason] = useState<CancelReasonKey | null>(null);
+  const [cancelDetail, setCancelDetail] = useState('');
   const [cancelSuccess, setCancelSuccess] = useState<{ periodEnd: number } | null>(null);
   const [addingCard, setAddingCard] = useState(false);
   const feeCur = currencySymbol((profile as { business_currency?: string | null } | null)?.business_currency ?? 'EUR');
@@ -524,7 +533,7 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
                   <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
                     <AlertTriangle className="w-5 h-5 text-red-500" />
                   </div>
-                  <button onClick={() => { setShowCancelModal(false); setCancelReason(null); }} aria-label="Close" className="text-gray-400 hover:text-gray-600 p-1">
+                  <button onClick={() => { setShowCancelModal(false); setCancelReason(null); setCancelDetail(''); }} aria-label="Close" className="text-gray-400 hover:text-gray-600 p-1">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
@@ -550,16 +559,29 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
                     {/* Step 2: one concrete offer for that reason, then a clear way to cancel anyway */}
                     <h2 className="text-lg font-bold text-gray-900 mb-1">{cancelOffer.title}</h2>
                     <p className="text-sm text-gray-500 mb-5">{cancelOffer.text}</p>
+                    {cancelReason && CANCEL_QUESTIONS[cancelReason] && (
+                      <div className="mb-4">
+                        <label htmlFor="cancel-detail" className="mb-1.5 block text-sm font-semibold text-gray-800">{CANCEL_QUESTIONS[cancelReason]}</label>
+                        <textarea
+                          id="cancel-detail"
+                          value={cancelDetail}
+                          onChange={(e) => setCancelDetail(e.target.value.slice(0, 500))}
+                          rows={3}
+                          className="w-full resize-none rounded-xl border border-gray-200 px-3.5 py-3 text-base text-gray-900 placeholder:text-gray-400 focus:border-[#1A1A1A] focus:outline-none focus:ring-1 focus:ring-[#1A1A1A]"
+                          placeholder="Your answer helps us improve Nelsy"
+                        />
+                      </div>
+                    )}
                     <div className="space-y-2">
                       <a
                         href={cancelOffer.href}
-                        onClick={() => { track('cancel_offer_accepted', { reason: cancelReason, trialing: isTrialing }); setShowCancelModal(false); setCancelReason(null); }}
+                        onClick={() => { track('cancel_offer_accepted', { reason: cancelReason, trialing: isTrialing, ...(cancelDetail.trim() ? { detail: cancelDetail.trim() } : {}) }); setShowCancelModal(false); setCancelReason(null); setCancelDetail(''); }}
                         className="flex w-full min-h-[48px] items-center justify-center bg-[#F52B8C] text-white rounded-xl font-semibold text-sm hover:opacity-90 transition"
                       >
                         {cancelOffer.cta}
                       </a>
                       <button
-                        onClick={() => { track('cancel_confirmed', { reason: cancelReason, trialing: isTrialing }); void handleCancelSubscription(); }}
+                        onClick={() => { track('cancel_confirmed', { reason: cancelReason, trialing: isTrialing, ...(cancelDetail.trim() ? { detail: cancelDetail.trim() } : {}) }); void handleCancelSubscription(); }}
                         disabled={cancelLoading}
                         className="w-full min-h-[48px] border border-gray-300 text-gray-700 rounded-xl font-semibold text-sm hover:bg-gray-50 transition disabled:opacity-50"
                       >
