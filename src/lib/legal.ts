@@ -11,7 +11,7 @@ export const LEGAL = {
   address: '5 allée du Vieux Moulin, 83160 La Valette-du-Var, France' as string | null,
   email: 'hello@getnelsy.com',
   website: 'https://getnelsy.com',
-  updated: 'December 5, 2026',
+  updated: 'December 6, 2026',
   host: {
     name: 'Vercel Inc.',
     address: '440 N Barranca Ave #4133, Covina, CA 91723, United States',

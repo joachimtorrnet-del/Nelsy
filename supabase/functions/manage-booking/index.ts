@@ -6,11 +6,16 @@
 //   - changes stop cancellation_hours before the appointment (profiles.cancellation_hours, default 24)
 //   - only confirmed or paid bookings can be changed
 //   - money is never touched here: no refund, no charge. The pro decides about any deposit.
+//   - a booking with a card on file whose policy has a late-cancellation fee can still be cancelled
+//     inside the window (not moved): the page warns that the fee may be charged, and the pro decides
+//     whether to charge it (charge-booking-fee). cancelled_by is 'client' on every cancellation here.
 //   - a new time must be one of the slots get_available_slots offers; the database overlap
 //     constraint (23P01) has the last word.
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail, esc, row, layout } from '../_shared/email.ts'
+import { formatMoney, parseSnapshot } from '../_shared/no-show-fees.ts'
+import type { PolicySnapshot } from '../_shared/no-show-fees.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -70,6 +75,8 @@ interface Loaded {
   profile: Record<string, unknown>
   serviceName: string
   tz: string
+  /** Policy she accepted with a saved card, when the booking has one. */
+  card: { policy: PolicySnapshot; usable: boolean } | null
 }
 
 async function load(token: string): Promise<Loaded | null> {
@@ -90,7 +97,18 @@ async function load(token: string): Promise<Loaded | null> {
       : Promise.resolve({ data: null }),
   ])
   if (!profile) return null
-  return { booking, profile, serviceName: String(service?.name ?? 'Appointment'), tz: safeTimezone(profile.timezone) }
+  // Optional read (the table may not exist yet): a failure only means "no card on file".
+  let card: Loaded['card'] = null
+  try {
+    const { data: g } = await supabase
+      .from('booking_guarantees')
+      .select('policy, consent_at, stripe_payment_method_id')
+      .eq('booking_id', booking.id)
+      .maybeSingle()
+    const policy = parseSnapshot(g?.policy)
+    if (g && policy) card = { policy, usable: !!g.consent_at && !!g.stripe_payment_method_id }
+  } catch { /* no card */ }
+  return { booking, profile, serviceName: String(service?.name ?? 'Appointment'), tz: safeTimezone(profile.timezone), card }
 }
 
 type Blocked = 'disabled' | 'cancelled' | 'not_confirmed' | 'past' | 'too_late'
@@ -111,8 +129,16 @@ function blockedReason(l: Loaded, now: Date): Blocked | null {
   return null
 }
 
+/** Inside the window, a card on file with a late-cancellation fee still lets her cancel (with a warning). */
+function lateCancelFee(l: Loaded, blocked: Blocked | null): string | null {
+  if (blocked !== 'too_late' || !l.card?.usable || !l.card.policy.late_cancel_fee) return null
+  const p = l.card.policy
+  return p.charge_amount > 0 ? formatMoney(p.charge_amount, p.currency, 'en') : null
+}
+
 function view(l: Loaded, now: Date) {
   const blocked = blockedReason(l, now)
+  const lateFee = lateCancelFee(l, blocked)
   return {
     studio: String(l.profile.salon_name || l.profile.full_name || 'your beauty pro'),
     slug: l.profile.slug ?? null,
@@ -127,6 +153,8 @@ function view(l: Loaded, now: Date) {
     blocked,
     cutoff_hours: cutoffHours(l.profile),
     has_deposit: Number(l.booking.deposit_paid) > 0,
+    can_cancel_late: lateFee !== null,
+    late_cancel_fee: lateFee,
   }
 }
 
@@ -141,7 +169,7 @@ async function slotsFor(l: Loaded, date: string): Promise<string[]> {
   return (data as Array<{ slot_time: string }>).map((r) => r.slot_time)
 }
 
-async function notify(l: Loaded, kind: 'cancelled' | 'moved', newStartIso?: string) {
+async function notify(l: Loaded, kind: 'cancelled' | 'moved', newStartIso?: string, late = false) {
   try {
     const studio = String(l.profile.salon_name || l.profile.full_name || 'your beauty pro')
     const client = String(l.booking.client_name ?? 'Your client').trim() || 'Your client'
@@ -157,7 +185,9 @@ async function notify(l: Loaded, kind: 'cancelled' | 'moved', newStartIso?: stri
     if (kind === 'cancelled') {
       if (proEmail) sends.push(sendEmail(proEmail, `${client.slice(0, 60)} cancelled: ${l.serviceName}`, layout(
         'A client cancelled',
-        'The slot is free again on your page. No refund was made: any deposit stays as it is until you decide.',
+        late
+          ? 'She cancelled inside your late-cancellation window. The slot is free again. You can charge your late-cancellation fee from the booking in your calendar.'
+          : 'The slot is free again on your page. No refund was made: any deposit stays as it is until you decide.',
         row('Client', esc(client)) + row('Service', esc(l.serviceName)) + row('Was', esc(was), true),
         dashboard,
       )))
@@ -209,7 +239,8 @@ serve(async (req) => {
     if (action === 'get') return json({ booking: view(l, now) })
 
     const blocked = blockedReason(l, now)
-    if (blocked) return json({ error: 'not_allowed', blocked, booking: view(l, now) }, 409)
+    const lateCancel = action === 'cancel' && lateCancelFee(l, blocked) !== null
+    if (blocked && !lateCancel) return json({ error: 'not_allowed', blocked, booking: view(l, now) }, 409)
 
     if (action === 'slots') {
       const date = typeof body.date === 'string' ? body.date : ''
@@ -220,13 +251,17 @@ serve(async (req) => {
     if (action === 'cancel') {
       const { data: updated, error } = await supabase
         .from('bookings')
-        .update({ status: 'cancelled' })
+        .update({ status: 'cancelled', cancelled_by: 'client' })
         .eq('id', l.booking.id)
         .in('status', CHANGEABLE)
         .select('id')
       if (error) throw error
       if (!updated?.length) return json({ error: 'not_allowed', blocked: 'not_confirmed' }, 409)
-      await notify(l, 'cancelled')
+      if (l.card) {
+        // Dispute evidence: she cancelled herself, with her private link.
+        await supabase.from('booking_guarantees').update({ client_cancelled_via_link_at: new Date().toISOString() }).eq('booking_id', l.booking.id)
+      }
+      await notify(l, 'cancelled', undefined, lateCancel)
       const fresh = await load(token)
       return json({ ok: true, booking: fresh ? view(fresh, new Date()) : null })
     }

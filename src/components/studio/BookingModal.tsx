@@ -53,6 +53,9 @@ import { bookingTotals, offeredAddons, serviceWithAddonsLabel } from '@/lib/addo
 import { WaitlistForm } from './booking/WaitlistForm';
 import { canJoinWaitlist, usePublicFollowups } from '@/lib/followups';
 import type { PaymentPlan } from './booking/BookingSummary';
+import { CardOnFileForm } from './booking/CardOnFileForm';
+import { clientPolicyLanguage, expectsCardStep, recordCardConsent } from '@/lib/noShow';
+import type { PublicPolicy } from '@/lib/noShow';
 
 // ── Schema ────────────────────────────────────────────────────────────────────
 
@@ -109,6 +112,10 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   const [paymentBookingId, setPaymentBookingId] = useState<string | null>(null);
   const [bookingSessionToken, setBookingSessionToken] = useState<string | null>(null);
   const [paymentStripeAccountId, setPaymentStripeAccountId] = useState<string | null>(null);
+  // No-show protection: the policy the server wrote, and whether the step saves a card (SetupIntent)
+  // instead of taking a payment.
+  const [paymentPolicy, setPaymentPolicy] = useState<PublicPolicy | null>(null);
+  const [cardSetup, setCardSetup] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [requestedCount, setRequestedCount] = useState(FIRST_BATCH);
   const [waitlistDay, setWaitlistDay] = useState<string | null>(null);
@@ -262,6 +269,8 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
               // Send session token on retry so the server can reuse the same
               // PaymentIntent instead of returning 409 for the same slot.
               ...(bookingSessionToken ? { booking_session_token: bookingSessionToken } : {}),
+              // Language of the cancellation policy, when the studio asks for a card
+              policy_language: clientPolicyLanguage(),
             },
           }
         );
@@ -274,13 +283,27 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
           } catch { /* ignore */ }
           throw new Error(msg);
         }
-        const { client_secret, booking_id, booking_session_token, stripe_account_id, payment_required } = payData as {
+        const { client_secret, booking_id, booking_session_token, stripe_account_id, payment_required, setup_required, policy } = payData as {
           client_secret?: string;
           booking_id: string;
           booking_session_token: string;
           stripe_account_id?: string;
           payment_required?: boolean;
+          setup_required?: boolean;
+          policy?: PublicPolicy;
         };
+        if (setup_required && client_secret && policy) {
+          // Pay-on-arrival with no-show protection: save a card, nothing charged
+          setPaymentClientSecret(client_secret);
+          setPaymentBookingId(booking_id);
+          setBookingSessionToken(booking_session_token);
+          if (stripe_account_id) setPaymentStripeAccountId(stripe_account_id);
+          setPaymentPolicy(policy);
+          setCardSetup(true);
+          trackBookingDetailsCompleted(merchant.id);
+          goTo(STEP_PAYMENT);
+          return;
+        }
         if (payment_required === false) {
           // Pay-on-arrival offer: the server already confirmed the appointment
           setPaymentBookingId(booking_id);
@@ -295,6 +318,8 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
         setPaymentBookingId(booking_id);
         setBookingSessionToken(booking_session_token);
         if (stripe_account_id) setPaymentStripeAccountId(stripe_account_id);
+        setPaymentPolicy(policy ?? null);
+        setCardSetup(false);
         trackBookingDetailsCompleted(merchant.id);
         trackPaymentStarted(merchant.id);
         goTo(STEP_PAYMENT);
@@ -332,6 +357,8 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
       setPaymentBookingId(null);
       setBookingSessionToken(null);
       setPaymentStripeAccountId(null);
+      setPaymentPolicy(null);
+      setCardSetup(false);
       reset();
     }, 350);
   };
@@ -405,13 +432,21 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
     onSiteLabel,
     payPlace,
   };
+  // No-show protection: a card step is expected (the server has the last word, see onSubmit)
+  const expectsCard = isSupabaseConfigured && isStripeConfigured && expectsCardStep(merchant.noShow, {
+    paymentMode: payOnArrival ? 'on_arrival' : hasDeposit ? 'deposit' : 'full',
+    price: totals.price,
+    deposit: selectedService.deposit,
+    currency: merchant.currency ?? 'EUR',
+  });
   // Same condition as onSubmit: without it the booking is confirmed straight from the details step
-  const paysOnline = !payOnArrival && isSupabaseConfigured && isStripeConfigured;
+  const paysOnline = (!payOnArrival || expectsCard || cardSetup) && isSupabaseConfigured && isStripeConfigured;
+  const savesCard = cardSetup || (payOnArrival && expectsCard);
 
   const studioName = merchant.salon_name || merchant.name;
   const stepNumbers = [...(hasExtras ? [STEP_EXTRAS] : []), STEP_TIME, STEP_DETAILS, ...(paysOnline ? [STEP_PAYMENT] : [])];
-  const stepLabels = [...(hasExtras ? ['Extras'] : []), 'Date and time', 'Your details', ...(paysOnline ? ['Payment'] : [])];
-  const stepTitle = step === STEP_EXTRAS ? 'Add extras' : step === STEP_TIME ? 'Pick a date and time' : step === STEP_DETAILS ? 'Your details' : 'Payment';
+  const stepLabels = [...(hasExtras ? ['Extras'] : []), 'Date and time', 'Your details', ...(paysOnline ? [savesCard ? 'Card' : 'Payment'] : [])];
+  const stepTitle = step === STEP_EXTRAS ? 'Add extras' : step === STEP_TIME ? 'Pick a date and time' : step === STEP_DETAILS ? 'Your details' : savesCard ? 'Your card' : 'Payment';
   const toggleAddon = (id: string) => {
     setSelectedAddonIds(selectedAddonIds.includes(id) ? selectedAddonIds.filter((x) => x !== id) : [...selectedAddonIds, id]);
     // A different length can make the chosen time impossible: pick it again
@@ -449,7 +484,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
       {isSubmitting ? (
         <><Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> Processing…</>
       ) : paysOnline ? (
-        <>Continue to payment <ArrowRight className="w-4 h-4" aria-hidden="true" /></>
+        <>{savesCard ? 'Continue' : 'Continue to payment'} <ArrowRight className="w-4 h-4" aria-hidden="true" /></>
       ) : (
         'Confirm booking'
       )}
@@ -682,17 +717,36 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                             },
                           }}
                         >
-                          <PaymentForm
-                            amount={chargeAmount}
-                            accent={ui.fill}
-                            accentText={ui.onFill}
-                            bookingId={paymentBookingId}
-                            onSuccess={() => {
-                              trackBookingCompleted(merchant.id);
-                              invalidateAvailability(merchant.id);
-                              goTo(STEP_CONFIRMED);
-                            }}
-                          />
+                          {cardSetup && paymentPolicy && paymentBookingId && bookingSessionToken ? (
+                            <CardOnFileForm
+                              policy={paymentPolicy}
+                              bookingId={paymentBookingId}
+                              sessionToken={bookingSessionToken}
+                              accent={ui.fill}
+                              accentText={ui.onFill}
+                              onSuccess={() => {
+                                trackBookingCompleted(merchant.id);
+                                invalidateAvailability(merchant.id);
+                                goTo(STEP_CONFIRMED);
+                              }}
+                            />
+                          ) : (
+                            <PaymentForm
+                              amount={chargeAmount}
+                              accent={ui.fill}
+                              accentText={ui.onFill}
+                              bookingId={paymentBookingId}
+                              consent={paymentPolicy && paymentBookingId && bookingSessionToken ? {
+                                policy: paymentPolicy,
+                                onConsent: () => recordCardConsent(paymentBookingId, bookingSessionToken),
+                              } : undefined}
+                              onSuccess={() => {
+                                trackBookingCompleted(merchant.id);
+                                invalidateAvailability(merchant.id);
+                                goTo(STEP_CONFIRMED);
+                              }}
+                            />
+                          )}
                         </Elements>
                       </motion.div>
                     )}
@@ -848,7 +902,9 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                     <h3 id="bk-leave-title" className="text-lg font-bold text-gray-900">Leave this booking?</h3>
                     <p id="bk-leave-text" className="mt-1.5 text-sm text-gray-600">
                       {step === STEP_PAYMENT
-                        ? 'Your appointment is not confirmed until the payment goes through.'
+                        ? cardSetup
+                          ? 'Your appointment is not confirmed until your card is saved.'
+                          : 'Your appointment is not confirmed until the payment goes through.'
                         : 'Your appointment is not booked yet and the details you typed will be cleared.'}
                     </p>
                     <div className="mt-5 flex flex-col gap-2">

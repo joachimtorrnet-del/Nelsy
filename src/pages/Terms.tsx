@@ -101,6 +101,14 @@ export default function Terms() {
             'You are responsible for your own taxes, licences, insurance and the services you provide to your clients.',
           ]}
         />
+        <p>
+          If you turn on no-show protection, your clients save a card when they book and you can charge a no-show or
+          late-cancellation fee. You choose that policy and you decide each charge. You are responsible for it: the policy
+          must be fair and lawful, and you only charge when it really applies. If a client disputes a fee you charged,
+          the disputed amount and any dispute or bank fees are yours. Nelsy may recover them, and any negative balance
+          they cause on your Stripe account, from your future payouts. Nelsy may pause fee charges on your account after
+          repeated disputes.
+        </p>
       </Section>
 
       <Section n={9} title="Your content and your clients' data">

@@ -37,6 +37,9 @@ import { fetchOnlineSession, onlineSessionRows, onlineSessionNote } from '../_sh
 import { notifyPro, proPushPrefs, paidBookingMessage, cancellationMessage, pushAllowed, pushFeatureEnabled } from '../_shared/push.ts'
 // Referral program: commissions, reversals, referral status. Runs after the switch below, never throws out.
 import { handleReferralEvent } from '../_shared/referral-webhook.ts'
+// Card on file / no-show fees: card saved, fee charges (outside the ledger) and their disputes.
+import { finalizeCardBooking, saveDepositCard } from '../_shared/booking-card.ts'
+import { buildDisputeEvidence, parseSnapshot } from '../_shared/no-show-fees.ts'
 
 const FROM_EMAIL = 'Nelsy <hello@getnelsy.com>'
 
@@ -541,6 +544,13 @@ serve(async (req) => {
       // that no subscription exists in Stripe until a real card is saved.
       case 'setup_intent.succeeded': {
         const setupIntent = event.data.object as Stripe.SetupIntent
+        // Client card saved for a protected pay-on-arrival booking (Connect event). Backup of booking-card
+        // 'confirm' (page closed, 3D Secure redirect): confirms the booking only if she accepted the policy.
+        if (setupIntent.metadata?.kind === 'booking_card' && setupIntent.metadata?.booking_id) {
+          const result = await finalizeCardBooking(supabase, stripe, setupIntent.metadata.booking_id)
+          console.log(`[booking_card] SI ${setupIntent.id} booking ${setupIntent.metadata.booking_id}: ${result}`)
+          break
+        }
         const customerId = setupIntent.customer as string | null
         const priceId = setupIntent.metadata?.price_id
         const userId = setupIntent.metadata?.supabase_user_id
@@ -688,6 +698,19 @@ serve(async (req) => {
           break
         }
 
+        // ── No-show / late-cancellation fee (charge-booking-fee). Not part of the booking ledger:
+        // never run process_booking_payment or the booking emails for it. ──
+        if (meta.kind === 'no_show_fee' || meta.kind === 'late_cancel_fee') {
+          if (meta.booking_id) {
+            await supabase.from('booking_guarantees')
+              .update({ fee_status: 'succeeded', fee_payment_intent_id: paymentIntent.id })
+              .eq('booking_id', meta.booking_id)
+              .in('fee_status', ['processing', 'failed'])
+          }
+          console.log(`[fee] PI ${paymentIntent.id} succeeded (${meta.kind}, booking ${meta.booking_id})`)
+          break
+        }
+
         if (!meta.booking_id) break
 
         // Fetch booking for email/analytics (we need this regardless of credit outcome)
@@ -764,6 +787,9 @@ serve(async (req) => {
           console.error('process_booking_payment failed:', creditError.message)
           throw new Error(`process_booking_payment: ${creditError.message}`)
         }
+
+        // Deposit paid with no-show protection: the card used is the card on file. Never throws.
+        await saveDepositCard(supabase, paymentIntent)
 
         const net = parseFloat((gross - stripeFee).toFixed(2))
         console.log(`PaymentIntent booking ${meta.booking_id}: result=${creditResult}, gross ${currency} ${gross}, Stripe fee ${stripeFee}, net to pro ${net}`)
@@ -886,8 +912,41 @@ serve(async (req) => {
         break
       }
 
+      // A fee charge that failed asynchronously (cards normally fail synchronously in charge-booking-fee).
+      case 'payment_intent.payment_failed': {
+        const failedPi = event.data.object as Stripe.PaymentIntent
+        const fm = failedPi.metadata ?? {}
+        if ((fm.kind === 'no_show_fee' || fm.kind === 'late_cancel_fee') && fm.booking_id) {
+          await supabase.from('booking_guarantees')
+            .update({
+              fee_status: 'failed',
+              fee_failure_code: failedPi.last_payment_error?.decline_code ?? failedPi.last_payment_error?.code ?? 'failed',
+              fee_failure_message: (failedPi.last_payment_error?.message ?? '').slice(0, 300) || null,
+            })
+            .eq('booking_id', fm.booking_id)
+            .eq('fee_status', 'processing')
+        }
+        break
+      }
+
       case 'charge.refunded': {
         const charge = event.data.object as Stripe.Charge
+
+        // ── Fee charge refunded (by the pro or Nelsy in Stripe): flag it, no ledger involved ──
+        if (charge.payment_intent) {
+          const { data: feeRow } = await supabase
+            .from('booking_guarantees')
+            .select('booking_id')
+            .eq('fee_payment_intent_id', charge.payment_intent as string)
+            .maybeSingle()
+          if (feeRow) {
+            if (charge.refunded) {
+              await supabase.from('booking_guarantees').update({ fee_status: 'refunded' }).eq('booking_id', feeRow.booking_id)
+            }
+            console.log(`[fee] charge.refunded for booking ${feeRow.booking_id} (full=${charge.refunded})`)
+            break
+          }
+        }
 
         // ── Digital product order refund: flag the order, no booking ledger involved ──
         if (charge.payment_intent) {
@@ -1056,6 +1115,84 @@ serve(async (req) => {
             }
           } catch (pushErr) {
             console.error('Push error (non-blocking):', pushErr)
+          }
+        }
+        break
+      }
+
+      // ── Disputes on no-show / late-cancellation fees (Connect events, event.account set) ──
+      // Other disputes are not handled here (unchanged behaviour): they are only logged.
+      case 'charge.dispute.created':
+      case 'charge.dispute.updated':
+      case 'charge.dispute.closed': {
+        const dispute = event.data.object as Stripe.Dispute
+        const disputeAccount = (event as unknown as { account?: string }).account ?? null
+        const piId = typeof dispute.payment_intent === 'string' ? dispute.payment_intent : dispute.payment_intent?.id ?? null
+        if (!piId) { console.log(`[dispute] ${dispute.id} has no payment_intent, skipping`); break }
+
+        const { data: gRow } = await supabase
+          .from('booking_guarantees')
+          .select('booking_id, profile_id, policy, consent_at, consent_ip, consent_user_agent, client_cancelled_via_link_at, fee_kind, fee_amount, stripe_account_id, dispute_evidence_staged_at')
+          .eq('fee_payment_intent_id', piId)
+          .maybeSingle()
+        if (!gRow) { console.log(`[dispute] ${event.type} ${dispute.id} is not on a fee charge (${dispute.status})`); break }
+
+        console.warn(`[dispute] ${event.type} ${dispute.id} on fee for booking ${gRow.booking_id}: ${dispute.status} (${dispute.reason})`)
+        await supabase.from('booking_guarantees')
+          .update({
+            dispute_id: dispute.id,
+            dispute_status: dispute.status,
+            dispute_reason: dispute.reason,
+            ...(event.type === 'charge.dispute.created' ? { disputed_at: new Date(dispute.created * 1000).toISOString() } : {}),
+          })
+          .eq('booking_id', gRow.booking_id)
+
+        if (event.type !== 'charge.dispute.created') break
+
+        // Evidence: staged with submit=false, never auto-submitted (submitting is final). Nelsy reviews and submits it from
+        // the Stripe Dashboard (the platform is liable on legacy Express accounts) before evidence_details.due_by.
+        const snap = parseSnapshot(gRow.policy)
+        const stagingAccount = disputeAccount ?? gRow.stripe_account_id
+        if (snap && gRow.consent_at && !gRow.dispute_evidence_staged_at && stagingAccount) {
+          try {
+            const [{ data: bk }, { data: pro }] = await Promise.all([
+              supabase.from('bookings').select('booking_datetime, client_email, client_name, cancelled_at, services(name)').eq('id', gRow.booking_id).maybeSingle(),
+              supabase.from('profiles').select('email, full_name, salon_name, timezone').eq('id', gRow.profile_id).maybeSingle(),
+            ])
+            if (bk) {
+              const evidence = buildDisputeEvidence({
+                kind: gRow.fee_kind === 'late_cancel_fee' ? 'late_cancel_fee' : 'no_show_fee',
+                policy: snap,
+                clientEmail: bk.client_email ?? null,
+                clientName: bk.client_name ?? null,
+                appointmentStart: bk.booking_datetime,
+                timezone: pro?.timezone ?? 'Europe/Paris',
+                consentAt: gRow.consent_at,
+                consentIp: gRow.consent_ip ?? null,
+                consentUserAgent: gRow.consent_user_agent ?? null,
+                cancelledAt: bk.cancelled_at ?? null,
+                cancelledViaLink: !!gRow.client_cancelled_via_link_at,
+                serviceName: (bk.services as { name?: string } | null)?.name ?? 'Beauty appointment',
+                amount: Number(gRow.fee_amount) || 0,
+                bookingId: gRow.booking_id,
+              })
+              await stripe.disputes.update(dispute.id, { evidence, submit: false }, { stripeAccount: stagingAccount })
+              await supabase.from('booking_guarantees').update({ dispute_evidence_staged_at: new Date().toISOString() }).eq('booking_id', gRow.booking_id)
+            }
+            if (pro?.email) {
+              await sendEmail(
+                pro.email,
+                'A client disputed a fee you charged',
+                layout(
+                  'A client disputed a fee',
+                  'Her bank is reviewing the charge. Nelsy has prepared the evidence (your policy, her consent and its timestamp).',
+                  row('Amount', esc(String(gRow.fee_amount))) + row('Reason given', esc(dispute.reason), true),
+                  '<p style="color:#374151;margin:0">If the dispute is lost, the amount and the bank\'s dispute fee are taken from your future payouts. With 3 open or lost disputes in 90 days, charging fees is paused on your account.</p>',
+                ),
+              )
+            }
+          } catch (evErr) {
+            console.error(`[dispute] staging evidence for ${dispute.id} failed:`, evErr)
           }
         }
         break

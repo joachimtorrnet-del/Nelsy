@@ -4,13 +4,15 @@
 import { supabase } from './supabase';
 import type { DbAvailabilityRow, DbBookingRow, DbClosedDateRow, DbServiceRow } from './supabase';
 import {
-  cancelBooking, completeBooking, confirmBooking, createService, getAvailabilities, getBookings, updateBooking,
+  completeBooking, confirmBooking, createService, getAvailabilities, getBookings, updateBooking,
 } from './supabase-queries';
 import { fetchVideoLinksForProfile } from './onlineSessions';
-import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, DayKey, TimeBlock } from './agenda';
+import type { AgendaBooking, AgendaGuarantee, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, DayKey, TimeBlock } from './agenda';
 import { clientKey } from './agenda';
 import type { BookingAddon } from './addons';
 import { fetchAddonsByService } from './addonsApi';
+import { chargeBookingFee } from './noShow';
+import type { ChargeFeeResult, FeeKind } from './noShow';
 
 export interface AgendaData {
   bookings: AgendaBooking[];
@@ -51,7 +53,10 @@ export interface AgendaApi {
   createBooking(input: NewBookingInput): Promise<'ok' | 'conflict'>;
   createService(input: NewServiceInput): Promise<AgendaService>;
   confirm(id: string): Promise<void>;
-  cancel(id: string): Promise<void>;
+  /** by: who cancelled. 'client' when she told the pro (it can make a late-cancellation fee chargeable). */
+  cancel(id: string, by?: 'pro' | 'client'): Promise<void>;
+  /** Charges a no-show or late-cancellation fee on the card on file (edge function charge-booking-fee). */
+  chargeFee(bookingId: string, kind: FeeKind): Promise<ChargeFeeResult>;
   complete(id: string): Promise<void>;
   /**
    * Checkout: finishes the appointment and, when she was paid at the studio, records that payment
@@ -135,6 +140,32 @@ export function toAgendaBooking(
     status,
     online: !!service?.online,
     videoUrl: b.service_id ? videoLinks.get(b.service_id) ?? null : null,
+    ...cancellationOf(b as unknown as Record<string, unknown>),
+  };
+}
+
+function cancellationOf(b: Record<string, unknown>): Pick<AgendaBooking, 'cancelledAt' | 'cancelledBy'> {
+  const at = typeof b.cancelled_at === 'string' ? new Date(b.cancelled_at) : null;
+  return {
+    cancelledAt: at && !Number.isNaN(at.getTime()) ? at : null,
+    cancelledBy: typeof b.cancelled_by === 'string' ? b.cancelled_by : null,
+  };
+}
+
+export function toAgendaGuarantee(r: Record<string, unknown>): AgendaGuarantee {
+  const str = (v: unknown) => (typeof v === 'string' ? v : null);
+  const amount = Number(r.fee_amount);
+  return {
+    paymentMethodId: str(r.stripe_payment_method_id),
+    consentAt: str(r.consent_at),
+    policy: r.policy ?? null,
+    feeStatus: str(r.fee_status),
+    feeAttempts: Number(r.fee_attempts) || 0,
+    feeKind: str(r.fee_kind),
+    feeAmount: r.fee_amount == null || !Number.isFinite(amount) ? null : amount,
+    feeChargedAt: str(r.fee_charged_at),
+    feeFailureCode: str(r.fee_failure_code),
+    disputeStatus: str(r.dispute_status),
   };
 }
 
@@ -167,10 +198,18 @@ export const agendaApi: AgendaApi = {
     ]);
     // Extras: what each booking chose, and what each service offers. Optional reads (empty
     // before the add-ons migration is applied): a failure never hides the calendar.
-    const [bookingAddonsRes, addonsByService] = await Promise.all([
+    const [bookingAddonsRes, addonsByService, guaranteesRes] = await Promise.all([
       db.from('booking_addons').select('booking_id, addon_id, name, price, duration_minutes').eq('profile_id', profileId).order('created_at', { ascending: true }),
       fetchAddonsByService(db, profileId, { activeOnly: true }),
+      // Cards on file and fees (optional: empty before the no-show migration is applied).
+      db.from('booking_guarantees')
+        .select('booking_id, stripe_payment_method_id, consent_at, policy, fee_status, fee_attempts, fee_kind, fee_amount, fee_charged_at, fee_failure_code, dispute_status')
+        .eq('profile_id', profileId),
     ]);
+    const guaranteeByBooking = new Map<string, AgendaGuarantee>();
+    for (const r of (guaranteesRes.data ?? []) as Record<string, unknown>[]) {
+      guaranteeByBooking.set(String(r.booking_id), toAgendaGuarantee(r));
+    }
     if (bookingsRes.error) throw bookingsRes.error;
 
     const serviceRows = (servicesRes.data ?? []) as DbServiceRow[];
@@ -207,6 +246,7 @@ export const agendaApi: AgendaApi = {
       .filter((b): b is AgendaBooking => b !== null)
       .map((b) => (noteByBooking.has(b.id) ? { ...b, note: noteByBooking.get(b.id) } : b))
       .map((b) => (addonsByBooking.has(b.id) ? { ...b, addons: addonsByBooking.get(b.id) } : b))
+      .map((b) => (guaranteeByBooking.has(b.id) ? { ...b, guarantee: guaranteeByBooking.get(b.id) } : b))
       .map((b) => {
         const about = noteByClient.get(clientKey(b));
         return about ? { ...b, clientNote: about } : b;
@@ -282,9 +322,13 @@ export const agendaApi: AgendaApi = {
     if (error) throw error;
   },
 
-  async cancel(id) {
-    const { error } = await cancelBooking(id);
+  async cancel(id, by = 'pro') {
+    const { error } = await updateBooking(id, { status: 'cancelled', cancelled_by: by });
     if (error) throw error;
+  },
+
+  async chargeFee(bookingId, kind) {
+    return chargeBookingFee(bookingId, kind);
   },
 
   async complete(id) {

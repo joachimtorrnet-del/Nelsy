@@ -157,6 +157,10 @@ export async function ensureConnectAccount(input: EnsureAccountInput): Promise<E
       settings: {
         payouts: {
           schedule: { interval: 'manual' as const },
+          // Let Stripe debit her bank account if her balance goes negative (refunds, lost disputes on
+          // fees she charged). On Express this is already Stripe's default; set explicitly so it never
+          // depends on a default. Nelsy (the platform) is liable for negative balances on these accounts.
+          debit_negative_balances: true,
         },
       },
     }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { saveSetupState } from '../../lib/setup';
+import NoShowProtectionSection from './NoShowProtectionSection';
 
 const DAYS = [
   { label: 'Monday', value: 1 },
@@ -264,6 +265,8 @@ export default function AvailabilitySection({ profileId }: { profileId: string }
       >
         {saving ? 'Saving…' : 'Save'}
       </button>
+
+      <NoShowProtectionSection profileId={profileId} windowHours={changeHours === -1 ? undefined : changeHours} />
     </div>
   );
 }

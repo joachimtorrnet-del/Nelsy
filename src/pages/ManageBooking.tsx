@@ -208,8 +208,20 @@ export default function ManageBooking() {
 
       {mode === 'view' && !cancelled && !booking.can_change && booking.blocked && (
         <p className="mt-5 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
-          {blockedText[booking.blocked] ?? blockedText.not_confirmed}
+          {booking.can_cancel_late && booking.late_cancel_fee
+            ? `Changes close ${booking.cutoff_hours} hours before the appointment. You can still cancel, but under the policy you accepted, ${booking.studio} may charge a late cancellation fee of ${booking.late_cancel_fee} to your card.`
+            : blockedText[booking.blocked] ?? blockedText.not_confirmed}
         </p>
+      )}
+
+      {mode === 'view' && !cancelled && !booking.can_change && booking.can_cancel_late && (
+        <button
+          type="button"
+          onClick={() => { setMode('cancel'); setError(null); }}
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-2xl text-base font-semibold text-red-600 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+        >
+          Cancel anyway
+        </button>
       )}
 
       {mode === 'view' && (cancelled || !booking.can_change) && studioHref && (
@@ -228,6 +240,11 @@ export default function ManageBooking() {
             Your time goes back to {booking.studio}'s calendar.
             {booking.has_deposit && ` Your deposit is not refunded automatically: ${booking.studio} decides.`}
           </p>
+          {booking.can_cancel_late && booking.late_cancel_fee && !booking.can_change && (
+            <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+              This is a late cancellation: a fee of {booking.late_cancel_fee} may be charged to the card you saved.
+            </p>
+          )}
           {error && <p className="mt-3 text-sm text-red-600" role="alert">{error}</p>}
           <div className="mt-5 space-y-3">
             <button

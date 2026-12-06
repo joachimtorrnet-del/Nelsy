@@ -16,6 +16,10 @@ export interface ManagedBooking {
   blocked: ManageBlocked | null;
   cutoff_hours: number;
   has_deposit: boolean;
+  /** Inside the window with a card on file and a late-cancellation fee: she can still cancel, with a warning. */
+  can_cancel_late?: boolean;
+  /** The fee that may be charged then, formatted (e.g. "$20.00"). */
+  late_cancel_fee?: string | null;
 }
 
 export type ManageResult =

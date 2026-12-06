@@ -9,6 +9,8 @@ import type { FormEvent } from 'react';
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js';
 import { Loader2 } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
+import { PolicyConsent } from './booking/PolicyConsent';
+import type { PublicPolicy } from '@/lib/noShow';
 
 interface PaymentFormProps {
   amount: number;
@@ -17,21 +19,47 @@ interface PaymentFormProps {
   accentText?: string;
   bookingId: string | null;
   onSuccess: () => void;
+  /**
+   * No-show protection on a deposit offer: the policy is shown with a required checkbox, and her consent
+   * is recorded server-side (onConsent) before the payment is confirmed.
+   */
+  consent?: { policy: PublicPolicy; onConsent: () => Promise<void> };
 }
 
-export default function PaymentForm({ amount, accent = '#F52B8C', accentText = '#FFFFFF', bookingId, onSuccess }: PaymentFormProps) {
+export default function PaymentForm({ amount, accent = '#F52B8C', accentText = '#FFFFFF', bookingId, onSuccess, consent }: PaymentFormProps) {
   const formatCurrency = useMoney();
   const stripe = useStripe();
   const elements = useElements();
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [expressAvailable, setExpressAvailable] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [showTick, setShowTick] = useState(false);
+  const needsConsent = !!consent && !agreed;
+
+  /** Records her consent once, before any confirmation. False when it could not be saved. */
+  const giveConsent = async (): Promise<boolean> => {
+    if (!consent) return true;
+    try {
+      await consent.onConsent();
+      return true;
+    } catch {
+      setErrorMessage('Something went wrong. Please try again.');
+      return false;
+    }
+  };
 
   const confirmPayment = async () => {
     if (!stripe || !elements) return;
+    if (needsConsent) { setShowTick(true); return; }
     setIsProcessing(true);
     setErrorMessage(null);
     try {
+      if (consent) {
+        const { error: invalid } = await elements.submit();
+        if (invalid) { setErrorMessage(invalid.message ?? 'Payment failed'); return; }
+        if (!(await giveConsent())) return;
+      }
       const { error, paymentIntent } = await stripe.confirmPayment({
         elements,
         confirmParams: { return_url: `${window.location.origin}/booking-confirmed${bookingId ? `?booking_id=${bookingId}` : ''}` },
@@ -56,6 +84,7 @@ export default function PaymentForm({ amount, accent = '#F52B8C', accentText = '
     setIsProcessing(true);
     setErrorMessage(null);
     try {
+      if (!(await giveConsent())) { event.paymentFailed({ reason: 'fail' }); return; }
       const { error, paymentIntent } = await stripe.confirmPayment({
         elements,
         confirmParams: { return_url: `${window.location.origin}/booking-confirmed${bookingId ? `?booking_id=${bookingId}` : ''}` },
@@ -82,8 +111,17 @@ export default function PaymentForm({ amount, accent = '#F52B8C', accentText = '
 
   return (
     <div className="space-y-4">
-      {/* Apple Pay / Google Pay */}
-      <ExpressCheckoutElement
+      {consent && (
+        <PolicyConsent
+          policy={consent.policy}
+          agreed={agreed}
+          onChange={(v) => { setAgreed(v); if (v) setShowTick(false); }}
+          showError={showTick}
+        />
+      )}
+
+      {/* Apple Pay / Google Pay (only once the policy is accepted, when there is one) */}
+      {!needsConsent && <ExpressCheckoutElement
         onConfirm={handleExpressConfirm}
         onReady={({ availablePaymentMethods }) => {
           setExpressAvailable(
@@ -100,10 +138,10 @@ export default function PaymentForm({ amount, accent = '#F52B8C', accentText = '
           buttonHeight: 48,
           layout: { maxColumns: 1, maxRows: 2, overflow: 'auto' },
         }}
-      />
+      />}
 
       {/* Separator — only shown when express methods are available */}
-      {expressAvailable && (
+      {expressAvailable && !needsConsent && (
         <div className="flex items-center gap-3">
           <div className="flex-1 h-px bg-gray-200" />
           <span className="text-xs text-gray-400 font-medium">or by card</span>

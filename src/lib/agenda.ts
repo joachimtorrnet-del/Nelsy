@@ -34,6 +34,26 @@ export interface AgendaBooking {
   clientNote?: string;
   /** Extras chosen on this booking (copied at booking time). Already included in price and duration. */
   addons?: BookingAddon[];
+  /** When the booking was cancelled, and by whom ('client' | 'pro' | 'system'). */
+  cancelledAt?: Date | null;
+  cancelledBy?: string | null;
+  /** Card on file (no-show protection) and the fee charged on it, when the client saved a card. */
+  guarantee?: AgendaGuarantee;
+}
+
+/** booking_guarantees as the agenda needs it. Written server-side only. */
+export interface AgendaGuarantee {
+  paymentMethodId: string | null;
+  consentAt: string | null;
+  /** Policy snapshot she accepted (see supabase/functions/_shared/no-show-fees.ts). */
+  policy: unknown;
+  feeStatus: string | null;
+  feeAttempts: number;
+  feeKind: string | null;
+  feeAmount: number | null;
+  feeChargedAt: string | null;
+  feeFailureCode: string | null;
+  disputeStatus: string | null;
 }
 
 export interface AgendaService {

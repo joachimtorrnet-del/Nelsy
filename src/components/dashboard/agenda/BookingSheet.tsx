@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  CalendarClock, Check, ChevronRight, Copy, Loader2, Mail, MapPin, MessageSquare, Phone, RotateCcw, UserRound, UserX, Video, XCircle,
+  CalendarClock, Check, ChevronRight, Copy, CreditCard, Loader2, Mail, MapPin, MessageSquare, Phone, RotateCcw, UserRound, UserX, Video, XCircle,
 } from 'lucide-react';
 import Sheet from './Sheet';
 import BookingPaymentPanel from '../BookingPaymentPanel';
@@ -13,6 +13,8 @@ import type { AgendaBooking } from '../../../lib/agenda';
 import type { AgendaApi } from '../../../lib/agendaApi';
 import { formatMoney } from '../../../lib/currency';
 import { isValidVideoUrl } from '../../../lib/onlineSessions';
+import { feeEligibility } from '../../../lib/noShow';
+import type { FeeKind } from '../../../lib/noShow';
 
 interface BookingSheetProps {
   booking: AgendaBooking | null;
@@ -31,7 +33,9 @@ interface BookingSheetProps {
   onViewClient?: (booking: AgendaBooking) => void;
 }
 
-type Mode = 'view' | 'reschedule' | 'cancel' | 'noshow' | 'checkout';
+type Mode = 'view' | 'reschedule' | 'cancel' | 'noshow' | 'checkout' | 'fee';
+
+const FEE_LABEL: Record<FeeKind, string> = { no_show_fee: 'no-show fee', late_cancel_fee: 'late-cancellation fee' };
 
 const FIELD = 'h-12 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-base text-[#1A1A1A] transition focus:border-[#1A1A1A] focus:outline-none focus:ring-1 focus:ring-[#1A1A1A]';
 const PRIMARY = 'flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1A1A] px-5 text-[15px] font-semibold text-white transition hover:opacity-90 active:scale-[0.99] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2';
@@ -54,6 +58,8 @@ export default function BookingSheet({
   const [time, setTime] = useState('');
   const [note, setNote] = useState('');
   const [noteBusy, setNoteBusy] = useState(false);
+  const [feeKind, setFeeKind] = useState<FeeKind>('no_show_fee');
+  const [cancelBy, setCancelBy] = useState<'pro' | 'client'>('pro');
 
   const openId = booking?.id;
   const savedNote = booking?.note ?? '';
@@ -65,6 +71,7 @@ export default function BookingSheet({
     setCopied(false);
     setRecording(false);
     setBusy(false);
+    setCancelBy('pro');
   }, [openId]);
 
   const b = shown;
@@ -91,6 +98,41 @@ export default function BookingSheet({
   const started = b.start <= now;
   const videoOk = !!b.videoUrl && isValidVideoUrl(b.videoUrl);
   const firstName = b.clientName.trim().split(/\s+/)[0] || 'your client';
+
+  // Card on file: which fee can be charged now (same rules as the server, which checks again).
+  const g = b.guarantee;
+  const feeFor = (kind: FeeKind) => feeEligibility({
+    kind,
+    now,
+    booking: { status: b.status, start: b.start, cancelledAt: b.cancelledAt ?? null, cancelledBy: b.cancelledBy ?? null },
+    guarantee: g ? { paymentMethodId: g.paymentMethodId, consentAt: g.consentAt, policy: g.policy, feeStatus: g.feeStatus, feeAttempts: g.feeAttempts } : null,
+  });
+  const noShowFee = feeFor('no_show_fee');
+  const lateFee = feeFor('late_cancel_fee');
+  const chargeable = ([['no_show_fee', noShowFee], ['late_cancel_fee', lateFee]] as const)
+    .flatMap(([kind, e]) => (e.ok ? [{ kind, amount: e.amount, currency: e.currency }] : []));
+  const feeInModal = mode === 'fee' ? chargeable.find((c) => c.kind === feeKind) : undefined;
+  const hasCard = !!g?.paymentMethodId && !!g.consentAt;
+
+  const chargeFee = async (kind: FeeKind) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await api.chargeFee(b.id, kind);
+      await onChanged();
+      if (result.ok) {
+        onToast(`Fee charged: ${formatMoney(result.amount, result.currency || currency)}`);
+        onClose();
+      } else {
+        setError(result.message);
+      }
+    } catch (err) {
+      console.error('Charging the fee failed:', err);
+      setError('The fee could not be charged. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const run = async (action: () => Promise<unknown>, success: string, closeAfter = true) => {
     setBusy(true);
@@ -173,7 +215,7 @@ export default function BookingSheet({
       <button
         type="button"
         disabled={busy}
-        onClick={() => void run(() => api.cancel(b.id), 'Booking cancelled')}
+        onClick={() => void run(() => api.cancel(b.id, cancelBy), 'Booking cancelled')}
         className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-red-600 px-5 text-[15px] font-semibold text-white transition hover:bg-red-700 active:scale-[0.99] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
       >
         {busy && <Loader2 className="h-4 w-4 animate-spin" />} Cancel booking
@@ -195,6 +237,18 @@ export default function BookingSheet({
     <button type="button" className={PRIMARY} disabled={busy} onClick={() => void run(() => api.confirm(b.id), 'Booking confirmed')}>
       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Confirm booking
     </button>
+  ) : mode === 'fee' ? (
+    <div className="flex gap-3">
+      <button type="button" className={SECONDARY} onClick={() => { setMode('view'); setError(null); }} disabled={busy}>Back</button>
+      <button
+        type="button"
+        className={PRIMARY}
+        disabled={busy || !feeInModal}
+        onClick={() => feeInModal && void chargeFee(feeInModal.kind)}
+      >
+        {busy && <Loader2 className="h-4 w-4 animate-spin" />} Charge {feeInModal ? formatMoney(feeInModal.amount, feeInModal.currency) : ''}
+      </button>
+    </div>
   ) : mode === 'checkout' ? (
     <button type="button" className={SECONDARY} onClick={() => { setMode('view'); setError(null); }} disabled={busy}>Back</button>
   ) : active && started ? (
@@ -214,7 +268,7 @@ export default function BookingSheet({
     <Sheet
       open={!!booking}
       onClose={onClose}
-      title={mode === 'checkout' ? 'Checkout' : mode === 'reschedule' ? 'Move this booking' : mode === 'cancel' ? 'Cancel this booking?' : mode === 'noshow' ? `${firstName === 'your client' ? 'Your client' : firstName} did not come?` : b.clientName || 'Client'}
+      title={mode === 'fee' ? `Charge the ${FEE_LABEL[feeKind]}?` : mode === 'checkout' ? 'Checkout' : mode === 'reschedule' ? 'Move this booking' : mode === 'cancel' ? 'Cancel this booking?' : mode === 'noshow' ? `${firstName === 'your client' ? 'Your client' : firstName} did not come?` : b.clientName || 'Client'}
       eyebrow={mode === 'view' ? (
         <span className="inline-flex items-center gap-1.5">
           <span className={`h-2 w-2 rounded-full ${tone.dot}`} aria-hidden="true" />
@@ -264,6 +318,26 @@ export default function BookingSheet({
             Nelsy does not message {firstName}, so tell them yourself.
             {payment.paid > 0 && ` The ${formatMoney(payment.paid, currency)} already paid is not refunded automatically.`}
           </p>
+          <fieldset className="pt-1">
+            <legend className="mb-2 text-sm font-semibold text-[#1A1A1A]">Who is cancelling?</legend>
+            <div className="grid grid-cols-2 gap-2.5">
+              {([['pro', 'I am'], ['client', `${firstName === 'your client' ? 'The client' : firstName} asked`]] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={cancelBy === value}
+                  onClick={() => setCancelBy(value)}
+                  className={`min-h-[48px] rounded-2xl border px-3 text-[15px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] ${cancelBy === value ? 'border-[#1A1A1A] bg-gray-50 text-[#1A1A1A]' : 'border-gray-200 text-gray-600'}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {hasCard && cancelBy === 'client' && (
+              <p className="mt-2 text-[13px] text-gray-500">A card is on file. If this is inside your late-cancellation window, you can charge your fee next.</p>
+            )}
+          </fieldset>
           {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
         </div>
       )}
@@ -303,6 +377,25 @@ export default function BookingSheet({
         </div>
       )}
 
+      {mode === 'fee' && (
+        <div className="space-y-4 pt-1">
+          <div className="rounded-2xl bg-gray-50 p-4 text-center">
+            <p className="text-sm text-gray-500">{FEE_LABEL[feeKind].charAt(0).toUpperCase() + FEE_LABEL[feeKind].slice(1)}</p>
+            <p className="mt-0.5 text-[34px] font-bold leading-tight tracking-tight text-[#1A1A1A]">
+              {feeInModal ? formatMoney(feeInModal.amount, feeInModal.currency) : '...'}
+            </p>
+            {payment.paid > 0 && <p className="mt-0.5 text-[13px] text-gray-500">The {formatMoney(payment.paid, currency)} already paid is counted.</p>}
+          </div>
+          <p className="text-[15px] leading-relaxed text-gray-600">
+            Charged now to the card {firstName === 'your client' ? 'your client' : firstName} saved when booking, under the policy she accepted. She gets an email with the amount, the reason and that policy.
+          </p>
+          <p className="text-[13px] leading-relaxed text-gray-500">
+            Only charge when it really applies. She can dispute it with her bank; a lost dispute and its fees come out of your payouts.
+          </p>
+          {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
+        </div>
+      )}
+
       {mode === 'noshow' && (
         <div className="space-y-3 pt-1 text-[15px] leading-relaxed text-gray-600">
           <p>
@@ -310,7 +403,9 @@ export default function BookingSheet({
             The booking stays in your calendar, marked as a no-show.
           </p>
           <p>
-            {payment.paid > 0
+            {noShowFee.ok
+              ? 'A card is on file: you can charge your no-show fee from the booking afterwards.'
+              : payment.paid > 0
               ? `You keep the ${formatMoney(payment.paid, currency)} already paid. Nothing is refunded and nothing more is charged.`
               : 'Nothing was paid online for this booking, so nothing is charged.'}
             {' '}You can undo this later.
@@ -407,6 +502,7 @@ export default function BookingSheet({
                 </div>
               )}
             </dl>
+            {g && <FeeStatusLine guarantee={g} hasCard={hasCard} />}
             {b.status !== 'cancelled' && b.status !== 'refunded' && payment.state !== 'free' && !recording && (
               <button
                 type="button"
@@ -474,6 +570,14 @@ export default function BookingSheet({
                 <ChevronRight className="h-4 w-4 text-orange-200" aria-hidden="true" />
               </button>
             )}
+            {chargeable.map((c) => (
+              <button key={c.kind} type="button" onClick={() => { setError(null); setFeeKind(c.kind); setMode('fee'); }}
+                className="flex min-h-[52px] w-full items-center gap-3 px-4 text-left text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none">
+                <CreditCard className="h-5 w-5 text-gray-400" aria-hidden="true" />
+                <span className="flex-1">Charge {FEE_LABEL[c.kind]} · {formatMoney(c.amount, c.currency)}</span>
+                <ChevronRight className="h-4 w-4 text-gray-300" aria-hidden="true" />
+              </button>
+            ))}
             {b.status === 'no_show' && (
               <button type="button" disabled={busy} onClick={() => void run(() => api.undoNoShow(b.id), 'No-show undone', false)}
                 className="flex min-h-[52px] w-full items-center gap-3 px-4 text-left text-[15px] font-semibold text-[#1A1A1A] transition hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none disabled:opacity-40">
@@ -493,5 +597,38 @@ export default function BookingSheet({
         </div>
       )}
     </Sheet>
+  );
+}
+
+/** Card on file and fee state of a booking, in one line under the money. */
+function FeeStatusLine({ guarantee: g, hasCard }: { guarantee: NonNullable<AgendaBooking['guarantee']>; hasCard: boolean }) {
+  const label = g.feeKind === 'late_cancel_fee' ? 'Late-cancellation fee' : 'No-show fee';
+  const amount = g.feeAmount != null ? ` ${formatMoney(g.feeAmount, (g.policy as { currency?: string } | null)?.currency ?? 'EUR')}` : '';
+  let text: string;
+  let tone = 'text-gray-500';
+  if (g.disputeStatus) {
+    text = g.disputeStatus === 'won' ? `${label} disputed, then confirmed by the bank.` : g.disputeStatus === 'lost' ? `${label} disputed and refunded by the bank.` : `${label} disputed by the client. The bank is reviewing it.`;
+    tone = g.disputeStatus === 'won' ? 'text-gray-500' : 'text-amber-700';
+  } else if (g.feeStatus === 'succeeded') {
+    text = `${label} charged:${amount}.`;
+    tone = 'text-green-700';
+  } else if (g.feeStatus === 'refunded') {
+    text = `${label} refunded.`;
+  } else if (g.feeStatus === 'processing') {
+    text = `${label} being charged.`;
+  } else if (g.feeStatus === 'failed') {
+    text = g.feeFailureCode === 'authentication_required'
+      ? `${label} not charged: her bank asked for her approval.`
+      : `${label} not charged: the card was declined.`;
+    tone = 'text-red-600';
+  } else if (hasCard) {
+    text = 'Card on file for your no-show policy.';
+  } else {
+    text = 'No card saved: the client did not finish the card step.';
+  }
+  return (
+    <p className={`mt-2 flex items-center gap-1.5 text-[13px] ${tone}`} data-testid="fee-status">
+      <CreditCard className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" /> {text}
+    </p>
   );
 }

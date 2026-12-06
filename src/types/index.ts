@@ -1,4 +1,5 @@
 import type { ServiceAddon } from '@/lib/addons';
+import type { FeeSettings } from '@/lib/noShow';
 
 export interface Service {
   id: string;
@@ -74,6 +75,8 @@ export interface Merchant {
   color_background?: string;
   font_family?: string;
   timezone?: string;
+  /** No-show protection settings, only when she asks clients for a card (and Stripe is ready). */
+  noShow?: FeeSettings;
 }
 
 export interface Booking {

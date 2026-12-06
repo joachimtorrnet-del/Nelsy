@@ -2,12 +2,13 @@ import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'npm:stripe@13.11.0'
 import { PostHog } from 'npm:posthog-node'
-import { sendEmail, esc, row, layout } from '../_shared/email.ts'
-import { fetchOnlineSession, onlineSessionRows, onlineSessionNote } from '../_shared/online-session.ts'
-import { notifyPro, newBookingMessage, pushFeatureEnabled } from '../_shared/push.ts'
-import { manageUrlFor, manageLinkHtml } from '../_shared/manage-link.ts'
-import { bookingTotals, parseAddonIds, resolveAddons, serviceWithAddonsLabel } from '../_shared/addons.ts'
+import { bookingTotals, parseAddonIds, resolveAddons } from '../_shared/addons.ts'
 import type { AvailableAddon } from '../_shared/addons.ts'
+import { sendOnArrivalConfirmation } from '../_shared/on-arrival-confirmation.ts'
+import {
+  buildPolicySnapshot, computeFee, feeSettingsFromProfile, normalizeLang, parseSnapshot, protectionApplies, publicPolicy,
+} from '../_shared/no-show-fees.ts'
+import type { PolicySnapshot } from '../_shared/no-show-fees.ts'
 
 // ── Stripe client ─────────────────────────────────────────────────────────────
 
@@ -211,6 +212,33 @@ serve(async (req) => {
       )
     }
 
+    // ── 5c. No-show protection (card on file) ─────────────────────────────────
+    // Read apart from the profile above so a booking never fails if these columns are missing.
+    // Only pay-on-arrival and deposit offers; the fee is computed on the booked price (with extras).
+    let protectedPolicy: PolicySnapshot | null = null
+    const connectReady = !!(profile.stripe_onboarding_complete && profile.stripe_account_id)
+    if (connectReady && (paymentMode === 'on_arrival' || paymentMode === 'deposit')) {
+      const { data: feeRow, error: feeErr } = await supabase
+        .from('profiles')
+        .select('full_name, salon_name, cancellation_hours, noshow_protection_enabled, noshow_fee_type, noshow_fee_value, noshow_fee_enabled, late_cancel_fee_enabled')
+        .eq('id', profileId)
+        .maybeSingle()
+      if (feeErr) console.error('[no_show] settings unavailable, booking goes on without a card:', feeErr.message)
+      const settings = feeSettingsFromProfile(feeRow)
+      const deposit = paymentMode === 'deposit' ? dbDeposit : 0
+      const amounts = computeFee(settings, { price: bookingPrice, deposit, currency })
+      if (feeRow && protectionApplies(settings, { paymentMode, connectReady, amounts })) {
+        protectedPolicy = buildPolicySnapshot({
+          settings, amounts, price: bookingPrice, deposit, currency,
+          paymentMode: paymentMode as 'on_arrival' | 'deposit',
+          lang: normalizeLang(body.policy_language),
+          studioName: String(feeRow.salon_name || feeRow.full_name || ''),
+          now: new Date(),
+        })
+      }
+    }
+    const holdsCard = protectedPolicy !== null
+
     // ── 6. Timezone-aware availability checks ─────────────────────────────────
     const tz = (profile.timezone as string | null) ?? 'Europe/Paris'
     if (!profile.timezone) {
@@ -266,7 +294,7 @@ serve(async (req) => {
 
     const { data: existingBooking } = await supabase
       .from('bookings')
-      .select('id, stripe_payment_intent_id, status, expires_at, booking_session_token, price_total, duration_minutes')
+      .select('id, stripe_payment_intent_id, status, expires_at, booking_session_token, price_total, duration_minutes, payment_mode')
       .eq('profile_id', profileId)
       .eq('booking_datetime', bookingDt.toISOString())
       .not('status', 'in', '("cancelled","no_show","expired")')
@@ -312,15 +340,50 @@ serve(async (req) => {
           const pi = await stripe.paymentIntents.retrieve(existingBooking.stripe_payment_intent_id)
           const reusable = ['requires_payment_method', 'requires_confirmation', 'requires_action']
           if (reusable.includes(pi.status)) {
+            const { data: g } = await supabase.from('booking_guarantees').select('policy').eq('booking_id', existingBooking.id).maybeSingle()
+            const policy = parseSnapshot(g?.policy)
             return jsonResponse({
               client_secret: pi.client_secret,
               payment_intent_id: pi.id,
               booking_id: existingBooking.id,
               booking_session_token: existingBooking.booking_session_token,
+              ...(policy ? { policy: publicPolicy(policy) } : {}),
             })
           }
         } catch {
           // Intent expired on Stripe's side — fall through to create a new booking
+        }
+      }
+
+      // Same session coming back to a pay-on-arrival booking that waits for its card: give back the
+      // same SetupIntent instead of refusing the slot.
+      if (
+        !isExpiredPending && existingBooking.status === 'pending' && !existingBooking.stripe_payment_intent_id &&
+        sessionToken && sessionToken === existingBooking.booking_session_token && profile.stripe_account_id
+      ) {
+        const { data: g } = await supabase
+          .from('booking_guarantees')
+          .select('stripe_setup_intent_id, policy')
+          .eq('booking_id', existingBooking.id)
+          .maybeSingle()
+        const policy = parseSnapshot(g?.policy)
+        if (g?.stripe_setup_intent_id && policy) {
+          try {
+            const si = await stripe.setupIntents.retrieve(g.stripe_setup_intent_id, {}, { stripeAccount: profile.stripe_account_id as string })
+            if (['requires_payment_method', 'requires_confirmation', 'requires_action'].includes(si.status)) {
+              return jsonResponse({
+                client_secret: si.client_secret,
+                booking_id: existingBooking.id,
+                booking_session_token: existingBooking.booking_session_token,
+                payment_required: false,
+                setup_required: true,
+                stripe_account_id: profile.stripe_account_id,
+                policy: publicPolicy(policy),
+              })
+            }
+          } catch {
+            // SetupIntent gone: the slot stays taken until the hold expires
+          }
         }
       }
 
@@ -364,9 +427,10 @@ serve(async (req) => {
         nelsy_fee: 0,
         currency,
         payment_mode: paymentMode,
-        // Nothing to pay online: the appointment is confirmed straight away
-        status: payOnArrival ? 'confirmed' : 'pending',
-        expires_at: payOnArrival ? null : expiresAt,
+        // Nothing to pay online: the appointment is confirmed straight away, unless a card must be
+        // saved first (no-show protection): then it waits for the card like a payment would.
+        status: payOnArrival && !holdsCard ? 'confirmed' : 'pending',
+        expires_at: payOnArrival && !holdsCard ? null : expiresAt,
         booking_session_token: newSessionToken,
       })
       .select('id')
@@ -403,77 +467,84 @@ serve(async (req) => {
       }
     }
 
-    if (payOnArrival) {
-      // No Stripe payment means no webhook: send the confirmation emails here.
-      // Email failures must never fail a booking that is already confirmed.
-      try {
-        const [{ data: pro }, { data: svc }, online] = await Promise.all([
-          supabase.from('profiles').select('email, full_name, salon_name, slug').eq('id', profileId).single(),
-          supabase.from('services').select('name, on_arrival_methods').eq('id', serviceId).single(),
-          // Display only (video call badge + link). Best-effort, never affects the booking.
-          fetchOnlineSession(supabase, serviceId),
-        ])
-        const when = new Intl.DateTimeFormat('en-US', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: tz }).format(bookingDt)
-        const amount = new Intl.NumberFormat('en-US', { style: 'currency', currency: currency.toUpperCase(), minimumFractionDigits: isZeroDecimal ? 0 : 2 }).format(bookingPrice)
-        const methods = Array.isArray(svc?.on_arrival_methods) && svc.on_arrival_methods.length
-          ? svc.on_arrival_methods.map((m: string) => (m === 'cash' ? 'Cash' : m === 'card' ? 'Card' : m)).join(' or ')
-          : 'At the studio'
-        const proName = esc(pro?.salon_name || pro?.full_name || 'your beauty pro')
-        const serviceName = esc(serviceWithAddonsLabel(svc?.name ?? 'Your appointment', chosenAddons.map((a) => a.name)))
-        const clientName = esc(bd.client_name)
-        const payWhere = online.online ? 'To pay at the session' : 'To pay at the studio'
-        // Private link to cancel or move the appointment. Never throws; empty when unavailable.
-        const manageHtml = manageLinkHtml(await manageUrlFor(supabase, booking.id))
-
-        await Promise.all([
-          sendEmail(
-            String(bd.client_email).trim(),
-            `Booking confirmed: ${svc?.name ?? 'your appointment'} with ${pro?.salon_name || pro?.full_name || 'your beauty pro'}`,
-            layout(
-              'Your booking is confirmed',
-              `With ${proName}. Nothing to pay now: you pay at the appointment.`,
-              row('Service', serviceName) + row('When', esc(when)) + onlineSessionRows(online, tz, bookingDt, 'client') + row(payWhere, esc(amount)) + row('Payment', esc(methods), true),
-              onlineSessionNote(online, 'client', pro?.salon_name || pro?.full_name || 'your pro') + manageHtml +
-                (pro?.slug ? `<div style="text-align:center"><a href="https://getnelsy.com/${encodeURIComponent(pro.slug)}" style="color:#F52B8C;font-weight:600">View ${proName}&rsquo;s page</a></div>` : ''),
-            ),
-          ),
-          pro?.email
-            ? sendEmail(
-                pro.email,
-                `New booking: ${String(bd.client_name).trim().slice(0, 60)}, ${svc?.name ?? 'appointment'}`,
-                layout(
-                  'New booking',
-                  'Pay on arrival: collect the payment at the appointment and record it in Nelsy.',
-                  row('Client', clientName) + row('Service', serviceName) + row('When', esc(when)) + onlineSessionRows(online, tz, bookingDt, 'pro') + row('To collect', esc(amount)) + row('Client phone', esc(bd.client_phone || 'Not given'), true),
-                  onlineSessionNote(online, 'pro') + `<div style="text-align:center"><a href="https://getnelsy.com/dashboard" style="display:inline-block;background:#F52B8C;color:#ffffff;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none">View in dashboard</a></div>`,
-                ),
-              )
-            : Promise.resolve(),
-        ])
-      } catch (emailErr) {
-        console.error('[on_arrival] confirmation emails failed', emailErr)
-      }
-
-      // Push to the pro's phone. After the booking insert and the emails; never affects the
-      // response. Off until PUSH_ENABLED is set (docs/mobile/push-notifications.md).
-      if (pushFeatureEnabled(Deno.env.get('PUSH_ENABLED'))) {
-        try {
-          const { data: pushSvc } = await supabase.from('services').select('name').eq('id', serviceId).maybeSingle()
-          await notifyPro(supabase, profileId, newBookingMessage({
-            clientName: String(bd.client_name),
-            serviceName: pushSvc?.name,
-            bookingDatetime: bookingDt.toISOString(),
-            timezone: tz,
-          }))
-        } catch (pushErr) {
-          console.error('[on_arrival] push failed (non-blocking)', pushErr)
-        }
-      }
+    if (payOnArrival && !holdsCard) {
+      // No Stripe payment means no webhook: send the confirmation emails (and push) here.
+      // Never throws: a booking that is already confirmed must not fail.
+      await sendOnArrivalConfirmation(supabase, {
+        bookingId: booking.id,
+        profileId,
+        serviceId,
+        bookingDt,
+        timezone: tz,
+        currency,
+        bookingPrice,
+        clientName: String(bd.client_name),
+        clientEmail: String(bd.client_email).trim(),
+        clientPhone: String(bd.client_phone ?? ''),
+        addonNames: chosenAddons.map((a) => a.name),
+      })
 
       return jsonResponse({
         booking_id: booking.id,
         booking_session_token: newSessionToken,
         payment_required: false,
+      })
+    }
+
+    // ── 8b. Card on file: a Stripe customer on the pro's connected account ────
+    // Direct charges: the customer, the card and any later fee all live on her connected account.
+    let cardCustomerId: string | null = null
+    if (holdsCard && protectedPolicy) {
+      try {
+        const customer = await stripe.customers.create(
+          {
+            email: String(bd.client_email).trim().toLowerCase().slice(0, 254),
+            name: String(bd.client_name).trim().slice(0, 100),
+            metadata: { booking_id: booking.id, profile_id: profileId },
+          },
+          { idempotencyKey: `booking-customer-${booking.id}`, stripeAccount: profile.stripe_account_id as string },
+        )
+        cardCustomerId = customer.id
+      } catch (stripeErr) {
+        await supabase.from('bookings').update({ status: 'expired' }).eq('id', booking.id)
+        throw stripeErr
+      }
+    }
+
+    if (payOnArrival && holdsCard && protectedPolicy && cardCustomerId) {
+      // Nothing is charged: a SetupIntent saves the card for a possible fee later (off_session).
+      let setupIntent: Stripe.SetupIntent
+      try {
+        setupIntent = await stripe.setupIntents.create(
+          {
+            customer: cardCustomerId,
+            usage: 'off_session',
+            payment_method_types: ['card'],
+            metadata: { booking_id: booking.id, profile_id: profileId, kind: 'booking_card' },
+          },
+          { idempotencyKey: `booking-si-${booking.id}`, stripeAccount: profile.stripe_account_id as string },
+        )
+        const { error: gErr } = await supabase.from('booking_guarantees').insert({
+          booking_id: booking.id,
+          profile_id: profileId,
+          stripe_account_id: profile.stripe_account_id,
+          stripe_customer_id: cardCustomerId,
+          stripe_setup_intent_id: setupIntent.id,
+          policy: protectedPolicy,
+        })
+        if (gErr) throw gErr
+      } catch (err) {
+        await supabase.from('bookings').update({ status: 'expired' }).eq('id', booking.id)
+        throw err
+      }
+      return jsonResponse({
+        client_secret: setupIntent.client_secret,
+        booking_id: booking.id,
+        booking_session_token: newSessionToken,
+        payment_required: false,
+        setup_required: true,
+        stripe_account_id: profile.stripe_account_id,
+        policy: publicPolicy(protectedPolicy),
       })
     }
 
@@ -514,8 +585,13 @@ serve(async (req) => {
             booking_id: booking.id,
             profile_id: profileId,
             client_email: String(bd.client_email).trim(),
+            ...(cardCustomerId ? { card_on_file: '1' } : {}),
           },
-          automatic_payment_methods: { enabled: true },
+          // No-show protection on a deposit offer: the card that pays the deposit is kept for a
+          // possible fee later (cards only, so it can be charged off_session).
+          ...(cardCustomerId
+            ? { customer: cardCustomerId, setup_future_usage: 'off_session' as const, payment_method_types: ['card'] }
+            : { automatic_payment_methods: { enabled: true } }),
         },
         { idempotencyKey, stripeAccount: profile.stripe_account_id as string },
       )
@@ -531,6 +607,18 @@ serve(async (req) => {
       .from('bookings')
       .update({ stripe_payment_intent_id: paymentIntent.id })
       .eq('id', booking.id)
+
+    if (cardCustomerId && protectedPolicy) {
+      const { error: gErr } = await supabase.from('booking_guarantees').insert({
+        booking_id: booking.id,
+        profile_id: profileId,
+        stripe_account_id: profile.stripe_account_id,
+        stripe_customer_id: cardCustomerId,
+        policy: protectedPolicy,
+      })
+      // The deposit can still be paid; without this row the card is simply not usable for a fee.
+      if (gErr) console.error('[no_show] guarantee insert failed:', gErr.message)
+    }
 
     // ── 12. Analytics ─────────────────────────────────────────────────────────
     try {
@@ -566,6 +654,7 @@ serve(async (req) => {
       booking_id: booking.id,
       booking_session_token: newSessionToken,
       payment_required: true,
+      ...(cardCustomerId && protectedPolicy ? { policy: publicPolicy(protectedPolicy) } : {}),
       // Caller must pass this to Stripe.js (loadStripe stripeAccount option) so
       // stripe.confirmPayment() targets the connected account, not the platform.
       stripe_account_id: profile.stripe_account_id,

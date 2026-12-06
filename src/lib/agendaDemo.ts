@@ -122,7 +122,14 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
     },
 
     async confirm(id) { await wait(); setStatus(id, 'confirmed'); },
-    async cancel(id) { await wait(); setStatus(id, 'cancelled'); },
+    async cancel(id, by = 'pro') {
+      await wait();
+      bookings = bookings.map((b) => (b.id === id ? { ...b, status: 'cancelled' as const, cancelledAt: new Date(), cancelledBy: by } : b));
+    },
+    async chargeFee() {
+      await wait();
+      return { ok: false as const, message: 'Fees are not charged in the sandbox.' };
+    },
     async complete(id) { await wait(); setStatus(id, 'completed'); },
     async checkout(_profileId, id, amount, method) {
       await wait();

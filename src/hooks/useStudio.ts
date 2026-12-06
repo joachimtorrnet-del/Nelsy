@@ -4,6 +4,8 @@ import type { DbProfile, DbService } from '@/lib/supabase';
 import type { Merchant, Service } from '@/types';
 import { getMerchantBySlug } from '@/lib/mockData';
 import { attachAddons, fetchAddonsByService } from '@/lib/addonsApi';
+import { noShowFromPublicProfile } from '@/lib/noShow';
+import type { PublicNoShowFields } from '@/lib/noShow';
 
 // ----------------------------------------------------------------
 // Adapters: Supabase DB rows → App types
@@ -53,6 +55,7 @@ export function dbProfileToMerchant(profile: DbProfile, services: DbService[]): 
     color_background: profile.color_background ?? undefined,
     font_family: profile.font_family ?? undefined,
     timezone: profile.timezone ?? undefined,
+    noShow: noShowFromPublicProfile(profile as unknown as PublicNoShowFields),
     services: services.map(dbServiceToService),
   };
 }
