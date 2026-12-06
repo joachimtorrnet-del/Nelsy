@@ -5,6 +5,7 @@
 // pro's timezone (profiles.timezone), never in the device timezone. A "day key" is a
 // calendar date 'YYYY-MM-DD' in that timezone and "minutes" are wall-clock minutes since
 // midnight on that day.
+import type { BookingAddon, ServiceAddon } from './addons';
 
 export type DayKey = string;
 
@@ -31,6 +32,8 @@ export interface AgendaBooking {
   note?: string;
   /** Permanent private note of the pro on this client (set in Customers). */
   clientNote?: string;
+  /** Extras chosen on this booking (copied at booking time). Already included in price and duration. */
+  addons?: BookingAddon[];
 }
 
 export interface AgendaService {
@@ -40,6 +43,8 @@ export interface AgendaService {
   price: number;
   online: boolean;
   active: boolean;
+  /** Active extras offered on this service (manual bookings), in the pro's order. */
+  addons?: ServiceAddon[];
 }
 
 export interface AvailabilityWindow {

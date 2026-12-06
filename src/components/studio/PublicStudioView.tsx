@@ -24,6 +24,7 @@ import type { ProductsTone } from './StudioProducts';
 import { ProductCheckoutModal } from './ProductCheckoutModal';
 import type { PublicProduct } from '@/lib/products';
 import { StudioKit } from './StudioKit';
+import { StudioReviews } from './StudioReviews';
 import { ServiceMenu } from './ServiceMenu';
 import { shouldUseCategoryMenu } from '@/lib/serviceCategories';
 
@@ -111,6 +112,8 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
       )}
       {/* Shop my kit (Creator plan): renders nothing when the pro has no public kit */}
       <StudioKit profileId={merchant.id} tone={tone} isPreview={isPreview} padding={padding} />
+      {/* Client reviews: renders nothing below 3 visible reviews */}
+      <StudioReviews profileId={merchant.id} tone={tone} padding={padding} />
     </>
   );
   const themeTone: ProductsTone = {

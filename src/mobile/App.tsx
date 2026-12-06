@@ -23,7 +23,7 @@ import { track } from '@/lib/analytics';
 import ServiceEditor from './screens/ServiceEditor';
 import Design from './screens/Design';
 import { OfflineBanner, PullToRefresh } from './components/AppChrome';
-import { CustomersScreen, HoursScreen, IncomeScreen, KitScreen, ProductsScreen, ReferralsScreen, StripeSetupScreen } from './screens/WebScreens';
+import { CustomersScreen, HoursScreen, IncomeScreen, KitScreen, ProductsScreen, ReferralsScreen, ReviewsScreen, StripeSetupScreen } from './screens/WebScreens';
 import Audience from './screens/Audience';
 
 function TabShell() {
@@ -113,6 +113,7 @@ function Routed() {
         <Route path="/plan" element={gate(<ApplePlan />)} />
         <Route path="/stripe-setup" element={gate(<StripeSetupScreen />)} />
         <Route path="/referrals" element={gate(<ReferralsScreen />)} />
+        <Route path="/reviews" element={gate(<ReviewsScreen />)} />
         <Route element={gate(<TabShell />)}>
           <Route path="/home" element={<Home />} />
           <Route path="/bookings" element={<Bookings />} />

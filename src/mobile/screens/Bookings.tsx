@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Calendar from '@/pages/dashboard/Calendar';
 import { agendaApi } from '@/lib/agendaApi';
 import { createDemoAgendaApi } from '@/lib/agendaDemo';
+import { createDemoFollowupsApi, followupsApi } from '@/lib/followups';
 import { useProData } from '../hooks/useProData';
 import { TimezoneBanner } from '../components/TimezoneBanner';
 import { DemoBanner } from '../components/ui';
@@ -18,6 +19,7 @@ export default function Bookings() {
   const demo = data?.mode === 'demo';
   const timezone = data?.timezone ?? 'Europe/Paris';
   const api = useMemo(() => (demo ? createDemoAgendaApi({ timezone }) : agendaApi), [demo, timezone]);
+  const followups = useMemo(() => (demo ? createDemoFollowupsApi() : followupsApi), [demo]);
   const profile = useMemo(
     () => (data ? { id: data.profileId, full_name: data.fullName, slug: data.slug, timezone: data.timezone, business_currency: data.currency } : null),
     [data],
@@ -33,6 +35,7 @@ export default function Bookings() {
       <Calendar
         profile={profile}
         api={api}
+        followups={followups}
         onDataChanged={demo ? undefined : () => void refresh()}
         onViewClient={demo ? null : (b) => navigate(`/customers?q=${encodeURIComponent(b.clientName)}`, { state: { from: '/bookings', fromLabel: 'Bookings' } })}
       />

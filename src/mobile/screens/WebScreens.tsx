@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, UserRound } from 'lucide-react';
@@ -9,6 +9,8 @@ import Kit from '@/pages/dashboard/Kit';
 import Revenue from '@/pages/dashboard/Revenue';
 import Referrals from '@/pages/dashboard/Referrals';
 import StripeSettings from '@/pages/dashboard/StripeSettings';
+import Reviews from '@/pages/dashboard/Reviews';
+import { createDemoFollowupsApi } from '@/lib/followups';
 import { openExternal, openExternalAfterWait } from '../lib/native';
 import { WEB_ORIGIN } from '../lib/constants';
 import { useProData } from '../hooks/useProData';
@@ -171,6 +173,19 @@ export function StripeSetupScreen() {
           <StripeSettings inApp openInBrowser={openExternalAfterWait} />
         </div>
       )}
+    </Shell>
+  );
+}
+
+/** Reviews clients left after a visit: same screen as the website. Demo mode shows example reviews. */
+export function ReviewsScreen() {
+  const { data } = useProData();
+  const demoApi = useMemo(() => createDemoFollowupsApi(), []);
+  if (!data) return null;
+  return (
+    <Shell title="Reviews" back="/settings" backLabel="Settings">
+      {data.mode === 'demo' && <div className="pt-3"><DemoBanner /></div>}
+      <Reviews profile={{ id: data.profileId }} api={data.mode === 'demo' ? demoApi : undefined} hideTitle />
     </Shell>
   );
 }

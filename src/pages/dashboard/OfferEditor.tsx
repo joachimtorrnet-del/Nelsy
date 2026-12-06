@@ -18,10 +18,15 @@ import { hasFeature } from '@/lib/plans';
 import { isProductsDemo } from '@/lib/productsDemo';
 import { isValidVideoUrl, fetchVideoLink, saveVideoLink } from '@/lib/onlineSessions';
 import { CategoryField } from '@/components/dashboard/CategoryField';
+import { SERVICE_REBOOK_CHOICES, delayLabel } from '@/lib/followups';
 import { normalizeCategory, readLastCategory, rememberLastCategory } from '@/lib/serviceCategories';
 import type { CategorizedService } from '@/lib/serviceCategories';
 import { TEMPLATE_DEMOS } from '@/lib/templateDemos';
 import type { LocationType } from '@/lib/onlineSessions';
+import ServiceExtrasPicker from '@/components/dashboard/ServiceExtrasPicker';
+import { addonsApi, createDemoAddonsApi } from '@/lib/addonsApi';
+import type { AddonsApi } from '@/lib/addonsApi';
+import { DEMO_ADDONS } from '@/lib/addonsDemo';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -45,6 +50,8 @@ interface ServiceRow {
   on_arrival_methods: OnSiteMethod[] | null;
   // added by migration 20261128_02_online_services (absent until applied)
   location_type?: LocationType | null;
+  // added by migration 20261206_01_client_followups (absent until applied). null = her default, 0 = never
+  rebook_after_days?: number | null;
 }
 
 type PaymentMode = 'on_arrival' | 'deposit' | 'full';
@@ -104,6 +111,14 @@ type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 type ActiveTab = 'thumbnail' | 'checkout' | 'options';
 
 // localStorage is a recovery fallback only — DB is authoritative.
+// Extras of the service: the real library, or an in-memory one in the dev sandbox.
+let sandboxExtrasApi: AddonsApi | null = null;
+function extrasApiFor(sandboxServiceId: string | null): AddonsApi {
+  if (!sandboxServiceId) return addonsApi;
+  sandboxExtrasApi ??= createDemoAddonsApi(DEMO_ADDONS, { [sandboxServiceId]: DEMO_ADDONS.slice(0, 3).map((a) => a.id) });
+  return sandboxExtrasApi;
+}
+
 function localKey(serviceId: string) { return `nelsy_offer_style_${serviceId}`; }
 function cacheLocalStyle(serviceId: string, style: CardStyle) {
   try { localStorage.setItem(localKey(serviceId), style); } catch { /* noop */ }
@@ -446,6 +461,10 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
   const [paymentMode, setPaymentMode] = useState<PaymentMode>('deposit');
   const [onSiteMethods, setOnSiteMethods] = useState<OnSiteMethod[]>(['cash', 'card']);
   const [durationMinutes, setDurationMinutes] = useState(60);
+  // Rebooking reminder delay for this service. Only sent when she changed it, so saving keeps
+  // working before the client follow-ups migration is applied.
+  const [rebookDays, setRebookDays] = useState<number | null>(null);
+  const [rebookTouched, setRebookTouched] = useState(false);
   // New services start in the category she used last (or none)
   const [category, setCategory] = useState(() => (isNew ? readLastCategory() : ''));
   // Her services, for the category picker and the position of a new service
@@ -486,6 +505,7 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
     setPaymentMode(row.payment_mode ?? (row.deposit_amount > 0 ? 'deposit' : 'full'));
     setOnSiteMethods(row.on_arrival_methods?.length ? row.on_arrival_methods : ['cash', 'card']);
     setDurationMinutes(row.duration_minutes ?? 60);
+    setRebookDays(typeof row.rebook_after_days === 'number' ? row.rebook_after_days : null);
     setCategory(normalizeCategory(row.category));
     setIsActive(row.active ?? true);
     setIsFeatured(row.is_featured ?? false);
@@ -563,7 +583,7 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
     setDirty(true);
   }, [name, description, thumbnailUrl, heroUrl, priceTotal, depositAmount, durationMinutes,
       category, isActive, isFeatured, cardStyle, cardSubtitle, cardCta, paymentMode, onSiteMethods,
-      locationType, videoMode, videoUrl]);
+      locationType, videoMode, videoUrl, rebookDays]);
 
   // Warn on unload with unsaved changes
   useEffect(() => {
@@ -679,6 +699,7 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
     // Only send location_type once the column exists (or when it is needed), so saving
     // an in-person service keeps working before the migration is applied.
     if (hasLocationColumn || locationType === 'online') payload.location_type = locationType;
+    if (rebookTouched) payload.rebook_after_days = rebookDays;
 
     const linkToSave = locationType === 'online' && videoMode === 'link' ? videoUrl.trim() : null;
     const syncVideoLink = async (id: string) => {
@@ -1333,9 +1354,33 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
                             {DURATIONS.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
                           </select>
                         </div>
+                        <div>
+                          <label htmlFor="offer-rebook" className="text-sm font-medium text-gray-700 block mb-1.5">Rebooking reminder</label>
+                          <select id="offer-rebook" value={rebookDays === null ? '' : String(rebookDays)}
+                            onChange={(e) => { setRebookDays(e.target.value === '' ? null : parseInt(e.target.value)); setRebookTouched(true); }}
+                            className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#F52B8C] focus:border-transparent outline-none bg-white">
+                            {SERVICE_REBOOK_CHOICES.map((d) => (
+                              <option key={String(d)} value={d === null ? '' : String(d)}>{d === null ? 'My default' : d === 0 ? 'Never' : `After ${delayLabel(d)}`}</option>
+                            ))}
+                            {rebookDays !== null && !SERVICE_REBOOK_CHOICES.includes(rebookDays) && (
+                              <option value={String(rebookDays)}>After {delayLabel(rebookDays)}</option>
+                            )}
+                          </select>
+                        </div>
                       </div>
+                      <p className="text-xs text-gray-400 mt-2">The email that invites a client to book this service again. Set your default in Settings.</p>
                       <div className="mt-4">
                         <CategoryField value={category} onChange={setCategory} services={ownServices.filter((s) => s.id !== serviceId)} variant="web" />
+                      </div>
+                      <div className="mt-5 pt-5 border-t border-gray-100">
+                        <ServiceExtrasPicker
+                          profileId={profileId}
+                          serviceId={isNew ? null : serviceId ?? null}
+                          online={locationType === 'online'}
+                          api={extrasApiFor(sandbox ? serviceId ?? 'new' : null)}
+                          currency={(profile as { business_currency?: string | null } | null)?.business_currency ?? 'EUR'}
+                          variant="web"
+                        />
                       </div>
                     </section>
                   </>

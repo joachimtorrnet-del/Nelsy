@@ -14,6 +14,7 @@ import DashboardLayout from '@/components/dashboard/DashboardLayout';
 import Calendar from '@/pages/dashboard/Calendar';
 import { createDemoAgendaApi } from '@/lib/agendaDemo';
 import { safeTimezone } from '@/lib/agenda';
+import { createDemoFollowupsApi } from '@/lib/followups';
 
 export function CalendarSandbox() {
   const [params] = useSearchParams();
@@ -22,6 +23,7 @@ export function CalendarSandbox() {
   const viewParam = params.get('view');
   const view = viewParam === 'week' || viewParam === 'list' || viewParam === 'day' ? viewParam : undefined;
   const api = useMemo(() => createDemoAgendaApi({ empty, timezone }), [empty, timezone]);
+  const followups = useMemo(() => createDemoFollowupsApi(), []);
   const [tab, setTab] = useState('calendar');
   const profile = {
     id: 'demo', full_name: 'Maya Laurent', slug: 'studio-maya', subscription_status: 'active', plan: 'independent_monthly',
@@ -30,7 +32,7 @@ export function CalendarSandbox() {
   return (
     <DashboardLayout profile={profile} activeTab={tab} setActiveTab={setTab}>
       {tab === 'calendar' ? (
-        <Calendar profile={profile} api={api} initialView={view} />
+        <Calendar profile={profile} api={api} initialView={view} followups={followups} />
       ) : (
         <p className="p-8 text-sm text-gray-500">Sandbox: only the Bookings tab is wired.</p>
       )}

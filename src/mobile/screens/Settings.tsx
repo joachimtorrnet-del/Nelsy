@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Gift, Globe, KeyRound, LifeBuoy, User, Users, Wallet } from 'lucide-react';
+import { Banknote, Bell, ChevronDown, ChevronRight, Clock, Contact, CreditCard, ExternalLink, FileText, Gift, Globe, KeyRound, LifeBuoy, Repeat, Star, User, Users, Wallet } from 'lucide-react';
+import { FOLLOWUP_KEYS, REBOOK_DELAY_CHOICES, delayLabel, readFollowupSettings } from '@/lib/followups';
 import { tierFromProfilePlan, PLANS, hasFeature } from '@/lib/plans';
 import { timezoneCity } from '@/lib/timezone';
 import { useProData } from '../hooks/useProData';
@@ -99,7 +100,7 @@ export default function Settings() {
   if (!data) return null;
   const prefs = data.notificationPrefs;
   const on = (key: string) => prefs[key] !== false;
-  const set = async (key: string, value: boolean) => {
+  const set = async (key: string, value: boolean | number) => {
     setSaveError(false);
     if (!(await setNotificationPref(key, value))) setSaveError(true);
   };
@@ -110,6 +111,7 @@ export default function Settings() {
   const trial = data.subscriptionStatus === 'trialing' || data.subscriptionStatus === 'trial';
   const renew = data.planRenewsAt ? `${trial ? 'Trial ends' : 'Renews'} ${fmtShortDate(data.planRenewsAt)}` : null;
   const creator = hasFeature(data.plan, 'digital_products');
+  const follow = readFollowupSettings(prefs);
 
   return (
     <div className="pb-10">
@@ -132,6 +134,48 @@ export default function Settings() {
         />
         {saveError && <p className="pb-2 text-[15px] text-[#B42318]">Could not save. Check your connection and try again.</p>}
         {isNative() && <p className="pb-3 pt-1 text-[13px] text-gray-400">To receive push notifications, allow them for Nelsy in your phone settings.</p>}
+      </Card>
+
+      <Card icon={<Repeat size={18} />} title="Client follow-ups">
+        <ToggleRow
+          label="Rebooking reminders"
+          sub={`One email ${delayLabel(follow.rebookDays)} after a visit, with a link to book the same service again`}
+          checked={follow.rebooking}
+          onChange={(v) => void set(FOLLOWUP_KEYS.rebooking, v)}
+        />
+        {follow.rebooking && (
+          <label className="flex min-h-[64px] items-center gap-3 py-3">
+            <span className="min-w-0 flex-1">
+              <span className="m-row-title block">Send it after</span>
+              <span className="m-row-sub mt-0.5 block">You can change it for each service</span>
+            </span>
+            <select
+              value={follow.rebookDays}
+              onChange={(e) => void set(FOLLOWUP_KEYS.rebookDays, Number(e.target.value))}
+              className="h-11 shrink-0 rounded-xl border border-gray-200 bg-white px-3 text-[16px] font-semibold"
+            >
+              {(REBOOK_DELAY_CHOICES as readonly number[]).includes(follow.rebookDays) ? null : (
+                <option value={follow.rebookDays}>{delayLabel(follow.rebookDays)}</option>
+              )}
+              {REBOOK_DELAY_CHOICES.map((d) => <option key={d} value={d}>{delayLabel(d)}</option>)}
+            </select>
+          </label>
+        )}
+        <ToggleRow
+          label="Waitlist"
+          sub="On a full day, clients can join your waitlist and get an email when a spot opens"
+          checked={follow.waitlist}
+          onChange={(v) => void set(FOLLOWUP_KEYS.waitlist, v)}
+        />
+        <ToggleRow
+          label="Review requests"
+          sub="One email after a visit asking for a star rating. Your page shows reviews from 3"
+          checked={follow.reviews}
+          onChange={(v) => void set(FOLLOWUP_KEYS.reviews, v)}
+        />
+        <Row icon={<Star size={18} />} label="Reviews" value="See your reviews and hide one from your page" to="/reviews" />
+        {saveError && <p className="pb-2 text-[15px] text-[#B42318]">Could not save. Check your connection and try again.</p>}
+        <p className="pb-3 pt-1 text-[13px] text-gray-400">Clients who unsubscribed never get rebooking or review emails.</p>
       </Card>
 
       <Card icon={<User size={18} />} title="Account" defaultOpen>

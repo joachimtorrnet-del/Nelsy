@@ -3,6 +3,8 @@ import type { Merchant, Service } from '@/types';
 import { useMoney } from '@/lib/currency';
 import { formatDate, getInitials } from '@/lib/utils';
 import { addMinutes } from './availability';
+import { bookingTotals } from '@/lib/addons';
+import type { AddonLike } from '@/lib/addons';
 
 /** What the selected offer charges online and what is left for the day. Mirrors create-payment-intent. */
 export interface PaymentPlan {
@@ -29,10 +31,14 @@ interface Props {
   timezone?: string | null;
   /** Hide the studio header (mobile, where the page behind already shows it). */
   showStudio?: boolean;
+  /** Extras the client picked (added to the service price and duration). */
+  addons?: AddonLike[];
 }
 
-export function BookingSummary({ merchant, service, plan, selectedDate, selectedTime, online, timezone, showStudio = true }: Props) {
+export function BookingSummary({ merchant, service, plan, selectedDate, selectedTime, online, timezone, showStudio = true, addons = [] }: Props) {
   const money = useMoney();
+  // Service + extras; exactly the service's own values when there are none
+  const totals = bookingTotals({ price: service.price, duration: service.duration }, addons);
   const studioName = merchant.salon_name || merchant.name;
 
   return (
@@ -76,6 +82,16 @@ export function BookingSummary({ merchant, service, plan, selectedDate, selected
         </div>
         <p className="text-gray-900 tabular-nums flex-shrink-0">{money(service.price)}</p>
       </div>
+      {addons.length > 0 && (
+        <ul className="mt-2 space-y-1" data-testid="summary-extras">
+          {addons.map((a) => (
+            <li key={a.id} className="flex justify-between gap-3 text-gray-600">
+              <span className="min-w-0">+ {a.name}{a.duration_minutes > 0 && <span className="text-gray-400"> · {a.duration_minutes} min</span>}</span>
+              <span className="tabular-nums flex-shrink-0">{money(a.price)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Date + time */}
       <div className="mt-4 space-y-2">
@@ -88,7 +104,7 @@ export function BookingSummary({ merchant, service, plan, selectedDate, selected
         <p className="flex items-center gap-2.5">
           <Clock className="w-4 h-4 flex-shrink-0 text-gray-400" aria-hidden="true" />
           {selectedTime
-            ? <span className="font-medium text-gray-900 tabular-nums">{selectedTime} to {addMinutes(selectedTime, service.duration)}</span>
+            ? <span className="font-medium text-gray-900 tabular-nums">{selectedTime} to {addMinutes(selectedTime, totals.duration)}</span>
             : <span className="text-gray-400">Choose a time</span>}
         </p>
         {online && timezone && (
@@ -99,10 +115,10 @@ export function BookingSummary({ merchant, service, plan, selectedDate, selected
       {/* Price breakdown: only once a time is picked, to keep the first screen quiet */}
       {selectedTime && (
       <dl className="mt-5 pt-5 border-t border-gray-200/70 space-y-2">
-        {(plan.hasDeposit || plan.payOnArrival) && (
+        {(plan.hasDeposit || plan.payOnArrival || addons.length > 0) && (
           <div className="flex justify-between gap-3 text-gray-600">
-            <dt>Service total</dt>
-            <dd className="tabular-nums">{money(service.price)}</dd>
+            <dt>{addons.length > 0 ? 'Total with extras' : 'Service total'}</dt>
+            <dd className="tabular-nums">{money(totals.price)}</dd>
           </div>
         )}
         <div className="flex justify-between gap-3 items-baseline">

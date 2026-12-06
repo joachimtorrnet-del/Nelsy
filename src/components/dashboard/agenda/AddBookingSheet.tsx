@@ -8,6 +8,7 @@ import {
 import type { AgendaBooking, AgendaService, AvailabilityWindow, ClosedDate, DayKey, TimeBlock } from '../../../lib/agenda';
 import type { AgendaApi } from '../../../lib/agendaApi';
 import { currencySymbol, formatMoney } from '../../../lib/currency';
+import { addonDurationLabel, bookingTotals } from '../../../lib/addons';
 
 export interface AddBookingPrefill {
   day: DayKey;
@@ -81,6 +82,8 @@ export default function AddBookingSheet({
   const [blockEnd, setBlockEnd] = useState('');
   const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const [saving, setSaving] = useState(false);
+  // Extras she adds to this appointment (ids of the service's extras)
+  const [addonIds, setAddonIds] = useState<string[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
 
   // Reset every time the sheet opens.
@@ -103,6 +106,7 @@ export default function AddBookingSheet({
     setBlockEnd(toTimeInput(Math.min(prefill.minutes + 60, 23 * 60 + 59)));
     setErrors({});
     setSaving(false);
+    setAddonIds([]);
     // Services are read once when the sheet opens: a reload must not wipe what she typed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openKey]);
@@ -113,8 +117,15 @@ export default function AddBookingSheet({
   const creatingService = serviceId === NEW_SERVICE;
   const service = creatingService ? null : services.find((s) => s.id === serviceId) ?? null;
   const priceValue = Number(newPrice.replace(',', '.'));
-  const durationMin = service?.durationMin ?? newDuration;
-  const price = service?.price ?? (Number.isFinite(priceValue) ? priceValue : 0);
+  // Service + the extras she ticked (exactly the service's own values without extras)
+  const serviceAddons = service?.addons ?? [];
+  const chosenAddons = serviceAddons.filter((a) => addonIds.includes(a.id));
+  const totals = bookingTotals(
+    { price: service?.price ?? (Number.isFinite(priceValue) ? priceValue : 0), duration: service?.durationMin ?? newDuration },
+    chosenAddons,
+  );
+  const durationMin = totals.duration;
+  const price = totals.price;
   const serviceLabel = service?.name ?? newName.trim();
 
   const minutes = parseTimeInput(time);
@@ -203,8 +214,12 @@ export default function AddBookingSheet({
       const result = await api.createBooking({
         profileId,
         serviceId: target.id,
-        durationMin: target.durationMin,
-        price: target.price,
+        // Service + extras (target is the service itself when there are no extras)
+        durationMin: target === service ? durationMin : target.durationMin,
+        price: target === service ? price : target.price,
+        ...(target === service && chosenAddons.length
+          ? { addons: chosenAddons.map((a) => ({ addon_id: a.id, name: a.name, price: a.price, duration_minutes: a.duration_minutes })) }
+          : {}),
         startIso: start.toISOString(),
         clientName: clientName.trim(),
         clientEmail: clientEmail.trim().toLowerCase(),
@@ -487,6 +502,34 @@ export default function AddBookingSheet({
                 </div>
               )}
               <FieldError id="ab-service-error" message={errors.service} />
+
+              {serviceAddons.length > 0 && (
+                <div className="mt-3" data-testid="ab-extras">
+                  <p className={LABEL}>Extras</p>
+                  <div className="flex flex-wrap gap-2">
+                    {serviceAddons.map((a) => {
+                      const on = addonIds.includes(a.id);
+                      return (
+                        <button
+                          key={a.id}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => setAddonIds((ids) => (on ? ids.filter((x) => x !== a.id) : [...ids, a.id]))}
+                          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F52B8C] ${
+                            on ? 'border-[#F52B8C] bg-[#FFF0F7] text-[#1A1A1A]' : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                          }`}
+                        >
+                          {on && <Check className="h-3.5 w-3.5 text-[#F52B8C]" aria-hidden="true" />}
+                          {a.name}
+                          <span className="font-normal text-gray-500">
+                            +{formatMoney(a.price, currency)}{a.duration_minutes ? ` ${addonDurationLabel(a.duration_minutes)}` : ''}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               {creatingService && (
                 <div className={`space-y-3 ${services.length > 0 ? 'mt-3 rounded-2xl bg-gray-50 p-4' : ''}`}>

@@ -322,6 +322,16 @@ export default function BookingSheet({
       {mode === 'view' && (
         <div className="space-y-5">
           <p className="-mt-1 text-[15px] text-gray-500">{b.serviceName} · {formatDuration(b.durationMin)}</p>
+          {b.addons && b.addons.length > 0 && (
+            <ul className="-mt-3 space-y-0.5 text-[14px] text-gray-500" aria-label="Extras" data-testid="booking-extras">
+              {b.addons.map((x, i) => (
+                <li key={`${x.addon_id ?? x.name}-${i}`} className="flex justify-between gap-3">
+                  <span className="min-w-0 truncate">+ {x.name}{x.duration_minutes ? ` · ${formatDuration(x.duration_minutes)}` : ''}</span>
+                  <span className="flex-shrink-0 tabular-nums">{formatMoney(x.price, currency)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* Contact */}
           <div className="grid grid-cols-3 gap-2.5">
@@ -376,7 +386,7 @@ export default function BookingSheet({
           <div className="rounded-2xl border border-gray-100 px-4 py-3.5">
             <dl className="space-y-2 text-[15px]">
               <div className="flex items-center justify-between">
-                <dt className="text-gray-500">Price</dt>
+                <dt className="text-gray-500">{b.addons?.length ? 'Price with extras' : 'Price'}</dt>
                 <dd className="font-semibold tabular-nums text-[#1A1A1A]">{formatMoney(b.price, currency)}</dd>
               </div>
               {payment.state === 'deposit' && (

@@ -4,6 +4,7 @@ import type { KitItem } from '@/lib/kit';
 import type { Product } from '@/lib/products';
 import type { Merchant } from '@/types';
 import type { ProBooking, ProService, ProSnapshot } from './types';
+import { withDemoAddons } from '@/lib/addonsDemo';
 
 function hashParams(): URLSearchParams {
   return new URLSearchParams(window.location.hash.split('?')[1] ?? '');
@@ -158,7 +159,8 @@ export function buildDemoSnapshot(): ProSnapshot {
   const creator = plan.startsWith('creator');
   const timezone = demoKnob('nelsy-app-demo-tz') || deviceTz();
   const services: ProService[] = [
-    ...merchant.services.map((s) => ({ ...s, active: true, online: false })),
+    // Demo extras (nail art, French tips, removal, extra length) on the gel and extension services
+    ...withDemoAddons(merchant.services).map((s) => ({ ...s, active: true, online: false })),
     ...(creator ? [ONLINE_SERVICE] : []),
   ];
 

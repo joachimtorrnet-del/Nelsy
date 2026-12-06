@@ -39,7 +39,10 @@ export function BookingCard({ booking, timezone, currency, hour12, onOpen }: Boo
           </span>
           {booking.online && <Video className="h-4 w-4 flex-shrink-0 text-[#C2186F]" aria-label="Video call" />}
         </span>
-        <span className="block truncate text-[13px] text-gray-500">{booking.serviceName}</span>
+        <span className="block truncate text-[13px] text-gray-500">
+          {booking.serviceName}
+          {booking.addons?.length ? ` + ${booking.addons.length} extra${booking.addons.length > 1 ? 's' : ''}` : ''}
+        </span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] font-medium">
           <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${tone.dot}`} aria-hidden="true" />
           <span className={meta.tone === 'accent' ? 'text-gray-700' : tone.text}>{meta.label}</span>

@@ -9,6 +9,8 @@ import {
 import { fetchVideoLinksForProfile } from './onlineSessions';
 import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, DayKey, TimeBlock } from './agenda';
 import { clientKey } from './agenda';
+import type { BookingAddon } from './addons';
+import { fetchAddonsByService } from './addonsApi';
 
 export interface AgendaData {
   bookings: AgendaBooking[];
@@ -30,6 +32,8 @@ export interface NewBookingInput {
   clientPhone: string;
   /** The pro's currency (ISO code). Stored on the booking so it does not fall back to the DB default. */
   currency?: string;
+  /** Extras she added. durationMin and price already include them. */
+  addons?: BookingAddon[];
 }
 
 export interface NewServiceInput {
@@ -161,10 +165,19 @@ export const agendaApi: AgendaApi = {
       db.from('blocked_times').select('id, starts_at, ends_at, reason').eq('profile_id', profileId).order('starts_at', { ascending: true }),
       db.from('client_notes').select('client_key, note').eq('profile_id', profileId),
     ]);
+    // Extras: what each booking chose, and what each service offers. Optional reads (empty
+    // before the add-ons migration is applied): a failure never hides the calendar.
+    const [bookingAddonsRes, addonsByService] = await Promise.all([
+      db.from('booking_addons').select('booking_id, addon_id, name, price, duration_minutes').eq('profile_id', profileId).order('created_at', { ascending: true }),
+      fetchAddonsByService(db, profileId, { activeOnly: true }),
+    ]);
     if (bookingsRes.error) throw bookingsRes.error;
 
     const serviceRows = (servicesRes.data ?? []) as DbServiceRow[];
-    const services = serviceRows.map(toAgendaService);
+    const services = serviceRows.map(toAgendaService).map((s) => {
+      const addons = s.online ? undefined : addonsByService.get(s.id);
+      return addons?.length ? { ...s, addons } : s;
+    });
     const serviceMap = new Map(services.map((s) => [s.id, s]));
     // Private video links of online services (empty when she has none).
     const videoLinks = services.some((s) => s.online) ? await fetchVideoLinksForProfile(profileId) : new Map<string, string>();
@@ -178,6 +191,13 @@ export const agendaApi: AgendaApi = {
     const noteByBooking = new Map<string, string>();
     for (const n of (notesRes.data ?? []) as { booking_id: string; note: string }[]) noteByBooking.set(n.booking_id, n.note);
 
+    const addonsByBooking = new Map<string, BookingAddon[]>();
+    for (const r of (bookingAddonsRes.data ?? []) as (BookingAddon & { booking_id: string })[]) {
+      const list = addonsByBooking.get(r.booking_id) ?? [];
+      list.push({ addon_id: r.addon_id, name: r.name, price: Number(r.price) || 0, duration_minutes: Number(r.duration_minutes) || 0 });
+      addonsByBooking.set(r.booking_id, list);
+    }
+
     const noteByClient = new Map<string, string>();
     for (const n of (clientNotesRes.data ?? []) as { client_key: string; note: string }[]) noteByClient.set(n.client_key, n.note);
 
@@ -186,6 +206,7 @@ export const agendaApi: AgendaApi = {
       .map((b) => toAgendaBooking(b, serviceMap, videoLinks, paidByBooking, now))
       .filter((b): b is AgendaBooking => b !== null)
       .map((b) => (noteByBooking.has(b.id) ? { ...b, note: noteByBooking.get(b.id) } : b))
+      .map((b) => (addonsByBooking.has(b.id) ? { ...b, addons: addonsByBooking.get(b.id) } : b))
       .map((b) => {
         const about = noteByClient.get(clientKey(b));
         return about ? { ...b, clientNote: about } : b;
@@ -204,7 +225,7 @@ export const agendaApi: AgendaApi = {
 
   // Same insert the "Add appointment" modal always did: a confirmed booking, nothing paid online.
   async createBooking(input) {
-    const { error } = await client().from('bookings').insert({
+    const { data: created, error } = await client().from('bookings').insert({
       profile_id: input.profileId,
       client_name: input.clientName,
       client_email: input.clientEmail,
@@ -218,9 +239,18 @@ export const agendaApi: AgendaApi = {
       status: 'confirmed',
       paid_at: new Date().toISOString(),
       ...(input.currency && /^[a-z]{3}$/i.test(input.currency) ? { currency: input.currency.toLowerCase() } : {}),
-    });
+    }).select('id').single();
     if (error?.code === OVERLAP) return 'conflict';
     if (error) throw error;
+    // The extras she added (price and minutes are already in the booking itself). A failure here
+    // only loses the list shown on the booking, never the appointment.
+    if (input.addons?.length && created?.id) {
+      const { error: addonsError } = await client().from('booking_addons').insert(input.addons.map((a) => ({
+        booking_id: created.id, profile_id: input.profileId, addon_id: a.addon_id,
+        name: a.name.slice(0, 80), price: a.price, duration_minutes: a.duration_minutes,
+      })));
+      if (addonsError) console.error('Saving the extras of the booking failed:', addonsError.message);
+    }
     return 'ok';
   },
 

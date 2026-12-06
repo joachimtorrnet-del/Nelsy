@@ -13,6 +13,7 @@ import type { SettingsProfile } from './dashboard/Settings';
 import StripeSettings from './dashboard/StripeSettings';
 import Revenue from './dashboard/Revenue';
 import Customers from './dashboard/Customers';
+import Reviews from './dashboard/Reviews';
 import Help from './dashboard/Help';
 import Products from './dashboard/Products';
 import Audience from './dashboard/Audience';
@@ -40,7 +41,7 @@ interface Profile {
 
 const VALID_TABS = [
   'home', 'calendar', 'preview', 'analytics', 'revenue', 'stripe', 'settings',
-  'products', 'audience', 'kit', 'orders', 'customers', 'marketing', 'community', 'referrals', 'help',
+  'products', 'audience', 'kit', 'orders', 'customers', 'reviews', 'marketing', 'community', 'referrals', 'help',
 ];
 
 function tabFromPath(pathname: string): string {
@@ -174,6 +175,7 @@ export default function Dashboard() {
       {/* Orders: the same screen as Products, opened on its orders list. */}
       {activeTab === 'orders' && <Products key="orders" profile={profile} onNavigate={handleSetTab} initialTab="orders" />}
       {activeTab === 'customers' && <Customers profile={profile} />}
+      {activeTab === 'reviews' && <Reviews profile={profile} />}
       {activeTab === 'marketing' && (
         <ComingSoonPlaceholder
           title="Marketing"

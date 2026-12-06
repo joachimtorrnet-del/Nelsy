@@ -17,7 +17,7 @@ import {
   Video,
 } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
-import { useBookingStore } from '@/store/bookingStore';
+import { useBookingStore, STEP_EXTRAS } from '@/store/bookingStore';
 import type { Merchant } from '@/types';
 import { formatDate, zonedTimeToUtcIso } from '@/lib/utils';
 import {
@@ -48,6 +48,10 @@ import {
 } from './booking/availability';
 import { DateTimeStep } from './booking/DateTimeStep';
 import { BookingSummary } from './booking/BookingSummary';
+import { ExtrasStep } from './booking/ExtrasStep';
+import { bookingTotals, offeredAddons, serviceWithAddonsLabel } from '@/lib/addons';
+import { WaitlistForm } from './booking/WaitlistForm';
+import { canJoinWaitlist, usePublicFollowups } from '@/lib/followups';
 import type { PaymentPlan } from './booking/BookingSummary';
 
 // ── Schema ────────────────────────────────────────────────────────────────────
@@ -61,7 +65,7 @@ type ClientForm = z.infer<typeof clientSchema>;
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-// Steps: 1 date + time, 2 details, 3 payment (online payments only), 4 confirmed
+// Steps: 0 extras (services with extras only), 1 date + time, 2 details, 3 payment (online payments only), 4 confirmed
 const STEP_TIME = 1;
 const STEP_DETAILS = 2;
 const STEP_PAYMENT = 3;
@@ -83,8 +87,8 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   const reduceMotion = useReducedMotion();
   const {
     isOpen, selectedService, step,
-    selectedDate, selectedTime,
-    closeModal, setStep, setSelectedDate, setSelectedTime,
+    selectedDate, selectedTime, selectedAddonIds,
+    closeModal, setStep, setSelectedDate, setSelectedTime, setSelectedAddonIds,
   } = useBookingStore();
 
   // The template's own accent, adjusted so it stays readable on the white sheet
@@ -107,6 +111,9 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   const [paymentStripeAccountId, setPaymentStripeAccountId] = useState<string | null>(null);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [requestedCount, setRequestedCount] = useState(FIRST_BATCH);
+  const [waitlistDay, setWaitlistDay] = useState<string | null>(null);
+  // Waitlist switch, working days and closed days of the studio (shared with the page, one request)
+  const followups = usePublicFollowups(merchant.id);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -118,7 +125,13 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   // Fallback to Europe/Paris (primary market) when timezone not yet set on profile.
   // Timezone is set via create-connect-account at onboarding; existing accounts may lack it.
   const proTz = merchant.timezone ?? 'Europe/Paris';
-  const duration = selectedService?.duration ?? 60;
+  // Extras the client picked: they lengthen the appointment, so slots are searched with
+  // service + extras. With no extra, totals are exactly the service's own price and duration.
+  const offered = selectedService ? offeredAddons(selectedService) : [];
+  const hasExtras = offered.length > 0;
+  const chosenAddons = offered.filter((a) => selectedAddonIds.includes(a.id));
+  const totals = bookingTotals({ price: selectedService?.price ?? 0, duration: selectedService?.duration ?? 60 }, chosenAddons);
+  const duration = totals.duration;
 
   // The strip lists calendar days in the pro's timezone, like the slots themselves
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -241,6 +254,8 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                 client_name: data.name,
                 client_email: data.email,
                 client_phone: data.phone,
+                // Ids only: the server reads names, prices and minutes of the extras itself
+                ...(chosenAddons.length ? { addon_ids: chosenAddons.map((a) => a.id) } : {}),
                 // Financial fields (price, deposit, fees) are intentionally
                 // omitted — the server derives all amounts from the DB.
               },
@@ -291,7 +306,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
           clientName: data.name,
           clientEmail: data.email,
           clientPhone: data.phone,
-          priceTotal: selectedService.price,
+          priceTotal: totals.price,
           depositAmount: selectedService.deposit,
         });
         trackBookingDetailsCompleted(merchant.id);
@@ -308,6 +323,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
 
   const handleClose = () => {
     setConfirmLeave(false);
+    setWaitlistDay(null);
     closeModal();
     setTimeout(() => {
       setStep(STEP_TIME);
@@ -334,13 +350,16 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
-      if (confirmLeave) setConfirmLeave(false);
+      if (waitlistDay) setWaitlistDay(null);
+      else if (confirmLeave) setConfirmLeave(false);
       else requestClose();
       return;
     }
     if (e.key !== 'Tab') return;
     // Focus trap: Tab cycles inside the dialog (or inside the leave prompt when it is up)
-    const scope = confirmLeave
+    const scope = waitlistDay
+      ? dialogRef.current?.querySelector<HTMLElement>('[data-waitlist-panel]')
+      : confirmLeave
       ? dialogRef.current?.querySelector<HTMLElement>('[data-leave-prompt]')
       : dialogRef.current;
     if (!scope) return;
@@ -371,7 +390,8 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   const paymentMode = selectedService.payment_mode ?? (selectedService.deposit > 0 ? 'deposit' : 'full');
   const payOnArrival = paymentMode === 'on_arrival';
   const hasDeposit = paymentMode === 'deposit' && selectedService.deposit > 0;
-  const chargeAmount = hasDeposit ? selectedService.deposit : selectedService.price;
+  // The deposit stays the offer's fixed amount; extras are paid with the balance
+  const chargeAmount = hasDeposit ? selectedService.deposit : totals.price;
   const methods = selectedService.on_arrival_methods ?? ['cash', 'card'];
   const onSiteLabel = methods.length === 1 ? (methods[0] === 'cash' ? 'Cash' : 'Card') : 'Cash or card';
   // Online video session (Creator plan): display only, the booking flow itself is unchanged
@@ -381,7 +401,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
     payOnArrival,
     hasDeposit,
     dueToday: payOnArrival ? 0 : chargeAmount,
-    remainder: payOnArrival ? selectedService.price : hasDeposit ? selectedService.price - chargeAmount : 0,
+    remainder: payOnArrival ? totals.price : hasDeposit ? totals.price - chargeAmount : 0,
     onSiteLabel,
     payPlace,
   };
@@ -389,11 +409,17 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   const paysOnline = !payOnArrival && isSupabaseConfigured && isStripeConfigured;
 
   const studioName = merchant.salon_name || merchant.name;
-  const stepLabels = ['Date and time', 'Your details', ...(paysOnline ? ['Payment'] : [])];
-  const stepTitle = step === STEP_TIME ? 'Pick a date and time' : step === STEP_DETAILS ? 'Your details' : 'Payment';
+  const stepNumbers = [...(hasExtras ? [STEP_EXTRAS] : []), STEP_TIME, STEP_DETAILS, ...(paysOnline ? [STEP_PAYMENT] : [])];
+  const stepLabels = [...(hasExtras ? ['Extras'] : []), 'Date and time', 'Your details', ...(paysOnline ? ['Payment'] : [])];
+  const stepTitle = step === STEP_EXTRAS ? 'Add extras' : step === STEP_TIME ? 'Pick a date and time' : step === STEP_DETAILS ? 'Your details' : 'Payment';
+  const toggleAddon = (id: string) => {
+    setSelectedAddonIds(selectedAddonIds.includes(id) ? selectedAddonIds.filter((x) => x !== id) : [...selectedAddonIds, id]);
+    // A different length can make the chosen time impossible: pick it again
+    setSelectedTime(null);
+  };
   const whenShort = selectedDate && selectedTime ? `${shortDayLabel(selectedDate, todayStr)} at ${selectedTime}` : null;
   const tzLabel = online ? timezoneLabel(proTz) : null;
-  const dueLine = payOnArrival ? `${formatCurrency(selectedService.price)} ${payPlace}` : `${formatCurrency(plan.dueToday)} today`;
+  const dueLine = payOnArrival ? `${formatCurrency(totals.price)} ${payPlace}` : `${formatCurrency(plan.dueToday)} today`;
 
   const summary = (showStudio: boolean) => (
     <BookingSummary
@@ -405,11 +431,16 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
       online={online}
       timezone={tzLabel}
       showStudio={showStudio}
+      addons={chosenAddons}
     />
   );
 
   // Primary action of the current step, shared by the mobile footer and the desktop summary column
-  const primaryAction = step === STEP_TIME ? (
+  const primaryAction = step === STEP_EXTRAS ? (
+    <PrimaryButton onClick={() => goTo(STEP_TIME)}>
+      Continue
+    </PrimaryButton>
+  ) : step === STEP_TIME ? (
     <PrimaryButton onClick={() => goTo(STEP_DETAILS)} disabled={!selectedDate || !selectedTime}>
       Continue
     </PrimaryButton>
@@ -473,11 +504,11 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
               {/* ── Header ───────────────────────────────────────── */}
               <header className="flex-shrink-0 px-3 md:px-5 pt-[max(8px,env(safe-area-inset-top))] pb-1">
                 <div className="flex items-center gap-1 min-h-[48px]">
-                  {step === STEP_DETAILS ? (
+                  {step === STEP_DETAILS || (step === STEP_TIME && hasExtras) ? (
                     <button
                       type="button"
-                      onClick={() => goTo(STEP_TIME)}
-                      aria-label="Back to date and time"
+                      onClick={() => goTo(step === STEP_DETAILS ? STEP_TIME : STEP_EXTRAS)}
+                      aria-label={step === STEP_DETAILS ? 'Back to date and time' : 'Back to extras'}
                       className={`w-11 h-11 flex items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 transition-colors flex-shrink-0 ${FOCUS_RING}`}
                     >
                       <ArrowLeft className="w-5 h-5" aria-hidden="true" />
@@ -494,7 +525,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                         style={{ fontFamily: theme.fontFamily }}
                       >
                         {stepTitle}
-                        <span className="sr-only">, step {step} of {stepLabels.length}</span>
+                        <span className="sr-only">, step {stepNumbers.indexOf(step) + 1} of {stepLabels.length}</span>
                       </h2>
                     ) : (
                       <p className="text-sm font-semibold text-gray-500 truncate">{studioName}</p>
@@ -514,7 +545,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                 {step < STEP_CONFIRMED && (
                   <ol className="flex gap-1 px-2 md:px-3 mt-1" aria-label="Booking steps">
                     {stepLabels.map((label, i) => {
-                      const n = i + 1;
+                      const n = stepNumbers[i];
                       const state = n < step ? 'done' : n === step ? 'current' : 'upcoming';
                       return (
                         <li key={label} className="flex-1 min-w-0" aria-current={state === 'current' ? 'step' : undefined}>
@@ -535,6 +566,19 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                 <div ref={contentRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain">
                   <AnimatePresence mode="wait" custom={direction} initial={false}>
 
+                    {/* ── Step 0: extras (services with extras only) ── */}
+                    {step === STEP_EXTRAS && (
+                      <motion.div key="extras" {...stepMotion} className="px-5 md:px-8 pt-6 pb-10">
+                        <ExtrasStep
+                          serviceName={selectedService.name}
+                          addons={offered}
+                          selectedIds={selectedAddonIds}
+                          onToggle={toggleAddon}
+                          totals={totals}
+                        />
+                      </motion.div>
+                    )}
+
                     {/* ── Step 1: date + time ─────────────────────── */}
                     {step === STEP_TIME && (
                       <motion.div key="time" {...stepMotion} className="px-5 md:px-8 pt-6 pb-10">
@@ -549,6 +593,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                           onSelectTime={handleTimeSelect}
                           onNeedMoreDays={needMoreDays}
                           timezoneNote={online ? `Video call. Times are in ${tzLabel}.` : null}
+                          onJoinWaitlist={canJoinWaitlist(followups, selectedDate) ? () => setWaitlistDay(selectedDate) : undefined}
                         />
                       </motion.div>
                     )}
@@ -679,12 +724,12 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                           </p>
 
                           <dl className="rounded-2xl border border-gray-200 text-sm text-left divide-y divide-gray-100 mb-5">
-                            <ConfirmRow label="Service" value={selectedService.name} />
+                            <ConfirmRow label="Service" value={serviceWithAddonsLabel(selectedService.name, chosenAddons.map((a) => a.name))} />
                             <ConfirmRow label="Studio" value={merchant.salon_name} />
                             <ConfirmRow label="Date" value={selectedDate ? formatDate(selectedDate) : ''} />
                             <ConfirmRow
                               label="Time"
-                              value={selectedTime ? `${selectedTime} to ${addMinutes(selectedTime, selectedService.duration)}` : ''}
+                              value={selectedTime ? `${selectedTime} to ${addMinutes(selectedTime, totals.duration)}` : ''}
                             />
                             {online && (
                               <>
@@ -698,7 +743,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                             {(payOnArrival || hasDeposit) && (
                               <ConfirmRow
                                 label={`To pay ${payPlace}`}
-                                value={formatCurrency(payOnArrival ? selectedService.price : selectedService.price - chargeAmount)}
+                                value={formatCurrency(payOnArrival ? totals.price : totals.price - chargeAmount)}
                               />
                             )}
                           </dl>
@@ -715,7 +760,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                               downloadIcs({
                                 uid: paymentBookingId ?? `${merchant.id}-${selectedDate}-${selectedTime}`,
                                 start: zonedTimeToUtcIso(selectedDate, selectedTime, proTz),
-                                durationMinutes: selectedService.duration,
+                                durationMinutes: totals.duration,
                                 summary: `${selectedService.name} with ${studioName}`,
                                 location: online ? null : merchant.location,
                                 description: online ? 'Online session. The video link is in your confirmation email.' : null,
@@ -763,20 +808,31 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                 {primaryAction && (
                   <div
                     className={`md:hidden flex-shrink-0 border-t border-gray-100 bg-white px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex gap-3 ${
-                      step === STEP_TIME ? 'items-center' : 'flex-col'
+                      step === STEP_TIME || step === STEP_EXTRAS ? 'items-center' : 'flex-col'
                     }`}
                   >
                     <p className="min-w-0 flex-1 text-sm text-gray-600 truncate" aria-live="polite">
                       {whenShort ? (
                         <><span className="font-semibold text-gray-900">{whenShort}</span> · {dueLine}</>
                       ) : (
-                        <>{selectedService.name} · {formatCurrency(selectedService.price)}</>
+                        <>{selectedService.name} · {formatCurrency(totals.price)}</>
                       )}
                     </p>
-                    <div className={step === STEP_TIME ? 'w-[132px] flex-shrink-0' : ''}>{primaryAction}</div>
+                    <div className={step === STEP_TIME || step === STEP_EXTRAS ? 'w-[132px] flex-shrink-0' : ''}>{primaryAction}</div>
                   </div>
                 )}
               </div>
+
+              {/* ── Waitlist (full working day) ──────────────────── */}
+              {waitlistDay && (
+                <WaitlistForm
+                  profileId={merchant.id}
+                  studioName={studioName}
+                  service={{ id: selectedService.id, name: selectedService.name }}
+                  day={waitlistDay}
+                  onClose={() => setWaitlistDay(null)}
+                />
+              )}
 
               {/* ── Leave prompt ─────────────────────────────────── */}
               {confirmLeave && (

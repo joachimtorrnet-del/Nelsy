@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { useStudio } from '@/hooks/useStudio';
 import { BookingModal } from '@/components/studio/BookingModal';
 import { PublicStudioView, PreviewSkeleton } from '@/components/studio/PublicStudioView';
@@ -8,6 +8,9 @@ import { recordPageView } from '@/lib/supabase-queries';
 import SEOMeta from '@/components/SEOMeta';
 import { CurrencyProvider } from '@/lib/currency';
 import { buildStudioSeo, isStudioIndexable } from '@/lib/studioSeo';
+import { useBookingStore } from '@/store/bookingStore';
+import { parseBookingLink } from '@/lib/followups';
+import { addDays, todayInTimezone } from '@/components/studio/booking/availability';
 
 function NotFound({ accent }: { accent: string }) {
   return (
@@ -48,6 +51,23 @@ export default function Studio() {
   const { slug } = useParams<{ slug: string }>();
   const { merchant, loading, unavailable } = useStudio(slug ?? '');
   const trackedRef = useRef(false);
+  const { search } = useLocation();
+  const linkHandledRef = useRef(false);
+
+  // Links from client emails: ?service=<id> opens that service (rebooking reminder),
+  // &date=YYYY-MM-DD lands on that day (waitlist "a spot opened"). Nothing is held or reserved.
+  useEffect(() => {
+    if (!merchant || linkHandledRef.current || !search) return;
+    linkHandledRef.current = true;
+    const today = todayInTimezone(merchant.timezone ?? 'Europe/Paris');
+    const { serviceId, date } = parseBookingLink(search, today);
+    const service = serviceId ? merchant.services.find((s) => s.id === serviceId) : undefined;
+    if (!service) return;
+    const { openModal, setSelectedDate } = useBookingStore.getState();
+    openModal(service);
+    // The booking sheet shows 28 days: a later day just opens the sheet on the first opening.
+    if (date && date <= addDays(today, 27)) setSelectedDate(date);
+  }, [merchant, search]);
 
   useEffect(() => {
     if (!merchant?.id || trackedRef.current) return;

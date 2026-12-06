@@ -183,7 +183,7 @@ export function ProDataProvider({ demo, userId, email, onSignedOut, children }: 
 
   /** Same storage as the website Settings: profiles.notification_preferences (merged, absent = on). */
   const setNotificationPref = useCallback(
-    async (key: string, value: boolean): Promise<boolean> => {
+    async (key: string, value: boolean | number): Promise<boolean> => {
       const before = data?.notificationPrefs ?? {};
       const next = { ...before, [key]: value };
       setData((d) => d && { ...d, notificationPrefs: next });

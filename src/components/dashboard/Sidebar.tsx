@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Home, Sparkles, CalendarDays, ShoppingBag, Users, TrendingUp,
   BarChart2, Megaphone, Globe, Gift, HelpCircle, Settings, LogOut,
-  X, PanelLeftClose, PanelLeftOpen, Search, ExternalLink, ChevronUp, Package, Contact, Tag,
+  X, PanelLeftClose, PanelLeftOpen, Search, ExternalLink, ChevronUp, Package, Contact, Tag, Star,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -21,6 +21,7 @@ export const MAIN_NAV: NavItem[] = [
   { id: 'preview',   label: 'My Studio', icon: Sparkles,     live: true },
   { id: 'calendar',  label: 'Bookings',  icon: CalendarDays, live: true },
   { id: 'customers', label: 'Customers', icon: Users,        live: true },
+  { id: 'reviews',   label: 'Reviews',   icon: Star,         live: true },
   { id: 'revenue',   label: 'Income',    icon: TrendingUp,   live: true },
   { id: 'analytics', label: 'Analytics', icon: BarChart2,    live: true },
 ];

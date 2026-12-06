@@ -3,6 +3,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { DbProfile, DbService } from '@/lib/supabase';
 import type { Merchant, Service } from '@/types';
 import { getMerchantBySlug } from '@/lib/mockData';
+import { attachAddons, fetchAddonsByService } from '@/lib/addonsApi';
 
 // ----------------------------------------------------------------
 // Adapters: Supabase DB rows → App types
@@ -137,8 +138,12 @@ export function useStudio(slug: string): UseStudioResult {
 
         if (servicesError) throw servicesError;
 
+        // Extras offered on each service. Never blocks the page: no extras on any error.
+        const addonsByService = await fetchAddonsByService(client, profileData.id, { activeOnly: true });
+
         if (!cancelled) {
-          setMerchant(dbProfileToMerchant(profileData, servicesData ?? []));
+          const merchant = dbProfileToMerchant(profileData, servicesData ?? []);
+          setMerchant({ ...merchant, services: attachAddons(merchant.services, addonsByService) });
           setUsingMockData(false);
           setLoading(false);
         }

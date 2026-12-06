@@ -1,4 +1,8 @@
 import type { Merchant, Booking, DayRevenue } from '../types';
+import { DEMO_ADDONS } from './addonsDemo';
+
+// Demo extras of Studio Maya (the library shared by her services).
+const [NAIL_ART, FRENCH, REMOVAL, LENGTH] = DEMO_ADDONS;
 
 export const merchants: Merchant[] = [
   {
@@ -24,6 +28,7 @@ export const merchants: Merchant[] = [
         duration: 90,
         deposit: 25,
         is_featured: true,
+        addons: [NAIL_ART, FRENCH, REMOVAL, LENGTH],
       },
       {
         id: 's2',
@@ -32,6 +37,7 @@ export const merchants: Merchant[] = [
         price: 50,
         duration: 60,
         deposit: 15,
+        addons: [NAIL_ART, FRENCH],
       },
       {
         id: 's3',
@@ -48,6 +54,7 @@ export const merchants: Merchant[] = [
         price: 35,
         duration: 45,
         deposit: 10,
+        addons: [FRENCH, REMOVAL],
       },
       {
         id: 's5',
@@ -56,6 +63,7 @@ export const merchants: Merchant[] = [
         price: 90,
         duration: 120,
         deposit: 30,
+        addons: [NAIL_ART, FRENCH, LENGTH, REMOVAL],
       },
     ],
   },

@@ -28,11 +28,13 @@ interface Props {
   onNeedMoreDays: () => void;
   /** Shown for online sessions: which timezone the times are in. */
   timezoneNote?: string | null;
+  /** Set when the pro takes a waitlist and the chosen full day is one she works. */
+  onJoinWaitlist?: () => void;
 }
 
 export function DateTimeStep({
   days, todayStr, slotsByDate, requestedCount, selectedDate, selectedTime,
-  onSelectDay, onSelectTime, onNeedMoreDays, timezoneNote,
+  onSelectDay, onSelectTime, onNeedMoreDays, timezoneNote, onJoinWaitlist,
 }: Props) {
   const stripRef = useRef<HTMLDivElement>(null);
   const [firstVisible, setFirstVisible] = useState(0);
@@ -219,6 +221,19 @@ export function DateTimeStep({
               <p className="mt-1 text-sm text-gray-500">
                 No openings in the next {days.length} days. Please check back soon.
               </p>
+            )}
+            {onJoinWaitlist && (
+              <div className="mt-6 pt-5 border-t border-gray-100" data-testid="waitlist-offer">
+                <p className="text-sm text-gray-600">Want this day? Get an email if a spot opens.</p>
+                <button
+                  type="button"
+                  onClick={onJoinWaitlist}
+                  className={`mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 ${FOCUS_RING}`}
+                  style={{ backgroundColor: 'var(--bk-fill)', color: 'var(--bk-on-fill)' }}
+                >
+                  Join the waitlist
+                </button>
+              </div>
             )}
           </div>
         ) : (

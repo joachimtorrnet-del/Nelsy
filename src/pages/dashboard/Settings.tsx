@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { track } from '@/lib/analytics';
 import { currencySymbol } from '@/lib/currency';
 import { useNavigate } from 'react-router-dom';
-import { Bell, ChevronRight, ChevronDown, LogOut, Edit2, Clock, AlertTriangle, X } from 'lucide-react';
+import { Bell, ChevronRight, ChevronDown, LogOut, Edit2, Clock, AlertTriangle, X, Repeat } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { updateProfile } from '../../lib/supabase-queries';
 import ImageUpload from '../../components/dashboard/ImageUpload';
@@ -10,6 +10,7 @@ import EditProfileModal from '../../components/dashboard/EditProfileModal';
 import ChangePasswordModal from '../../components/dashboard/ChangePasswordModal';
 import Toast from '../../components/dashboard/Toast';
 import AvailabilitySection from '../../components/dashboard/AvailabilitySection';
+import ClientFollowupsSection from '../../components/dashboard/ClientFollowupsSection';
 import { useToast } from '../../hooks/useToast';
 import { formatTrialEnd, openAddCard, useTrialCard } from '../../lib/trial';
 
@@ -81,7 +82,10 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
   const [showChangePassword, setShowChangePassword] = useState(false);
   const { toast, showSuccess, showError, showInfo, hideToast } = useToast();
 
-  const [notifications, setNotifications] = useState({
+  // Every stored key is kept (the client follow-up keys too), so one save never drops another.
+  const [notifications, setNotifications] = useState<Record<string, unknown> & {
+    purchase_confirmations: boolean; new_bookings: boolean; reminders: boolean; client_reminders: boolean; lifecycle_emails: boolean;
+  }>({
     purchase_confirmations: true,
     new_bookings: true,
     reminders: false,
@@ -164,6 +168,20 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
     } catch {
       setNotifications(notifications); // rollback on failure
       showToast('Failed to save notification preference', 'error');
+    }
+  };
+
+  /** Client follow-ups (rebooking, waitlist, reviews): same JSON, merged with the other keys. */
+  const saveFollowupPref = async (key: string, value: boolean | number) => {
+    if (!profile?.id) return;
+    const before = notifications;
+    const updated = { ...notifications, [key]: value };
+    setNotifications(updated);
+    try {
+      await updateProfile(profile.id as string, { notification_preferences: updated });
+    } catch {
+      setNotifications(before);
+      showToast('Failed to save this setting', 'error');
     }
   };
 
@@ -366,6 +384,32 @@ export default function Settings({ profile: profileProp, onNavigate }: { profile
                   </button>
                 </div>
               ))}
+            </div>
+          )}
+        </div>
+
+        {/* Client follow-ups Accordion */}
+        <div className="bg-gray-50 rounded-2xl overflow-hidden">
+          <button
+            onClick={() => toggleSection('followups')}
+            className="w-full px-5 py-4 flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-gray-200 rounded-lg flex items-center justify-center">
+                <Repeat className="w-4 h-4 text-gray-600" />
+              </div>
+              <span className="font-semibold text-gray-900">Client Follow-ups</span>
+            </div>
+            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${openSection === 'followups' ? 'rotate-180' : ''}`} />
+          </button>
+
+          {openSection === 'followups' && (
+            <div className="px-5 pb-4 border-t border-gray-200 pt-4">
+              <ClientFollowupsSection
+                prefs={notifications}
+                onChange={(key, value) => void saveFollowupPref(key, value)}
+                onOpenReviews={onNavigate ? () => onNavigate('reviews') : undefined}
+              />
             </div>
           )}
         </div>

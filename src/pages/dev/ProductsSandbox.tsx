@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // DEV-ONLY sandbox for the digital products feature. Routed only when
 // import.meta.env.DEV (see App.tsx), so it never ships to production.
+import { withDemoAddons } from '@/lib/addonsDemo';
 //
 //   /dev/products              dashboard Products page, in-memory demo data
 //   /dev/products?empty=1      same, starting with no products
@@ -72,7 +73,8 @@ export function AudienceSandbox() {
 export function StudioSandbox() {
   const [params] = useSearchParams();
   const maya = getMerchantBySlug('studio-maya')!;
-  const base = params.get('menu') === 'full' ? { ...maya, currency: TEMPLATE_DEMOS.classic.currency, services: TEMPLATE_DEMOS.classic.services } : maya;
+  // The full menu gets the demo extras (Maya's own services already have theirs)
+  const base = params.get('menu') === 'full' ? { ...maya, currency: TEMPLATE_DEMOS.classic.currency, services: withDemoAddons(TEMPLATE_DEMOS.classic.services) } : maya;
   const pay = params.get('pay');
   const merchant: Merchant = {
     ...base,

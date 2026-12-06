@@ -6,6 +6,8 @@ import { sendEmail, esc, row, layout } from '../_shared/email.ts'
 import { fetchOnlineSession, onlineSessionRows, onlineSessionNote } from '../_shared/online-session.ts'
 import { notifyPro, newBookingMessage, pushFeatureEnabled } from '../_shared/push.ts'
 import { manageUrlFor, manageLinkHtml } from '../_shared/manage-link.ts'
+import { bookingTotals, parseAddonIds, resolveAddons, serviceWithAddonsLabel } from '../_shared/addons.ts'
+import type { AvailableAddon } from '../_shared/addons.ts'
 
 // ── Stripe client ─────────────────────────────────────────────────────────────
 
@@ -121,7 +123,7 @@ serve(async (req) => {
     // ── 4. Validate service (existence + ownership + active) ──────────────────
     const { data: service, error: serviceErr } = await supabase
       .from('services')
-      .select('price_total, deposit_amount, duration_minutes, active, payment_mode')
+      .select('price_total, deposit_amount, duration_minutes, active, payment_mode, location_type')
       .eq('id', serviceId)
       .eq('profile_id', profileId)
       .single()
@@ -142,13 +144,49 @@ serve(async (req) => {
       console.error(`Invalid duration for service ${serviceId}: ${service.duration_minutes}`)
       return jsonResponse({ error: 'Service duration is invalid' }, 500)
     }
+
+    // ── 5b. Extras (add-on options) chosen by the client ──────────────────────
+    // Only ids come from the client; names, prices and minutes are read from the DB.
+    // No extra chosen: bookingPrice/bookingDuration are exactly dbPrice/dbDuration.
+    const parsedAddons = parseAddonIds(bd.addon_ids)
+    if (!parsedAddons.ok) return jsonResponse({ error: parsedAddons.error }, 400)
+    let chosenAddons: AvailableAddon[] = []
+    if (parsedAddons.ids.length > 0) {
+      const { data: linkRows, error: linkErr } = await supabase
+        .from('service_addon_links')
+        .select('display_order, service_addons(id, name, price, duration_minutes, active, profile_id, display_order)')
+        .eq('service_id', serviceId)
+        .eq('profile_id', profileId)
+        .order('display_order', { ascending: true })
+      if (linkErr) throw linkErr
+      const offered: AvailableAddon[] = []
+      for (const row of (linkRows ?? []) as { service_addons: Record<string, unknown> | Record<string, unknown>[] | null }[]) {
+        const a = Array.isArray(row.service_addons) ? row.service_addons[0] : row.service_addons
+        if (!a || a.profile_id !== profileId) continue
+        offered.push({
+          id: String(a.id),
+          name: String(a.name),
+          price: Number(a.price) || 0,
+          duration_minutes: Number(a.duration_minutes) || 0,
+          active: a.active === true,
+        })
+      }
+      const resolved = resolveAddons(parsedAddons.ids, offered, { online: service.location_type === 'online' })
+      if (!resolved.ok) return jsonResponse({ error: resolved.error }, 400)
+      chosenAddons = resolved.addons
+    }
+    const totals = bookingTotals({ price: dbPrice, duration: dbDuration }, chosenAddons)
+    const bookingPrice = totals.price
+    const bookingDuration = totals.duration
+
     // Payment mode is set per offer. A deposit offer with no deposit amount
     // falls back to full payment (previous behaviour).
     const rawMode = (service.payment_mode as string | null) ?? (dbDeposit > 0 ? 'deposit' : 'full')
     const paymentMode: 'on_arrival' | 'deposit' | 'full' =
       rawMode === 'on_arrival' ? 'on_arrival' : rawMode === 'deposit' && dbDeposit > 0 ? 'deposit' : 'full'
     const payOnArrival = paymentMode === 'on_arrival'
-    const chargeAmount = paymentMode === 'deposit' ? dbDeposit : dbPrice
+    // The deposit stays the offer's fixed amount: extras are paid at the studio with the balance.
+    const chargeAmount = paymentMode === 'deposit' ? dbDeposit : bookingPrice
     if (!payOnArrival && (!Number.isFinite(chargeAmount) || chargeAmount <= 0)) {
       return jsonResponse({ error: 'Charge amount is invalid' }, 500)
     }
@@ -209,7 +247,7 @@ serve(async (req) => {
 
     // Calculate booking end time (booking must fit entirely within the window)
     const [bookH, bookM] = localTime.split(':').map(Number)
-    const endTotalMin = bookH * 60 + bookM + dbDuration
+    const endTotalMin = bookH * 60 + bookM + bookingDuration
     const endH = Math.floor(endTotalMin / 60)
     const endM = endTotalMin % 60
     const bookingEndLocal = `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`
@@ -228,13 +266,33 @@ serve(async (req) => {
 
     const { data: existingBooking } = await supabase
       .from('bookings')
-      .select('id, stripe_payment_intent_id, status, expires_at, booking_session_token')
+      .select('id, stripe_payment_intent_id, status, expires_at, booking_session_token, price_total, duration_minutes')
       .eq('profile_id', profileId)
       .eq('booking_datetime', bookingDt.toISOString())
       .not('status', 'in', '("cancelled","no_show","expired")')
       .maybeSingle()
 
-    if (existingBooking) {
+    // Same session, still pending, but the client changed her extras since: that booking's
+    // amount or length is no longer right. Let it go (and its unpaid PaymentIntent) and
+    // create a fresh one below.
+    const extrasChanged =
+      !!existingBooking &&
+      existingBooking.status === 'pending' &&
+      !!sessionToken &&
+      sessionToken === existingBooking.booking_session_token &&
+      (Number(existingBooking.price_total) !== bookingPrice || Number(existingBooking.duration_minutes) !== bookingDuration)
+    if (existingBooking && extrasChanged) {
+      await supabase.from('bookings').update({ status: 'expired' }).eq('id', existingBooking.id).eq('status', 'pending')
+      if (existingBooking.stripe_payment_intent_id && profile.stripe_account_id) {
+        try {
+          await stripe.paymentIntents.cancel(existingBooking.stripe_payment_intent_id, {}, { stripeAccount: profile.stripe_account_id as string })
+        } catch {
+          // Already cancelled or never confirmable: nothing to do
+        }
+      }
+    }
+
+    if (existingBooking && !extrasChanged) {
       const isExpiredPending =
         existingBooking.status === 'pending' &&
         existingBooking.expires_at != null &&
@@ -295,11 +353,12 @@ serve(async (req) => {
         profile_id: profileId,
         service_id: serviceId,
         booking_datetime: bookingDt.toISOString(),
-        duration_minutes: dbDuration,
+        // Service + extras (equal to the service's own values when no extra is chosen)
+        duration_minutes: bookingDuration,
         client_name: String(bd.client_name).trim().slice(0, 100),
         client_email: String(bd.client_email).trim().toLowerCase().slice(0, 254),
         client_phone: String(bd.client_phone ?? '').trim().slice(0, 30),
-        price_total: dbPrice,
+        price_total: bookingPrice,
         // deposit_paid holds the amount charged online for deposit offers only
         deposit_paid: paymentMode === 'deposit' ? dbDeposit : 0,
         nelsy_fee: 0,
@@ -325,6 +384,25 @@ serve(async (req) => {
       throw bookingErr
     }
 
+    // Snapshot of the chosen extras: a later price change or a deleted extra never changes
+    // this booking. A booking must never exist without them, so a failure here expires it.
+    if (chosenAddons.length > 0) {
+      const { error: addonsErr } = await supabase.from('booking_addons').insert(
+        chosenAddons.map((a) => ({
+          booking_id: booking.id,
+          profile_id: profileId,
+          addon_id: a.id,
+          name: a.name.slice(0, 80),
+          price: a.price,
+          duration_minutes: a.duration_minutes,
+        })),
+      )
+      if (addonsErr) {
+        await supabase.from('bookings').update({ status: 'expired' }).eq('id', booking.id)
+        throw addonsErr
+      }
+    }
+
     if (payOnArrival) {
       // No Stripe payment means no webhook: send the confirmation emails here.
       // Email failures must never fail a booking that is already confirmed.
@@ -336,12 +414,12 @@ serve(async (req) => {
           fetchOnlineSession(supabase, serviceId),
         ])
         const when = new Intl.DateTimeFormat('en-US', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: tz }).format(bookingDt)
-        const amount = new Intl.NumberFormat('en-US', { style: 'currency', currency: currency.toUpperCase(), minimumFractionDigits: isZeroDecimal ? 0 : 2 }).format(dbPrice)
+        const amount = new Intl.NumberFormat('en-US', { style: 'currency', currency: currency.toUpperCase(), minimumFractionDigits: isZeroDecimal ? 0 : 2 }).format(bookingPrice)
         const methods = Array.isArray(svc?.on_arrival_methods) && svc.on_arrival_methods.length
           ? svc.on_arrival_methods.map((m: string) => (m === 'cash' ? 'Cash' : m === 'card' ? 'Card' : m)).join(' or ')
           : 'At the studio'
         const proName = esc(pro?.salon_name || pro?.full_name || 'your beauty pro')
-        const serviceName = esc(svc?.name ?? 'Your appointment')
+        const serviceName = esc(serviceWithAddonsLabel(svc?.name ?? 'Your appointment', chosenAddons.map((a) => a.name)))
         const clientName = esc(bd.client_name)
         const payWhere = online.online ? 'To pay at the session' : 'To pay at the studio'
         // Private link to cancel or move the appointment. Never throws; empty when unavailable.
@@ -469,9 +547,10 @@ serve(async (req) => {
           profile_id: profileId,
           service_id: serviceId,
           booking_datetime: bookingDt.toISOString(),
-          price_total: dbPrice,
+          price_total: bookingPrice,
           charge_amount: chargeAmount,
-          duration_minutes: dbDuration,
+          duration_minutes: bookingDuration,
+          addons_count: chosenAddons.length,
           currency,
           has_connect: !!(profile.stripe_onboarding_complete && profile.stripe_account_id),
         },

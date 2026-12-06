@@ -84,6 +84,8 @@ const Login = lazy(() => import('./pages/Login'));
 const BookingConfirmed = lazy(() => import('./pages/BookingConfirmed'));
 const ProductDownload = lazy(() => import('./pages/ProductDownload'));
 const ManageBooking = lazy(() => import('./pages/ManageBooking'));
+const ReviewVisit = lazy(() => import('./pages/ReviewVisit'));
+const WaitlistLeave = lazy(() => import('./pages/WaitlistLeave'));
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 const UnsubscribeLifecycle = lazy(() => import('./pages/UnsubscribeLifecycle'));
 // DEV-only sandboxes (digital products). import.meta.env.DEV is false in production builds.
@@ -93,6 +95,7 @@ const StudioSandbox = import.meta.env.DEV ? lazy(() => import('./pages/dev/Produ
 const AudienceSandbox = import.meta.env.DEV ? lazy(() => import('./pages/dev/ProductsSandbox').then((m) => ({ default: m.AudienceSandbox }))) : null;
 const ReferralsSandbox = import.meta.env.DEV ? lazy(() => import('./pages/dev/ReferralsSandbox').then((m) => ({ default: m.ReferralsSandbox }))) : null;
 const CalendarSandbox = import.meta.env.DEV ? lazy(() => import('./pages/dev/CalendarSandbox').then((m) => ({ default: m.CalendarSandbox }))) : null;
+const FollowupsSandbox = import.meta.env.DEV ? lazy(() => import('./pages/dev/FollowupsSandbox').then((m) => ({ default: m.FollowupsSandbox }))) : null;
 const CoachingSandbox = import.meta.env.DEV ? lazy(() => import('./pages/dev/CoachingSandbox').then((m) => ({ default: m.CoachingSandbox }))) : null;
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
@@ -372,6 +375,24 @@ export default function App() {
               }
             />
             <Route
+              path="/review/:token"
+              element={
+                <>
+                  <SEOMeta title="Rate your visit" description="" noindex />
+                  <ReviewVisit />
+                </>
+              }
+            />
+            <Route
+              path="/waitlist/:token"
+              element={
+                <>
+                  <SEOMeta title="Your waitlist" description="" noindex />
+                  <WaitlistLeave />
+                </>
+              }
+            />
+            <Route
               path="/d/:orderId"
               element={
                 <>
@@ -414,6 +435,7 @@ export default function App() {
             {KitSandbox && <Route path="/dev/kit" element={<KitSandbox />} />}
             {ReferralsSandbox && <Route path="/dev/referrals" element={<ReferralsSandbox />} />}
             {CalendarSandbox && <Route path="/dev/calendar" element={<CalendarSandbox />} />}
+            {FollowupsSandbox && <Route path="/dev/followups" element={<FollowupsSandbox />} />}
 
             {/* ── Catch-all studio slug (must stay last) ─────────────────── */}
             <Route path="/:slug" element={<Studio />} />

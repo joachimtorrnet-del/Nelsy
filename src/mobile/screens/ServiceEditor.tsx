@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Camera, Loader2, Trash2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { createService, deleteService, updateService, uploadImage } from '@/lib/supabase-queries';
+import { SERVICE_REBOOK_CHOICES, delayLabel } from '@/lib/followups';
 import { currencySymbol } from '@/lib/currency';
 import { track } from '@/lib/analytics';
 import { validatePrice } from '@/utils/validation';
@@ -12,6 +13,17 @@ import { useProData } from '../hooks/useProData';
 import { Toggle } from '../components/ui';
 import { PINK } from '../lib/constants';
 import { haptic } from '../lib/native';
+import ServiceExtrasPicker from '@/components/dashboard/ServiceExtrasPicker';
+import { addonsApi, createDemoAddonsApi } from '@/lib/addonsApi';
+import type { AddonsApi } from '@/lib/addonsApi';
+import { DEMO_ADDONS, demoAddonLinks } from '@/lib/addonsDemo';
+
+// Demo mode: an in-memory library of extras, linked like the demo studio's services.
+let demoExtrasApi: AddonsApi | null = null;
+function demoExtras(services: { id: string; name: string; location_type?: 'in_person' | 'online' }[]): AddonsApi {
+  demoExtrasApi ??= createDemoAddonsApi(DEMO_ADDONS, demoAddonLinks(services));
+  return demoExtrasApi;
+}
 
 type PaymentMode = 'on_arrival' | 'deposit' | 'full';
 
@@ -58,6 +70,9 @@ export default function ServiceEditor() {
   const [active, setActive] = useState(true);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageChanged, setImageChanged] = useState(false);
+  // Rebooking reminder delay: null = her default, 0 = never. Sent only when changed here.
+  const [rebookDays, setRebookDays] = useState<number | null>(null);
+  const [rebookTouched, setRebookTouched] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -101,6 +116,10 @@ export default function ServiceEditor() {
       }
       fill(row);
       setLoading(false);
+      // Separate, best-effort read: the column exists once the client follow-ups migration is applied.
+      const { data: extra } = await supabase.from('services').select('rebook_after_days').eq('id', serviceId).maybeSingle();
+      const days = (extra as { rebook_after_days?: number | null } | null)?.rebook_after_days;
+      if (!cancelled && typeof days === 'number') setRebookDays(days);
     })();
     return () => {
       cancelled = true;
@@ -145,6 +164,7 @@ export default function ServiceEditor() {
     };
     // The photo is sent only when she changed it here, so a save never wipes a photo set on the website.
     if (imageChanged) fields.image_url = imageUrl;
+    if (rebookTouched) fields.rebook_after_days = rebookDays;
     try {
       if (isNew) {
         // A new service goes last: at the end of its category, and a new category comes last on the page
@@ -290,6 +310,20 @@ export default function ServiceEditor() {
             </div>
             {errors.price && <span className="mt-1.5 block text-[15px] font-medium text-[#B42318]">{errors.price}</span>}
 
+            <label className="mt-5 block">
+              <span className={labelCls}>Rebooking reminder</span>
+              <select
+                className={`${inputCls} appearance-none`}
+                value={rebookDays === null ? '' : String(rebookDays)}
+                onChange={(e) => { setRebookDays(e.target.value === '' ? null : Number(e.target.value)); setRebookTouched(true); }}
+              >
+                {SERVICE_REBOOK_CHOICES.map((d) => (
+                  <option key={String(d)} value={d === null ? '' : String(d)}>{d === null ? 'My default (Settings)' : d === 0 ? 'Never' : `After ${delayLabel(d)}`}</option>
+                ))}
+                {rebookDays !== null && !SERVICE_REBOOK_CHOICES.includes(rebookDays) && <option value={String(rebookDays)}>After {delayLabel(rebookDays)}</option>}
+              </select>
+            </label>
+
             <fieldset className="mt-7">
               <legend className={labelCls}>How clients pay</legend>
               <div className="space-y-3">
@@ -330,6 +364,17 @@ export default function ServiceEditor() {
                 Online payments need your Stripe account. Until it is connected (Settings, Payment methods), clients cannot pay online for this service.
               </p>
             )}
+
+            <div className="mt-7">
+              <ServiceExtrasPicker
+                profileId={data.profileId}
+                serviceId={isNew ? null : serviceId ?? null}
+                online={!!data.services.find((s) => s.id === serviceId)?.online}
+                api={demo ? demoExtras(data.services) : addonsApi}
+                currency={data.currency ?? 'EUR'}
+                variant="app"
+              />
+            </div>
 
             <div className="m-card mt-7 flex items-center justify-between gap-4 py-4 pl-5 pr-3">
               <div className="min-w-0">

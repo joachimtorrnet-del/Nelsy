@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { CalendarOff, Check, Link2, Plus, RefreshCw } from 'lucide-react';
+import { CalendarOff, Check, Hourglass, Link2, Plus, RefreshCw } from 'lucide-react';
 import Toast from '../../components/dashboard/Toast';
 import AddBookingSheet from '../../components/dashboard/agenda/AddBookingSheet';
 import type { AddBookingPrefill } from '../../components/dashboard/agenda/AddBookingSheet';
@@ -11,6 +11,9 @@ import AgendaList from '../../components/dashboard/agenda/AgendaList';
 import BookingSheet from '../../components/dashboard/agenda/BookingSheet';
 import Sheet from '../../components/dashboard/agenda/Sheet';
 import TimeGrid from '../../components/dashboard/agenda/TimeGrid';
+import WaitlistSheet from '../../components/dashboard/agenda/WaitlistSheet';
+import { activeWaitlist, followupsApi, waitlistForDay } from '../../lib/followups';
+import type { FollowupsApi, WaitlistEntry } from '../../lib/followups';
 import { useToast } from '../../hooks/useToast';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { track } from '../../lib/analytics';
@@ -43,6 +46,8 @@ interface CalendarProps {
    * null: the row is hidden (the app has no Customers screen yet).
    */
   onViewClient?: ((booking: AgendaBooking) => void) | null;
+  /** Waitlist source. The app demo and the dev sandbox pass an in-memory one. */
+  followups?: FollowupsApi;
 }
 
 const VIEW_KEY = 'nelsy_agenda_view';
@@ -92,7 +97,7 @@ function useNow(intervalMs = 30_000): Date {
   return now;
 }
 
-export default function Calendar({ profile, api = agendaApi, initialView, onDataChanged, onViewClient }: CalendarProps) {
+export default function Calendar({ profile, api = agendaApi, initialView, onDataChanged, onViewClient, followups = followupsApi }: CalendarProps) {
   const navigate = useNavigate();
   const desktop = useMediaQuery('(min-width: 1024px)');
   const timezone = useMemo(() => safeTimezone(profile?.timezone ?? deviceTimezone()), [profile?.timezone]);
@@ -117,6 +122,15 @@ export default function Calendar({ profile, api = agendaApi, initialView, onData
 
   const profileId = profile?.id;
   const requestId = useRef(0);
+
+  // Waitlist (clients waiting for a full day). A failure only hides the row: the agenda still works.
+  const [waitlist, setWaitlist] = useState<WaitlistEntry[]>([]);
+  const [waitlistOpen, setWaitlistOpen] = useState(false);
+  const loadWaitlist = useCallback(async () => {
+    if (!profileId) return;
+    try { setWaitlist(await followups.listWaitlist(profileId)); } catch { /* keep the last list */ }
+  }, [followups, profileId]);
+  useEffect(() => { void loadWaitlist(); }, [loadWaitlist]);
 
   const load = useCallback(async () => {
     if (!profileId) {
@@ -247,6 +261,31 @@ export default function Calendar({ profile, api = agendaApi, initialView, onData
 
   const label = monthLabel(view === 'week' ? columnDays : [selected]);
 
+  const waiting = useMemo(() => activeWaitlist(waitlist, today), [waitlist, today]);
+  const waitingToday = waitlistForDay(waiting, selected).length;
+  const removeWaiting = async (entry: WaitlistEntry) => {
+    try {
+      await followups.removeWaitlistEntry(entry.id);
+      setWaitlist((list) => list.filter((e) => e.id !== entry.id));
+      showToast(`${entry.client_name} removed from the waitlist`);
+    } catch {
+      showToast('Could not remove this client', 'error');
+    }
+  };
+  const waitlistRow = waiting.length > 0 && (
+    <div className="px-4 pt-3 lg:px-8">
+      <button
+        type="button"
+        onClick={() => { setWaitlistOpen(true); track('waitlist_opened', { view }); }}
+        className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#FFF0F7] px-4 text-[14px] font-semibold text-[#1A1A1A] transition hover:bg-[#FFE3F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A]"
+      >
+        <Hourglass className="h-4 w-4 text-[#F52B8C]" aria-hidden="true" />
+        {waiting.length} on the waitlist
+        {view !== 'list' && waitingToday > 0 && <span className="font-medium text-gray-600">· {waitingToday} for this day</span>}
+      </button>
+    </div>
+  );
+
   const emptyCard = isNewPro && (
     <div className="mx-4 mt-4 rounded-2xl bg-[#FAF7F7] p-4 lg:mx-8">
       <p className="text-[15px] leading-relaxed text-[#1A1A1A]">
@@ -282,6 +321,8 @@ export default function Calendar({ profile, api = agendaApi, initialView, onData
         onToday={() => selectDay(today)}
         onView={changeView}
       />
+
+      {!loading && !loadError && waitlistRow}
 
       {loading ? (
         <AgendaSkeleton />
@@ -432,6 +473,14 @@ export default function Calendar({ profile, api = agendaApi, initialView, onData
           </div>
         )}
       </Sheet>
+
+      <WaitlistSheet
+        open={waitlistOpen}
+        onClose={() => setWaitlistOpen(false)}
+        entries={waiting}
+        day={selected}
+        onRemove={removeWaiting}
+      />
 
       <BookingSheet
         booking={openBooking}

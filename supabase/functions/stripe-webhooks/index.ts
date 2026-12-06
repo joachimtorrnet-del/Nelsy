@@ -27,6 +27,8 @@ import { esc, row, layout } from '../_shared/email.ts'
 import { isAbandonedCardSetup, isLiveSubscription, isTrialEndCancellation, profileStatusFor, shouldApplySubscriptionEvent } from '../_shared/trial.ts'
 import type { SubscriptionLike } from '../_shared/trial.ts'
 import { markProductOrderPaid } from '../_shared/product-orders.ts'
+import { serviceWithAddonsLabel } from '../_shared/addons.ts'
+import { fetchBookingAddonNames } from '../_shared/booking-addons.ts'
 // Pro's own policy when stored, else neutral "contact the studio" wording (no invented policy).
 import { policyNoteHtml } from '../_shared/booking-reminders.ts'
 import { manageUrlFor, manageLinkHtml } from '../_shared/manage-link.ts'
@@ -794,7 +796,11 @@ serve(async (req) => {
         // Only send emails when the financial operation actually credited (not retries)
         if (creditResult === 'credited') {
           try {
-            const serviceName = (booking.services as { name: string } | null)?.name ?? 'Service'
+            // Display only: "Service + extras" when the client chose extras (read after the ledger write).
+            const serviceName = serviceWithAddonsLabel(
+              (booking.services as { name: string } | null)?.name ?? 'Service',
+              (await fetchBookingAddonNames(supabase, booking.id)).map((n) => esc(n)),
+            )
             const bookingDate = new Date(booking.booking_datetime ?? '')
             const dateStr = bookingDate.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: salonTimezone })
             const timeStr = bookingDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: salonTimezone })

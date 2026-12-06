@@ -2,10 +2,13 @@
 import { addDays, dayKeyInTz, dayOfWeek, findConflicts, zonedToUtc } from './agenda';
 import type { AgendaBooking, AgendaService, AvailabilityWindow, BookingStatus, ClosedDate, TimeBlock } from './agenda';
 import type { AgendaApi, AgendaData } from './agendaApi';
+import { DEMO_ADDONS } from './addonsDemo';
+import { bookingTotals } from './addons';
+import type { BookingAddon } from './addons';
 
 const SERVICES: AgendaService[] = [
-  { id: 'svc-gel', name: 'Gel manicure', durationMin: 60, price: 45, online: false, active: true },
-  { id: 'svc-builder', name: 'Builder gel refill', durationMin: 90, price: 60, online: false, active: true },
+  { id: 'svc-gel', name: 'Gel manicure', durationMin: 60, price: 45, online: false, active: true, addons: [DEMO_ADDONS[0], DEMO_ADDONS[1], DEMO_ADDONS[2]] },
+  { id: 'svc-builder', name: 'Builder gel refill', durationMin: 90, price: 60, online: false, active: true, addons: DEMO_ADDONS },
   { id: 'svc-art', name: 'Nail art add-on', durationMin: 30, price: 15, online: false, active: true },
   { id: 'svc-coach', name: '1:1 Nail business coaching', durationMin: 60, price: 90, online: true, active: true },
 ];
@@ -32,6 +35,11 @@ const SEEDS: Seed[] = [
   [6, 13 * 60 + 30, 'svc-builder', 'Nora Petit', 'nora.petit@example.com', '+33 6 55 01 02 03', 'paid', 60],
 ];
 
+/** Seeds (by index) whose client picked extras: Maya Traoré, tomorrow at 10:00. */
+const SEED_EXTRAS: Record<number, BookingAddon[]> = {
+  9: [DEMO_ADDONS[0], DEMO_ADDONS[1]].map((a) => ({ addon_id: a.id, name: a.name, price: a.price, duration_minutes: a.duration_minutes })),
+};
+
 const VIDEO_URL = 'https://meet.google.com/abc-defg-hij';
 
 export interface DemoAgendaOptions {
@@ -57,11 +65,14 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
   let bookings: AgendaBooking[] = empty ? [] : SEEDS.map(([offset, startMin, serviceId, name, email, phone, status, paid], i) => {
     const service = serviceById(serviceId)!;
     const start = zonedToUtc(addDays(today, offset), startMin, timezone);
+    const addons = SEED_EXTRAS[i];
+    const totals = bookingTotals({ price: service.price, duration: service.durationMin }, addons ?? []);
     return {
-      id: `demo-${i}`, start, end: new Date(start.getTime() + service.durationMin * 60_000), durationMin: service.durationMin,
+      id: `demo-${i}`, start, end: new Date(start.getTime() + totals.duration * 60_000), durationMin: totals.duration,
       clientName: name, clientEmail: email, clientPhone: phone,
-      serviceId, serviceName: service.name, price: service.price, paid,
+      serviceId, serviceName: service.name, price: totals.price, paid,
       status, online: service.online, videoUrl: service.online ? VIDEO_URL : null,
+      ...(addons ? { addons } : {}),
     };
   });
 
@@ -96,6 +107,7 @@ export function createDemoAgendaApi({ empty = false, timezone }: DemoAgendaOptio
         clientName: input.clientName, clientEmail: input.clientEmail, clientPhone: input.clientPhone,
         serviceId: input.serviceId, serviceName: service?.name ?? 'Service', price: input.price, paid: 0,
         status: 'confirmed', online: !!service?.online, videoUrl: service?.online ? VIDEO_URL : null,
+        ...(input.addons?.length ? { addons: input.addons } : {}),
       });
       return 'ok';
     },

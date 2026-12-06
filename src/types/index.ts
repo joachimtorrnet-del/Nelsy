@@ -1,3 +1,5 @@
+import type { ServiceAddon } from '@/lib/addons';
+
 export interface Service {
   id: string;
   name: string;
@@ -19,6 +21,8 @@ export interface Service {
   on_arrival_methods?: ('cash' | 'card')[];
   /** 'online' = video call (Creator plan). Missing means in person. */
   location_type?: 'in_person' | 'online';
+  /** Active extras offered on this service (in-person services only), in the pro's order. */
+  addons?: ServiceAddon[];
 }
 
 export interface CollectionSubcategory {

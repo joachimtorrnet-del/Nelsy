@@ -5,6 +5,7 @@
  * come in through `tone`, built from the template's NelsyTheme.
  */
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { offeredAddons } from '@/lib/addons';
 import type { CSSProperties, ReactNode } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Service } from '@/types';
@@ -111,6 +112,7 @@ function ServiceRow({ service, tone, isPreview, onBook, divider }: {
           <span style={{ fontWeight: 700, color: tone.text }}>{money(service.price)}</span>
           {tone.showDeposit && isDeposit(service) && <span>({money(service.deposit)} deposit)</span>}
           {service.location_type === 'online' && <VideoCallBadge color={tone.text} background="rgba(128,128,128,0.14)" />}
+          {offeredAddons(service).length > 0 && <span data-testid="extras-hint">+ extras available</span>}
         </span>
         {desc && (
           <span style={{
