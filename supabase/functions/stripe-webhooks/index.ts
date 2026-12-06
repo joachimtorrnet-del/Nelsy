@@ -412,38 +412,11 @@ serve(async (req) => {
       }
 
       case 'invoice.payment_succeeded': {
+        // Nelsy's own subscription invoices (including the $0 invoice when a trial starts). The
+        // subscription state is handled by customer.subscription.*; the old `transactions` table
+        // is for pros' money, so Nelsy invoices are not written there (the insert always failed).
         const invoice = event.data.object as Stripe.Invoice
-        const customerId = invoice.customer as string
-
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('id')
-          .eq('stripe_customer_id', customerId)
-          .single()
-
-        if (!profile) break
-
-        // Idempotency: skip if this invoice was already recorded
-        const { data: existing } = await supabase
-          .from('transactions')
-          .select('id')
-          .eq('stripe_invoice_id', invoice.id)
-          .maybeSingle()
-
-        if (existing) break
-
-        // Record the transaction
-        const { error } = await supabase.from('transactions').insert({
-          profile_id: profile.id,
-          stripe_invoice_id: invoice.id,
-          amount: (invoice.amount_paid ?? 0) / 100,
-          currency: invoice.currency,
-          status: 'paid',
-          description: invoice.description ?? 'Subscription payment',
-          created_at: new Date().toISOString(),
-        })
-
-        if (error) console.error('Error inserting transaction:', error.message)
+        console.log(`[invoice.payment_succeeded] ${invoice.id} ${(invoice.amount_paid ?? 0) / 100} ${invoice.currency}`)
         break
       }
 
