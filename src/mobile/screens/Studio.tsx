@@ -84,7 +84,8 @@ export default function Studio() {
   const [menu, setMenu] = useState<ProService | null>(null);
   const [productMenu, setProductMenu] = useState<Product | null>(null);
   const [kitMenu, setKitMenu] = useState<KitItem | null>(null);
-  const [editProfile, setEditProfile] = useState(false);
+  // Home's setup checklist opens the profile editor straight away with ?edit=profile.
+  const [editProfile, setEditProfile] = useState(() => params.get('edit') === 'profile' && data?.mode === 'live');
   const [addOpen, setAddOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   const [orderError, setOrderError] = useState(false);
@@ -445,7 +446,7 @@ export default function Studio() {
       </Sheet>
 
       {/* Same profile form as the website settings (name, studio name, bio, phone, socials) */}
-      <EditProfileModal isOpen={editProfile} onClose={() => setEditProfile(false)} onSuccess={() => void refresh()} profile={data.rawProfile} />
+      <EditProfileModal isOpen={editProfile} onClose={() => { setEditProfile(false); if (params.get('edit')) setParams({}, { replace: true }); }} onSuccess={() => void refresh()} profile={data.rawProfile} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { DbBooking } from '@/lib/supabase';
 import type { Product } from '@/lib/products';
 import type { KitItem } from '@/lib/kit';
 import type { Merchant, Service } from '@/types';
+import type { AvailabilityRowLike, SetupState } from '@/lib/setup';
 
 export type BookingStatus = DbBooking['status'];
 
@@ -66,4 +67,8 @@ export interface ProSnapshot {
   totalRevenue: number;
   balance: number;
   pageViews28: number | null;
+  /** Weekly opening hours rows (availabilities table), for the Home setup checklist. */
+  hoursRows: AvailabilityRowLike[];
+  /** First-run progress saved in profiles.onboarding_answers.setup (shared with the website). */
+  setup: SetupState;
 }

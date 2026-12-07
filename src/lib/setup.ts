@@ -305,13 +305,22 @@ export function shouldShowSetup(input: { servicesCount: number; setup: SetupStat
 
 // ── Getting started checklist (Home) ─────────────────────────────────────────
 
-export type ChecklistItemId = 'services' | 'hours' | 'link' | 'payments';
+export type ChecklistItemId = 'services' | 'hours' | 'profile' | 'payments' | 'link';
+
+/** Display order of the steps, shared by the website and the app. */
+export const CHECKLIST_ORDER: ChecklistItemId[] = ['services', 'hours', 'profile', 'payments', 'link'];
 
 export interface ChecklistInput {
   servicesCount: number;
   hoursRows: AvailabilityRowLike[];
   setup: SetupState;
   stripeReady: boolean;
+  /** Photo and bio, the two things a client checks before booking someone new. */
+  profile: { bio?: string | null; logo_url?: string | null };
+}
+
+export function profileComplete(profile: ChecklistInput['profile']): boolean {
+  return !!(profile.bio?.trim() && profile.logo_url);
 }
 
 export function checklistStatus(input: ChecklistInput): Record<ChecklistItemId, boolean> {
@@ -319,7 +328,8 @@ export function checklistStatus(input: ChecklistInput): Record<ChecklistItemId, 
   return {
     services: input.servicesCount > 0,
     hours: hasOpenDay && (!!input.setup.hours_set_at || !isUntouchedDefaultHours(input.hoursRows)),
-    link: !!input.setup.link_copied_at,
+    profile: profileComplete(input.profile),
     payments: input.stripeReady,
+    link: !!input.setup.link_copied_at,
   };
 }

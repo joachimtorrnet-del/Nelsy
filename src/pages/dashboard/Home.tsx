@@ -18,7 +18,7 @@ import { StudioPhonePreview } from '../../components/dashboard/StudioPhonePrevie
 import { useToast } from '../../hooks/useToast';
 import Toast from '../../components/dashboard/Toast';
 import AddBookingModal from '../../components/dashboard/AddBookingModal';
-import { SETUP_CHANGED_EVENT, checklistStatus, readSetupState, saveSetupState } from '../../lib/setup';
+import { CHECKLIST_ORDER, SETUP_CHANGED_EVENT, checklistStatus, readSetupState, saveSetupState } from '../../lib/setup';
 import type { AvailabilityRowLike, ChecklistItemId, SetupState } from '../../lib/setup';
 
 interface Service {
@@ -270,13 +270,15 @@ export default function Home({ onNavigate }: { onNavigate?: (tab: string) => voi
   };
 
   // Getting started: one short list until everything is done or she hides it
-  const done = checklistStatus({ servicesCount: services.length, hoursRows, setup: setupState, stripeReady });
-  const checklist: { id: ChecklistItemId; title: string; hint: string; cta: string; run: () => void }[] = [
-    { id: 'services', title: 'Add your services', hint: 'Clients book from your services.', cta: 'Add', run: () => onNavigate?.('preview') },
-    { id: 'hours', title: 'Set your opening hours', hint: 'Clients can only book inside your hours.', cta: 'Set', run: () => onNavigate?.('settings') },
-    { id: 'link', title: 'Put your link in your Instagram bio', hint: `getnelsy.com/${profile.slug}`, cta: 'Copy', run: copyLink },
-    { id: 'payments', title: 'Connect payments', hint: 'Take deposits when clients book.', cta: 'Connect', run: () => onNavigate?.('stripe') },
-  ];
+  const done = checklistStatus({ servicesCount: services.length, hoursRows, setup: setupState, stripeReady, profile });
+  const steps: Record<ChecklistItemId, { title: string; hint: string; cta: string; run: () => void }> = {
+    services: { title: 'Add your first service', hint: 'Clients book from your services.', cta: 'Add', run: () => onNavigate?.('preview') },
+    hours: { title: 'Set your opening hours', hint: 'Clients can only book inside your hours.', cta: 'Set', run: () => onNavigate?.('settings') },
+    profile: { title: 'Add your photo and bio', hint: 'Clients check who you are before booking.', cta: 'Add', run: () => onNavigate?.('preview') },
+    payments: { title: 'Get paid online', hint: "Take deposits so clients don't skip.", cta: 'Connect', run: () => onNavigate?.('stripe') },
+    link: { title: 'Put your link in your Instagram bio', hint: `getnelsy.com/${profile.slug}`, cta: 'Copy', run: copyLink },
+  };
+  const checklist = CHECKLIST_ORDER.map((id) => ({ id, ...steps[id] }));
   const checklistDone = checklist.filter((c) => done[c.id]).length;
   // One primary action at a time: the first step still open
   const nextStep = checklist.find((c) => !done[c.id]);

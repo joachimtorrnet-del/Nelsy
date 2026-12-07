@@ -9,6 +9,7 @@ import { Avatar, DemoBanner, StatusChip } from '../components/ui';
 import { Trend } from '../components/Trend';
 import { RevenueChart } from '../components/RevenueChart';
 import { TimezoneBanner } from '../components/TimezoneBanner';
+import { SetupChecklist, markLinkCopied, setupDone, showSetupChecklist, useSetupState } from '../components/SetupChecklist';
 import { Logo } from '../components/Logo';
 import { PINK, WEB, WEB_ORIGIN, pageUrl } from '../lib/constants';
 import { copyText, openExternal, platform, prefs } from '../lib/native';
@@ -37,6 +38,7 @@ export default function Home() {
   const a = useAnalytics(data, 28);
   const [copied, setCopied] = useState(false);
   const [promoHidden, setPromoHidden] = useState(true);
+  const setup = useSetupState(data);
 
   useEffect(() => {
     void prefs.get('home-promo-dismissed', false).then(setPromoHidden);
@@ -46,6 +48,9 @@ export default function Home() {
   if (!data) return null;
 
   const link = pageUrl(data.slug);
+  const checklist = showSetupChecklist(data, setup);
+  // While the checklist lists "Get paid online", it replaces the big Connect Stripe card.
+  const paymentsInChecklist = checklist && !setupDone(data, setup).payments;
   const subscribed = ACTIVE_SUBS.has(data.subscriptionStatus ?? '');
 
   // Today at a glance: what is left of the day, and the very next client.
@@ -62,6 +67,7 @@ export default function Home() {
     if (await copyText(`https://${link}`)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
+      markLinkCopied(data, setup);
     }
   };
   const dismissPromo = () => {
@@ -99,6 +105,9 @@ export default function Home() {
         </div>
       </div>
 
+      {/* First steps of a new account, until done or hidden */}
+      {checklist && <SetupChecklist data={data} setup={setup} />}
+
       {/* Balance: her Stripe balance when connected, the way to get paid online when not */}
       {data.stripeConnected ? (
         <div className={`mx-5 mt-6 p-6 ${card}`}>
@@ -129,7 +138,7 @@ export default function Home() {
             <Plus size={18} strokeWidth={2.6} /> Cash out
           </button>
         </div>
-      ) : (
+      ) : paymentsInChecklist ? null : (
         <div className={`mx-5 mt-6 p-6 ${card}`}>
           <p className="text-[20px] font-bold leading-snug tracking-tight">Get paid when clients book</p>
           <p className="mt-1.5 text-[15px] leading-relaxed text-gray-500">Connect Stripe to take deposits or full payments online. They go straight to you, with 0% Nelsy commission.</p>
@@ -204,7 +213,7 @@ export default function Home() {
       </section>
 
       {/* Link reminder, until she dismisses it */}
-      {subscribed && !promoHidden && (
+      {subscribed && !promoHidden && !checklist && (
         <div className="relative mx-5 mt-4 rounded-[24px] bg-[#FFF0F7] p-6 pr-12">
           <button type="button" onClick={dismissPromo} aria-label="Dismiss" className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-gray-500">
             <X size={18} />

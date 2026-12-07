@@ -198,6 +198,9 @@ export function buildDemoSnapshot(): ProSnapshot {
     mode: 'demo',
     profileId: merchant.id,
     rawProfile: {},
+    // The example studio is fully set up, so the Home setup checklist stays hidden in demo mode.
+    hoursRows: [],
+    setup: {},
     email: 'example@getnelsy.com',
     fullName: merchant.name,
     salonName: merchant.salon_name,

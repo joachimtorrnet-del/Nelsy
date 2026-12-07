@@ -11,6 +11,8 @@ import { getMyProducts } from '@/lib/products';
 import { getMyKitItems } from '@/lib/kit';
 import { fetchVideoLinksForProfile } from '@/lib/onlineSessions';
 import { saveProfileTimezone } from '@/lib/timezone';
+import { readSetupState } from '@/lib/setup';
+import type { AvailabilityRowLike } from '@/lib/setup';
 import { buildDemoSnapshot, clearDemoFlag } from '../lib/demo';
 import { registerPush, unregisterPush } from '../lib/push';
 import { DEFAULT_TZ } from '../lib/format';
@@ -42,6 +44,8 @@ async function loadLive(userId: string, email: string): Promise<ProSnapshot> {
     creatorKit ? getMyKitItems(p.id).catch(() => []) : Promise.resolve([]),
     fetchVideoLinksForProfile(p.id),
   ]);
+  const hoursRes = await client.from('availabilities').select('day_of_week, start_time, end_time, active').eq('profile_id', p.id);
+  const hoursRows = (hoursRes.data ?? []) as AvailabilityRowLike[];
   const serviceRows = (servicesRes.data ?? []) as DbService[];
   const bookingRows = (bookingsRes.data ?? []) as DbBooking[];
 
@@ -99,6 +103,8 @@ async function loadLive(userId: string, email: string): Promise<ProSnapshot> {
     totalRevenue: stats?.totalRevenue ?? 0,
     balance: stats?.availableBalance ?? 0,
     pageViews28: views?.total ?? null,
+    hoursRows,
+    setup: readSetupState(p as { id: string; onboarding_answers?: unknown }),
   };
 }
 

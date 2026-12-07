@@ -109,10 +109,17 @@ describe('progress', () => {
   });
 
   it('checklist: default hours do not count until confirmed', () => {
-    const base = { servicesCount: 0, hoursRows: triggerRows, setup: {}, stripeReady: false };
-    expect(checklistStatus(base)).toEqual({ services: false, hours: false, link: false, payments: false });
-    expect(checklistStatus({ ...base, servicesCount: 1, setup: { hours_set_at: 'x', link_copied_at: 'y' }, stripeReady: true }))
-      .toEqual({ services: true, hours: true, link: true, payments: true });
+    const base = { servicesCount: 0, hoursRows: triggerRows, setup: {}, stripeReady: false, profile: {} };
+    expect(checklistStatus(base)).toEqual({ services: false, hours: false, profile: false, link: false, payments: false });
+    expect(checklistStatus({ ...base, servicesCount: 1, setup: { hours_set_at: 'x', link_copied_at: 'y' }, stripeReady: true, profile: { bio: 'Nail tech in Lyon', logo_url: 'https://x/p.jpg' } }))
+      .toEqual({ services: true, hours: true, profile: true, link: true, payments: true });
     expect(checklistStatus({ ...base, hoursRows: triggerRows.slice(1) }).hours).toBe(true);
+  });
+
+  it('checklist: profile needs both a photo and a bio', () => {
+    const base = { servicesCount: 0, hoursRows: [], setup: {}, stripeReady: false };
+    expect(checklistStatus({ ...base, profile: { bio: 'Hi', logo_url: null } }).profile).toBe(false);
+    expect(checklistStatus({ ...base, profile: { bio: '   ', logo_url: 'https://x/p.jpg' } }).profile).toBe(false);
+    expect(checklistStatus({ ...base, profile: { bio: 'Hi', logo_url: 'https://x/p.jpg' } }).profile).toBe(true);
   });
 });

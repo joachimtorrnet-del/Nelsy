@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
-import { updateProfile } from '../../lib/supabase-queries';
+import { useState, useEffect, useRef } from 'react';
+import { Camera, X } from 'lucide-react';
+import { updateProfile, uploadImage } from '../../lib/supabase-queries';
 import { validatePhone, sanitizeInput } from '../../utils/validation';
 
 interface Props {
@@ -22,6 +22,33 @@ export default function EditProfileModal({ isOpen, onClose, onSuccess, profile }
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isOpen) setPhotoUrl((profile?.logo_url as string) || '');
+  }, [profile, isOpen]);
+
+  // The photo is saved as soon as she picks it, like on the studio editor.
+  const handlePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !profile?.id) return;
+    setUploadingPhoto(true);
+    setErrors((prev) => ({ ...prev, photo: '' }));
+    try {
+      const url = await uploadImage(file, 'avatars');
+      await updateProfile(profile.id as string, { logo_url: url });
+      setPhotoUrl(url);
+      onSuccess();
+    } catch (error) {
+      console.error('Error uploading photo:', error);
+      setErrors((prev) => ({ ...prev, photo: 'Could not upload this photo. Try another one.' }));
+    } finally {
+      setUploadingPhoto(false);
+      if (photoInput.current) photoInput.current.value = '';
+    }
+  };
 
   useEffect(() => {
     if (profile) {
@@ -92,6 +119,35 @@ export default function EditProfileModal({ isOpen, onClose, onSuccess, profile }
         </div>
 
         <div className="p-6 space-y-4">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => photoInput.current?.click()}
+              disabled={uploadingPhoto}
+              aria-label={photoUrl ? 'Change your photo' : 'Add your photo'}
+              className="relative w-20 h-20 rounded-2xl overflow-hidden bg-pink-50 flex items-center justify-center flex-shrink-0 disabled:opacity-60"
+            >
+              {photoUrl ? (
+                <img src={photoUrl} alt="" className="w-full h-full object-cover" />
+              ) : (
+                <Camera className="w-7 h-7 text-[#F52B8C]" />
+              )}
+            </button>
+            <div className="min-w-0">
+              <button
+                type="button"
+                onClick={() => photoInput.current?.click()}
+                disabled={uploadingPhoto}
+                className="text-[15px] font-semibold text-[#E0167A] disabled:opacity-60"
+              >
+                {uploadingPhoto ? 'Uploading...' : photoUrl ? 'Change photo' : 'Add your photo'}
+              </button>
+              <p className="text-sm text-gray-500 mt-0.5">Shown at the top of your page.</p>
+              {errors.photo && <p className="text-red-500 text-sm mt-1">{errors.photo}</p>}
+            </div>
+            <input ref={photoInput} type="file" accept="image/*" className="hidden" onChange={(e) => void handlePhoto(e)} />
+          </div>
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
             <input
