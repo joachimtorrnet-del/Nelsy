@@ -82,8 +82,8 @@ Description (draft, no claims we cannot prove):
 > - Revenue, page views and where your clients come from
 > Create your account in the app or log in with your Nelsy account.
 
-(Updated 2026-11-29 after the app became a full management app. Push notifications are built but off:
-add the notification line back only once they are switched on.)
+(Updated 2026-11-29 after the app became a full management app. Push notifications are on since
+2026-12-07: add "- Notifications for new bookings, payments and cancellations" to the description.)
 
 Keywords (100): `booking,appointments,nail tech,lash,beauty,salon,clients,deposits,link in bio,schedule`
 

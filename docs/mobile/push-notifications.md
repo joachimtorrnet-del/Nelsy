@@ -1,6 +1,6 @@
 # Push notifications (Nelsy pro app)
 
-Status: built, **off**. Nothing is sent until the founder finishes the steps below and sets `PUSH_ENABLED=true`.
+Status: **on since 2026-12-07.** Firebase project `nelsy-aa958` (iOS app registered, APNs key `7YR2S9835D` uploaded for production only), `FCM_SERVICE_ACCOUNT` and `PUSH_ENABLED=true` set in Supabase, `push_tokens` migration applied, the six functions below redeployed, iOS build with FirebaseMessaging (SPM) sent to TestFlight. Tested that day: a push reached the founder's iPhone (account joatest). Android is not set up yet (no Android app in Firebase, no google-services.json). To add the development APNs key (Xcode debug builds only), upload the same .p8 in Firebase > Cloud Messaging.
 
 ## What the pro receives (Stan style)
 
