@@ -76,9 +76,9 @@ async function appAvailableIn(country: string): Promise<boolean> {
 
 /** Click count in PostHog (event app_link_click). Best effort, never delays the redirect much. */
 async function track(props: Record<string, string | boolean>) {
-  const key = process.env.VITE_PUBLIC_POSTHOG_KEY;
-  if (!key) return;
-  const host = (process.env.VITE_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com').replace(/\/$/, '');
+  // Public project key (it already ships in the website's JavaScript), so it is safe to keep here.
+  const key = process.env.VITE_PUBLIC_POSTHOG_KEY || 'phc_BmmQzy7XcheBnocAXywtx4cxrowUSrvzVC6FS9AMS4pD';
+  const host = (process.env.VITE_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com').replace(/\/$/, '');
   try {
     await fetch(`${host}/i/v0/e/`, {
       method: 'POST',
