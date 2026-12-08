@@ -143,6 +143,10 @@
   ],
   "rewrites": [
     {
+      "source": "/app",
+      "destination": "/api/app"
+    },
+    {
       "source": "/((?!api/.*).*)",
       "destination": "/app.html"
     }

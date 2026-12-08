@@ -1,0 +1,110 @@
+// getnelsy.com/app: one link for the Instagram bio and ManyChat messages.
+//
+//  - iPhone / iPad, where the Nelsy app is on the App Store in the visitor's country
+//      -> the App Store page (with an App Store campaign tag, so App Store Connect shows the source)
+//  - everyone else (Android, computers, or a country where the app is not available yet)
+//      -> signup on the website (with UTM tags, so PostHog shows the source)
+//
+// Availability is read live from Apple's public lookup API, per country, and cached for a few
+// minutes. So the link sends iPhones to the website before the app is released, and switches by
+// itself on release day, country by country (EU countries follow once Apple validates the DSA
+// verification). Nothing to change in the bio or in ManyChat.
+//
+// Sources: add ?src=bio, ?src=manychat, ?src=<creator> ... (letters, digits, - and _ only).
+
+export const config = { runtime: 'edge' };
+
+export const APP_STORE_ID = '6843351642';
+const SITE = 'https://getnelsy.com';
+const SIGNUP_PATH = '/onboarding?plan=independent_monthly';
+
+export type Platform = 'ios' | 'android' | 'desktop';
+
+export function platformOf(userAgent: string | null): Platform {
+  const ua = userAgent ?? '';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  // iPadOS Safari presents itself as a Mac, with touch support we cannot see server side: treat as desktop.
+  if (/Android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+
+/** Keeps a short, safe source label. Anything else becomes "direct". */
+export function cleanSource(raw: string | null): string {
+  const s = (raw ?? '').trim().toLowerCase();
+  return /^[a-z0-9_-]{1,40}$/.test(s) ? s : 'direct';
+}
+
+/** ISO country from Vercel's edge header, "US" when unknown. */
+export function cleanCountry(raw: string | null): string {
+  const c = (raw ?? '').trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(c) ? c : 'US';
+}
+
+export function destination(input: { platform: Platform; country: string; src: string; appAvailable: boolean }): string {
+  if (input.platform === 'ios' && input.appAvailable) {
+    const params = new URLSearchParams({ ct: input.src, mt: '8' });
+    return `https://apps.apple.com/${input.country.toLowerCase()}/app/id${APP_STORE_ID}?${params.toString()}`;
+  }
+  const params = new URLSearchParams({ utm_source: input.src, utm_medium: 'app_link', utm_campaign: 'app_link' });
+  return `${SITE}${SIGNUP_PATH}&${params.toString()}`;
+}
+
+// Per-isolate cache: country -> { available, until }.
+const cache = new Map<string, { available: boolean; until: number }>();
+
+async function appAvailableIn(country: string): Promise<boolean> {
+  const hit = cache.get(country);
+  if (hit && hit.until > Date.now()) return hit.available;
+  try {
+    const res = await fetch(`https://itunes.apple.com/lookup?id=${APP_STORE_ID}&country=${country.toLowerCase()}`, {
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!res.ok) throw new Error(`lookup ${res.status}`);
+    const json = (await res.json()) as { resultCount?: number };
+    const available = (json.resultCount ?? 0) > 0;
+    // Recheck an unavailable country sooner, so release day switches fast.
+    cache.set(country, { available, until: Date.now() + (available ? 30 : 5) * 60_000 });
+    return available;
+  } catch {
+    // Apple did not answer in time: the website always works, so send them there this once.
+    return false;
+  }
+}
+
+/** Click count in PostHog (event app_link_click). Best effort, never delays the redirect much. */
+async function track(props: Record<string, string | boolean>) {
+  const key = process.env.VITE_PUBLIC_POSTHOG_KEY;
+  if (!key) return;
+  const host = (process.env.VITE_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com').replace(/\/$/, '');
+  try {
+    await fetch(`${host}/i/v0/e/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        api_key: key,
+        event: 'app_link_click',
+        distinct_id: `app-link-${crypto.randomUUID()}`,
+        properties: { ...props, $process_person_profile: false },
+      }),
+      signal: AbortSignal.timeout(800),
+    });
+  } catch {
+    /* analytics must never block the visitor */
+  }
+}
+
+export default async function handler(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const src = cleanSource(url.searchParams.get('src'));
+  const platform = platformOf(request.headers.get('user-agent'));
+  const country = cleanCountry(request.headers.get('x-vercel-ip-country'));
+  const appAvailable = platform === 'ios' ? await appAvailableIn(country) : false;
+  const to = destination({ platform, country, src, appAvailable });
+
+  await track({ src, platform, country, app_available: appAvailable, destination: to.startsWith('https://apps.apple.com') ? 'app_store' : 'website' });
+
+  return new Response(null, {
+    status: 302,
+    headers: { Location: to, 'Cache-Control': 'no-store' },
+  });
+}
