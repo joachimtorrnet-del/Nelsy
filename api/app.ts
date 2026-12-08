@@ -14,6 +14,9 @@
 
 export const config = { runtime: 'edge' };
 
+// Vercel provides process.env in edge functions; the site's TypeScript config has no Node types.
+declare const process: { env: Record<string, string | undefined> };
+
 export const APP_STORE_ID = '6843351642';
 const SITE = 'https://getnelsy.com';
 const SIGNUP_PATH = '/onboarding?plan=independent_monthly';
