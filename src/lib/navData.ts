@@ -123,7 +123,9 @@ export const TOOL_CATEGORIES: { key: ToolCategory; label: string }[] = [
 import type { LucideIcon } from 'lucide-react';
 import {
   Paintbrush, Eye, ScanFace, Scissors, Palette, Droplets, Store, Sparkles,
+  CalendarCheck, ShieldCheck, CreditCard, FileText, Video, Link2, Users, Contact, BarChart3,
 } from 'lucide-react';
+import type { NavMenuFeature } from '@/i18n/site';
 
 export type UseCasePersona = {
   slug: string;
@@ -285,3 +287,31 @@ export const NAV_RESOURCES: (NavLink & { desc: string })[] = [
 
 /** Primary call to action: same label everywhere in the header and footer. */
 export const NAV_CTA: NavLink = { label: 'Start free trial', to: '/onboarding?plan=independent_monthly' };
+
+// ─── Header menus ─────────────────────────────────────────────────────────────
+
+/** Features menu of the header: three columns of features that are in the current plan. */
+export const NAV_MENU_FEATURE_COLUMNS: { slug: NavMenuFeature; icon: LucideIcon }[][] = [
+  [
+    { slug: 'bookings', icon: CalendarCheck },
+    { slug: 'deposits', icon: ShieldCheck },
+    { slug: 'payments', icon: CreditCard },
+  ],
+  [
+    { slug: 'digital-products', icon: FileText },
+    { slug: 'coaching', icon: Video },
+  ],
+  [
+    { slug: 'link-in-bio', icon: Link2 },
+    { slug: 'audience-capture', icon: Users },
+    { slug: 'crm', icon: Contact },
+    { slug: 'analytics', icon: BarChart3 },
+  ],
+];
+
+/** Route of a header menu feature (from FEATURES, so it always points to a live page). */
+export const featureRoute = (slug: NavMenuFeature) => FEATURES.find((f) => f.slug === slug)?.route ?? '/';
+
+/** Use cases menu: links next to the three audiences. Routes that exist (USE_CASE_GOALS, live crafts). */
+export const NAV_USE_CASE_GOALS = ['/use-cases/turn-followers-into-bookings', '/use-cases/reduce-no-shows'] as const;
+export const NAV_USE_CASE_MORE = ['/use-cases/lash-techs', '/use-cases/independent-beauty-pros'] as const;

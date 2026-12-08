@@ -1,5 +1,8 @@
 import type { Locale } from './locales';
 
+/** Features listed in the header menu (live in the current plan). Keys are navData feature slugs. */
+export type NavMenuFeature = 'bookings' | 'deposits' | 'payments' | 'digital-products' | 'coaching' | 'link-in-bio' | 'audience-capture' | 'crm' | 'analytics';
+
 /**
  * Copy of the marketing site (header, footer, landing page, plans), written by hand in each
  * language. The type makes a missing sentence a build error, so no language can fall behind.
@@ -14,7 +17,23 @@ import type { Locale } from './locales';
  * without asking.
  */
 export interface SiteCopy {
-  nav: { useCases: string; audiences: [string, string, string]; home: string; pricing: string; blog: string; affiliates: string; login: string; cta: string; openMenu: string; closeMenu: string; homeAria: string; mainAria: string };
+  nav: {
+    useCases: string; audiences: [string, string, string]; home: string; pricing: string; blog: string; affiliates: string; login: string; cta: string; openMenu: string; closeMenu: string; homeAria: string; mainAria: string;
+    /** Header dropdowns (Features, Use cases). The pages they link to are in English for now. */
+    menu: {
+      features: string;
+      /** Column titles of the Features menu: book and get paid, sell know-how, grow and manage. */
+      groups: [string, string, string];
+      items: Record<NavMenuFeature, [title: string, desc: string]>;
+      audienceDescs: [string, string, string];
+      goalsTitle: string;
+      goals: [string, string];
+      moreTitle: string;
+      more: [string, string];
+      demo: string;
+      tools: string;
+    };
+  };
   footer: {
     tagline: string;
     product: string;
@@ -92,7 +111,30 @@ export interface SiteCopy {
 }
 
 const en: SiteCopy = {
-  nav: { useCases: 'Use cases', audiences: ['Nail techs', 'Content creators', 'Nail salons'], home: 'Home', pricing: 'Pricing', blog: 'Blog', affiliates: 'Affiliates', login: 'Log in', cta: 'Start free trial', openMenu: 'Open menu', closeMenu: 'Close menu', homeAria: 'Nelsy home', mainAria: 'Main navigation' },
+  nav: { useCases: 'Use cases', audiences: ['Nail techs', 'Content creators', 'Nail salons'], home: 'Home', pricing: 'Pricing', blog: 'Blog', affiliates: 'Affiliates', login: 'Log in', cta: 'Start free trial', openMenu: 'Open menu', closeMenu: 'Close menu', homeAria: 'Nelsy home', mainAria: 'Main navigation',
+    menu: {
+      features: 'Features',
+      groups: ['Book & get paid', 'Sell your know-how', 'Grow & manage'],
+      items: {
+        bookings: ['Bookings', 'Clients book your services 24/7.'],
+        deposits: ['Deposits', 'Secure every appointment upfront.'],
+        payments: ['Payments', 'Get paid online, straight to your bank.'],
+        'digital-products': ['Digital products', 'Sell guides and templates from your page.'],
+        coaching: ['Video sessions', 'Sell 1:1 calls, paid at booking.'],
+        'link-in-bio': ['Link in bio', 'One page for your whole business.'],
+        'audience-capture': ['Audience capture', 'Grow your email list with a free guide.'],
+        crm: ['Clients', 'Every client and visit in one list.'],
+        analytics: ['Analytics', 'Visits, bookings and revenue at a glance.'],
+      },
+      audienceDescs: ['Get booked and paid from your link in bio.', 'Turn your followers into clients and sales.', 'Bookings and payments for your whole team.'],
+      goalsTitle: 'By goal',
+      goals: ['Get booked from Instagram', 'Reduce no-shows'],
+      moreTitle: 'More crafts',
+      more: ['Lash techs', 'Independent beauty pros'],
+      demo: 'See a live demo',
+      tools: 'Free tools',
+    },
+  },
   footer: {
     tagline: 'Your all-in-one link for nail techs',
     product: 'Product',
@@ -217,7 +259,30 @@ const en: SiteCopy = {
 };
 
 const fr: SiteCopy = {
-  nav: { useCases: 'Pour qui', audiences: ['Prothésistes ongulaires', 'Créatrices de contenu', 'Salons'], home: 'Accueil', pricing: 'Tarifs', blog: 'Blog', affiliates: 'Parrainage', login: 'Connexion', cta: 'Essai gratuit', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', homeAria: 'Accueil Nelsy', mainAria: 'Navigation principale' },
+  nav: { useCases: 'Pour qui', audiences: ['Prothésistes ongulaires', 'Créatrices de contenu', 'Salons'], home: 'Accueil', pricing: 'Tarifs', blog: 'Blog', affiliates: 'Parrainage', login: 'Connexion', cta: 'Essai gratuit', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', homeAria: 'Accueil Nelsy', mainAria: 'Navigation principale',
+    menu: {
+      features: 'Fonctionnalités',
+      groups: ['Réserver et encaisser', 'Vendre ton savoir-faire', 'Grandir et gérer'],
+      items: {
+        bookings: ['Réservations', 'Tes clientes réservent 24 h/24.'],
+        deposits: ['Acomptes', 'Chaque rendez-vous sécurisé à l’avance.'],
+        payments: ['Paiements', 'Paiement en ligne, versé sur ton compte.'],
+        'digital-products': ['Produits numériques', 'Vends guides et modèles depuis ta page.'],
+        coaching: ['Séances vidéo', 'Vends des appels en tête-à-tête, payés à la réservation.'],
+        'link-in-bio': ['Lien en bio', 'Une seule page pour toute ton activité.'],
+        'audience-capture': ['Collecte de contacts', 'Fais grandir ta liste avec un guide gratuit.'],
+        crm: ['Clientes', 'Toutes tes clientes et leurs visites au même endroit.'],
+        analytics: ['Statistiques', 'Visites, réservations et revenus en un coup d’œil.'],
+      },
+      audienceDescs: ['Fais-toi réserver et payer depuis ton lien en bio.', 'Transforme tes abonnées en clientes et en ventes.', 'Réservations et paiements pour toute ton équipe.'],
+      goalsTitle: 'Par objectif',
+      goals: ['Remplir ton agenda via Instagram', 'Réduire les rendez-vous manqués'],
+      moreTitle: 'Autres métiers',
+      more: ['Techniciennes cils', 'Pros beauté indépendantes'],
+      demo: 'Voir une démo',
+      tools: 'Outils gratuits',
+    },
+  },
   footer: {
     tagline: 'Ton lien tout-en-un de prothésiste ongulaire',
     product: 'Produit',
@@ -342,7 +407,30 @@ const fr: SiteCopy = {
 };
 
 const es: SiteCopy = {
-  nav: { useCases: 'Para quién', audiences: ['Técnicas de uñas', 'Creadoras de contenido', 'Salones'], home: 'Inicio', pricing: 'Precios', blog: 'Blog', affiliates: 'Afiliados', login: 'Iniciar sesión', cta: 'Prueba gratis', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', homeAria: 'Inicio de Nelsy', mainAria: 'Navegación principal' },
+  nav: { useCases: 'Para quién', audiences: ['Técnicas de uñas', 'Creadoras de contenido', 'Salones'], home: 'Inicio', pricing: 'Precios', blog: 'Blog', affiliates: 'Afiliados', login: 'Iniciar sesión', cta: 'Prueba gratis', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', homeAria: 'Inicio de Nelsy', mainAria: 'Navegación principal',
+    menu: {
+      features: 'Funciones',
+      groups: ['Reservar y cobrar', 'Vende lo que sabes', 'Crece y gestiona'],
+      items: {
+        bookings: ['Reservas', 'Tus clientas reservan 24/7.'],
+        deposits: ['Depósitos', 'Asegura cada cita por adelantado.'],
+        payments: ['Pagos', 'Cobra en línea, directo a tu banco.'],
+        'digital-products': ['Productos digitales', 'Vende guías y plantillas desde tu página.'],
+        coaching: ['Sesiones por video', 'Vende llamadas 1:1, pagadas al reservar.'],
+        'link-in-bio': ['Link en bio', 'Una página para todo tu negocio.'],
+        'audience-capture': ['Captación de audiencia', 'Haz crecer tu lista con una guía gratis.'],
+        crm: ['Clientas', 'Todas tus clientas y visitas en una lista.'],
+        analytics: ['Estadísticas', 'Visitas, reservas e ingresos de un vistazo.'],
+      },
+      audienceDescs: ['Recibe reservas y pagos desde tu link en bio.', 'Convierte a tus seguidoras en clientas y ventas.', 'Reservas y pagos para todo tu equipo.'],
+      goalsTitle: 'Por objetivo',
+      goals: ['Consigue reservas desde Instagram', 'Reduce las ausencias'],
+      moreTitle: 'Más oficios',
+      more: ['Técnicas de pestañas', 'Profesionales de belleza independientes'],
+      demo: 'Ver una demo',
+      tools: 'Herramientas gratis',
+    },
+  },
   footer: {
     tagline: 'Tu link todo en uno para técnicas de uñas',
     product: 'Producto',
@@ -467,7 +555,30 @@ const es: SiteCopy = {
 };
 
 const pt: SiteCopy = {
-  nav: { useCases: 'Para quem', audiences: ['Nail designers', 'Criadoras de conteúdo', 'Salões'], home: 'Início', pricing: 'Preços', blog: 'Blog', affiliates: 'Afiliados', login: 'Entrar', cta: 'Teste grátis', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', homeAria: 'Início da Nelsy', mainAria: 'Navegação principal' },
+  nav: { useCases: 'Para quem', audiences: ['Nail designers', 'Criadoras de conteúdo', 'Salões'], home: 'Início', pricing: 'Preços', blog: 'Blog', affiliates: 'Afiliados', login: 'Entrar', cta: 'Teste grátis', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', homeAria: 'Início da Nelsy', mainAria: 'Navegação principal',
+    menu: {
+      features: 'Recursos',
+      groups: ['Agendar e receber', 'Venda o que você sabe', 'Cresça e gerencie'],
+      items: {
+        bookings: ['Agendamentos', 'Suas clientes agendam 24 horas por dia.'],
+        deposits: ['Sinal', 'Garanta cada horário com antecedência.'],
+        payments: ['Pagamentos', 'Receba online, direto na sua conta.'],
+        'digital-products': ['Produtos digitais', 'Venda guias e modelos pela sua página.'],
+        coaching: ['Sessões por vídeo', 'Venda chamadas individuais, pagas no agendamento.'],
+        'link-in-bio': ['Link na bio', 'Uma página para todo o seu negócio.'],
+        'audience-capture': ['Captação de público', 'Aumente sua lista com um guia grátis.'],
+        crm: ['Clientes', 'Todas as clientes e visitas em uma lista.'],
+        analytics: ['Estatísticas', 'Visitas, agendamentos e receita num relance.'],
+      },
+      audienceDescs: ['Receba agendamentos e pagamentos pelo link na bio.', 'Transforme seguidoras em clientes e vendas.', 'Agendamentos e pagamentos para toda a equipe.'],
+      goalsTitle: 'Por objetivo',
+      goals: ['Agendamentos pelo Instagram', 'Menos faltas'],
+      moreTitle: 'Outras profissões',
+      more: ['Lash designers', 'Profissionais de beleza independentes'],
+      demo: 'Ver uma demo',
+      tools: 'Ferramentas grátis',
+    },
+  },
   footer: {
     tagline: 'Seu link completo de nail designer',
     product: 'Produto',
@@ -592,7 +703,30 @@ const pt: SiteCopy = {
 };
 
 const de: SiteCopy = {
-  nav: { useCases: 'Für wen', audiences: ['Nageldesignerinnen', 'Content Creatorinnen', 'Nagelstudios'], home: 'Start', pricing: 'Preise', blog: 'Blog', affiliates: 'Partnerprogramm', login: 'Anmelden', cta: 'Kostenlos testen', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', homeAria: 'Nelsy Startseite', mainAria: 'Hauptnavigation' },
+  nav: { useCases: 'Für wen', audiences: ['Nageldesignerinnen', 'Content Creatorinnen', 'Nagelstudios'], home: 'Start', pricing: 'Preise', blog: 'Blog', affiliates: 'Partnerprogramm', login: 'Anmelden', cta: 'Kostenlos testen', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen', homeAria: 'Nelsy Startseite', mainAria: 'Hauptnavigation',
+    menu: {
+      features: 'Funktionen',
+      groups: ['Buchen und bezahlt werden', 'Wissen verkaufen', 'Wachsen und verwalten'],
+      items: {
+        bookings: ['Buchungen', 'Kundinnen buchen rund um die Uhr.'],
+        deposits: ['Anzahlungen', 'Jeden Termin im Voraus absichern.'],
+        payments: ['Zahlungen', 'Online bezahlt werden, direkt auf dein Konto.'],
+        'digital-products': ['Digitale Produkte', 'Verkaufe Guides und Vorlagen auf deiner Seite.'],
+        coaching: ['Videositzungen', 'Verkaufe 1:1-Calls, bezahlt bei der Buchung.'],
+        'link-in-bio': ['Link in Bio', 'Eine Seite für dein ganzes Business.'],
+        'audience-capture': ['Kontakte sammeln', 'Baue deine Liste mit einem kostenlosen Guide auf.'],
+        crm: ['Kundinnen', 'Alle Kundinnen und Besuche in einer Liste.'],
+        analytics: ['Statistiken', 'Besuche, Buchungen und Umsatz auf einen Blick.'],
+      },
+      audienceDescs: ['Buchungen und Zahlungen über deinen Link in Bio.', 'Mach aus Followerinnen Kundinnen und Verkäufe.', 'Buchungen und Zahlungen für dein ganzes Team.'],
+      goalsTitle: 'Nach Ziel',
+      goals: ['Buchungen über Instagram', 'Weniger No-Shows'],
+      moreTitle: 'Weitere Berufe',
+      more: ['Wimpernstylistinnen', 'Selbstständige Beauty-Profis'],
+      demo: 'Demo ansehen',
+      tools: 'Kostenlose Tools',
+    },
+  },
   footer: {
     tagline: 'Dein All-in-one-Link als Nageldesignerin',
     product: 'Produkt',
