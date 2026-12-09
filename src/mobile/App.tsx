@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { noteFirstOpen } from './lib/review';
 import type { ReactElement } from 'react';
 import { HashRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useSession } from './hooks/useSession';
@@ -32,6 +33,8 @@ function TabShell() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  // The App Store rating prompt waits a few days after the first launch (lib/review.ts).
+  useEffect(() => { void noteFirstOpen(); }, []);
 
   return (
     <div className="min-h-[100dvh] bg-[var(--m-bg)]">

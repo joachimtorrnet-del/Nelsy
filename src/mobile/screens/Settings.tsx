@@ -15,6 +15,7 @@ import { planLinksAllowed } from '../lib/storePolicy';
 import { manageIap } from '../lib/iap';
 import { platform } from '../lib/native';
 import { PUSH_PREF_KEY } from '../lib/push';
+import { openAppStoreReview } from '../lib/review';
 import ChangePasswordModal from '@/components/dashboard/ChangePasswordModal';
 import EditProfileModal from '@/components/dashboard/EditProfileModal';
 import type { PushKind } from '../lib/push';
@@ -239,6 +240,7 @@ export default function Settings() {
       <Card icon={<LifeBuoy size={18} />} title="Help">
         <div>
           <Row label="Contact support" value={SUPPORT_EMAIL} onClick={() => (window.location.href = `mailto:${SUPPORT_EMAIL}`)} />
+          {platform() === 'ios' && <Row label="Rate Nelsy" value="Leave a review on the App Store" onClick={openAppStoreReview} external />}
         </div>
       </Card>
 

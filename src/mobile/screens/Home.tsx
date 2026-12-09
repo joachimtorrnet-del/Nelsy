@@ -10,6 +10,7 @@ import { Trend } from '../components/Trend';
 import { RevenueChart } from '../components/RevenueChart';
 import { TimezoneBanner } from '../components/TimezoneBanner';
 import { SetupChecklist, markLinkCopied, setupDone, showSetupChecklist, useSetupState } from '../components/SetupChecklist';
+import { maybeAskForReview } from '../lib/review';
 import { Logo } from '../components/Logo';
 import { PINK, WEB, WEB_ORIGIN, pageUrl } from '../lib/constants';
 import { copyText, openExternal, platform, prefs } from '../lib/native';
@@ -39,6 +40,12 @@ export default function Home() {
   const [copied, setCopied] = useState(false);
   const [promoHidden, setPromoHidden] = useState(true);
   const setup = useSetupState(data);
+
+  // Moments of success that may show Apple's rating prompt (lib/review.ts decides and throttles).
+  const realBookings = data?.mode === 'live' ? data.bookings.filter((b) => ['paid', 'confirmed', 'completed'].includes(b.status)).length : 0;
+  const setupComplete = !!data && data.mode === 'live' && Object.values(setupDone(data, setup)).every(Boolean);
+  useEffect(() => { if (realBookings >= 3) void maybeAskForReview('bookings_3'); }, [realBookings]);
+  useEffect(() => { if (setupComplete) void maybeAskForReview('setup_done'); }, [setupComplete]);
 
   useEffect(() => {
     void prefs.get('home-promo-dismissed', false).then(setPromoHidden);

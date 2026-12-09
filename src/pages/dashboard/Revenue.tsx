@@ -9,6 +9,8 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { formatAmount } from '@/lib/stripe-countries';
 import CollectedSummary from '../../components/dashboard/CollectedSummary';
 import PayoutCelebration from '../../components/dashboard/PayoutCelebration';
+// In the iPhone app only (a no-op on the website): Apple's rating prompt after a payout.
+import { maybeAskForReview } from '../../mobile/lib/review';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -745,7 +747,7 @@ export default function Revenue({ onSetupPayments, openInBrowser, currency }: Re
       </AnimatePresence>
 
       <AnimatePresence>
-        {celebration && <PayoutCelebration value={celebration.amount} format={(v) => fmt(v, celebration.currency)} onClose={() => setCelebration(null)} />}
+        {celebration && <PayoutCelebration value={celebration.amount} format={(v) => fmt(v, celebration.currency)} onClose={() => { setCelebration(null); void maybeAskForReview('payout'); }} />}
       </AnimatePresence>
 
       {/* Stripe dashboard link */}
