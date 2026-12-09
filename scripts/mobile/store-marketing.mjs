@@ -55,7 +55,7 @@ const SLIDES = [
     // full width in the phone; its featured service is lifted with its Book button, and the bio
     // link floats above the phone as a chip.
     name: '1-store', title: ['Clients Book', 'From Your Bio'],
-    hero: { page: 'Inès Nails', lift: 'Book now', link: 'getnelsy.com/inesnails' },
+    hero: { page: 'Inès Nails', lift: 'Book now', link: 'getnelsy.com/inesnails', others: ['Studio Nacre', 'Noir Nail Club'] },
   },
   // Bookings in List view: its rows say everything about a booking (time, client, service, status,
   // amount), where a block of the Day agenda is mostly an empty tint once lifted. A paid booking is
@@ -356,18 +356,23 @@ async function captureCollage(names) {
 // service card (the block around its Book button).
 async function captureHero(h) {
   const { p, ctx } = await appPage('/studio/design', 1000);
-  const names = await p.$$eval('[role=option]', (els) => els.map((e) => e.innerText.trim()));
-  const i = names.findIndex((t) => t.startsWith(h.page));
+  // a page only renders once its card has been brought into view: open them in turn until found
+  const count = await p.$$eval('[role=option]', (els) => els.length);
+  let i = -1;
+  for (let k = 0; k < count && i < 0; k++) {
+    await (await p.$$('[role=option]'))[k].click();
+    await sleep(900);
+    const label = await p.$$eval('[role=option]', (els, n) => els[n].innerText.trim(), k);
+    if (label.startsWith(h.page)) i = k;
+  }
   if (i < 0) throw new Error(`Template gallery: no example named ${h.page}`);
-  await (await p.$$('[role=option]'))[i].click();
-  await sleep(900);
   await p.evaluate((n, height) => {
     const el = document.querySelectorAll('[role=option]')[n];
     [...el.children].slice(1).forEach((x) => { x.style.display = 'none'; });
     Object.assign(el.style, { transform: 'none', opacity: '1', boxShadow: 'none', transition: 'none', borderRadius: '0', width: '393px', height: `${height}px`, position: 'fixed', left: '0', top: '0', zIndex: '9999' });
     // the gallery shows each page at phone size, scaled down: undo the scale, full phone width
     Object.assign(el.children[0].style, { transform: 'none', width: '393px', height: `${height}px` });
-  }, i, VISIBLE_PT);
+  }, i, h.height ?? VISIBLE_PT);
   await sleep(700);
   const pageImg = b64(await (await p.$$('[role=option]'))[i].screenshot());
   const box = await p.evaluate((n, label) => {
@@ -379,8 +384,8 @@ async function captureHero(h) {
     const r = card.getBoundingClientRect(), er = el.getBoundingClientRect();
     return { x: r.x - er.x, y: r.y - er.y, w: r.width, h: r.height };
   }, i, h.lift);
-  if (!box) throw new Error(`${h.page}: no "${h.lift}" button to lift`);
-  const liftImg = b64(await (await p.$('[data-hero-lift]')).screenshot());
+  if (!box && !h.liftOptional) throw new Error(`${h.page}: no "${h.lift}" button to lift`);
+  const liftImg = box ? b64(await (await p.$('[data-hero-lift]')).screenshot()) : null;
   await ctx.close();
   return { pageImg, liftImg, box };
 }
@@ -522,12 +527,83 @@ function composeHero(c, h) {
   };
 }
 
+// ---------- opener variants (HERO_VARIANTS=fan,notify,duo,hero) ----------
+// Each one keeps the opener's title and is written as 1-store-<variant>.png, to compare.
+
+const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#F52B8C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+const chipAt = (link, left, top) => `<div class="chip" style="left:${left}px;top:${top}px;z-index:5">${LINK_ICON}<span>${link}</span></div>`;
+const NO_PHONE = '<style>.phone { display: none; }</style>';
+
+// A. Three example pages fanned out, no phone frame: the middle one in front.
+function composeFan(pages, h) {
+  const frame = (img, w, left, top, rot, z) => `<div style="position:absolute;left:${left}px;top:${top}px;width:${w}px;height:${H}px;transform:rotate(${rot}deg);transform-origin:50% 0;z-index:${z};
+    border-radius:${Math.round(w * 0.11)}px;overflow:hidden;background:#fff;border:10px solid #fff;box-shadow:0 50px 110px rgba(60,10,40,.22),0 10px 26px rgba(60,10,40,.10)"><img src="${img}" style="display:block;width:100%"></div>`;
+  const mid = 760, side = 600;
+  return {
+    screenBg: '#fff', body: '',
+    over: NO_PHONE
+      + frame(pages[1], side, -70, 900, -10, 1)
+      + frame(pages[2], side, W - side + 70, 900, 10, 1)
+      + frame(pages[0], mid, (W - mid) / 2, 740, 0, 2)
+      + chipAt(h.link, (W - 860) / 2, 650),
+  };
+}
+
+// B. The page in the phone, and over it the push the pro gets when a client books and pays.
+function composeNotify(c, h) {
+  const n = `<div style="position:absolute;left:${(W - 1200) / 2}px;top:${PHONE_Y + 230}px;width:1200px;z-index:5;display:flex;gap:34px;align-items:center;
+      padding:40px 46px;border-radius:64px;background:rgba(255,255,255,.96);box-shadow:0 44px 100px rgba(60,10,40,.24),0 8px 22px rgba(60,10,40,.10);font-family:Inter,sans-serif">
+    <div style="flex:none;width:128px;height:128px;border-radius:30px;background:#F52B8C;color:#fff;display:flex;align-items:center;justify-content:center;font:800 80px/1 'Plus Jakarta Sans',sans-serif">N</div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;justify-content:space-between;font:600 40px/1.2 Inter;color:#6B7280"><span style="color:#1A1A1A">Nelsy</span><span>now</span></div>
+      <div style="margin-top:10px;font:700 52px/1.2 Inter;color:#1A1A1A">💰 You just earned $55.00</div>
+      <div style="margin-top:8px;font:500 42px/1.25 Inter;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Jade M. · Signature set · Fri at 10:00 AM</div>
+    </div></div>`;
+  return {
+    screenBg: '#fff',
+    body: `<div class="bar">${STATUS}</div><img class="shot" src="${c.pageImg}">`,
+    over: n + chipAt(h.link, PHONE_X - 34, PHONE_Y - 66),
+  };
+}
+
+// C. Two pages side by side in the phone, big enough to read.
+function composeDuo(pages, h) {
+  const COLW = Math.round((SCREEN_W - 3 * 40) / 2);
+  const cell = (img, dy) => `<img src="${img}" style="display:block;width:${COLW}px;margin-top:${dy}px;border-radius:44px;box-shadow:0 16px 40px rgba(60,10,40,.14)">`;
+  return {
+    screenBg: '#F4F4F7',
+    body: `<div class="bar">${STATUS}</div><div style="display:flex;gap:40px;padding:10px 40px 0">${cell(pages[0], 0)}${cell(pages[1], 120)}</div>`,
+    over: chipAt(h.link, PHONE_X - 34, PHONE_Y - 66),
+  };
+}
+
+async function heroVariants(s, size) {
+  const variants = (process.env.HERO_VARIANTS ?? '').split(',').filter(Boolean);
+  const main = await retry('hero', () => captureHero(s.hero));
+  // fan and duo show pages outside the phone or smaller: they need taller captures
+  const TALL = 1150;
+  const mainTall = (await retry('hero tall', () => captureHero({ ...s.hero, height: TALL }))).pageImg;
+  const extra = [];
+  for (const name of s.hero.others ?? []) extra.push((await retry(name, () => captureHero({ page: name, lift: 'Book now', liftOptional: true, height: TALL }))).pageImg);
+  for (const v of variants) {
+    const parts = v === 'fan' ? composeFan([mainTall, ...extra], s.hero)
+      : v === 'notify' ? composeNotify(main, s.hero)
+        : v === 'duo' ? composeDuo([mainTall, extra[0]], s.hero)
+          : composeHero(main, s.hero);
+    for (const [name, theme] of Object.entries(THEMES)) {
+      await retry(v, () => render(`${out}/${name}/${s.name}-${v}.png`, page(theme, s.title, size, parts.screenBg, parts.body, parts.over)));
+    }
+    console.log(`${s.name}-${v} done`);
+  }
+}
+
 // ---------- run ----------
 const size = await retry('title', titleSize);
 for (const name of Object.keys(THEMES)) mkdirSync(`${out}/${name}`, { recursive: true });
 const only = (process.env.ONLY ?? '').split(',').filter(Boolean); // ONLY=2-bookings,5-payout redoes just those
 for (const s of SLIDES) {
   if (only.length && !only.includes(s.name)) continue;
+  if (s.hero && process.env.HERO_VARIANTS) { await heroVariants(s, size); continue; }
   const parts = await retry(s.name, async () => (s.hero ? composeHero(await captureHero(s.hero), s.hero) : s.collage ? composeCollage(await captureCollage(s.collage)) : composeScreen(await captureScreen(s), s)));
   for (const [name, theme] of Object.entries(THEMES)) {
     await retry(s.name, () => render(`${out}/${name}/${s.name}.png`, page(theme, s.title, size, parts.screenBg, parts.body, parts.over)));
