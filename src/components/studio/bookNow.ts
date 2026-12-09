@@ -34,3 +34,9 @@ export function bookNow(merchant: Merchant, open: (service: Service) => void, ac
     });
   }, inView ? 0 : 420);
 }
+
+/**
+ * Space to leave under the last thing on a live page so the fixed "Book now" bar never covers it:
+ * the bar is 72 px tall plus the iPhone home-indicator area, and 24 px of air above it.
+ */
+export const STICKY_BOOK_CLEARANCE = 'calc(96px + env(safe-area-inset-bottom, 0px))';

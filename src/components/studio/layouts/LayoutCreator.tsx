@@ -7,6 +7,7 @@ import { useMoney } from '@/lib/currency';
 import { getStudioFont, ensureStudioFontLoaded } from '@/lib/studioFonts';
 import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { PoweredByNelsy } from '../PlgCTA';
+import { STICKY_BOOK_CLEARANCE } from '../bookNow';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
 import { ServiceMenu } from '../ServiceMenu';
@@ -423,7 +424,7 @@ export function LayoutCreator({ merchant, theme, variant, isPreview, photos, onB
 
   return (
     <div style={{ minHeight: isPreview ? '100%' : '100dvh', backgroundColor: theme.pageBg, fontFamily: baseFont, color: pageText, WebkitFontSmoothing: 'antialiased', ...wrapper }}>
-      <div style={{ maxWidth: 480, margin: '0 auto', paddingBottom: 28 }}>
+      <div style={{ maxWidth: 480, margin: '0 auto', paddingBottom: isPreview ? 28 : STICKY_BOOK_CLEARANCE }}>
         {header}
 
         <div id="nelsy-services" style={{ padding: '16px 14px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>

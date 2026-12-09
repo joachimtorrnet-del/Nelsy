@@ -5,6 +5,7 @@ import type { NelsyTheme } from '@/lib/themes';
 import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { useMoney } from '@/lib/currency';
 import { PoweredByNelsy } from '../PlgCTA';
+import { STICKY_BOOK_CLEARANCE } from '../bookNow';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
 import { ServiceMenu } from '../ServiceMenu';
@@ -313,7 +314,7 @@ export function LayoutSplit({ merchant, theme, isPreview, photos, onBook, produc
       {productsSlot}
 
       {/* Footer */}
-      <div style={{ textAlign: 'center', paddingBottom: 28 }}>
+      <div style={{ textAlign: 'center', paddingBottom: isPreview ? 28 : STICKY_BOOK_CLEARANCE }}>
         <PoweredByNelsy profileId={merchant.id} isPreview={isPreview} color={theme.textSecondary} brandColor={accentText} />
       </div>
     </div>

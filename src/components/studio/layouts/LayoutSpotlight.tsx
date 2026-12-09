@@ -5,6 +5,7 @@ import type { NelsyTheme } from '@/lib/themes';
 import { ServiceCollectionCard } from '../ServiceCollectionCard';
 import { useMoney } from '@/lib/currency';
 import { PoweredByNelsy } from '../PlgCTA';
+import { STICKY_BOOK_CLEARANCE } from '../bookNow';
 import { StudioTitle } from '../StudioTitle';
 import { VideoCallBadge } from '@/components/studio/VideoCallBadge';
 import { ServiceMenu } from '../ServiceMenu';
@@ -370,7 +371,7 @@ export function LayoutSpotlight({ merchant, theme, isPreview, photos, onBook, pr
       {productsSlot}
 
       {/* Footer */}
-      <div style={{ textAlign: 'center', paddingBottom: 32 }}>
+      <div style={{ textAlign: 'center', paddingBottom: isPreview ? 32 : STICKY_BOOK_CLEARANCE }}>
         <PoweredByNelsy profileId={merchant.id} isPreview={isPreview} color="rgba(255,255,255,0.45)" brandColor="rgba(255,255,255,0.75)" />
       </div>
     </div>

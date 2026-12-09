@@ -12,6 +12,7 @@ import { StudioTestimonials } from './StudioTestimonials';
 import { StudioHours } from './StudioHours';
 import { StickyBookCTA } from './StickyBookCTA';
 import { PlgCTA } from './PlgCTA';
+import { STICKY_BOOK_CLEARANCE } from './bookNow';
 import { LayoutSplit } from './layouts/LayoutSplit';
 import { LayoutEditorial } from './layouts/LayoutEditorial';
 import { LayoutSpotlight } from './layouts/LayoutSpotlight';
@@ -302,7 +303,7 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
       )}
 
       {/* Safe area spacer for sticky CTA */}
-      <div style={{ height: isPreview ? 0 : 80, flexShrink: 0 }} />
+      <div style={{ height: isPreview ? 0 : STICKY_BOOK_CLEARANCE, flexShrink: 0 }} />
 
       {/* ── Sticky Book CTA (live only) ───────────────────────── */}
       {!isPreview && (
