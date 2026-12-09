@@ -51,16 +51,17 @@ const THEMES = {
 // session with a mocked backend (see MOCK below), since the demo studio has no money screens.
 const SLIDES = [
   {
-    name: '1-store', title: ['Your All-in-One', 'Nail Tech Store'],
-    // top left, lifted, the page under the lifted one, second row, third row (cut by the bottom
-    // edge): nail studios first
-    collage: ['Inès Nails', 'Studio Nacre', 'Noir Nail Club', 'Glow Skin', 'Glow by Amara', 'Atelier Awa', 'Lina Brows'],
+    // The opener: what a client sees after tapping the link in the pro's bio. One booking page,
+    // full width in the phone; its featured service is lifted with its Book button, and the bio
+    // link floats above the phone as a chip.
+    name: '1-store', title: ['Clients Book', 'From Your Bio'],
+    hero: { page: 'Inès Nails', lift: 'Book now', link: 'getnelsy.com/inesnails' },
   },
   // Bookings in List view: its rows say everything about a booking (time, client, service, status,
   // amount), where a block of the Day agenda is mostly an empty tint once lifted. A paid booking is
   // preferred; which ones are still to come depends on the time of day.
   { name: '2-bookings', route: '/bookings', title: ['Get Booked', 'While You Work'], steps: [{ click: 'List' }], lift: { text: ['· Paid', 'Confirmed'], up: 4 } },
-  { name: '3-studio', route: '/studio', title: ['Build Your Page', 'in Minutes'], steps: [{ top: { text: 'My page', up: 1, gap: 2 } }], clearFloat: true, lift: { text: 'Minimal nail art', up: 2, card: true } },
+  { name: '3-studio', route: '/studio', title: ['Build Your Page', 'in Minutes'], steps: [{ top: { text: 'My page', up: 1, gap: 2 } }], clearFloat: true, lift: { text: 'Signature set', up: 2, card: true } },
   { name: '4-home', route: '/home', title: ['Watch Your', 'Bookings Grow'], lift: { text: 'Page visits', up: 2 } },
   {
     // The closer: the celebration screen shown right after a cash out. The whole screen is the
@@ -351,6 +352,39 @@ async function captureCollage(names) {
   return names.map((n) => found[n]);
 }
 
+// The opener: one page of the template gallery, re-laid out at phone width, plus its featured
+// service card (the block around its Book button).
+async function captureHero(h) {
+  const { p, ctx } = await appPage('/studio/design', 1000);
+  const names = await p.$$eval('[role=option]', (els) => els.map((e) => e.innerText.trim()));
+  const i = names.findIndex((t) => t.startsWith(h.page));
+  if (i < 0) throw new Error(`Template gallery: no example named ${h.page}`);
+  await (await p.$$('[role=option]'))[i].click();
+  await sleep(900);
+  await p.evaluate((n, height) => {
+    const el = document.querySelectorAll('[role=option]')[n];
+    [...el.children].slice(1).forEach((x) => { x.style.display = 'none'; });
+    Object.assign(el.style, { transform: 'none', opacity: '1', boxShadow: 'none', transition: 'none', borderRadius: '0', width: '393px', height: `${height}px`, position: 'fixed', left: '0', top: '0', zIndex: '9999' });
+    // the gallery shows each page at phone size, scaled down: undo the scale, full phone width
+    Object.assign(el.children[0].style, { transform: 'none', width: '393px', height: `${height}px` });
+  }, i, VISIBLE_PT);
+  await sleep(700);
+  const pageImg = b64(await (await p.$$('[role=option]'))[i].screenshot());
+  const box = await p.evaluate((n, label) => {
+    const el = document.querySelectorAll('[role=option]')[n];
+    const btn = [...el.querySelectorAll('*')].find((e) => e.textContent.trim().startsWith(label) && e.children.length <= 1);
+    const card = btn?.parentElement;
+    if (!card) return null;
+    card.setAttribute('data-hero-lift', '1');
+    const r = card.getBoundingClientRect(), er = el.getBoundingClientRect();
+    return { x: r.x - er.x, y: r.y - er.y, w: r.width, h: r.height };
+  }, i, h.lift);
+  if (!box) throw new Error(`${h.page}: no "${h.lift}" button to lift`);
+  const liftImg = b64(await (await p.$('[data-hero-lift]')).screenshot());
+  await ctx.close();
+  return { pageImg, liftImg, box };
+}
+
 // ---------- compose ----------
 const FONTS = '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Inter:wght@600&display=swap" rel="stylesheet">';
 
@@ -386,6 +420,9 @@ const page = (theme, title, size, screenBg, body, over) => `<!doctype html><html
   .lift { position: absolute; filter: drop-shadow(0 44px 70px rgba(${theme.shadow}, .20)) drop-shadow(0 8px 18px rgba(${theme.shadow}, .08)); }
   .lift img { display: block; width: 100%; }
   .lift.card { background: #fff; filter: none; box-shadow: 0 44px 90px rgba(${theme.shadow}, .22), 0 8px 22px rgba(${theme.shadow}, .08); }
+  .chip { position: absolute; display: flex; align-items: center; gap: 20px; padding: 30px 46px 30px 36px; border-radius: 999px; background: #fff;
+          box-shadow: 0 30px 70px rgba(${theme.shadow}, .20), 0 6px 16px rgba(${theme.shadow}, .08); font: 600 50px/1 Inter, sans-serif; color: #1A1A1A; white-space: nowrap; }
+  .chip svg { width: 58px; height: 58px; flex: none; }
   .grid { display: grid; }
   .grid img, .grid span { display: block; width: 100%; box-shadow: 0 14px 34px rgba(${theme.shadow}, .13); }
   .grid span { box-shadow: none; }
@@ -471,13 +508,27 @@ function composeCollage(cards) {
   };
 }
 
+function composeHero(c, h) {
+  const body = `<div class="bar">${STATUS}</div><img class="shot" src="${c.pageImg}">`;
+  const g = LIFT_W / (c.box.w * K);                          // magnification of the service card
+  const w = LIFT_W, hgt = c.box.h * K * g;
+  const cy = SCREEN_Y + BAR + (c.box.y + c.box.h / 2) * K;
+  const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="#F52B8C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+  const chip = `<div class="chip" style="left:${PHONE_X - 34}px;top:${PHONE_Y - 66}px">${icon}<span>${h.link}</span></div>`;
+  return {
+    screenBg: '#fff',
+    body,
+    over: `<div class="lift card" style="left:${(W - w) / 2}px;top:${cy - hgt / 2}px;width:${w}px;padding:0;border-radius:44px;overflow:hidden"><img src="${c.liftImg}"></div>${chip}`,
+  };
+}
+
 // ---------- run ----------
 const size = await retry('title', titleSize);
 for (const name of Object.keys(THEMES)) mkdirSync(`${out}/${name}`, { recursive: true });
 const only = (process.env.ONLY ?? '').split(',').filter(Boolean); // ONLY=2-bookings,5-payout redoes just those
 for (const s of SLIDES) {
   if (only.length && !only.includes(s.name)) continue;
-  const parts = await retry(s.name, async () => (s.collage ? composeCollage(await captureCollage(s.collage)) : composeScreen(await captureScreen(s), s)));
+  const parts = await retry(s.name, async () => (s.hero ? composeHero(await captureHero(s.hero), s.hero) : s.collage ? composeCollage(await captureCollage(s.collage)) : composeScreen(await captureScreen(s), s)));
   for (const [name, theme] of Object.entries(THEMES)) {
     await retry(s.name, () => render(`${out}/${name}/${s.name}.png`, page(theme, s.title, size, parts.screenBg, parts.body, parts.over)));
   }
