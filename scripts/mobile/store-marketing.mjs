@@ -67,7 +67,7 @@ const SLIDES = [
     // The closer: the celebration screen shown right after a cash out. The whole screen is the
     // visual: nothing is lifted, and the screen ends above the bottom edge so its button stays in view.
     name: '5-payout', route: '/income', live: true, whole: true, title: ['Get Paid', 'When You Want'],
-    steps: [{ wait: 'Withdraw my funds' }, { click: 'Withdraw my funds' }, { wait: 'Confirm withdrawal' }, { click: 'Confirm' }, { wait: 'On its way to your bank' }, { pause: 3000 }],
+    steps: [{ wait: 'Withdraw my funds' }, { click: 'Withdraw my funds' }, { wait: 'Confirm withdrawal' }, { click: 'Confirm' }, { wait: 'You just cashed out' }, { pause: 3000 }, { freeze: 1650 }],
   },
 ];
 
@@ -196,6 +196,13 @@ async function captureScreen(s) {
       await sleep(900);
     }
     if (step.pause) await sleep(step.pause);
+    // freeze = ms: rewinds the celebration's CSS keyframes (pc-*) to that moment and holds them there
+    if (step.freeze) {
+      await p.evaluate((ms) => document.getAnimations().forEach((a) => {
+        if (String(a.animationName ?? '').startsWith('pc-')) { a.pause(); a.currentTime = ms; }
+      }), step.freeze);
+      await sleep(200);
+    }
     if (step.top) {
       // room to scroll that far even when the page is short
       await p.evaluate(`document.body.style.paddingBottom = '700px'; (${FIND})(${JSON.stringify(step.top.text)}, ${step.top.up})?.scrollIntoView({ block: 'start' }); window.scrollBy(0, -${step.top.gap ?? 14});`);

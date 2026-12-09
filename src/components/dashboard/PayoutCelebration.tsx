@@ -1,51 +1,113 @@
 // Full-screen moment after a successful cash out (website Income page and the app).
-// Nelsy's own take: the amount lands with a nail-polish shine sweeping across it, a few soft pink
-// sparkles, when the money should reach the bank, and the 0% fee. A success buzz on the phone.
+// Clean and rewarding: a pink ring draws itself, the check lands with a pulse, a burst of dots,
+// sparks and confetti leaves the badge (the confetti then drifts down), the amount counts up and settles. One success buzz on the phone,
+// in time with the check.
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Capacitor } from '@capacitor/core';
 
 const PINK = '#F52B8C';
+const BURST_COLORS = ['#F52B8C', '#FFC94D', '#B794F6', '#FF8FC1'];
+/** When the check finishes: the pulse, the burst, the shock ring and the buzz all start here (s). */
+const HIT = 0.95;
 
-/** Sparkles around the amount: fixed spots (no randomness at render), each twinkling on its own beat. */
-const SPARKLES = [
-  { left: '16%', top: '24%', size: 26, delay: 0.2 },
-  { left: '78%', top: '20%', size: 18, delay: 0.6 },
-  { left: '82%', top: '40%', size: 30, delay: 0.9 },
-  { left: '12%', top: '44%', size: 16, delay: 1.2 },
-  { left: '48%', top: '16%', size: 14, delay: 0.4 },
-];
-
-/** Phone only: a success buzz when the amount lands. Silent in a browser and on any failure. */
+/** Phone only: one clean success buzz when the check lands. Silent in a browser and on any failure. */
 function buzz() {
   if (!Capacitor.isNativePlatform()) return;
-  void import('@capacitor/haptics')
-    .then(({ Haptics, NotificationType, ImpactStyle }) => {
-      void Haptics.notification({ type: NotificationType.Success }).catch(() => undefined);
-      window.setTimeout(() => void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined), 900);
-    })
-    .catch(() => undefined);
+  window.setTimeout(() => {
+    void import('@capacitor/haptics')
+      .then(({ Haptics, NotificationType }) => Haptics.notification({ type: NotificationType.Success }))
+      .catch(() => undefined);
+  }, HIT * 1000);
 }
 
-/** `n` business days after `from` (Saturdays and Sundays skipped). */
-export function addBusinessDays(from: Date, n: number): Date {
-  const d = new Date(from);
-  let left = n;
-  while (left > 0) {
-    d.setDate(d.getDate() + 1);
-    const day = d.getDay();
-    if (day !== 0 && day !== 6) left--;
-  }
-  return d;
-}
+// Keyframes for the badge. Plain CSS: SVG stroke drawing and the burst are simpler here than in motion.
+const CSS = `
+.pc-play .pc-ring { stroke-dasharray: 302; stroke-dashoffset: 302; animation: pc-draw .75s .1s cubic-bezier(.65,0,.25,1) forwards; }
+.pc-play .pc-tick { stroke-dasharray: 64; stroke-dashoffset: 64; animation: pc-draw .32s .7s cubic-bezier(.3,0,.2,1) forwards; }
+@keyframes pc-draw { to { stroke-dashoffset: 0; } }
+.pc-play .pc-pulse { transform-origin: 54px 54px; animation: pc-pulse .45s ${HIT}s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pc-pulse { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.pc-halo { opacity: 0; }
+.pc-play .pc-halo { animation: pc-bloom 1.8s .9s ease-out forwards; }
+.pc-still .pc-halo { opacity: .6; }
+@keyframes pc-bloom { 0% { opacity: 0; transform: scale(.5); } 35% { opacity: 1; transform: scale(1.15); } 100% { opacity: .6; transform: scale(1); } }
+.pc-shock { opacity: 0; }
+.pc-play .pc-shock { animation: pc-shock .7s ${HIT}s ease-out; }
+@keyframes pc-shock { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); border-width: 1px; } }
+.pc-burst i { position: absolute; left: 0; top: 0; border-radius: 99px; opacity: 0; }
+.pc-play .pc-burst i { animation: pc-fly var(--t) var(--d) cubic-bezier(.08,.75,.25,1) forwards; }
+.pc-confetti i { position: absolute; left: 0; top: 0; opacity: 0; }
+.pc-play .pc-confetti i { animation: pc-pop .45s var(--d) cubic-bezier(.1,.8,.3,1) forwards, pc-fall var(--t) calc(var(--d) + .45s) cubic-bezier(.4,0,.8,.6) forwards; }
+@keyframes pc-pop { 0% { opacity: 1; transform: translate(0,0) rotate(0) scale(.4); } 100% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(calc(var(--s) * .3)) scale(1); } }
+@keyframes pc-fall { 0% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(calc(var(--s) * .3)) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.15), calc(var(--y) + var(--f))) rotate(var(--s)) scale(1); } }
+@keyframes pc-fly { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-46px) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-46px - var(--r))) scale(.35); } }
+`;
 
-const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const CONFETTI_COLORS = ['#F52B8C', '#FFC94D', '#B794F6', '#5BD6A0', '#4F8DF7', '#FF9F43', '#FF8FC1'];
+/** Fixed pseudo-random in [0, 1): the same confetti on every render. */
+const rnd = (i: number, k: number) => {
+  const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+/** Confetti pieces: they shoot out from the badge, then drift down while they spin. */
+const CONFETTI = Array.from({ length: 44 }, (_, i) => {
+  const a = ((360 / 44) * i + rnd(i, 1) * 14) * (Math.PI / 180);
+  const d = 110 + rnd(i, 2) * 150;
+  const shape = i % 4;
+  return {
+    x: Math.sin(a) * d,
+    y: -Math.cos(a) * d * 0.85 - 30,
+    fall: 120 + rnd(i, 3) * 160,
+    spin: (rnd(i, 4) > 0.5 ? 1 : -1) * (360 + rnd(i, 5) * 540),
+    delay: HIT + rnd(i, 6) * 0.08,
+    time: 1.5 + rnd(i, 7) * 0.7,
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    w: shape === 0 ? 7 : shape === 1 ? 9 : shape === 2 ? 4 : 7,
+    h: shape === 0 ? 11 : shape === 1 ? 9 : shape === 2 ? 15 : 7,
+    round: shape === 3,
+  };
+});
 
-function Sparkle({ size }: { size: number }) {
+function Confetti() {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={PINK} aria-hidden="true">
-      <path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z" />
-    </svg>
+    <span className="pc-confetti pointer-events-none absolute left-1/2 top-1/2 h-0 w-0" aria-hidden="true">
+      {CONFETTI.map((c, i) => (
+        <i
+          key={i}
+          style={{
+            ['--x' as string]: `${c.x}px`,
+            ['--y' as string]: `${c.y}px`,
+            ['--f' as string]: `${c.fall}px`,
+            ['--s' as string]: `${c.spin}deg`,
+            ['--d' as string]: `${c.delay}s`,
+            ['--t' as string]: `${c.time}s`,
+            width: c.w,
+            height: c.h,
+            margin: `${-c.h / 2}px ${-c.w / 2}px`,
+            background: c.color,
+            borderRadius: c.round ? 99 : 2,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** Dots and short sparks leaving the badge at two radii, when the check lands. */
+function Burst() {
+  const n = 10;
+  return (
+    <span className="pc-burst absolute left-1/2 top-1/2 h-0 w-0" aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => {
+        const a = (360 / n) * i;
+        const c = BURST_COLORS[i % BURST_COLORS.length];
+        return [
+          <i key={`d${i}`} style={{ ['--a' as string]: `${a}deg`, ['--d' as string]: `${HIT}s`, ['--t' as string]: '.8s', ['--r' as string]: '46px', width: 8, height: 8, margin: -4, background: c }} />,
+          <i key={`s${i}`} style={{ ['--a' as string]: `${a + 18}deg`, ['--d' as string]: `${HIT + 0.05}s`, ['--t' as string]: '.7s', ['--r' as string]: '30px', width: 3, height: 12, margin: '-6px -1.5px', background: c }} />,
+        ];
+      })}
+    </span>
   );
 }
 
@@ -55,20 +117,15 @@ interface Props {
   /** Writes an amount in her currency. */
   format: (value: number) => string;
   onClose: () => void;
-  /** When the cash out was made (today by default): the arrival window counts from it. */
-  sentAt?: Date;
 }
 
-export default function PayoutCelebration({ value, format, onClose, sentAt }: Props) {
+export default function PayoutCelebration({ value, format, onClose }: Props) {
   const still = useReducedMotion();
   const button = useRef<HTMLButtonElement>(null);
-  // The amount counts up from zero and lands on the real figure
+  // The amount counts up from zero once the ring is drawn, then settles on the real figure
   const [shown, setShown] = useState(still ? value : 0);
-  const [from] = useState(() => sentAt ?? new Date());
-  const earliest = shortDate(addBusinessDays(from, 1));
-  const latest = shortDate(addBusinessDays(from, 4));
 
-  useEffect(() => { button.current?.focus(); buzz(); }, []);
+  useEffect(() => { button.current?.focus(); if (!still) buzz(); }, [still]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -76,48 +133,43 @@ export default function PayoutCelebration({ value, format, onClose, sentAt }: Pr
   }, [onClose]);
   useEffect(() => {
     if (still) return;
-    const start = performance.now();
-    const length = 1100;
     let frame = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / length);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setShown(t === 1 ? value : Math.round(value * eased));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const startAt = window.setTimeout(() => {
+      const start = performance.now();
+      const length = 950;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / length);
+        const eased = 1 - Math.pow(1 - t, 4);
+        setShown(t === 1 ? value : value * eased);
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, 800);
+    return () => { window.clearTimeout(startAt); cancelAnimationFrame(frame); };
   }, [value, still]);
+
+  const appear = (delay: number) => (still ? {} : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.45 } });
 
   return (
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Cash out on its way"
+      aria-label="You just cashed out"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[70] flex flex-col overflow-hidden"
-      style={{
-        paddingTop: 'env(safe-area-inset-top, 0px)',
-        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-        background: 'radial-gradient(90% 55% at 50% 36%, #FFD3E7 0%, #FFF6FA 70%, #FFFFFF 100%)',
-      }}
+      className={`fixed inset-0 z-[70] flex flex-col overflow-hidden bg-white ${still ? 'pc-still' : 'pc-play'}`}
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {SPARKLES.map((s, i) => (
-          <motion.span
-            key={i}
-            className="absolute block"
-            style={{ left: s.left, top: s.top }}
-            initial={still ? false : { scale: 0, opacity: 0, rotate: -20 }}
-            animate={still ? undefined : { scale: [0, 1.2, 0.85, 1], opacity: [0, 1, 0.7, 0.9], rotate: 0 }}
-            transition={{ delay: s.delay, duration: 1.1, ease: 'easeOut' }}
-          >
-            <Sparkle size={s.size} />
-          </motion.span>
-        ))}
-      </div>
+      <style>{CSS}</style>
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(70% 40% at 50% 30%, #FFE3F0 0%, rgba(255,255,255,0) 70%)' }}
+        initial={still ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6, duration: 1.2 }}
+      />
 
       <div className="relative z-10 flex flex-1 flex-col items-center px-6 pt-10 text-center">
         <div className="flex items-center gap-2.5">
@@ -125,63 +177,43 @@ export default function PayoutCelebration({ value, format, onClose, sentAt }: Pr
           <span className="text-[24px] font-extrabold tracking-tight text-[#1A1A1A]">Nelsy</span>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center pb-10">
-          <motion.p
-            className="text-[16px] font-bold uppercase tracking-[0.06em] text-[#E0167A]"
-            initial={still ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.4 }}
-          >
-            Cashed out
-          </motion.p>
-
-          {/* The amount, with a polish shine sweeping across it once it has landed */}
-          <div className="relative mt-3 overflow-hidden rounded-xl px-2">
-            <motion.p
-              aria-live="polite"
-              className="text-[64px] font-black leading-none tracking-[-0.045em] text-[#1A1A1A] tabular-nums sm:text-[76px]"
-              initial={still ? false : { scale: 0.85, opacity: 0 }}
-              animate={still ? undefined : { scale: [0.85, 1.04, 1], opacity: 1 }}
-              transition={{ delay: 0.25, duration: 0.6, times: [0, 0.7, 1] }}
-            >
-              {format(shown)}
-            </motion.p>
-            {!still && (
-              <motion.span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-5 -top-5 w-12"
-                style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent)', skewX: -20 }}
-                initial={{ left: '-25%' }}
-                animate={{ left: '125%' }}
-                transition={{ delay: 1.3, duration: 0.9, ease: 'easeInOut', repeat: 2, repeatDelay: 2.2 }}
-              />
-            )}
+        <div className="flex flex-1 flex-col items-center justify-center pb-6">
+          {/* The badge: halo, shock ring, burst, ring drawn, check drawn, pulse */}
+          <div className="relative h-[116px] w-[116px]" aria-hidden="true">
+            <span className="pc-halo absolute -inset-10 rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,43,140,.32), rgba(255,201,77,.10) 45%, transparent 68%)' }} />
+            <span className="pc-shock absolute inset-0 rounded-full border-[3px]" style={{ borderColor: 'rgba(245,43,140,.45)' }} />
+            {!still && <Burst />}
+            {!still && <Confetti />}
+            <svg viewBox="0 0 108 108" className="relative h-full w-full overflow-visible">
+              <defs>
+                <linearGradient id="pc-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#FF7DBA" />
+                  <stop offset="1" stopColor="#E0167A" />
+                </linearGradient>
+              </defs>
+              <g className="pc-pulse">
+                <circle cx="54" cy="54" r="48" fill="#FFF1F7" opacity=".9" />
+                <circle className="pc-ring" cx="54" cy="54" r="48" fill="none" stroke="url(#pc-grad)" strokeWidth="7" strokeLinecap="round" transform="rotate(-90 54 54)" />
+                <path className="pc-tick" d="M34 55l14 14 27-29" fill="none" stroke="url(#pc-grad)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+            </svg>
           </div>
 
-          <motion.p
-            className="mt-5 max-w-[300px] text-[16px] leading-relaxed text-gray-500"
-            initial={still ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.0, duration: 0.4 }}
-          >
-            On its way to your bank.
+          <motion.h2 className="mt-8 text-[22px] font-extrabold leading-snug text-[#1A1A1A]" {...appear(1.0)}>
+            Congrats!
             <br />
-            Expect it between <b className="text-[#1A1A1A]">{earliest}</b> and <b className="text-[#1A1A1A]">{latest}</b>.
-          </motion.p>
+            You just cashed out
+          </motion.h2>
 
-          <motion.div
-            className="mt-9 grid w-full max-w-[340px] grid-cols-2 gap-2.5"
-            initial={still ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.25, duration: 0.4 }}
+          <motion.p
+            aria-live="polite"
+            className="mt-3 text-[56px] font-black leading-none tracking-[-0.045em] text-[#1A1A1A] tabular-nums sm:text-[68px]"
+            initial={false}
+            animate={still ? undefined : { scale: [1, 1, 1.07, 1] }}
+            transition={{ duration: 2.3, times: [0, 0.78, 0.86, 1] }}
           >
-            {[['1 to 4', 'business days'], ['0%', 'Nelsy fee']].map(([big, small]) => (
-              <div key={small} className="rounded-[18px] bg-white px-3 py-4 shadow-[0_10px_30px_-12px_rgba(120,20,70,0.25)]">
-                <p className="text-[24px] font-extrabold tracking-tight text-[#1A1A1A]">{big}</p>
-                <p className="mt-0.5 text-[13px] text-gray-500">{small}</p>
-              </div>
-            ))}
-          </motion.div>
+            {format(shown)}
+          </motion.p>
         </div>
       </div>
 
@@ -190,13 +222,14 @@ export default function PayoutCelebration({ value, format, onClose, sentAt }: Pr
           ref={button}
           type="button"
           onClick={onClose}
-          className="h-[56px] w-full rounded-2xl bg-[#F52B8C] text-[17px] font-bold text-white shadow-[0_14px_30px_-12px_rgba(245,43,140,0.6)] hover:bg-[#E0167A]"
+          className="h-[56px] w-full rounded-2xl text-[17px] font-bold text-white shadow-[0_14px_30px_-12px_rgba(245,43,140,0.7)] hover:bg-[#E0167A]"
+          style={{ backgroundColor: PINK }}
           initial={still ? false : { y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.8, type: 'spring', stiffness: 260, damping: 20 }}
+          transition={{ delay: 1.2, type: 'spring', stiffness: 260, damping: 20 }}
           whileTap={{ scale: 0.97 }}
         >
-          Back to my income
+          Let's goo 💅
         </motion.button>
       </div>
     </motion.div>

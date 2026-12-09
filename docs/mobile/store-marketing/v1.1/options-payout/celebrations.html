@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelsy · Célébrations du retrait</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --pink: #F52B8C; --ink: #1A1A1A; }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #141217; font-family: Inter, sans-serif; color: #fff; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+  .lead { text-align: center; color: #b9b3bf; margin-top: 8px; font-size: 15px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; margin-top: 28px; }
+  .item { width: 300px; }
+  .label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .label b { font-size: 16px; }
+  .label small { display: block; color: #b9b3bf; font-size: 12.5px; margin-top: 2px; font-weight: 500; }
+  button.replay { background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: 700 13px Inter; cursor: pointer; }
+  .phone { position: relative; width: 300px; height: 620px; border-radius: 44px; overflow: hidden; border: 8px solid #2a2730;
+           background: radial-gradient(90% 55% at 50% 38%, #FFD9EA 0%, #FFF6FA 70%, #fff 100%); color: var(--ink); }
+  .brand { position: absolute; top: 30px; left: 0; right: 0; display: flex; gap: 7px; justify-content: center; align-items: center; z-index: 3; }
+  .brand i { width: 24px; height: 24px; border-radius: 7px; background: var(--pink); color: #fff; font: 800 14px/24px Inter; text-align: center; font-style: normal; }
+  .brand span { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .center { position: absolute; left: 0; right: 0; top: 200px; text-align: center; z-index: 3; }
+  .kicker { color: #E0167A; font-weight: 700; font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; }
+  .amount { font-weight: 900; font-size: 50px; letter-spacing: -0.045em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .sub { color: #6B7280; font-size: 13.5px; line-height: 1.5; margin-top: 12px; }
+  .sub b { color: var(--ink); }
+  .cta { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 48px; border-radius: 14px; background: var(--pink); color: #fff; font: 700 15px/48px Inter; text-align: center; z-index: 3; }
+  canvas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+  /* 2. stickers */
+  .sticker { position: absolute; z-index: 4; font-weight: 900; border-radius: 14px; padding: 9px 14px; box-shadow: 0 10px 24px rgba(0,0,0,.18); opacity: 0; white-space: nowrap; }
+  .play .sticker { animation: slap .55s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes slap { 0% { opacity: 0; transform: scale(2.4) rotate(var(--r0)); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(var(--r)); } }
+
+  /* 3. slot machine */
+  .slot { display: inline-flex; height: 58px; overflow: hidden; }
+  .slot .col { display: flex; flex-direction: column; }
+  .slot .col span, .slot > span { height: 58px; line-height: 58px; }
+
+  /* ★ dopamine max */
+  .rays-bg { position: absolute; left: 50%; top: 262px; width: 560px; height: 560px; margin: -280px 0 0 -280px; z-index: 1; border-radius: 50%; opacity: 0;
+             background: conic-gradient(from 0deg, rgba(245,43,140,.20) 0 10deg, transparent 10deg 20deg, rgba(255,201,77,.22) 20deg 30deg, transparent 30deg 40deg, rgba(245,43,140,.20) 40deg 50deg, transparent 50deg 60deg, rgba(200,182,255,.22) 60deg 70deg, transparent 70deg 80deg, rgba(245,43,140,.20) 80deg 90deg, transparent 90deg 100deg, rgba(255,201,77,.22) 100deg 110deg, transparent 110deg 120deg, rgba(245,43,140,.20) 120deg 130deg, transparent 130deg 140deg, rgba(200,182,255,.22) 140deg 150deg, transparent 150deg 160deg, rgba(245,43,140,.20) 160deg 170deg, transparent 170deg 180deg, rgba(255,201,77,.22) 180deg 190deg, transparent 190deg 200deg, rgba(245,43,140,.20) 200deg 210deg, transparent 210deg 220deg, rgba(200,182,255,.22) 220deg 230deg, transparent 230deg 240deg, rgba(245,43,140,.20) 240deg 250deg, transparent 250deg 260deg, rgba(255,201,77,.22) 260deg 270deg, transparent 270deg 280deg, rgba(245,43,140,.20) 280deg 290deg, transparent 290deg 300deg, rgba(200,182,255,.22) 300deg 310deg, transparent 310deg 320deg, rgba(245,43,140,.20) 320deg 330deg, transparent 330deg 340deg, rgba(255,201,77,.22) 340deg 350deg, transparent 350deg);
+             -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 70%); mask: radial-gradient(circle, #000 0 30%, transparent 70%); }
+  .play .rays-bg { animation: raysIn .6s .1s forwards, spin 9s linear infinite; }
+  @keyframes raysIn { to { opacity: 1; } }
+  .flash { position: absolute; inset: 0; z-index: 5; background: radial-gradient(circle at 50% 40%, #fff 0%, #FFC2DD 45%, transparent 75%); opacity: 0; pointer-events: none; }
+  .play .flash { animation: flash .5s ease-out; }
+  @keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+  .shock { position: absolute; left: 50%; top: 262px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 6px solid rgba(245,43,140,.55); z-index: 2; opacity: 0; }
+  .play .shock { animation: shock .7s 1.55s ease-out; }
+  @keyframes shock { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(9); border-width: 1px; } }
+  .play.max .amount { animation: punch .55s 1.5s cubic-bezier(.2,1.8,.4,1); }
+  @keyframes punch { 0% { transform: scale(1); } 35% { transform: scale(1.32); color: #E0167A; } 100% { transform: scale(1); } }
+  .play.max { animation: shake .45s 1.52s; }
+  @keyframes shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-6px, 3px) rotate(-1deg); } 40% { transform: translate(6px, -3px) rotate(1deg); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, -1px); } }
+  .play.max .amount { text-shadow: 0 0 0 transparent; }
+  .play.max .amount { filter: drop-shadow(0 6px 18px rgba(245,43,140,.25)); }
+
+  /* 6. badge */
+  .badge { position: absolute; left: 50%; top: 84px; width: 104px; height: 104px; margin-left: -52px; z-index: 4; opacity: 0; }
+  .play .badge { animation: pop .7s cubic-bezier(.2,1.5,.4,1) .2s forwards; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.2) rotate(-30deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+  .badge .rays { position: absolute; inset: -26px; border-radius: 50%; background: conic-gradient(from 0deg, #FFC94D33 0 15deg, transparent 15deg 30deg, #F52B8C33 30deg 45deg, transparent 45deg 60deg, #FFC94D33 60deg 75deg, transparent 75deg 90deg, #F52B8C33 90deg 105deg, transparent 105deg 120deg, #FFC94D33 120deg 135deg, transparent 135deg 150deg, #F52B8C33 150deg 165deg, transparent 165deg 180deg, #FFC94D33 180deg 195deg, transparent 195deg 210deg, #F52B8C33 210deg 225deg, transparent 225deg 240deg, #FFC94D33 240deg 255deg, transparent 255deg 270deg, #F52B8C33 270deg 285deg, transparent 285deg 300deg, #FFC94D33 300deg 315deg, transparent 315deg 330deg, #F52B8C33 330deg 345deg, transparent 345deg); animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badge-name { position: absolute; left: 0; right: 0; top: 196px; text-align: center; z-index: 4; font-weight: 800; font-size: 13px; color: var(--ink); opacity: 0; }
+  .play .badge-name { animation: fade .4s .7s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+</style>
+</head>
+<body>
+<h1>Le moment « bravo » après un retrait</h1>
+<p class="lead">Six idées pour remplacer les confettis. Chaque écran rejoue son animation au clic sur « Rejouer ».</p>
+<div class="grid" id="grid"></div>
+
+<script>
+const PINK = '#F52B8C';
+const base = (extra = '', amountHtml = '$450.00', top = 200) => `
+  <div class="brand"><i>N</i><span>Nelsy</span></div>
+  <div class="center" style="top:${top}px">
+    <p class="kicker">Cashed out</p>
+    <p class="amount">${amountHtml}</p>
+    <p class="sub">On its way to your bank.<br>Expect it between <b>Dec 10</b> and <b>Dec 15</b>.</p>
+  </div>
+  ${extra}
+  <div class="cta">Back to my income</div>`;
+
+const IDEAS = [
+  { id: 'max', title: '★ Dopamine max', sub: 'Tout s’enchaîne : flash, chiffres, impact, paillettes, pièces', html: () => base(`
+      <div class="rays-bg"></div><div class="flash"></div><div class="shock"></div><canvas></canvas>
+      <div class="sticker" style="left:14px;top:128px;background:${PINK};color:#fff;font-size:20px;--r0:-30deg;--r:-9deg;animation-delay:1.9s">PAID 💸</div>
+      <div class="sticker" style="right:12px;top:160px;background:#1A1A1A;color:#fff;font-size:15px;--r0:25deg;--r:8deg;animation-delay:2.25s">Boss move 💅</div>`, '<span class="slot" data-value="$450.00"></span>') },
+  { id: 'glitter', title: '1 · Paillettes', sub: 'Une explosion de vernis pailleté', html: () => base('<canvas></canvas>') },
+  { id: 'stickers', title: '2 · Stickers', sub: 'Ils se collent avec un rebond', html: () => base(`
+      <div class="sticker" style="left:18px;top:120px;background:${PINK};color:#fff;font-size:20px;--r0:-30deg;--r:-9deg;animation-delay:.15s">PAID 💸</div>
+      <div class="sticker" style="right:14px;top:150px;background:#1A1A1A;color:#fff;font-size:15px;--r0:25deg;--r:8deg;animation-delay:.55s">Boss move 💅</div>
+      <div class="sticker" style="left:50px;top:410px;background:#FFD84D;color:#1A1A1A;font-size:15px;--r0:-20deg;--r:-4deg;animation-delay:.95s">You did that ✨</div>`, '$450.00', 220) },
+  { id: 'slot', title: '3 · Machine à sous', sub: 'Les chiffres tournent puis s’arrêtent', html: () => base('', '<span class="slot" data-value="$450.00"></span>') },
+  { id: 'hearts', title: '4 · Cœurs', sub: 'Comme sous un live Instagram', html: () => base('<canvas></canvas>') },
+  { id: 'coins', title: '5 · Pluie de pièces', sub: 'Des pièces Nelsy qui rebondissent', html: () => base('<canvas></canvas>', '$450.00', 250) },
+  { id: 'badge', title: '6 · Badge débloqué', sub: 'Un trophée à collectionner', html: () => base(`
+      <div class="badge"><div class="rays"></div>
+        <svg viewBox="0 0 104 104" width="104" height="104" style="position:relative">
+          <defs><radialGradient id="bg1" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFB3D6"/><stop offset=".6" stop-color="${PINK}"/><stop offset="1" stop-color="#B80E5E"/></radialGradient></defs>
+          <path d="M52 4l12 9 15-1 5 14 13 8-4 15 4 15-13 8-5 14-15-1-12 9-12-9-15 1-5-14-13-8 4-15-4-15 13-8 5-14 15 1z" fill="url(#bg1)"/>
+          <circle cx="52" cy="52" r="30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 4"/>
+          <text x="52" y="64" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" font-family="Inter">1st</text>
+        </svg></div>
+      <p class="badge-name">Badge unlocked · First cash out</p>`, '$450.00', 240) },
+];
+
+const grid = document.getElementById('grid');
+for (const idea of IDEAS) {
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = `<div class="label"><div><b>${idea.title}</b><small>${idea.sub}</small></div><button class="replay">Rejouer</button></div><div class="phone" id="${idea.id}"></div>`;
+  grid.appendChild(el);
+  el.querySelector('.replay').onclick = () => play(idea);
+  play(idea);
+}
+
+function play(idea) {
+  const phone = document.getElementById(idea.id);
+  phone.classList.remove('play');
+  phone.innerHTML = idea.html();
+  void phone.offsetWidth;
+  phone.classList.add('play');
+  const canvas = phone.querySelector('canvas');
+  if (canvas) { canvas.width = 284 * 2; canvas.height = 604 * 2; canvas.style.width = '284px'; canvas.style.height = '604px'; }
+  if (idea.id === 'glitter') glitter(canvas);
+  if (idea.id === 'hearts') hearts(canvas);
+  if (idea.id === 'coins') coins(canvas);
+  if (idea.id === 'slot') slot(phone.querySelector('.slot'));
+  if (idea.id === 'max') { phone.classList.add('max'); slot(phone.querySelector('.slot'), 0.55); maxFx(canvas); }
+}
+
+// ★ Dopamine max: a first glitter burst at the flash, side cannons and a coin rain at the impact
+function maxFx(canvas) {
+  const colors = ['#F52B8C', '#FF8FC1', '#FFD84D', '#E9C46A', '#C8B6FF', '#9EF0FF', '#ffffff'];
+  const burst = (n, x, y, angMin, angMax, vMin, vMax, delay) => Array.from({ length: n }, () => {
+    const a = angMin + Math.random() * (angMax - angMin), v = vMin + Math.random() * (vMax - vMin);
+    return { d: delay, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 2 + Math.random() * 5, c: colors[(Math.random() * colors.length) | 0], ph: Math.random() * 6, sq: Math.random() < .5 };
+  });
+  const parts = [
+    ...burst(90, 142, 262, 0, Math.PI * 2, 90, 230, 0.05),
+    ...burst(130, 142, 262, 0, Math.PI * 2, 200, 420, 1.55),
+    ...burst(80, 0, 560, -Math.PI / 2 - 0.15, -Math.PI / 4, 380, 620, 1.6),
+    ...burst(80, 284, 560, -Math.PI * 3 / 4, -Math.PI / 2 + 0.15, 380, 620, 1.6),
+  ];
+  const cs = Array.from({ length: 14 }, (_, i) => ({ x: 24 + Math.random() * 236, d: 1.75 + i * 0.07, r: 12 + Math.random() * 6, spin: Math.random() * 6 }));
+  const floor = 520;
+  const coin = (g, x, y, r, sq) => {
+    g.save(); g.translate(x, y); g.scale(Math.max(0.25, Math.abs(Math.cos(sq))), 1);
+    const gr = g.createRadialGradient(-r * .3, -r * .35, 1, 0, 0, r);
+    gr.addColorStop(0, '#FFB3D6'); gr.addColorStop(.6, PINK); gr.addColorStop(1, '#B80E5E');
+    g.fillStyle = '#C2135F'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r * .82, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = `900 ${r}px Inter`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', 0, 1);
+    g.restore();
+  };
+  loop(canvas, (g, t) => {
+    for (const p of parts) {
+      const k = t - p.d; if (k < 0) continue;
+      const x = p.x + p.vx * k * Math.exp(-k * 1.1);
+      const y = p.y + p.vy * k * Math.exp(-k * 1.1) + 110 * k * k;
+      const tw = 0.4 + 0.6 * Math.abs(Math.sin(p.ph + k * 10));
+      g.globalAlpha = Math.max(0, Math.min(1, 3 - k * 0.8)) * tw;
+      g.fillStyle = p.c;
+      if (p.sq) { g.save(); g.translate(x, y); g.rotate(p.ph + k * 5); g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); g.restore(); }
+      else { g.beginPath(); g.arc(x, y, p.s / 2, 0, 7); g.fill(); }
+    }
+    g.globalAlpha = 1;
+    for (const c of cs) {
+      const k = t - c.d; if (k < 0) continue;
+      let y = -30 + 520 * k * k;
+      if (y > floor) { const after = k - Math.sqrt((floor + 30) / 520); y = floor - Math.abs(Math.sin(after * 9)) * 70 * Math.exp(-after * 3); }
+      coin(g, c.x, y, c.r, c.spin + k * 8 * Math.exp(-Math.max(0, k - .7) * 2));
+    }
+  }, 6500);
+}
+
+function loop(canvas, step, ms) {
+  const g = canvas.getContext('2d');
+  g.scale(2, 2);
+  const t0 = performance.now();
+  const frame = (now) => {
+    if (!canvas.isConnected) return;
+    const t = (now - t0) / 1000;
+    g.clearRect(0, 0, 284, 604);
+    step(g, t);
+    if (now - t0 < ms) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+// 1. Glitter: a burst from behind the amount, pieces twinkle as they fall
+function glitter(canvas) {
+  const colors = ['#F52B8C', '#FF8FC1', '#FFD84D', '#E9C46A', '#C8B6FF', '#9EF0FF', '#ffffff'];
+  const parts = Array.from({ length: 150 }, () => {
+    const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
+    return { x: 142, y: 250, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, s: 2 + Math.random() * 4.5, c: colors[(Math.random() * colors.length) | 0], ph: Math.random() * 6, shape: Math.random() < .5 };
+  });
+  loop(canvas, (g, t) => {
+    for (const p of parts) {
+      const x = p.x + p.vx * t * Math.exp(-t * 0.9);
+      const y = p.y + p.vy * t * Math.exp(-t * 0.9) + 90 * t * t;
+      const tw = 0.45 + 0.55 * Math.abs(Math.sin(p.ph + t * 9));
+      g.globalAlpha = Math.max(0, Math.min(1, 3.2 - t * 0.7)) * tw;
+      g.fillStyle = p.c;
+      if (p.shape) { g.beginPath(); g.arc(x, y, p.s / 2, 0, 7); g.fill(); }
+      else { g.save(); g.translate(x, y); g.rotate(p.ph + t * 4); g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); g.restore(); }
+    }
+    g.globalAlpha = 1;
+  }, 4800);
+}
+
+// 4. Hearts: rising from the bottom right, wobbling, fading
+function hearts(canvas) {
+  const colors = ['#F52B8C', '#FF6FAE', '#FF9EC7', '#FFC0DA', '#E0167A'];
+  const hs = Array.from({ length: 34 }, (_, i) => ({ d: i * 0.11 + Math.random() * 0.2, x: 200 + Math.random() * 60, s: 10 + Math.random() * 12, w: Math.random() * 6, c: colors[i % colors.length] }));
+  const heart = (g, x, y, s, c) => {
+    g.fillStyle = c; g.beginPath();
+    g.moveTo(x, y + s * 0.3);
+    g.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + s * 0.3);
+    g.bezierCurveTo(x - s / 2, y + s * 0.6, x, y + s * 0.8, x, y + s);
+    g.bezierCurveTo(x, y + s * 0.8, x + s / 2, y + s * 0.6, x + s / 2, y + s * 0.3);
+    g.bezierCurveTo(x + s / 2, y, x, y, x, y + s * 0.3); g.fill();
+  };
+  loop(canvas, (g, t) => {
+    for (const h of hs) {
+      const k = t - h.d; if (k < 0 || k > 3) continue;
+      const y = 560 - k * 170, x = h.x + Math.sin(k * 3 + h.w) * 16 - k * 22;
+      g.globalAlpha = Math.max(0, 1 - k / 3); heart(g, x, y, h.s * (0.6 + Math.min(k * 2, 0.5)), h.c);
+    }
+    g.globalAlpha = 1;
+  }, 6500);
+}
+
+// 5. Coins: Nelsy coins fall and bounce on a floor under the amount
+function coins(canvas) {
+  const cs = Array.from({ length: 16 }, (_, i) => ({ x: 30 + Math.random() * 224, d: i * 0.09, r: 13 + Math.random() * 6, spin: Math.random() * 6 }));
+  const floor = 236;
+  const coin = (g, x, y, r, sq) => {
+    g.save(); g.translate(x, y); g.scale(Math.max(0.25, Math.abs(Math.cos(sq))), 1);
+    const gr = g.createRadialGradient(-r * .3, -r * .35, 1, 0, 0, r);
+    gr.addColorStop(0, '#FFB3D6'); gr.addColorStop(.6, PINK); gr.addColorStop(1, '#B80E5E');
+    g.fillStyle = '#C2135F'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r * .82, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = `900 ${r}px Inter`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('N', 0, 1);
+    g.restore();
+  };
+  loop(canvas, (g, t) => {
+    for (const c of cs) {
+      const k = t - c.d; if (k < 0) continue;
+      let y = -30 + 520 * k * k;
+      if (y > floor) { const after = k - Math.sqrt((floor + 30) / 520); y = floor - Math.abs(Math.sin(after * 9)) * 60 * Math.exp(-after * 3.2); }
+      coin(g, c.x, y, c.r, c.spin + k * 7 * Math.exp(-Math.max(0, k - .6) * 2));
+    }
+  }, 5000);
+}
+
+// 3. Slot machine: each digit rolls, the columns stop one by one from the left
+function slot(el, speed = 1) {
+  const v = el.dataset.value;
+  el.innerHTML = '';
+  let col = 0;
+  for (const ch of v) {
+    if (!/[0-9]/.test(ch)) { const s = document.createElement('span'); s.textContent = ch; el.appendChild(s); continue; }
+    const wrap = document.createElement('span'); wrap.className = 'col';
+    const rounds = 3 + col; const seq = [];
+    for (let r = 0; r < rounds; r++) for (let d = 0; d < 10; d++) seq.push(d);
+    seq.push(Number(ch));
+    wrap.innerHTML = seq.map((d) => `<span>${d}</span>`).join('');
+    el.appendChild(wrap);
+    const dist = (seq.length - 1) * 58;
+    wrap.animate([{ transform: 'translateY(0)' }, { transform: `translateY(-${dist}px)` }], { duration: (900 + col * 380) * speed + (speed < 1 ? 300 : 0), easing: 'cubic-bezier(.15,.7,.2,1)', fill: 'forwards' });
+    col++;
+  }
+}
+</script>
+</body>
+</html>

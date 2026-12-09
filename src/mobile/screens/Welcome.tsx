@@ -8,7 +8,7 @@ import { readDemoFlag } from '../lib/demo';
 
 const SLIDES = [
   { Art: ArtRevenue, title: 'Welcome to Nelsy 👋', sub: 'Get booked and paid from your link in bio' },
-  { Art: ArtCashout, title: 'Cash out your earnings', sub: 'Receive your funds with one tap' },
+  { Art: ArtCashout, title: 'Your money, when you want', sub: 'Cash out in one tap, 0% Nelsy fee' },
   { Art: ArtNotifs, title: 'Never miss a notif', sub: 'Get notified when a client books' },
 ];
 

@@ -103,35 +103,43 @@ export function ArtRevenue() {
   );
 }
 
-const CONFETTI: [number, number, string, number][] = [
-  [-120, 104, '#2BD4A0', 7],
-  [-66, 118, '#F43F5E', 7],
-  [-122, 165, '#FACC15', 10],
-  [77, 73, '#F43F5E', 10],
-  [94, 106, '#FB923C', 7],
-  [64, 121, '#FB923C', 7],
-  [111, 182, '#3B82F6', 7],
-  [-104, 240, '#F43F5E', 10],
-  [-74, 234, '#F9A8D4', 7],
-  [58, 238, '#FACC15', 7],
-  [88, 233, '#3B82F6', 7],
-  [107, 259, '#2BD4A0', 10],
+/** Confetti frozen mid-air around the cash out badge, as on the cash out screen.
+ *  [x from stage centre, y, width, height, rotation deg, colour] */
+const CONFETTI: [number, number, number, number, number, string][] = [
+  [-118, 40, 7, 11, 20, '#F52B8C'], [-82, 18, 9, 9, 45, '#FFC94D'], [-44, 6, 4, 14, -30, '#4F8DF7'], [52, 4, 7, 11, 60, '#5BD6A0'],
+  [88, 22, 9, 9, 45, '#FF9F43'], [124, 48, 4, 14, 25, '#B794F6'], [-150, 92, 9, 9, 45, '#5BD6A0'], [-104, 112, 4, 14, 70, '#FF8FC1'],
+  [100, 100, 7, 11, -40, '#F52B8C'], [146, 128, 9, 9, 45, '#4F8DF7'], [-72, 72, 6, 6, 0, '#B794F6'], [70, 66, 6, 6, 0, '#FFC94D'],
+  [-160, 150, 7, 11, -20, '#FFC94D'], [158, 76, 6, 6, 0, '#F52B8C'], [-126, 284, 9, 9, 45, '#F52B8C'], [116, 290, 7, 11, 35, '#5BD6A0'],
+  [-84, 300, 6, 6, 0, '#4F8DF7'], [82, 316, 4, 14, -50, '#FF9F43'], [156, 260, 9, 9, 45, '#B794F6'], [-164, 246, 4, 14, 15, '#5BD6A0'],
 ];
 
+// The cash out screen in miniature: the pink check badge in a confetti burst, then the amount card.
 export function ArtCashout() {
   return (
     <Stage>
-      {CONFETTI.map(([x, y, c, s], i) => (
-        <span key={i} className="rounded-[2px]" style={at(x, y, { width: s, height: s, backgroundColor: c, transform: 'rotate(45deg)' })} />
+      {CONFETTI.map(([x, y, w, h, r, c], i) => (
+        <span key={i} style={at(x - w / 2, y - h / 2, { width: w, height: h, backgroundColor: c, borderRadius: w === h && w < 8 ? 99 : 2, transform: `rotate(${r}deg)` })} />
       ))}
-      <span className="text-[78px] leading-none" style={at(-45, 60)} aria-hidden="true">
-        🎉
-      </span>
-      <div className="flex items-center justify-center rounded-[16px]" style={at(-144, 137, { width: 288, height: 87, backgroundColor: '#FFF4F9', boxShadow: SHADOW })}>
-        <span className="text-[44px] font-extrabold tracking-tight" style={{ color: PINK }}>$193.47</span>
+      <div style={at(-48, 46, { width: 96, height: 96 })}>
+        <span className="absolute -inset-8 rounded-full" style={{ background: 'radial-gradient(circle, rgba(245,43,140,.28), rgba(255,201,77,.08) 45%, transparent 68%)' }} />
+        <svg viewBox="0 0 108 108" className="relative h-full w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="nelsy-cash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#FF7DBA" />
+              <stop offset="1" stopColor="#E0167A" />
+            </linearGradient>
+          </defs>
+          <circle cx="54" cy="54" r="48" fill="#FFF1F7" />
+          <circle cx="54" cy="54" r="48" fill="none" stroke="url(#nelsy-cash)" strokeWidth="7" />
+          <path d="M34 55l14 14 27-29" fill="none" stroke="url(#nelsy-cash)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </div>
-      <span className="flex items-center justify-center gap-1.5 rounded-full text-[14px] font-bold" style={at(-38, 235, { width: 76, height: 31, backgroundColor: '#2BD4A0', color: INK, boxShadow: '0 8px 18px rgba(43,212,160,0.35)' })}>
-        ▲ 8.5%
+      <div className="flex flex-col items-center justify-center rounded-[16px] bg-white" style={at(-144, 170, { width: 288, height: 92, boxShadow: SHADOW })}>
+        <span className="text-[13px] font-bold" style={{ color: INK }}>Congrats! You just cashed out</span>
+        <span className="mt-1 text-[38px] font-black leading-none tracking-[-0.04em]" style={{ color: INK }}>$193.47</span>
+      </div>
+      <span className="flex items-center justify-center rounded-full text-[13px] font-bold" style={at(-60, 276, { width: 120, height: 30, backgroundColor: '#FFF1F7', color: '#B0125F', boxShadow: SHADOW })}>
+        0% Nelsy fee
       </span>
     </Stage>
   );

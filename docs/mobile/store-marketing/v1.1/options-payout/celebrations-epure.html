@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelsy · Célébrations épurées</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --pink: #F52B8C; --ink: #1A1A1A; }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #141217; font-family: Inter, sans-serif; color: #fff; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+  .lead { text-align: center; color: #b9b3bf; margin-top: 8px; font-size: 15px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; margin-top: 28px; }
+  .item { width: 300px; }
+  .label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .label b { font-size: 16px; }
+  .label small { display: block; color: #b9b3bf; font-size: 12.5px; margin-top: 2px; font-weight: 500; }
+  button.replay { background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: 700 13px Inter; cursor: pointer; }
+  .phone { position: relative; width: 300px; height: 620px; border-radius: 44px; overflow: hidden; border: 8px solid #2a2730; background: #fff; color: var(--ink); }
+  .brand { position: absolute; top: 30px; left: 0; right: 0; display: flex; gap: 7px; justify-content: center; align-items: center; z-index: 3; }
+  .brand i { width: 24px; height: 24px; border-radius: 7px; background: var(--pink); color: #fff; font: 800 14px/24px Inter; text-align: center; font-style: normal; }
+  .brand span { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .center { position: absolute; left: 0; right: 0; text-align: center; z-index: 3; }
+  .kicker { color: #E0167A; font-weight: 700; font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; }
+  .amount { position: relative; display: inline-block; font-weight: 900; font-size: 50px; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .sub { color: #6B7280; font-size: 13.5px; line-height: 1.5; margin-top: 12px; }
+  .sub b { color: var(--ink); }
+  .cta { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 48px; border-radius: 14px; background: var(--pink); color: #fff; font: 700 15px/48px Inter; text-align: center; z-index: 3; }
+  .play .fade { opacity: 0; animation: fadeUp .5s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* A. check ring */
+  .ringwrap { position: absolute; left: 50%; top: 118px; width: 96px; height: 96px; margin-left: -48px; z-index: 3; }
+  .ringwrap .glow { position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(245,43,140,.35), transparent 65%); opacity: 0; }
+  .play .ringwrap .glow { animation: bloom 1.6s .7s ease-out forwards; }
+  @keyframes bloom { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1.15); } 100% { opacity: .55; transform: scale(1); } }
+  .ringwrap circle { stroke-dasharray: 280; stroke-dashoffset: 280; }
+  .play .ringwrap circle { animation: draw .7s .1s cubic-bezier(.6,0,.2,1) forwards; }
+  .ringwrap path { stroke-dasharray: 60; stroke-dashoffset: 60; }
+  .play .ringwrap path { animation: draw .35s .65s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .twinkle { position: absolute; z-index: 3; opacity: 0; }
+  .play .twinkle { animation: tw 1.4s ease-in-out forwards; }
+  @keyframes tw { 0% { opacity: 0; transform: scale(0) rotate(-30deg); } 30% { opacity: 1; transform: scale(1.2) rotate(0); } 100% { opacity: 0; transform: scale(.6) rotate(20deg); } }
+
+  /* B. polish swipe */
+  .stroke { position: absolute; left: -8px; right: -8px; top: 50%; height: 64px; margin-top: -30px; border-radius: 40px 18px 38px 22px; background: linear-gradient(90deg, #FF7DBA, #F52B8C 60%, #E0167A); z-index: -1;
+            transform-origin: left center; transform: scaleX(0) skewX(-8deg); }
+  .play .stroke { animation: swipe .55s .25s cubic-bezier(.7,0,.2,1) forwards; }
+  @keyframes swipe { to { transform: scaleX(1) skewX(-8deg); } }
+  .swipe .amount { color: #fff; padding: 0 14px; opacity: 0; }
+  .play.swipe .amount { animation: fadeIn .2s .55s forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .gloss { position: absolute; top: -14px; bottom: -14px; width: 34px; left: -30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); transform: skewX(-20deg); }
+  .play .gloss { animation: gloss .8s 1.05s ease-in-out forwards; }
+  @keyframes gloss { to { left: 120%; } }
+
+  /* C. dot burst */
+  .burst { position: absolute; left: 50%; width: 0; height: 0; z-index: 2; }
+  .burst i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; opacity: 0; }
+  .play .burst i { animation: dot .8s var(--d) cubic-bezier(.1,.7,.3,1) forwards; }
+  @keyframes dot { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1.2); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-120px) scale(.3); } }
+  .heartpop { opacity: 0; }
+  .play .heartpop { animation: hp .6s cubic-bezier(.2,1.8,.4,1) forwards; }
+  @keyframes hp { 0% { opacity: 0; transform: scale(.2); } 100% { opacity: 1; transform: scale(1); } }
+
+  /* D. blur reveal */
+  .blur .amount { filter: blur(14px); opacity: 0; letter-spacing: .1em; }
+  .play.blur .amount { animation: unblur 1.1s .2s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes unblur { to { filter: blur(0); opacity: 1; letter-spacing: -0.045em; } }
+  .halo { position: absolute; left: 50%; top: 250px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,201,77,.28), rgba(245,43,140,.18) 40%, transparent 70%); opacity: 0; z-index: 1; }
+  .play .halo { animation: halo 2.5s .9s ease-in-out infinite alternate; }
+  @keyframes halo { from { opacity: .4; transform: scale(.9); } to { opacity: 1; transform: scale(1.05); } }
+
+  /* E. card rise + breathing gradient */
+  .bg-breathe { position: absolute; inset: 0; background: linear-gradient(160deg, #FFE3F0, #FFF7EC 45%, #F3EDFF); background-size: 200% 200%; z-index: 0; }
+  .play .bg-breathe { animation: breathe 6s ease-in-out infinite alternate; }
+  @keyframes breathe { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+  .card { position: absolute; left: 22px; right: 22px; top: 150px; background: #fff; border-radius: 26px; padding: 26px 20px; text-align: center; box-shadow: 0 30px 60px -24px rgba(120,20,70,.35); z-index: 3; transform: translateY(420px); }
+  .play .card { animation: rise .8s .15s cubic-bezier(.2,1.25,.4,1) forwards; }
+  @keyframes rise { to { transform: translateY(0); } }
+
+  /* F. progress to bank */
+  .track { position: absolute; left: 34px; right: 34px; top: 380px; height: 8px; border-radius: 99px; background: #F3E3EB; z-index: 3; overflow: visible; }
+  .track .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, #FF7DBA, #F52B8C); box-shadow: 0 0 14px rgba(245,43,140,.6); }
+  .play .track .fill { animation: fill 1.3s .4s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes fill { to { width: 100%; } }
+  .node { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #fff; border: 3px solid #F3E3EB; }
+  .node.end { right: -6px; transition: none; }
+  .play .node.end { animation: nodeOn .45s 1.65s cubic-bezier(.2,1.8,.4,1) forwards; }
+  @keyframes nodeOn { to { background: #F52B8C; border-color: #F52B8C; transform: scale(1.35); box-shadow: 0 0 0 8px rgba(245,43,140,.15); } }
+  .tlabels { position: absolute; left: 22px; right: 22px; top: 402px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #6B7280; z-index: 3; }
+</style>
+</head>
+<body>
+<h1>Célébrations épurées, dopamine first</h1>
+<p class="lead">Six animations sobres et premium. « Rejouer » relance chaque écran.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+const PINK = '#F52B8C';
+const brand = '<div class="brand"><i>N</i><span>Nelsy</span></div>';
+const sub = (d = '0s') => `<p class="sub fade" style="animation-delay:${d}">On its way to your bank.<br>Expect it between <b>Dec 10</b> and <b>Dec 15</b>.</p>`;
+const cta = '<div class="cta">Back to my income</div>';
+const star = (x, y, s, c, d) => `<svg class="twinkle" style="left:${x}px;top:${y}px;width:${s}px;animation-delay:${d}s" viewBox="0 0 24 24" fill="${c}"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z"/></svg>`;
+
+const IDEAS = [
+  { id: 'check', title: 'A · Cercle validé', sub: 'Un cercle se trace, la coche, un halo', html: `${brand}
+    <div class="ringwrap"><div class="glow"></div>
+      <svg viewBox="0 0 96 96" width="96" height="96" style="position:relative">
+        <circle cx="48" cy="48" r="44" fill="none" stroke="${PINK}" stroke-width="6" stroke-linecap="round" transform="rotate(-90 48 48)"/>
+        <path d="M30 49l12 12 25-26" fill="none" stroke="${PINK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+    ${star(74, 120, 16, PINK, .8)}${star(200, 104, 12, '#FFC94D', 1.0)}${star(212, 196, 14, '#C8B6FF', 1.2)}
+    <div class="center" style="top:250px"><p class="kicker fade" style="animation-delay:.8s">Cashed out</p><p class="amount" data-count="450"></p>${sub('1.2s')}</div>${cta}` },
+  { id: 'swipe', cls: 'swipe', title: 'B · Coup de vernis', sub: 'Un coup de pinceau rose révèle le montant', html: `${brand}
+    <div class="center" style="top:220px"><p class="kicker fade" style="animation-delay:.9s">Cashed out</p>
+      <div style="position:relative;display:inline-block;margin-top:10px"><div class="stroke"></div><p class="amount">$450.00<span class="gloss"></span></p></div>${sub('1.1s')}</div>${cta}` },
+  { id: 'burst', title: 'C · Éclat de points', sub: 'Un petit éclat net, comme un « like »', html: `${brand}
+    <div class="burst" style="top:170px">${Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--d:.25s;background:${['#F52B8C', '#FFC94D', '#C8B6FF'][i % 3]}"></i>`).join('')}</div>
+    <div class="center" style="top:140px"><svg class="heartpop" viewBox="0 0 24 24" width="56" height="56" style="animation-delay:.15s"><circle cx="12" cy="12" r="12" fill="${PINK}"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="center" style="top:240px"><p class="kicker fade" style="animation-delay:.5s">Cashed out</p><p class="amount" data-count="450"></p>${sub('1s')}</div>${cta}` },
+  { id: 'blur', cls: 'blur', title: 'D · Révélation floue', sub: 'Le montant sort du flou, un halo doré respire', html: `${brand}<div class="halo"></div>
+    <div class="center" style="top:215px"><p class="kicker fade" style="animation-delay:.9s">Cashed out</p><p class="amount" style="margin-top:6px">$450.00</p>${sub('1.2s')}</div>${cta}` },
+  { id: 'card', title: 'E · Carte qui monte', sub: 'Un reçu monte avec un ressort, le fond respire', html: `<div class="bg-breathe"></div>${brand}
+    <div class="card"><p class="kicker">Cashed out</p><p class="amount" data-count="450" style="margin-top:6px"></p>${sub('.9s')}</div>
+    ${star(40, 130, 16, PINK, 1)}${star(236, 118, 12, '#FFC94D', 1.2)}${cta}` },
+  { id: 'track', title: 'F · Vers ta banque', sub: 'Une barre lumineuse file jusqu’à ta banque', html: `${brand}
+    <div class="center" style="top:200px"><p class="kicker fade" style="animation-delay:.1s">Cashed out</p><p class="amount" data-count="450"></p></div>
+    <div class="track"><div class="fill"></div><span class="node" style="left:-6px;background:${PINK};border-color:${PINK}"></span><span class="node end"></span></div>
+    <div class="tlabels"><span>Nelsy</span><span class="fade" style="animation-delay:1.8s;color:${PINK}">Your bank ✓</span></div>
+    <div class="center" style="top:440px">${sub('1.9s')}</div>${cta}` },
+];
+
+const grid = document.getElementById('grid');
+for (const idea of IDEAS) {
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = `<div class="label"><div><b>${idea.title}</b><small>${idea.sub}</small></div><button class="replay">Rejouer</button></div><div class="phone ${idea.cls ?? ''}" id="${idea.id}"></div>`;
+  grid.appendChild(el);
+  el.querySelector('.replay').onclick = () => play(idea);
+  play(idea);
+}
+
+function play(idea) {
+  const phone = document.getElementById(idea.id);
+  phone.classList.remove('play');
+  phone.innerHTML = idea.html;
+  void phone.offsetWidth;
+  phone.classList.add('play');
+  for (const a of phone.querySelectorAll('[data-count]')) countUp(a, Number(a.dataset.count), idea.id === 'check' ? 700 : idea.id === 'card' ? 450 : 200);
+}
+
+// The amount counts up to the figure, easing out
+function countUp(el, value, delay) {
+  el.textContent = '$0.00';
+  setTimeout(() => {
+    const t0 = performance.now(), len = 900;
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / len), e = 1 - Math.pow(1 - t, 3);
+      el.textContent = `$${(value * e).toFixed(2)}`;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, delay);
+}
+</script>
+</body>
+</html>
