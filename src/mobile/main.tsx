@@ -14,6 +14,8 @@ if (import.meta.env.VITE_PUBLIC_POSTHOG_KEY) {
     capture_pageview: false,
     person_profiles: 'identified_only',
     persistence: 'localStorage',
+    // PostHog Error tracking: uncaught errors and failed promises in the app (Error tracking tab, filter app = nelsy_pro_app)
+    capture_exceptions: true,
     loaded: (ph) => {
       ph.register({ app: 'nelsy_pro_app', platform: Capacitor.getPlatform() });
       if (import.meta.env.DEV) ph.opt_out_capturing();

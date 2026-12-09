@@ -1,36 +1,52 @@
-// Full-screen moment after a successful cash out (website Income page and the app): confetti
-// raining down, the amount counting up, a success buzz on the phone, one button back to Income.
+// Full-screen moment after a successful cash out (website Income page and the app).
+// Nelsy's own take: the amount lands with a nail-polish shine sweeping across it, a few soft pink
+// sparkles, when the money should reach the bank, and the 0% fee. A success buzz on the phone.
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Capacitor } from '@capacitor/core';
 
-const COLORS = ['#F52B8C', '#FF8FC1', '#FFC94D', '#7C5CFF', '#34C38F', '#3FA9F5'];
+const PINK = '#F52B8C';
 
-/** Fixed layout (no randomness at render). Each piece falls, sways and spins on its own rhythm. */
-const PIECES = Array.from({ length: 72 }, (_, i) => ({
-  left: (i * 37 + 11) % 100,
-  /** Where it rests when motion is reduced, and its phase in the fall otherwise */
-  top: (i * 53 + 7) % 90,
-  sway: ((i * 29) % 60) - 30,
-  spin: 360 + ((i * 47) % 540),
-  color: COLORS[i % COLORS.length],
-  shape: i % 4, // 0 and 1: ribbon, 2: dot, 3: square
-  duration: 2.6 + ((i * 13) % 20) / 10,
-  delay: ((i * 17) % 30) / 10,
-}));
+/** Sparkles around the amount: fixed spots (no randomness at render), each twinkling on its own beat. */
+const SPARKLES = [
+  { left: '16%', top: '24%', size: 26, delay: 0.2 },
+  { left: '78%', top: '20%', size: 18, delay: 0.6 },
+  { left: '82%', top: '40%', size: 30, delay: 0.9 },
+  { left: '12%', top: '44%', size: 16, delay: 1.2 },
+  { left: '48%', top: '16%', size: 14, delay: 0.4 },
+];
 
-const pieceSize = (shape: number) => (shape === 2 ? { width: 11, height: 11, borderRadius: 999 } : shape === 3 ? { width: 12, height: 12, borderRadius: 3 } : { width: 22, height: 9, borderRadius: 999 });
-
-/** Phone only: three success buzzes, in rhythm with the burst. Silent in a browser and on any failure. */
+/** Phone only: a success buzz when the amount lands. Silent in a browser and on any failure. */
 function buzz() {
   if (!Capacitor.isNativePlatform()) return;
   void import('@capacitor/haptics')
     .then(({ Haptics, NotificationType, ImpactStyle }) => {
       void Haptics.notification({ type: NotificationType.Success }).catch(() => undefined);
-      window.setTimeout(() => void Haptics.impact({ style: ImpactStyle.Medium }).catch(() => undefined), 350);
-      window.setTimeout(() => void Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => undefined), 1200);
+      window.setTimeout(() => void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined), 900);
     })
     .catch(() => undefined);
+}
+
+/** `n` business days after `from` (Saturdays and Sundays skipped). */
+export function addBusinessDays(from: Date, n: number): Date {
+  const d = new Date(from);
+  let left = n;
+  while (left > 0) {
+    d.setDate(d.getDate() + 1);
+    const day = d.getDay();
+    if (day !== 0 && day !== 6) left--;
+  }
+  return d;
+}
+
+const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+function Sparkle({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={PINK} aria-hidden="true">
+      <path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z" />
+    </svg>
+  );
 }
 
 interface Props {
@@ -39,13 +55,18 @@ interface Props {
   /** Writes an amount in her currency. */
   format: (value: number) => string;
   onClose: () => void;
+  /** When the cash out was made (today by default): the arrival window counts from it. */
+  sentAt?: Date;
 }
 
-export default function PayoutCelebration({ value, format, onClose }: Props) {
+export default function PayoutCelebration({ value, format, onClose, sentAt }: Props) {
   const still = useReducedMotion();
   const button = useRef<HTMLButtonElement>(null);
   // The amount counts up from zero and lands on the real figure
   const [shown, setShown] = useState(still ? value : 0);
+  const [from] = useState(() => sentAt ?? new Date());
+  const earliest = shortDate(addBusinessDays(from, 1));
+  const latest = shortDate(addBusinessDays(from, 4));
 
   useEffect(() => { button.current?.focus(); buzz(); }, []);
   useEffect(() => {
@@ -56,7 +77,7 @@ export default function PayoutCelebration({ value, format, onClose }: Props) {
   useEffect(() => {
     if (still) return;
     const start = performance.now();
-    const length = 1200;
+    const length = 1100;
     let frame = 0;
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / length);
@@ -72,7 +93,7 @@ export default function PayoutCelebration({ value, format, onClose }: Props) {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Payout started"
+      aria-label="Cash out on its way"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -80,24 +101,22 @@ export default function PayoutCelebration({ value, format, onClose }: Props) {
       style={{
         paddingTop: 'env(safe-area-inset-top, 0px)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-        background: 'radial-gradient(120% 70% at 50% 38%, #FFE9F3 0%, #FFFFFF 62%)',
+        background: 'radial-gradient(90% 55% at 50% 36%, #FFD3E7 0%, #FFF6FA 70%, #FFFFFF 100%)',
       }}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {PIECES.map((p, i) =>
-          still ? (
-            <span key={i} className="absolute block" style={{ left: `${p.left}%`, top: `${p.top}%`, backgroundColor: p.color, transform: `rotate(${p.spin}deg)`, ...pieceSize(p.shape) }} />
-          ) : (
-            <motion.span
-              key={i}
-              className="absolute block"
-              style={{ left: `${p.left}%`, top: 0, backgroundColor: p.color, ...pieceSize(p.shape) }}
-              initial={{ y: '-8vh', x: 0, rotate: 0, opacity: 0 }}
-              animate={{ y: '108vh', x: [0, p.sway, -p.sway / 2, p.sway / 3], rotate: p.spin, opacity: [0, 1, 1, 1] }}
-              transition={{ duration: p.duration, delay: p.delay, ease: 'linear', repeat: Infinity, repeatDelay: 0.2 }}
-            />
-          ),
-        )}
+        {SPARKLES.map((s, i) => (
+          <motion.span
+            key={i}
+            className="absolute block"
+            style={{ left: s.left, top: s.top }}
+            initial={still ? false : { scale: 0, opacity: 0, rotate: -20 }}
+            animate={still ? undefined : { scale: [0, 1.2, 0.85, 1], opacity: [0, 1, 0.7, 0.9], rotate: 0 }}
+            transition={{ delay: s.delay, duration: 1.1, ease: 'easeOut' }}
+          >
+            <Sparkle size={s.size} />
+          </motion.span>
+        ))}
       </div>
 
       <div className="relative z-10 flex flex-1 flex-col items-center px-6 pt-10 text-center">
@@ -106,45 +125,64 @@ export default function PayoutCelebration({ value, format, onClose }: Props) {
           <span className="text-[24px] font-extrabold tracking-tight text-[#1A1A1A]">Nelsy</span>
         </div>
 
-        <motion.p
-          aria-hidden="true"
-          className="mt-12 text-[92px] leading-none"
-          initial={still ? false : { scale: 0, rotate: -30 }}
-          animate={still ? undefined : { scale: [0, 1.35, 0.92, 1.08, 1], rotate: [-30, 12, -6, 3, 0] }}
-          transition={{ duration: 0.9, times: [0, 0.45, 0.65, 0.85, 1] }}
-        >
-          🎉
-        </motion.p>
+        <div className="flex flex-1 flex-col items-center justify-center pb-10">
+          <motion.p
+            className="text-[16px] font-bold uppercase tracking-[0.06em] text-[#E0167A]"
+            initial={still ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.4 }}
+          >
+            Cashed out
+          </motion.p>
 
-        <motion.h2
-          className="mt-7 text-[25px] font-extrabold leading-snug text-[#1A1A1A]"
-          initial={still ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.4 }}
-        >
-          Congrats!
-          <br />
-          You just got paid
-        </motion.h2>
+          {/* The amount, with a polish shine sweeping across it once it has landed */}
+          <div className="relative mt-3 overflow-hidden rounded-xl px-2">
+            <motion.p
+              aria-live="polite"
+              className="text-[64px] font-black leading-none tracking-[-0.045em] text-[#1A1A1A] tabular-nums sm:text-[76px]"
+              initial={still ? false : { scale: 0.85, opacity: 0 }}
+              animate={still ? undefined : { scale: [0.85, 1.04, 1], opacity: 1 }}
+              transition={{ delay: 0.25, duration: 0.6, times: [0, 0.7, 1] }}
+            >
+              {format(shown)}
+            </motion.p>
+            {!still && (
+              <motion.span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-5 -top-5 w-12"
+                style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent)', skewX: -20 }}
+                initial={{ left: '-25%' }}
+                animate={{ left: '125%' }}
+                transition={{ delay: 1.3, duration: 0.9, ease: 'easeInOut', repeat: 2, repeatDelay: 2.2 }}
+              />
+            )}
+          </div>
 
-        <motion.p
-          aria-live="polite"
-          className="mt-4 text-[64px] font-black leading-none tracking-tight text-[#1A1A1A] tabular-nums sm:text-[76px]"
-          initial={still ? false : { scale: 0.6, opacity: 0 }}
-          animate={still ? undefined : { scale: [0.6, 1.12, 1], opacity: 1 }}
-          transition={{ delay: 0.35, duration: 0.7, times: [0, 0.7, 1] }}
-        >
-          {format(shown)}
-        </motion.p>
+          <motion.p
+            className="mt-5 max-w-[300px] text-[16px] leading-relaxed text-gray-500"
+            initial={still ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.0, duration: 0.4 }}
+          >
+            On its way to your bank.
+            <br />
+            Expect it between <b className="text-[#1A1A1A]">{earliest}</b> and <b className="text-[#1A1A1A]">{latest}</b>.
+          </motion.p>
 
-        <motion.p
-          className="mt-5 max-w-[300px] text-[15px] leading-relaxed text-gray-500"
-          initial={still ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.4 }}
-        >
-          Your money is on its way. It should reach your bank within 1 to 4 business days.
-        </motion.p>
+          <motion.div
+            className="mt-9 grid w-full max-w-[340px] grid-cols-2 gap-2.5"
+            initial={still ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.25, duration: 0.4 }}
+          >
+            {[['1 to 4', 'business days'], ['0%', 'Nelsy fee']].map(([big, small]) => (
+              <div key={small} className="rounded-[18px] bg-white px-3 py-4 shadow-[0_10px_30px_-12px_rgba(120,20,70,0.25)]">
+                <p className="text-[24px] font-extrabold tracking-tight text-[#1A1A1A]">{big}</p>
+                <p className="mt-0.5 text-[13px] text-gray-500">{small}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-md px-5 pb-6">
@@ -152,13 +190,13 @@ export default function PayoutCelebration({ value, format, onClose }: Props) {
           ref={button}
           type="button"
           onClick={onClose}
-          className="h-[60px] w-full rounded-2xl bg-[#F52B8C] text-[18px] font-extrabold text-white shadow-[0_14px_30px_-10px_rgba(245,43,140,0.7)] hover:bg-[#E0167A]"
-          initial={still ? false : { y: 40, opacity: 0 }}
+          className="h-[56px] w-full rounded-2xl bg-[#F52B8C] text-[17px] font-bold text-white shadow-[0_14px_30px_-12px_rgba(245,43,140,0.6)] hover:bg-[#E0167A]"
+          initial={still ? false : { y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.9, type: 'spring', stiffness: 260, damping: 18 }}
-          whileTap={{ scale: 0.96 }}
+          transition={{ delay: 0.8, type: 'spring', stiffness: 260, damping: 20 }}
+          whileTap={{ scale: 0.97 }}
         >
-          Let's go!
+          Back to my income
         </motion.button>
       </div>
     </motion.div>

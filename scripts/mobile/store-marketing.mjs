@@ -67,7 +67,7 @@ const SLIDES = [
     // The closer: the celebration screen shown right after a cash out. The whole screen is the
     // visual: nothing is lifted, and the screen ends above the bottom edge so its button stays in view.
     name: '5-payout', route: '/income', live: true, whole: true, title: ['Get Paid', 'When You Want'],
-    steps: [{ wait: 'Withdraw my funds' }, { click: 'Withdraw my funds' }, { wait: 'Confirm withdrawal' }, { click: 'Confirm' }, { wait: 'Congrats!' }, { pause: 3000 }],
+    steps: [{ wait: 'Withdraw my funds' }, { click: 'Withdraw my funds' }, { wait: 'Confirm withdrawal' }, { click: 'Confirm' }, { wait: 'On its way to your bank' }, { pause: 3000 }],
   },
 ];
 
