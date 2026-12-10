@@ -519,9 +519,9 @@ serve(async (req) => {
             hasCard
               ? layout(
                 'Your free trial ends in 3 days',
-                `Hi ${firstName}, your plan starts automatically on ${esc(endDate)}. You can cancel anytime before then from your dashboard.`,
+                `Hi ${firstName}, your plan starts automatically on ${esc(endDate)}. You can cancel anytime before then in your Settings.`,
                 row('Trial ends', esc(endDate)) + thenRow,
-                `<div style="text-align:center"><a href="https://getnelsy.com/dashboard" style="display:inline-block;background:#F52B8C;color:#ffffff;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none">Manage my plan</a></div>`,
+                `<div style="text-align:center"><a href="https://getnelsy.com/dashboard/settings" style="display:inline-block;background:#F52B8C;color:#ffffff;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none">Manage my plan</a></div>`,
               )
               : layout(
                 'Your free trial ends in 3 days',

@@ -54,7 +54,8 @@ interface Props {
  * Trial and plan status, on every dashboard tab:
  * - no card: "X days left" with "Day N of 14", soft pink, then amber for the last 3 days and red on the
  *   last day (those two cannot be dismissed); Add card opens Stripe Checkout (setup mode)
- * - card saved: calm "your plan starts on <date>" with Manage (Billing Portal)
+ * - card saved: nothing (Settings has Manage subscription, the trial_will_end email reminds her);
+ *   once she has canceled, the date her page stays live until, with Manage (Billing Portal)
  * - plan or trial ended: page paused, Reactivate (on Home the full PausedPanel shows instead)
  * ?add_card=1 (trial_will_end email) opens Checkout directly; ?card_added=1 is the Checkout return.
  */
@@ -133,7 +134,7 @@ export function TrialBanner({ subscriptionStatus, trialEndsAt, plan, activeTab }
   } else if (state.kind === 'card_saved') {
     message = details?.cancelAtPeriodEnd
       ? <><span className="font-bold">Free trial: {n} {dayWord} left.</span> Your plan is canceled, your page stays live until {date}.</>
-      : <><span className="font-bold">Free trial: {n} {dayWord} left.</span> Your card is saved, your plan starts on {date} ({planPriceLabel(details, plan)}). Cancel anytime.</>;
+      : <><span className="font-bold">Your plan starts on {date}.</span> {planPriceLabel(details, plan)}, with the card you saved.</>;
     action = (
       <button onClick={() => void run(openBillingPortal, 'trial_manage_clicked')} disabled={busy}
         className="flex-shrink-0 text-[12px] font-bold text-[#F52B8C] hover:underline whitespace-nowrap disabled:opacity-60">

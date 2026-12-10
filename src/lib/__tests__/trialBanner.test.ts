@@ -6,7 +6,7 @@ const DAY = 86_400_000;
 const start = new Date(2026, 10, 27, 10, 0, 0).getTime();
 const end = start + 14 * DAY;
 const iso = (ms: number) => new Date(ms).toISOString();
-const details = (over: Partial<{ hasCard: boolean; status: string }> = {}) => ({
+const details = (over: Partial<{ hasCard: boolean; status: string; cancelAtPeriodEnd: boolean }> = {}) => ({
   status: 'trialing', trialStart: iso(start), trialEnd: iso(end), hasCard: false, ...over,
 });
 const at = (ms: number, over = {}) => trialBannerState({ subscriptionStatus: 'trialing', details: details(over), now: ms });
@@ -38,8 +38,14 @@ describe('trialBannerState', () => {
     expect(s).toMatchObject({ kind: 'last_day', daysLeft: 0, day: 14, dismissible: false });
   });
 
-  it('card saved: calm state whatever the days left', () => {
-    expect(at(end - DAY, { hasCard: true })).toMatchObject({ kind: 'card_saved', dismissible: true, daysLeft: 1 });
+  it('card saved: no banner at all during the trial, even on the last day', () => {
+    for (const ms of [start + 3_600_000, end - 3 * DAY, end - DAY, end - 3_600_000]) {
+      expect(at(ms, { hasCard: true }).kind).toBe('none');
+    }
+  });
+
+  it('card saved but canceled: always says until when the page stays live', () => {
+    expect(at(start + 2 * DAY, { hasCard: true, cancelAtPeriodEnd: true }).kind).toBe('card_saved');
   });
 
   it('plan or trial ended: paused, never dismissible', () => {
