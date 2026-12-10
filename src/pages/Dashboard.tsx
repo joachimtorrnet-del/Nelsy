@@ -155,7 +155,7 @@ export default function Dashboard() {
       {activeTab === 'home'      && <Home onNavigate={handleSetTab} />}
       {activeTab === 'calendar'  && <Calendar profile={profile} />}
       {activeTab === 'preview'   && <Preview profile={profile} />}
-      {activeTab === 'analytics' && <Analytics profile={profile} />}
+      {activeTab === 'analytics' && <Analytics profile={profile} onNavigate={handleSetTab} />}
       {activeTab === 'revenue'   && (
         <div className="px-4 py-6 lg:px-8">
           <Revenue currency={profile?.business_currency} />
