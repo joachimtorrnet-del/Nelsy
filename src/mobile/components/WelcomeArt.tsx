@@ -134,9 +134,6 @@ export function ArtCashout() {
         <span className="text-[13px] font-bold" style={{ color: INK }}>Congrats! You just cashed out</span>
         <span className="mt-1 text-[38px] font-black leading-none tracking-[-0.04em]" style={{ color: INK }}>$193.47</span>
       </div>
-      <span className="flex items-center justify-center rounded-full text-[13px] font-bold" style={at(-60, 276, { width: 120, height: 30, backgroundColor: '#FFF1F7', color: '#B0125F', boxShadow: SHADOW })}>
-        0% Nelsy fee
-      </span>
     </Stage>
   );
 }
