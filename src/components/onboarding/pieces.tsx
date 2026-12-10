@@ -157,6 +157,7 @@ export function PhoneField({ value, onChange, country, onCountry, invalid, t }: 
         </button>
         <input
           aria-label={t.phone}
+          placeholder={t.phoneOptional}
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
@@ -164,7 +165,7 @@ export function PhoneField({ value, onChange, country, onCountry, invalid, t }: 
           aria-invalid={invalid || undefined}
           value={digits}
           onChange={(e) => onChange(`${code} ${e.target.value.replace(/\D/g, '')}`.trim())}
-          className="ml-2 h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none"
+          className="ml-2 h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#F19BC3]"
           style={{ color: INK }}
         />
       </div>

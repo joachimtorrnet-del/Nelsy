@@ -349,10 +349,12 @@ export default function Onboarding() {
     if (demo || !supabase || !userId) return true;
     try {
       // salon_name is what clients see on her page: start it as her name (she can change it in My Studio).
-      const { error: e } = await updateProfile(userId, { full_name: form.fullName.trim(), salon_name: form.fullName.trim(), phone: form.phone });
+      // Left empty: store nothing rather than a lone dial code like "+1"
+      const phone = form.phone.replace(/^\+\d+\s?/, '').replace(/\D/g, '') ? form.phone : '';
+      const { error: e } = await updateProfile(userId, { full_name: form.fullName.trim(), salon_name: form.fullName.trim(), phone });
       if (e) throw new Error(`[details] ${e.message}`);
       // Keep auth metadata in line with the website signup (same keys)
-      await supabase.auth.updateUser({ data: { full_name: form.fullName.trim(), phone: form.phone } }).catch(() => undefined);
+      await supabase.auth.updateUser({ data: { full_name: form.fullName.trim(), phone } }).catch(() => undefined);
       return true;
     } catch (e) {
       backendError('details', e);
@@ -472,8 +474,9 @@ export default function Onboarding() {
         case 'details': {
           if (form.fullName.trim().length < 2) return fail('full_name', 'too_short', 'Please enter your full name.');
           const digits = form.phone.replace(/^\+\d+\s?/, '').replace(/\D/g, '');
-          if (digits.length < 6)
-            return fail('phone', 'too_short', digits ? 'This number looks too short. Enter it without the country code.' : 'Enter your phone number (we only use it for account security).');
+          // Optional: empty is fine, a number started but too short asks to be fixed
+          if (digits.length > 0 && digits.length < 6)
+            return fail('phone', 'too_short', 'This number looks too short. Enter it without the country code.');
           if (await saveDetails()) advance();
           return;
         }
@@ -877,6 +880,7 @@ function PhoneField({ value, onChange, invalid }: { value: string; onChange: (v:
         <input
           ref={numberRef}
           aria-label="Phone number"
+          placeholder="Phone (optional)"
           enterKeyHint="go"
           inputMode="tel"
           autoComplete="tel-national"

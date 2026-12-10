@@ -557,7 +557,9 @@ export default function Onboarding() {
       const uid = (await client.auth.getSession()).data.session?.user.id;
       if (!uid) { toLogin(); return false; }
       const fullName = formData.fullName.trim();
-      const columns: Record<string, unknown> = { full_name: fullName, phone: formData.phone };
+      // Left empty: store nothing rather than a lone dial code like "+1"
+      const phone = nationalDigits(formData.phone) ? formData.phone : '';
+      const columns: Record<string, unknown> = { full_name: fullName, phone };
       // salon_name is what clients see on her page: it starts as her name (she can change it in
       // My Studio). A page name she already chose is left alone.
       const salon = saved.current.salonName;
@@ -577,7 +579,7 @@ export default function Onboarding() {
       saved.current = { fullName, salonName: ownSalonName ? salon : fullName };
       // Keep auth metadata in line with the profile (same keys as the signup metadata)
       await client.auth.updateUser({
-        data: { full_name: fullName, fullName, phone: formData.phone, ...(ownSalonName ? {} : { salonName: fullName }) },
+        data: { full_name: fullName, fullName, phone, ...(ownSalonName ? {} : { salonName: fullName }) },
       }).catch(() => undefined);
       return true;
     } catch (err: unknown) {
@@ -703,7 +705,8 @@ export default function Onboarding() {
         case 'details': {
           if (formData.fullName.trim().length < 2) return fail('full_name', 'too_short', t.errors.nameShort);
           const digits = nationalDigits(formData.phone);
-          if (digits.length < 6) return fail('phone', digits ? 'too_short' : 'required', digits ? t.errors.phoneShort : t.errors.phoneRequired);
+          // Optional: empty is fine, a number started but too short asks to be fixed
+          if (digits.length > 0 && digits.length < 6) return fail('phone', 'too_short', t.errors.phoneShort);
           if (!(await saveDetails())) return;
           if (!skipQuestions.current) return advance();
           track('onboarding_step_completed', { step: name, step_number: step + 1, plan: interval });

@@ -8,7 +8,7 @@
 //   2. Every other account (created before this flow: a real name, no marker) goes straight to the
 //      trial screen, as before. It is never asked for a phone number or for the questions.
 //   3. A flow account resumes at the first step it has not completed:
-//      details (name still the placeholder, or no phone) → the first unanswered question →
+//      details (name still the placeholder; the phone is optional) → the first unanswered question →
 //      referral (questions answered, not finished) → trial (answered_at set).
 import { CATEGORIES, QUESTIONS } from '../components/onboarding/choices';
 import type { CategoryId, QuestionStep } from '../components/onboarding/choices';
@@ -90,7 +90,8 @@ export function resumeStep(profile: ResumeProfile | null | undefined): ResumeSte
   const placeholder = isPlaceholderName(profile.full_name, profile.slug) && !a.detailsSaved;
   // Created before this flow existed: straight to the trial screen.
   if (!a.started && !placeholder) return 'trial';
-  if (placeholder || !hasPhone(profile.phone)) return 'details';
+  // The phone is optional (it blocked signups when it was required): only her name brings her back here
+  if (placeholder) return 'details';
   // Finished, or an account that only had its details missing (no marker): nothing more to ask.
   if (a.answered || !a.started) return 'trial';
   if (!a.categories.length) return 'categories';

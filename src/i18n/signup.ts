@@ -49,6 +49,8 @@ export interface SignupCopy {
     you: string;
     fullName: string;
     phone: string;
+    /** Placeholder of the phone field: she can leave it empty. */
+    phoneOptional: string;
     countryAria: (name: string, code: string) => string;
     search: string;
     close: string;
@@ -147,6 +149,7 @@ const en: SignupCopy = {
     you: 'you',
     fullName: 'Full Name',
     phone: 'Phone number',
+    phoneOptional: 'Phone (optional)',
     countryAria: (name, code) => `Country code ${name} ${code}`,
     search: 'Search country',
     close: 'Close',
@@ -271,6 +274,7 @@ const fr: SignupCopy = {
     you: 'toi',
     fullName: 'Nom complet',
     phone: 'Numéro de téléphone',
+    phoneOptional: 'Téléphone (facultatif)',
     countryAria: (name, code) => `Indicatif du pays ${name} ${code}`,
     search: 'Rechercher un pays',
     close: 'Fermer',
@@ -395,6 +399,7 @@ const es: SignupCopy = {
     you: 'tú',
     fullName: 'Nombre completo',
     phone: 'Número de teléfono',
+    phoneOptional: 'Teléfono (opcional)',
     countryAria: (name, code) => `Prefijo del país ${name} ${code}`,
     search: 'Buscar país',
     close: 'Cerrar',
@@ -519,6 +524,7 @@ const pt: SignupCopy = {
     you: 'você',
     fullName: 'Nome completo',
     phone: 'Número de telefone',
+    phoneOptional: 'Telefone (opcional)',
     countryAria: (name, code) => `Código do país ${name} ${code}`,
     search: 'Buscar país',
     close: 'Fechar',
@@ -643,6 +649,7 @@ const de: SignupCopy = {
     you: 'du',
     fullName: 'Vollständiger Name',
     phone: 'Telefonnummer',
+    phoneOptional: 'Telefon (optional)',
     countryAria: (name, code) => `Ländervorwahl ${name} ${code}`,
     search: 'Land suchen',
     close: 'Schließen',

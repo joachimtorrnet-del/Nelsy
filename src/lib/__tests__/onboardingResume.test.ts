@@ -11,13 +11,16 @@ describe('resumeStep', () => {
     expect(resumeStep(undefined)).toBe('trial');
   });
 
-  it('resumes at details while the name is the username placeholder or the phone is missing', () => {
+  it('resumes at details while the name is the username placeholder', () => {
     expect(resumeStep(fresh)).toBe('details');
     expect(resumeStep({ ...fresh, onboarding_answers: null })).toBe('details');
-    expect(resumeStep({ ...fresh, full_name: 'Ines Martin' })).toBe('details');
     expect(resumeStep({ ...fresh, phone: '+33 612345678' })).toBe('details');
-    expect(resumeStep({ ...fresh, full_name: 'Ines Martin', phone: '+33 12' })).toBe('details');
     expect(resumeStep({ slug: 'ines', full_name: 'User', phone: null, onboarding_answers: null })).toBe('details');
+  });
+
+  it('does not send her back to details for a missing phone (the phone is optional)', () => {
+    expect(resumeStep({ ...fresh, full_name: 'Ines Martin' })).toBe('categories');
+    expect(resumeStep({ ...fresh, full_name: 'Ines Martin', phone: '' })).toBe('categories');
   });
 
   it('accepts a name equal to the username once the details screen saved it', () => {
