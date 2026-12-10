@@ -5,7 +5,7 @@ export const WEB_ORIGIN = 'https://getnelsy.com';
 export const SUPPORT_EMAIL = 'hello@getnelsy.com';
 
 // Shown in Settings. Keep in sync with package.json / native build numbers.
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 export const APP_BUILD = '1';
 
 /** Website pages the app hands off to (signup, plan, payouts, editors). */
