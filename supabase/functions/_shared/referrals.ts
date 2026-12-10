@@ -11,8 +11,14 @@
 export const REFERRAL_TERMS = {
   /** Share of each collected subscription payment, in basis points (3000 = 30%). */
   commissionRateBps: 3000,
-  /** Recurring: paid on every collected payment for as long as the referred pro stays subscribed. */
+  /** Recurring: paid on every collected payment during the commission window below. */
   recurring: true,
+  /**
+   * Commission window: payments a referred pro makes during this many months, counted from her first
+   * paid invoice. Was "for as long as she stays subscribed" until 2026-12-10 (no referral existed yet):
+   * a lifetime share is a cost that never ends, and cutting it later breaks a promise.
+   */
+  commissionMonths: 12,
   /** Days a commission stays pending before it becomes approved (covers refunds and disputes). */
   holdDays: 30,
   /** Minimum approved balance to request a payout, in cents. */
@@ -57,6 +63,22 @@ export function commissionableCents(invoice: InvoiceLike): number {
   const paid = invoice.amount_paid ?? 0
   if (paid <= 0) return 0
   return Math.max(0, paid - Math.max(0, invoice.tax ?? 0))
+}
+
+/**
+ * True when a payment made at `paidAt` still earns a commission: her first payment always does, then
+ * every payment made less than `months` months after that first one. A yearly plan therefore earns one
+ * commission (its renewal lands exactly at the end of the window), a monthly plan twelve.
+ */
+export function withinCommissionWindow(
+  firstPaidAt: Date | string | number | null | undefined,
+  paidAt: Date | string | number,
+  months: number = REFERRAL_TERMS.commissionMonths,
+): boolean {
+  if (!firstPaidAt) return true
+  const end = new Date(firstPaidAt)
+  end.setUTCMonth(end.getUTCMonth() + months)
+  return new Date(paidAt).getTime() < end.getTime()
 }
 
 /** Simulator on /affiliates: n referred pros on one plan price, all still subscribed. */

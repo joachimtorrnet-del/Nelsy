@@ -1,7 +1,8 @@
 # Referral program ("Affiliates")
 
 A pro shares her link. Each time a pro she referred pays for a Nelsy plan, she earns 30% of that
-payment, for as long as the referred pro stays subscribed. Model: Stan's referral program and
+payment, during the 12 months that follow the referred pro's first payment (lifetime until 2026-12-10,
+changed before any referral existed). Model: Stan's referral program and
 TrendTrack's affiliate page.
 
 Status: code is ready, **nothing is applied or deployed**. See "Go-live steps".
@@ -13,7 +14,8 @@ The public page, the dashboard, the webhook and the payout function all read it.
 
 | term | value | constant |
 |---|---|---|
-| commission | 30% of every subscription payment actually collected, taxes excluded, recurring | `commissionRateBps: 3000` |
+| commission | 30% of every subscription payment actually collected, taxes excluded | `commissionRateBps: 3000` |
+| duration | 12 months from the referred pro's first paid invoice (12 monthly payments, or 1 yearly) | `commissionMonths: 12`, `withinCommissionWindow()` |
 | free trials | no commission ($0 invoices are skipped) | `commissionableCents()` |
 | refund / chargeback | commission reversed | `applyRefund()`, `referral_reverse_commission()` |
 | hold | 30 days before a commission is approved | `holdDays: 30` |

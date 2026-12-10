@@ -26,7 +26,8 @@ const HOLD = REFERRAL_TERMS.holdDays;
 const COOKIE = REFERRAL_TERMS.cookieDays;
 const PER_PRO_MONTH = formatUsd(simulateEarnings(1, PRICE).monthly * 100);
 const PER_PRO_YEARLY_PLAN = formatUsd(simulateEarnings(1, YEARLY_TOTAL).monthly * 100);
-const TERMS_UPDATED = 'November 28, 2026';
+const MONTHS = REFERRAL_TERMS.commissionMonths;
+const TERMS_UPDATED = 'December 10, 2026';
 
 const SIGNUP_URL = `/onboarding?plan=${planKey('independent', 'monthly')}&next=affiliates`;
 const LOGIN_URL = `/login?next=${encodeURIComponent('/dashboard/referrals')}`;
@@ -220,13 +221,13 @@ const STEPS: { icon: typeof Link2; title: string; text: string; art: () => React
   {
     icon: Wallet,
     title: 'Earn every month',
-    text: `Get ${COMMISSION_PERCENT}% of every payment your referrals make, for as long as they stay subscribed. No cap.`,
+    text: `Get ${COMMISSION_PERCENT}% of every payment your referrals make during their first ${MONTHS} months. No limit on how many pros you refer.`,
     art: StepPayoutArt,
   },
 ];
 
 const AT_A_GLANCE = [
-  { value: `${COMMISSION_PERCENT}%`, label: 'of every subscription payment, recurring' },
+  { value: `${COMMISSION_PERCENT}%`, label: `of every subscription payment, for ${MONTHS} months` },
   { value: `${COOKIE} days`, label: 'to sign up after clicking your link' },
   { value: `${HOLD} days`, label: 'hold before a commission is approved' },
   { value: MIN_PAYOUT, label: 'minimum payout' },
@@ -240,7 +241,7 @@ const RULES: { title: string; text: string }[] = [
   },
   {
     title: 'Commission',
-    text: `You earn ${COMMISSION_PERCENT}% of every subscription payment Nelsy actually collects from a pro you referred, taxes excluded, for as long as she stays subscribed. Monthly and yearly plans both count.`,
+    text: `You earn ${COMMISSION_PERCENT}% of every subscription payment Nelsy actually collects from a pro you referred, taxes excluded, during the ${MONTHS} months that follow her first payment. Monthly and yearly plans both count.`,
   },
   {
     title: 'Free trials',
@@ -283,11 +284,11 @@ const RULES: { title: string; text: string }[] = [
 const FAQ = [
   {
     q: 'How much can I earn with the Nelsy affiliate program?',
-    a: `You earn ${COMMISSION_PERCENT}% of every subscription payment made by a pro you referred. On the Independent plan that is ${PER_PRO_MONTH} a month for each pro billed monthly ($${PRICE}), or ${PER_PRO_YEARLY_PLAN} for each yearly payment ($${YEARLY_TOTAL}). There is no limit on the number of pros you can refer. What you actually earn depends on how many of them subscribe and stay.`,
+    a: `You earn ${COMMISSION_PERCENT}% of every subscription payment made by a pro you referred, during her first ${MONTHS} months. On the Independent plan that is ${PER_PRO_MONTH} a month for each pro billed monthly ($${PRICE}), or ${PER_PRO_YEARLY_PLAN} for a pro billed yearly ($${YEARLY_TOTAL}). There is no limit on the number of pros you can refer. What you actually earn depends on how many of them subscribe and stay.`,
   },
   {
     q: 'How long do I keep earning on a referral?',
-    a: `For as long as the pro you referred stays subscribed. Every payment she makes, monthly or yearly, gives you ${COMMISSION_PERCENT}%.`,
+    a: `For ${MONTHS} months, counted from the first payment of the pro you referred. Every payment she makes in that time gives you ${COMMISSION_PERCENT}%: up to ${MONTHS} payments on a monthly plan, one on a yearly plan.`,
   },
   {
     q: 'When do I get paid?',
@@ -440,8 +441,8 @@ export default function Affiliates() {
   return (
     <div className="font-sans min-h-screen antialiased" style={{ background: '#FFF0F6' }}>
       <SEOMeta
-        title={`Nelsy Affiliate Program: Earn ${COMMISSION_PERCENT}% Recurring Commission`}
-        description={`Earn ${COMMISSION_PERCENT}% of every subscription payment from the nail techs and beauty pros you refer to Nelsy, for as long as they stay subscribed. ${MIN_PAYOUT} minimum payout.`}
+        title={`Nelsy Affiliate Program: Earn ${COMMISSION_PERCENT}% for ${MONTHS} Months`}
+        description={`Earn ${COMMISSION_PERCENT}% of every subscription payment from the nail techs and beauty pros you refer to Nelsy, during their first ${MONTHS} months. ${MIN_PAYOUT} minimum payout.`}
         canonical="/affiliates"
         jsonLd={[
           {
@@ -471,7 +472,7 @@ export default function Affiliates() {
               Earn {COMMISSION_PERCENT}% on every nail tech you bring to Nelsy
             </h1>
             <p className="mx-auto mt-5 max-w-[560px] text-[16px] lg:text-lg leading-relaxed text-gray-600">
-              One link. No cap. Recurring income every month.
+              One link. No limit on referrals. {COMMISSION_PERCENT}% of every payment for {MONTHS} months.
             </p>
             <div className="mt-7 flex flex-col items-center gap-1">
               <JoinButton signedIn={signedIn} position="hero" className="w-full sm:w-auto" />
@@ -502,7 +503,7 @@ export default function Affiliates() {
               <Eyebrow>How it works</Eyebrow>
               <h2 className={`${H2} mt-4`} style={H2_STYLE}>Become an affiliate in 3 steps</h2>
               <p className="mx-auto mt-4 max-w-[440px] text-[16px] lg:text-[17px] leading-relaxed text-gray-600">
-                Create your account. Share your link. Earn {COMMISSION_PERCENT}% on every payment, every month.
+                Create your account. Share your link. Earn {COMMISSION_PERCENT}% on every payment for {MONTHS} months.
               </p>
               <ol className="mt-10 lg:mt-14 grid gap-5 lg:grid-cols-3 text-left">
                 {STEPS.map((s, i) => (
@@ -594,7 +595,7 @@ export function AffiliateTerms() {
     <div className="font-sans min-h-screen antialiased bg-white">
       <SEOMeta
         title="Nelsy Affiliate Program Terms"
-        description={`The rules of the Nelsy affiliate program in plain words: ${COMMISSION_PERCENT}% recurring commission, ${COOKIE}-day attribution, ${HOLD}-day hold, ${MIN_PAYOUT} minimum payout.`}
+        description={`The rules of the Nelsy affiliate program in plain words: ${COMMISSION_PERCENT}% commission for ${MONTHS} months, ${COOKIE}-day attribution, ${HOLD}-day hold, ${MIN_PAYOUT} minimum payout.`}
         canonical="/affiliates/terms"
       />
       <SiteNav />

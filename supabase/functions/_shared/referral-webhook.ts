@@ -12,6 +12,7 @@ import {
   holdEndsAt,
   nextReferralStatus,
   selfReferralReason,
+  withinCommissionWindow,
 } from './referrals.ts'
 import type { CommissionStatus, ReferralStatus } from './referrals.ts'
 
@@ -78,6 +79,13 @@ async function onInvoicePaid(invoice: any, db: Db, stripe: StripeClient) {
   const referrerId: string = referred.referred_by
   const referral = await referralFor(db, referred.id, referrerId)
 
+  // Commissions run for REFERRAL_TERMS.commissionMonths from her first paid invoice, then stop.
+  const paidAt = invoice.status_transitions?.paid_at ? invoice.status_transitions.paid_at * 1000 : Date.now()
+  if (!withinCommissionWindow(referral?.first_paid_at, paidAt)) {
+    log(`invoice ${invoice.id}: no commission, past the ${REFERRAL_TERMS.commissionMonths}-month window`)
+    return
+  }
+
   // Self-referral: same account, same Stripe customer, same email, same card.
   const chargeId = idOf(invoice.charge)
   let referredCard: string | null = null
@@ -107,7 +115,6 @@ async function onInvoicePaid(invoice: any, db: Db, stripe: StripeClient) {
     },
   )
 
-  const paidAt = invoice.status_transitions?.paid_at ? invoice.status_transitions.paid_at * 1000 : Date.now()
   const now = new Date().toISOString()
   const { error } = await db.from('referral_commissions').upsert(
     {

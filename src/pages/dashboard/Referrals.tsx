@@ -112,7 +112,7 @@ export default function Referrals({ profile, api = referralsApi, onOpenTerms }: 
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-[#1A1A1A] tracking-tight">Referrals</h2>
         <p className="text-sm text-gray-500 mt-1">
-          Earn {COMMISSION_PERCENT}% of every subscription payment from the pros you bring to Nelsy, for as long as they stay subscribed.{' '}
+          Earn {COMMISSION_PERCENT}% of every subscription payment from the pros you bring to Nelsy, for their first {REFERRAL_TERMS.commissionMonths} months.{' '}
           {onOpenTerms ? (
             <button type="button" onClick={onOpenTerms} className="font-semibold text-[#C2186F] hover:underline">Program terms</button>
           ) : (
