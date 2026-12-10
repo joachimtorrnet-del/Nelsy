@@ -27,6 +27,7 @@ import { CATEGORIES, QUESTIONS, QUESTION_NUMBER, QUESTION_TOTAL } from '@/compon
 import type { CategoryId, QuestionStep } from '@/components/onboarding/choices';
 import { ErrorBox, IntervalSwitch, PasswordField, PhoneField, SlugHint, TextLink, TrialTimeline } from '@/components/onboarding/pieces';
 import type { SlugState } from '@/components/onboarding/pieces';
+import { cleanUsername } from '@/lib/username';
 
 // Website signup: the same screens, order, layout and (in English) wording as the app's signup
 // (src/mobile/screens/Onboarding.tsx):
@@ -525,6 +526,12 @@ export default function Onboarding() {
         fail('username', 'already_taken', taken ? t.errors.linkClaimed : t.errors.taken);
         return false;
       }
+      // The server can refuse a password our 8-character rule accepted (a known leaked password, or a
+      // stricter policy set in Supabase): say so on the password field instead of a generic error
+      if (signUpError && (signUpError.code === 'weak_password' || /password/i.test(signUpError.message))) {
+        fail('password', 'server_weak', t.errors.passwordWeak);
+        return false;
+      }
       if (signUpError) throw new Error(`[signup] ${signUpError.status ? `${signUpError.status}: ` : ''}${signUpError.message}`);
       if (!user) throw new Error('[signup] No user returned');
       identify(user.id);
@@ -905,7 +912,7 @@ export default function Onboarding() {
               autoComplete="username"
               spellCheck={false}
               value={formData.username}
-              onChange={(e) => set({ username: e.target.value.toLowerCase().replace(/\s/g, '-').replace(/[^a-z0-9-_]/g, '') })}
+              onChange={(e) => set({ username: cleanUsername(e.target.value) })}
             />
             <SlugHint slug={formData.username} state={slugState} t={t.signup} />
           </div>
@@ -998,7 +1005,8 @@ export default function Onboarding() {
                 aria-pressed={on}
                 onClick={() => {
                   if (on) set({ categories: formData.categories.filter((x) => x !== c.id) });
-                  else if (formData.categories.length < 2) set({ categories: [...formData.categories, c.id] });
+                  // A third pick replaces the oldest: before, the tap did nothing (rage clicks on these chips)
+                  else set({ categories: [...formData.categories, c.id].slice(-2) });
                 }}
                 // The chip is drawn 34px high; the ::after (placed from inside its 1.5px border) stretches its tap area to 44px
                 className="relative flex h-[34px] items-center gap-[7px] rounded-[10px] border-[1.5px] px-[9px] text-[15.5px] font-medium transition after:absolute after:-inset-y-[6.5px] after:inset-x-0 after:content-[''] active:scale-[0.97]"

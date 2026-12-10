@@ -25,11 +25,15 @@ export function PrimaryPill({ children, className = '', ...rest }: ButtonHTMLAtt
   );
 }
 
+/** Outline of a field with an error. */
+export const INVALID = '#D92D20';
+
 export function PillInput({ icon, right, ...rest }: InputHTMLAttributes<HTMLInputElement> & { icon?: ReactNode; right?: ReactNode }) {
   return (
     <div
       className="flex h-[49px] items-center rounded-full border-2 border-transparent pl-[18px] pr-3 transition focus-within:border-[#F7B6D4]"
-      style={{ backgroundColor: FIELD }}
+      // The field she has to fix is outlined in red, so the error message points somewhere
+      style={{ backgroundColor: FIELD, ...(rest['aria-invalid'] ? { borderColor: INVALID } : null) }}
     >
       {icon && (
         <span className="mr-[11px] flex shrink-0 items-center" style={{ color: FAINT }}>

@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Bell, Check, ChevronDown, LockKeyhole, LockKeyholeOpen, Search, Star, X } from 'lucide-react';
-import { FAINT, FIELD, MUTED, PillInput, TINT } from '@/mobile/components/onboardingUi';
+import { FAINT, FIELD, INVALID, MUTED, PillInput, TINT } from '@/mobile/components/onboardingUi';
 import { COUNTRY_CODES, PASSWORD_RULES, defaultDialCode } from '@/mobile/lib/countries';
 import { INK, PINK } from '@/mobile/lib/constants';
 import { TRIAL_DAYS } from '@/lib/plans';
@@ -142,7 +142,7 @@ export function PhoneField({ value, onChange, country, onCountry, invalid, t }: 
   };
   return (
     <>
-      <div className="flex h-[49px] items-center rounded-full border-2 border-transparent pl-[18px] pr-3 transition focus-within:border-[#F7B6D4]" style={{ backgroundColor: FIELD }}>
+      <div className="flex h-[49px] items-center rounded-full border-2 border-transparent pl-[18px] pr-3 transition focus-within:border-[#F7B6D4]" style={{ backgroundColor: FIELD, ...(invalid ? { borderColor: INVALID } : null) }}>
         <button
           ref={trigger}
           type="button"

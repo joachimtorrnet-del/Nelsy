@@ -14,10 +14,10 @@ export function validatePassword(password: string): {
 } {
   const errors: string[] = [];
 
+  // One rule: at least 8 characters. Required uppercase, lowercase and digits made signups fail
+  // (PostHog rage clicks on "Get Started"); length matters more than character mix.
   if (password.length < 8) errors.push('Password must be at least 8 characters');
-  if (!/[A-Z]/.test(password)) errors.push('Password must contain an uppercase letter');
-  if (!/[a-z]/.test(password)) errors.push('Password must contain a lowercase letter');
-  if (!/[0-9]/.test(password)) errors.push('Password must contain a number');
+  if (password.length > 72) errors.push('Password must be 72 characters or fewer');
 
   return { valid: errors.length === 0, errors };
 }

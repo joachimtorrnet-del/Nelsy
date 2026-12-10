@@ -199,9 +199,7 @@ export function defaultDialCode(): string {
   return '+1';
 }
 
+/** Shown under the password field while she types. One rule only, same as validatePassword (src/utils/validation.ts). */
 export const PASSWORD_RULES: { label: string; test: (p: string) => boolean }[] = [
   { label: '8+ characters', test: (p) => p.length >= 8 },
-  { label: 'One uppercase letter', test: (p) => /[A-Z]/.test(p) },
-  { label: 'One lowercase letter', test: (p) => /[a-z]/.test(p) },
-  { label: 'One number', test: (p) => /[0-9]/.test(p) },
 ];

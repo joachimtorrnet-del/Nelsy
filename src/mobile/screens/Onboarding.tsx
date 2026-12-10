@@ -15,7 +15,7 @@ import { updateProfile } from '@/lib/supabase-queries';
 import { claimReferral } from '@/lib/referrals';
 import { validatePassword } from '@/utils/validation';
 import { Logo } from '../components/Logo';
-import { FAINT, FIELD, MUTED, PillInput, PrimaryPill, TINT, Title } from '../components/onboardingUi';
+import { FAINT, FIELD, INVALID, MUTED, PillInput, PrimaryPill, TINT, Title } from '../components/onboardingUi';
 import { COUNTRY_CODES, PASSWORD_RULES, defaultDialCode } from '../lib/countries';
 import { INK, PINK, WEB } from '../lib/constants';
 import { openExternal } from '../lib/native';
@@ -23,6 +23,7 @@ import { clearDemoFlag, readDemoFlag } from '../lib/demo';
 import { planLinksAllowed } from '../lib/storePolicy';
 import { iapPreview, loadIapOffers, previewOffers, purchaseIap, restoreIap } from '../lib/iap';
 import type { IapInterval, IapOffer } from '../lib/iap';
+import { cleanUsername } from '@/lib/username';
 
 // Native signup, laid out like the Stan app onboarding:
 //   signup (username + email + password, account created here) → details (name + phone)
@@ -133,6 +134,8 @@ export default function Onboarding() {
   const [form, setForm] = useState<Form>(() => (demo && initialStep > 0 ? DEMO_FORM : EMPTY));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  /** The field the error is about: outlined in red. */
+  const [errorField, setErrorField] = useState('');
   const [userId, setUserId] = useState<string | null>(null);
   const [createdSlug, setCreatedSlug] = useState<string | null>(null);
   const [trialFailed, setTrialFailed] = useState(false);
@@ -208,6 +211,7 @@ export default function Onboarding() {
   const set = (patch: Partial<Form>) => {
     setForm((f) => ({ ...f, ...patch }));
     setError('');
+    setErrorField('');
   };
 
   useEffect(() => {
@@ -224,15 +228,18 @@ export default function Onboarding() {
 
   const fail = (field: string, error_type: string, message: string) => {
     track('app_onboarding_validation_error', { step: name, field, error_type });
+    setErrorField(field);
     setError(message);
   };
   const advance = () => {
     track('app_onboarding_step_completed', { step: name, step_number: step + 1 });
     setError('');
+    setErrorField('');
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
   const back = () => {
     setError('');
+    setErrorField('');
     if (step === 0) navigate('/welcome');
     else setStep(step - 1);
   };
@@ -301,6 +308,12 @@ export default function Onboarding() {
       if (signUpError?.message?.toLowerCase().includes('already registered') || (user && user.identities?.length === 0)) {
         track('app_onboarding_validation_error', { step: 'signup', field: 'email', error_type: 'already_registered' });
         setError('This email already has a Nelsy account. Log in instead.');
+        return false;
+      }
+      // The server can refuse a password our 8-character rule accepted (a known leaked password, or a
+      // stricter policy set in Supabase): say so on the password field instead of a generic error
+      if (signUpError && (signUpError.code === 'weak_password' || /password/i.test(signUpError.message))) {
+        fail('password', 'server_weak', 'Please choose another password: this one is too easy to guess.');
         return false;
       }
       if (signUpError) throw new Error(`[signup] ${signUpError.message}`);
@@ -441,7 +454,15 @@ export default function Onboarding() {
           if (form.username.length < 3) return fail('username', 'too_short', 'Your username needs at least 3 characters.');
           if (slugState === 'reserved') return fail('username', 'reserved', 'This username is reserved, please choose another one.');
           if (slugState === 'taken') return fail('username', 'already_taken', 'This username is already taken.');
-          if (slugState === 'checking') return;
+          // She tapped before the availability check answered: ask now instead of ignoring the tap
+          // (the silent return made "Get Started" look broken)
+          if (slugState === 'checking' && supabase) {
+            const { data: takenRow } = await supabase.from('public_profiles').select('slug').eq('slug', form.username).maybeSingle();
+            if (takenRow) {
+              setSlugState('taken');
+              return fail('username', 'already_taken', 'This username is already taken.');
+            }
+          }
           if (!emailOk(form.email)) return fail('email', 'invalid_format', 'Please enter a valid email address.');
           const pw = validatePassword(form.password);
           if (!pw.valid) return fail('password', 'too_weak', pw.errors[0]);
@@ -540,19 +561,21 @@ export default function Onboarding() {
             <PillInput
               icon={<User size={19} strokeWidth={1.8} />}
               aria-label="Username"
+              aria-invalid={errorField === 'username' || undefined}
               placeholder="Username*"
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="next"
               value={form.username}
-              onChange={(e) => set({ username: e.target.value.toLowerCase().replace(/\s/g, '-').replace(/[^a-z0-9-_]/g, '') })}
+              onChange={(e) => set({ username: cleanUsername(e.target.value) })}
             />
             <SlugHint slug={form.username} state={slugState} />
           </div>
           <PillInput
             icon={<Mail size={19} strokeWidth={1.8} />}
             aria-label="Email"
+            aria-invalid={errorField === 'email' || undefined}
             placeholder="Email*"
             type="email"
             inputMode="email"
@@ -564,7 +587,7 @@ export default function Onboarding() {
             value={form.email}
             onChange={(e) => set({ email: e.target.value.trim() })}
           />
-          <PasswordField value={form.password} onChange={(password) => set({ password })} />
+          <PasswordField value={form.password} onChange={(password) => set({ password })} invalid={errorField === 'password'} />
         </div>
         {errorBox}
       </>
@@ -600,6 +623,7 @@ export default function Onboarding() {
           <PillInput
             icon={<User size={19} strokeWidth={1.8} />}
             aria-label="Full name"
+            aria-invalid={errorField === 'full_name' || undefined}
             placeholder="Full Name*"
             autoComplete="name"
             autoCapitalize="words"
@@ -607,7 +631,7 @@ export default function Onboarding() {
             value={form.fullName}
             onChange={(e) => set({ fullName: e.target.value })}
           />
-          <PhoneField value={form.phone} onChange={(phone) => set({ phone })} />
+          <PhoneField value={form.phone} onChange={(phone) => set({ phone })} invalid={errorField === 'phone'} />
         </div>
         {errorBox}
       </>
@@ -633,7 +657,8 @@ export default function Onboarding() {
                 aria-pressed={on}
                 onClick={() => {
                   if (on) set({ categories: form.categories.filter((x) => x !== c.id) });
-                  else if (form.categories.length < 2) set({ categories: [...form.categories, c.id] });
+                  // A third pick replaces the oldest: before, the tap did nothing (rage clicks on these chips)
+                  else set({ categories: [...form.categories, c.id].slice(-2) });
                 }}
                 className="flex h-[30px] items-center gap-[7px] rounded-[10px] border-[1.5px] px-[9px] text-[15.5px] font-medium transition active:scale-[0.97]"
                 style={{ backgroundColor: on ? '#FFD9EA' : TINT, borderColor: on ? PINK : 'transparent', color: INK }}
@@ -772,7 +797,7 @@ function SlugHint({ slug, state }: { slug: string; state: SlugState }) {
   );
 }
 
-function PasswordField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function PasswordField({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
   const [show, setShow] = useState(false);
   const [focused, setFocused] = useState(false);
   return (
@@ -780,6 +805,7 @@ function PasswordField({ value, onChange }: { value: string; onChange: (v: strin
       <PillInput
         icon={<LockKeyhole size={19} strokeWidth={1.8} />}
         aria-label="Password"
+        aria-invalid={invalid || undefined}
         placeholder="Password*"
         type={show ? 'text' : 'password'}
         autoComplete="new-password"
@@ -820,7 +846,7 @@ function PasswordField({ value, onChange }: { value: string; onChange: (v: strin
   );
 }
 
-function PhoneField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function PhoneField({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
   const [code, setCode] = useState(() => value.match(/^\+\d+/)?.[0] ?? defaultDialCode());
   const [country, setCountry] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -842,7 +868,7 @@ function PhoneField({ value, onChange }: { value: string; onChange: (v: string) 
   const list = COUNTRY_CODES.filter((c) => c.name.toLowerCase().includes(q.toLowerCase()) || c.code.includes(q));
   return (
     <>
-      <div className="flex h-[49px] items-center rounded-full border-2 border-transparent pl-[18px] pr-3 focus-within:border-[#F7B6D4]" style={{ backgroundColor: FIELD }}>
+      <div className="flex h-[49px] items-center rounded-full border-2 border-transparent pl-[18px] pr-3 focus-within:border-[#F7B6D4]" style={{ backgroundColor: FIELD, ...(invalid ? { borderColor: INVALID } : null) }}>
         <button type="button" onClick={() => setOpen(true)} className="flex h-full shrink-0 items-center gap-[10px]" aria-label={`Country code ${selected.name} ${selected.code}`}>
           <span className="text-[27px] leading-none">{selected.flag}</span>
           <ChevronDown size={15} strokeWidth={1.8} style={{ color: MUTED }} />
