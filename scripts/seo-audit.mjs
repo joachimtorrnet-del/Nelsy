@@ -101,6 +101,19 @@ for (const rs of Object.values(byDesc)) if (rs.length > 1) warnings.push(`duplic
 const sitemap = [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/getnelsy\.com([^<]*)<\/loc>/g)]
   .map((m) => m[1].replace(/\/$/, '') || '/');
 for (const s of sitemap) if (!pages[s]) critical.push(`in sitemap but not prerendered: ${s}`);
+
+// Blog covers: every /blog-covers/ image a page shows (card, hero, og:image) must exist. A missing one is
+// served as the app's HTML, so the thumbnail is broken on the blog and in Google. Fix: node scripts/generate-blog-covers.mjs
+const missingCovers = new Set();
+for (const r of routes) {
+  if (!/^\/blog(\/|$)/.test(r)) continue;
+  const file = join(DIST, r === '/' ? '' : r.slice(1), 'index.html');
+  if (!existsSync(file)) continue;
+  for (const m of readFileSync(file, 'utf8').matchAll(/\/blog-covers\/[a-z0-9-]+\.(?:webp|jpg)/g)) {
+    if (!existsSync(join(DIST, m[0].slice(1)))) missingCovers.add(m[0]);
+  }
+}
+for (const c of missingCovers) critical.push(`missing blog cover ${c} (run: node scripts/generate-blog-covers.mjs)`);
 for (const r of routes) if (!sitemap.includes(r)) warnings.push(`prerendered but not in sitemap: ${r}`);
 for (const [r, n] of Object.entries(inbound)) if (n === 0 && r !== '/') warnings.push(`orphan page (no internal link): ${r}`);
 
