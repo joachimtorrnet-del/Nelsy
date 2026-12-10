@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanCountry, cleanSource, destination, platformOf } from '../../../api/app';
+import { cleanCountry, cleanRef, cleanSource, destination, platformOf } from '../../../api/app';
 
 const IPHONE_IG = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0.0.0';
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36';
@@ -34,5 +34,21 @@ describe('getnelsy.com/app smart link', () => {
       expect(destination({ platform, country: 'US', src: 'manychat', appAvailable: true }))
         .toBe('https://getnelsy.com/onboarding?plan=independent_monthly&utm_source=manychat&utm_medium=app_link&utm_campaign=app_link');
     }
+  });
+
+  it('passes a referral on to the website signup, never to the App Store', () => {
+    const id = '0256ef85-04e7-59fc-b096-f0a9bb4a9e22';
+    const web = destination({ platform: 'android', country: 'US', src: 'studio_plg', appAvailable: false, ref: id });
+    expect(new URL(web).searchParams.get('ref')).toBe(id);
+    expect(new URL(web).searchParams.get('utm_source')).toBe('studio_plg');
+    const store = destination({ platform: 'ios', country: 'US', src: 'studio_plg', appAvailable: true, ref: id });
+    expect(store).not.toContain('ref=');
+  });
+
+  it('keeps only safe referral values', () => {
+    expect(cleanRef('ines_nails')).toBe('ines_nails');
+    expect(cleanRef('a b')).toBeNull();
+    expect(cleanRef('<script>')).toBeNull();
+    expect(cleanRef(null)).toBeNull();
   });
 });

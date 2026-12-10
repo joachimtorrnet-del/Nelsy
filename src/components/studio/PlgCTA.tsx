@@ -24,7 +24,8 @@ export function PlgCTA({ profileId, theme }: Props) {
     return () => observer.disconnect();
   }, [profileId]);
 
-  const href = `https://getnelsy.com/onboarding?utm_source=studio_plg&ref=${encodeURIComponent(profileId)}`;
+  // Through the smart link: iPhones go to the App Store (Face ID trial), others to signup with the referral kept
+  const href = `https://getnelsy.com/app?src=studio_plg&ref=${encodeURIComponent(profileId)}`;
 
   return (
     <div style={{ textAlign: 'center', padding: '20px 0 32px' }}>
@@ -92,7 +93,7 @@ export function PoweredByNelsy({ profileId, isPreview, color, brandColor, fontSi
   return (
     <a
       ref={ref}
-      href={`https://getnelsy.com/onboarding?utm_source=studio_plg&utm_medium=powered_by&ref=${encodeURIComponent(profileId)}`}
+      href={`https://getnelsy.com/app?src=studio_plg&ref=${encodeURIComponent(profileId)}`}
       target="_blank"
       rel="noopener"
       onClick={() => trackPlgCtaClick(profileId)}

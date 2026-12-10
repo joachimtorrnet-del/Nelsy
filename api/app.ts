@@ -11,6 +11,9 @@
 // verification). Nothing to change in the bio or in ManyChat.
 //
 // Sources: add ?src=bio, ?src=manychat, ?src=<creator> ... (letters, digits, - and _ only).
+// Referrals: ?ref=<code, slug or profile id> is passed on to the website signup, which credits the
+// referrer (src/lib/referrals.ts). The App Store cannot carry it: in the app she names her referrer
+// at the "Who referred you?" step. The "Made with Nelsy" badge on booking pages uses src=studio_plg.
 
 export const config = { runtime: 'edge' };
 
@@ -37,18 +40,25 @@ export function cleanSource(raw: string | null): string {
   return /^[a-z0-9_-]{1,40}$/.test(s) ? s : 'direct';
 }
 
+/** A referral code, slug or profile id (letters, digits, - and _ only), or null. */
+export function cleanRef(raw: string | null): string | null {
+  const r = (raw ?? '').trim();
+  return /^[A-Za-z0-9_-]{1,64}$/.test(r) ? r : null;
+}
+
 /** ISO country from Vercel's edge header, "US" when unknown. */
 export function cleanCountry(raw: string | null): string {
   const c = (raw ?? '').trim().toUpperCase();
   return /^[A-Z]{2}$/.test(c) ? c : 'US';
 }
 
-export function destination(input: { platform: Platform; country: string; src: string; appAvailable: boolean }): string {
+export function destination(input: { platform: Platform; country: string; src: string; appAvailable: boolean; ref?: string | null }): string {
   if (input.platform === 'ios' && input.appAvailable) {
     const params = new URLSearchParams({ ct: input.src, mt: '8' });
     return `https://apps.apple.com/${input.country.toLowerCase()}/app/id${APP_STORE_ID}?${params.toString()}`;
   }
   const params = new URLSearchParams({ utm_source: input.src, utm_medium: 'app_link', utm_campaign: 'app_link' });
+  if (input.ref) params.set('ref', input.ref);
   return `${SITE}${SIGNUP_PATH}&${params.toString()}`;
 }
 
@@ -102,7 +112,8 @@ export default async function handler(request: Request): Promise<Response> {
   const platform = platformOf(request.headers.get('user-agent'));
   const country = cleanCountry(request.headers.get('x-vercel-ip-country'));
   const appAvailable = platform === 'ios' ? await appAvailableIn(country) : false;
-  const to = destination({ platform, country, src, appAvailable });
+  const ref = cleanRef(url.searchParams.get('ref'));
+  const to = destination({ platform, country, src, appAvailable, ref });
 
   await track({ src, platform, country, app_available: appAvailable, destination: to.startsWith('https://apps.apple.com') ? 'app_store' : 'website' });
 
