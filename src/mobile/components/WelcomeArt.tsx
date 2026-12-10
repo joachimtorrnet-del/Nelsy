@@ -3,7 +3,7 @@ import { Bell, Check } from 'lucide-react';
 import { INK, PINK } from '../lib/constants';
 import { TINT } from './onboardingUi';
 
-// Illustrations for the welcome carousel: product UI with example figures, labeled "Example" on the panel.
+// Illustrations for the welcome carousel: product UI with example figures.
 // Layout follows a 390 px wide stage; cards are placed from the stage centre so they overlap the panel edges.
 
 const PANEL = '#FBE3EE';
@@ -12,11 +12,7 @@ const SHADOW = '0 12px 32px rgba(26,26,26,0.10)';
 function Stage({ children }: { children: ReactNode }) {
   return (
     <div className="relative mx-auto h-[344px] w-full max-w-[390px]">
-      <div className="absolute left-1/2 top-0 h-[344px] w-[184px] -translate-x-1/2 rounded-[32px]" style={{ backgroundColor: PANEL }}>
-        <span className="absolute bottom-3 left-0 right-0 text-center text-[9px] font-semibold uppercase tracking-[0.14em] text-[#D98CB1]">
-          Example
-        </span>
-      </div>
+      <div className="absolute left-1/2 top-0 h-[344px] w-[184px] -translate-x-1/2 rounded-[32px]" style={{ backgroundColor: PANEL }} />
       {children}
     </div>
   );

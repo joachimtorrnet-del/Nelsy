@@ -8,7 +8,7 @@ import { readDemoFlag } from '../lib/demo';
 
 const SLIDES = [
   { Art: ArtRevenue, title: 'Welcome to Nelsy 👋', sub: 'Get booked and paid from your link in bio' },
-  { Art: ArtCashout, title: 'Your money, when you want', sub: 'Cash out in one tap, 0% Nelsy fee' },
+  { Art: ArtCashout, title: 'Your money\nwhen you want', sub: '' },
   { Art: ArtNotifs, title: 'Never miss a notif', sub: 'Get notified when a client books' },
 ];
 
@@ -65,12 +65,14 @@ export default function Welcome() {
             <div className="[@media(max-height:720px)]:[zoom:0.8]">
               <Art />
             </div>
-            <h1 className="mt-[37px] text-center [@media(max-height:720px)]:mt-6 text-[29px] font-extrabold leading-[1.2] tracking-[-0.01em]" style={{ color: INK }}>
+            <h1 className="mt-[37px] whitespace-pre-line text-center [@media(max-height:720px)]:mt-6 text-[29px] font-extrabold leading-[1.2] tracking-[-0.01em]" style={{ color: INK }}>
               {title}
             </h1>
-            <p className="mt-[10px] px-4 text-center text-[17px]" style={{ color: MUTED }}>
-              {sub}
-            </p>
+            {sub && (
+              <p className="mt-[10px] px-4 text-center text-[17px]" style={{ color: MUTED }}>
+                {sub}
+              </p>
+            )}
           </section>
         ))}
       </div>
