@@ -1,5 +1,7 @@
 import type { Merchant } from '../types';
 import { formatMoney } from './currency';
+// The wording lives in api/_lib/studioMeta.ts so the server (api/page.ts) writes the same title and description.
+import { mainCategory, studioDescription, studioTitle } from '../../api/_lib/studioMeta';
 
 // Keep in sync with isIndexableStudio() in scripts/generate-routes.mjs (sitemap + prerender).
 export const STUDIO_MIN_BIO = 40;
@@ -12,32 +14,12 @@ export function isStudioIndexable(m: Merchant): boolean {
     && !!m.logo_url;
 }
 
-function truncate(text: string, max: number) {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  return `${cut.slice(0, cut.lastIndexOf(' ') > 40 ? cut.lastIndexOf(' ') : cut.length)}…`;
-}
-
-function mainCategory(m: Merchant): string | undefined {
-  const counts = new Map<string, number>();
-  for (const s of m.services) if (s.category) counts.set(s.category, (counts.get(s.category) ?? 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
-}
-
 export function buildStudioSeo(m: Merchant) {
   const name = m.salon_name || m.name;
-  const specialty = m.specialty?.trim() || (mainCategory(m) === 'Nails' ? 'Nail artist' : 'Beauty professional');
   const place = m.location?.trim();
-
-  const title = place
-    ? `${name}, ${specialty.toLowerCase()} in ${place}: book online`
-    : `${name}: book online`;
-
-  const serviceNames = m.services.slice(0, 3).map((s) => s.name).join(', ');
-  const description = truncate(
-    [m.bio?.trim(), serviceNames && `Services: ${serviceNames}.`, 'Book and pay online on Nelsy.'].filter(Boolean).join(' '),
-    158,
-  );
+  const meta = { salonName: m.salon_name, fullName: m.name, specialty: m.specialty, location: m.location, bio: m.bio, services: m.services };
+  const title = studioTitle(meta);
+  const description = studioDescription(meta);
 
   const currency = m.currency || 'EUR';
   const prices = m.services.map((s) => s.price).filter((p) => p > 0);
@@ -54,7 +36,7 @@ export function buildStudioSeo(m: Merchant) {
   const url = `https://getnelsy.com/${m.slug}`;
   const jsonLd: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': mainCategory(m) === 'Nails' ? 'NailSalon' : 'BeautySalon',
+    '@type': mainCategory(m.services) === 'Nails' ? 'NailSalon' : 'BeautySalon',
     '@id': url,
     name,
     url,
