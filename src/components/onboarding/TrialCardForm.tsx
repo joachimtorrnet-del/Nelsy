@@ -16,6 +16,7 @@ export interface TrialCardCopy {
   processing: string;
   failed: string;
   loadFailed: string;
+  incomplete: string;
   submit: string;
 }
 
@@ -31,13 +32,16 @@ interface Props {
   onSuccess: () => void;
 }
 
+// Same red as the invalid fields of the other signup screens (PhoneField in ./pieces.tsx)
+const INVALID = '#D92D20';
+
 const APPEARANCE = {
   theme: 'stripe' as const,
   variables: {
     colorPrimary: '#F52B8C',
     colorBackground: '#ffffff',
     colorText: '#1A1A1A',
-    colorDanger: '#B42318',
+    colorDanger: INVALID,
     fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif',
     borderRadius: '12px',
     spacingUnit: '4px',
@@ -45,6 +49,8 @@ const APPEARANCE = {
   rules: {
     '.Input': { border: '2px solid #E4E4E7', padding: '14px 16px', fontSize: '16px' },
     '.Input:focus': { border: '2px solid #F52B8C', boxShadow: 'none', outline: 'none' },
+    '.Input--invalid': { border: `2px solid ${INVALID}`, boxShadow: 'none' },
+    '.Error': { color: INVALID, fontSize: '13px', fontWeight: '600', marginTop: '6px' },
     '.Label': { fontWeight: '600', fontSize: '13px', marginBottom: '6px' },
     '.Tab': { border: '2px solid #E4E4E7', borderRadius: '10px' },
     '.Tab--selected': { border: '2px solid #F52B8C', color: '#F52B8C' },
@@ -60,16 +66,49 @@ function CardFields({ intentType, plan, planName, planPrice, zero, copy, onSucce
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [expressAvailable, setExpressAvailable] = useState(false);
+  // What Stripe says about the card fields: all filled in and valid
+  const [complete, setComplete] = useState(false);
   // Same as `loading`, readable at once: a double click must not confirm twice
   const confirming = useRef(false);
+  const fieldsRef = useRef<HTMLDivElement>(null);
 
-  const confirm = async () => {
+  // The message shows right under the card fields. `refocus` puts the cursor back in them
+  // (not after a wallet sheet: she was not typing a card). `err` is null when Stripe.js threw.
+  const fail = (err: StripeError | null, refocus: boolean) => {
+    track('stripe_setup_failed', {
+      plan,
+      error_code: err ? err.code ?? 'unknown' : 'exception',
+      error_type: err ? err.type ?? 'unknown' : 'exception',
+      decline_code: err ? err.decline_code ?? null : null,
+    });
+    // A missing or invalid field: Stripe names it under the field itself, in red
+    setError(err ? (err.type === 'validation_error' ? copy.incomplete : err.message ?? copy.failed) : copy.failed);
+    confirming.current = false;
+    setLoading(false);
+    if (refocus) {
+      fieldsRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      elements?.getElement('payment')?.focus();
+    }
+  };
+
+  const confirm = async (fromWallet = false) => {
     if (!stripe || !elements || confirming.current) return;
     confirming.current = true;
-    setLoading(true);
     setError('');
     track('card_submitted', { plan });
 
+    // Card not finished: Stripe marks the fields, and the button never shows "Processing"
+    // (nothing is sent). If Stripe finds nothing to fix after all, go on.
+    if (!fromWallet && !complete) {
+      try {
+        const { error: invalid } = await elements.submit();
+        if (invalid) return fail(invalid, true);
+      } catch {
+        return fail(null, true);
+      }
+    }
+
+    setLoading(true);
     let result: { error?: StripeError };
     try {
       result = intentType === 'setup'
@@ -77,25 +116,10 @@ function CardFields({ intentType, plan, planName, planPrice, zero, copy, onSucce
         : await stripe.confirmPayment({ elements, redirect: 'if_required' });
     } catch {
       // Stripe.js could not answer (connection lost): the button comes back, nothing was saved
-      track('stripe_setup_failed', { plan, error_code: 'exception', error_type: 'exception', decline_code: null });
-      setError(copy.failed);
-      confirming.current = false;
-      setLoading(false);
-      return;
+      return fail(null, !fromWallet);
     }
 
-    if (result.error) {
-      track('stripe_setup_failed', {
-        plan,
-        error_code: result.error.code ?? 'unknown',
-        error_type: result.error.type ?? 'unknown',
-        decline_code: result.error.decline_code ?? null,
-      });
-      setError(result.error.message ?? copy.failed);
-      confirming.current = false;
-      setLoading(false);
-      return;
-    }
+    if (result.error) return fail(result.error, !fromWallet);
 
     track('stripe_setup_succeeded', { plan });
     // subscription_status is written by the Stripe webhook only. Wait for it (usually under 3 s)
@@ -136,7 +160,7 @@ function CardFields({ intentType, plan, planName, planPrice, zero, copy, onSucce
 
       <div className="mt-5">
         <ExpressCheckoutElement
-          onConfirm={() => void confirm()}
+          onConfirm={() => void confirm(true)}
           // No wallet to offer (or it could not load): the card fields below are enough
           onLoadError={() => setExpressAvailable(false)}
           onReady={({ availablePaymentMethods }) => {
@@ -154,9 +178,14 @@ function CardFields({ intentType, plan, planName, planPrice, zero, copy, onSucce
         </div>
       )}
 
-      <div className="mt-4">
+      <div ref={fieldsRef} className="mt-4">
         <PaymentElement
           onReady={() => track('stripe_setup_started', { plan })}
+          onChange={(e) => {
+            setComplete(e.complete);
+            // She is fixing it: the message goes away (not while Stripe is confirming)
+            if (!confirming.current) setError('');
+          }}
           // The card fields could not load (connection, expired form): say so instead of an empty screen.
           // Back, then "Start my free trial" again, asks for a fresh form.
           onLoadError={(e) => {
@@ -167,16 +196,29 @@ function CardFields({ intentType, plan, planName, planPrice, zero, copy, onSucce
         />
       </div>
 
-      {error && (
-        <p role="alert" className="mt-4 rounded-xl bg-[#FDECEC] px-3 py-2.5 text-[13px] font-medium text-[#B42318]">{error}</p>
-      )}
+      {/* Right under the card fields. Always in the page, so screen readers announce it when it fills. */}
+      <p role="alert" className={error ? 'mt-2 flex items-start gap-1.5 text-[13.5px] font-semibold leading-snug' : 'sr-only'} style={{ color: INVALID }}>
+        {error && (
+          <>
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-[1px] h-[17px] w-[17px] flex-none" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-.75-11.5a.75.75 0 011.5 0v4a.75.75 0 01-1.5 0v-4zM10 14.5a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
+            </svg>
+            <span>{error}</span>
+          </>
+        )}
+      </p>
 
+      {/* Card not finished: the button is dimmed but still answers, a tap shows what is missing */}
       <button
         type="button"
         onClick={() => void confirm()}
         disabled={!stripe || !elements || loading}
-        className="mt-6 h-[59px] w-full rounded-full bg-[#F52B8C] text-[19px] font-bold text-white transition hover:bg-[#E0167A] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+        aria-busy={loading}
+        className={`mt-6 flex h-[59px] w-full items-center justify-center gap-2.5 rounded-full bg-[#F52B8C] text-[19px] font-bold text-white transition active:scale-[0.98] disabled:cursor-not-allowed ${
+          loading ? 'opacity-80' : complete ? 'hover:bg-[#E0167A] disabled:opacity-40' : 'opacity-40'
+        }`}
       >
+        {loading && <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-[2.5px] border-white border-t-transparent" />}
         {loading ? copy.processing : copy.submit}
       </button>
       <p className="mt-3 text-center text-[12px] text-gray-500">{copy.secured}</p>

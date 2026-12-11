@@ -82,7 +82,7 @@ export interface SignupCopy {
     logout: string;
   };
   /** Card form shown after "Start my free trial" (card saved on Stripe, nothing charged today). */
-  card: { title: string; sub: (date: string) => string; dueToday: string; orCard: string; secured: string; processing: string; failed: string; loadFailed: string };
+  card: { title: string; sub: (date: string) => string; dueToday: string; orCard: string; secured: string; processing: string; failed: string; loadFailed: string; incomplete: string };
   /** Account that already used its free trial: pays today on Stripe Checkout. */
   reactivate: { title: string; sub: (price: string) => string; planName: string; tagline: string; billingAria: string; monthly: string; yearlySave: (pct: number) => string; perMonthLong: string; perYearLong: string; perMonth: (amount: string) => string; perYear: (amount: string) => string; submit: string };
   errors: {
@@ -205,7 +205,7 @@ const en: SignupCopy = {
     privacy: 'Privacy Policy',
     logout: 'Logout',
   },
-  card: { title: 'Add your card', sub: (date) => `You will not be charged until ${date}.`, dueToday: 'Due today', orCard: 'or pay by card', secured: 'Secured by Stripe', processing: 'Processing...', failed: 'Your card could not be saved. Please try again.', loadFailed: 'The card form could not load. Go back and try again.' },
+  card: { title: 'Add your card', sub: (date) => `You will not be charged until ${date}.`, dueToday: 'Due today', orCard: 'or pay by card', secured: 'Secured by Stripe', processing: 'Processing...', failed: 'Your card could not be saved. Please try again.', loadFailed: 'The card form could not load. Go back and try again.', incomplete: 'Some card details are missing. Check the fields in red.' },
   reactivate: { title: 'Reactivate your page', sub: (p) => `Your free trial was already used on this account. ${p}, starting today. Cancel anytime.`, planName: 'Independent', tagline: 'Get booked and paid from your link in bio.', billingAria: 'Billing', monthly: 'Monthly', yearlySave: (pct) => `Yearly, save ${pct}%`, perMonthLong: 'per month', perYearLong: 'per year', perMonth: (a) => `${a}/month`, perYear: (a) => `${a}/year`, submit: 'Continue to payment' },
   errors: {
     generic: 'Something went wrong. Please try again.',
@@ -330,7 +330,7 @@ const fr: SignupCopy = {
     privacy: 'Confidentialité',
     logout: 'Déconnexion',
   },
-  card: { title: 'Ajoute ta carte', sub: (date) => `Tu ne seras pas débitée avant le ${date}.`, dueToday: 'À payer aujourd’hui', orCard: 'ou payer par carte', secured: 'Paiement sécurisé par Stripe', processing: 'Traitement...', failed: 'Ta carte n’a pas pu être enregistrée. Réessaie.', loadFailed: 'Le formulaire de carte n’a pas pu se charger. Reviens en arrière et réessaie.' },
+  card: { title: 'Ajoute ta carte', sub: (date) => `Tu ne seras pas débitée avant le ${date}.`, dueToday: 'À payer aujourd’hui', orCard: 'ou payer par carte', secured: 'Paiement sécurisé par Stripe', processing: 'Traitement...', failed: 'Ta carte n’a pas pu être enregistrée. Réessaie.', loadFailed: 'Le formulaire de carte n’a pas pu se charger. Reviens en arrière et réessaie.', incomplete: 'Il manque des informations sur ta carte. Vérifie les champs en rouge.' },
   reactivate: { title: 'Réactive ta page', sub: (p) => `L’essai gratuit a déjà été utilisé sur ce compte. ${p}, à partir d’aujourd’hui. Annulation à tout moment.`, planName: 'Indépendante', tagline: 'Tes réservations et tes paiements, depuis ton lien en bio.', billingAria: 'Facturation', monthly: 'Mensuel', yearlySave: (pct) => `Annuel, ${pct} % d’économie`, perMonthLong: 'par mois', perYearLong: 'par an', perMonth: (a) => `${a}/mois`, perYear: (a) => `${a}/an`, submit: 'Continuer vers le paiement' },
   errors: {
     generic: 'Une erreur est survenue. Réessaie.',
@@ -455,7 +455,7 @@ const es: SignupCopy = {
     privacy: 'Privacidad',
     logout: 'Cerrar sesión',
   },
-  card: { title: 'Añade tu tarjeta', sub: (date) => `No se te cobrará nada hasta el ${date}.`, dueToday: 'A pagar hoy', orCard: 'o paga con tarjeta', secured: 'Pago seguro con Stripe', processing: 'Procesando...', failed: 'No se pudo guardar tu tarjeta. Inténtalo de nuevo.', loadFailed: 'No se pudo cargar el formulario de tarjeta. Vuelve atrás e inténtalo de nuevo.' },
+  card: { title: 'Añade tu tarjeta', sub: (date) => `No se te cobrará nada hasta el ${date}.`, dueToday: 'A pagar hoy', orCard: 'o paga con tarjeta', secured: 'Pago seguro con Stripe', processing: 'Procesando...', failed: 'No se pudo guardar tu tarjeta. Inténtalo de nuevo.', loadFailed: 'No se pudo cargar el formulario de tarjeta. Vuelve atrás e inténtalo de nuevo.', incomplete: 'Faltan datos de tu tarjeta. Revisa los campos en rojo.' },
   reactivate: { title: 'Reactiva tu página', sub: (p) => `La prueba gratis ya se usó en esta cuenta. ${p}, a partir de hoy. Cancela cuando quieras.`, planName: 'Independiente', tagline: 'Recibe reservas y pagos desde el link de tu bio.', billingAria: 'Facturación', monthly: 'Mensual', yearlySave: (pct) => `Anual, ahorra ${pct} %`, perMonthLong: 'al mes', perYearLong: 'al año', perMonth: (a) => `${a}/mes`, perYear: (a) => `${a}/año`, submit: 'Continuar al pago' },
   errors: {
     generic: 'Algo salió mal. Inténtalo de nuevo.',
@@ -580,7 +580,7 @@ const pt: SignupCopy = {
     privacy: 'Privacidade',
     logout: 'Sair',
   },
-  card: { title: 'Adicione seu cartão', sub: (date) => `Você não será cobrada antes de ${date}.`, dueToday: 'A pagar hoje', orCard: 'ou pague com cartão', secured: 'Pagamento seguro com Stripe', processing: 'Processando...', failed: 'Não foi possível salvar seu cartão. Tente de novo.', loadFailed: 'Não foi possível carregar o formulário do cartão. Volte e tente de novo.' },
+  card: { title: 'Adicione seu cartão', sub: (date) => `Você não será cobrada antes de ${date}.`, dueToday: 'A pagar hoje', orCard: 'ou pague com cartão', secured: 'Pagamento seguro com Stripe', processing: 'Processando...', failed: 'Não foi possível salvar seu cartão. Tente de novo.', loadFailed: 'Não foi possível carregar o formulário do cartão. Volte e tente de novo.', incomplete: 'Faltam dados do seu cartão. Confira os campos em vermelho.' },
   reactivate: { title: 'Reative sua página', sub: (p) => `O teste grátis já foi usado nesta conta. ${p}, a partir de hoje. Cancele quando quiser.`, planName: 'Independente', tagline: 'Receba agendamentos e pagamentos pelo link da sua bio.', billingAria: 'Cobrança', monthly: 'Mensal', yearlySave: (pct) => `Anual, economize ${pct}%`, perMonthLong: 'por mês', perYearLong: 'por ano', perMonth: (a) => `${a}/mês`, perYear: (a) => `${a}/ano`, submit: 'Continuar para o pagamento' },
   errors: {
     generic: 'Algo deu errado. Tente de novo.',
@@ -705,7 +705,7 @@ const de: SignupCopy = {
     privacy: 'Datenschutz',
     logout: 'Abmelden',
   },
-  card: { title: 'Karte hinterlegen', sub: (date) => `Vor dem ${date} wird nichts abgebucht.`, dueToday: 'Heute fällig', orCard: 'oder mit Karte zahlen', secured: 'Sichere Zahlung über Stripe', processing: 'Wird verarbeitet...', failed: 'Deine Karte konnte nicht gespeichert werden. Bitte versuch es noch einmal.', loadFailed: 'Das Kartenformular konnte nicht geladen werden. Geh zurück und versuch es noch einmal.' },
+  card: { title: 'Karte hinterlegen', sub: (date) => `Vor dem ${date} wird nichts abgebucht.`, dueToday: 'Heute fällig', orCard: 'oder mit Karte zahlen', secured: 'Sichere Zahlung über Stripe', processing: 'Wird verarbeitet...', failed: 'Deine Karte konnte nicht gespeichert werden. Bitte versuch es noch einmal.', loadFailed: 'Das Kartenformular konnte nicht geladen werden. Geh zurück und versuch es noch einmal.', incomplete: 'Es fehlen noch Kartendaten. Prüf die rot markierten Felder.' },
   reactivate: { title: 'Reaktiviere deine Seite', sub: (p) => `Der kostenlose Test wurde auf diesem Konto bereits genutzt. ${p}, ab heute. Jederzeit kündbar.`, planName: 'Independent', tagline: 'Buchungen und Zahlungen über deinen Link in der Bio.', billingAria: 'Abrechnung', monthly: 'Monatlich', yearlySave: (pct) => `Jährlich, ${pct} % sparen`, perMonthLong: 'pro Monat', perYearLong: 'pro Jahr', perMonth: (a) => `${a}/Monat`, perYear: (a) => `${a}/Jahr`, submit: 'Weiter zur Zahlung' },
   errors: {
     generic: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.',
