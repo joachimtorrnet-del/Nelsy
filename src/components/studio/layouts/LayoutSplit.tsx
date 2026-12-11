@@ -79,7 +79,7 @@ export function LayoutSplit({ merchant, theme, isPreview, photos, onBook, produc
                 {/* Large image */}
                 <div style={{ width: 120, flexShrink: 0, minHeight: 120, position: 'relative' }}>
                   {thumb ? (
-                    <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <img src={thumb} alt={service.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   ) : (
                     <div style={{ width: '100%', height: '100%', minHeight: 120, background: `linear-gradient(135deg, ${accent}25, ${accent}55)` }} />
                   )}
@@ -135,7 +135,7 @@ export function LayoutSplit({ merchant, theme, isPreview, photos, onBook, produc
                 width: 56, height: 56, borderRadius: 10, flexShrink: 0, overflow: 'hidden',
               }}>
                 {thumb ? (
-                  <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={thumb} alt={service.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
                   <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${accent}20, ${accent}45)` }} />
                 )}
@@ -193,7 +193,7 @@ export function LayoutSplit({ merchant, theme, isPreview, photos, onBook, produc
           {portraitUrl ? (
             <img
               src={portraitUrl}
-              alt=""
+              alt={merchant.salon_name || merchant.name}
               style={{
                 width: '100%', height: '100%',
                 objectFit: 'cover', objectPosition: 'center top',

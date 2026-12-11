@@ -13,7 +13,7 @@ export default function NailTechs() {
       crumb="Nail techs"
       seo={{
         title: 'Nail Tech Booking App: Deposits, Reminders, Link in Bio',
-        description: `Booking app for independent nail techs: clients book from your link in bio, pay a deposit and get an email reminder 24 hours before. 0% commission, ${TRIAL_DAYS}-day free trial.`,
+        description: `Booking app for independent nail techs: clients book from your link in bio, pay a deposit, get an email reminder 24 hours before. 0% commission, ${TRIAL_DAYS}-day free trial.`,
       }}
       hero={{
         eyebrow: 'For independent nail techs',

@@ -85,7 +85,7 @@ function ServiceRow({ service, tone, isPreview, onBook, divider }: {
       borderTop: divider ? `1px solid ${tone.cardBorder}` : 'none',
     }}>
       {service.image_url && (
-        <img src={service.image_url} alt="" loading="lazy" style={{
+        <img src={service.image_url} alt={service.name} loading="lazy" style={{
           width: 52, height: 52, borderRadius: 12, objectFit: 'cover', flexShrink: 0, display: 'block',
         }} />
       )}

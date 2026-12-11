@@ -106,7 +106,7 @@ export function LayoutSpotlight({ merchant, theme, isPreview, photos, onBook, pr
                 {thumb && (
                   <div style={{ width: '100%', height: 180, overflow: 'hidden' }}>
                     <img
-                      src={thumb} alt=""
+                      src={thumb} alt={service.name}
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   </div>
@@ -169,7 +169,7 @@ export function LayoutSpotlight({ merchant, theme, isPreview, photos, onBook, pr
                   backgroundColor: 'rgba(255,255,255,0.1)',
                 }}>
                   {thumb ? (
-                    <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                    <img src={thumb} alt={service.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   ) : (
                     <div style={{ width: '100%', height: '100%', background: 'rgba(255,255,255,0.1)' }} />
                   )}
@@ -257,7 +257,7 @@ export function LayoutSpotlight({ merchant, theme, isPreview, photos, onBook, pr
           {portraitUrl ? (
             <img
               src={portraitUrl}
-              alt=""
+              alt={merchant.salon_name || merchant.name}
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
             />
           ) : (

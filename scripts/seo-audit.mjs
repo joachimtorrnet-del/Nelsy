@@ -47,7 +47,9 @@ for (const f of files) {
     noindex: /<meta name="robots" content="[^"]*noindex/.test(h),
     h1: (body.match(/<h1[\s>]/g) ?? []).length,
     links: [...new Set([...body.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1].replace(/\/$/, '') || '/'))],
-    imgsNoAlt: [...body.matchAll(/<img\b[^>]*>/g)].filter((m) => !/alt="[^"]+"/.test(m[0])).length,
+    // A decorative image is fine when it says so: alt="" together with aria-hidden="true"
+    imgsNoAlt: [...body.matchAll(/<img\b[^>]*>/g)]
+      .filter((m) => !/alt="[^"]+"/.test(m[0]) && !(/alt=""/.test(m[0]) && /aria-hidden="true"/.test(m[0]))).length,
     jsonLd: h.includes('application/ld+json'),
     dated: h.includes('datePublished'),
   };
