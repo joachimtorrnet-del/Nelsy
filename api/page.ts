@@ -19,7 +19,7 @@
 // Data: the public view `public_profiles` and active `services`, read with the public anon key the
 // website already uses in the browser. No service key here.
 
-import { brandTitle, studioDescription, studioTitle } from './_lib/studioMeta.ts';
+import { brandTitle, studioDescription, studioTitle } from './_lib/studioMeta.js';
 
 export const config = { runtime: 'edge' };
 
