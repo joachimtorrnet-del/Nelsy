@@ -79,6 +79,10 @@ export interface SignupCopy {
     covers: (zero: string, example: string) => string;
     start: string;
     starting: string;
+    /** Second button on the trial screen: go in without starting the trial. */
+    decideLater: string;
+    /** One line under it: what she gets, and when the trial is asked again. */
+    decideLaterHint: string;
     terms: string;
     privacy: string;
     logout: string;
@@ -204,6 +208,8 @@ const en: SignupCopy = {
     covers: (z, e) => `${z} today. Nelsy takes 0% of your bookings: one ${e} appointment a month covers your plan.`,
     start: 'Start my free trial',
     starting: 'Starting your trial...',
+    decideLater: 'Decide later',
+    decideLaterHint: "Build your page first. It goes live when you start your trial.",
     terms: 'Terms',
     privacy: 'Privacy Policy',
     logout: 'Logout',
@@ -330,6 +336,8 @@ const fr: SignupCopy = {
     covers: (z, e) => `${z} aujourd’hui. Nelsy ne prend aucune commission sur tes réservations : un seul rendez-vous à ${e} par mois paie ton abonnement.`,
     start: 'Commencer mon essai gratuit',
     starting: 'Démarrage de ton essai...',
+    decideLater: 'Décider plus tard',
+    decideLaterHint: "Crée d'abord ta page. Elle sera en ligne quand tu commenceras ton essai.",
     terms: 'Conditions',
     privacy: 'Confidentialité',
     logout: 'Déconnexion',
@@ -456,6 +464,8 @@ const es: SignupCopy = {
     covers: (z, e) => `${z} hoy. Nelsy no cobra comisión por tus reservas: una sola cita de ${e} al mes paga tu plan.`,
     start: 'Empezar mi prueba gratis',
     starting: 'Iniciando tu prueba...',
+    decideLater: 'Decidir más tarde',
+    decideLaterHint: "Crea primero tu página. Estará en línea cuando empieces tu prueba.",
     terms: 'Términos',
     privacy: 'Privacidad',
     logout: 'Cerrar sesión',
@@ -582,6 +592,8 @@ const pt: SignupCopy = {
     covers: (z, e) => `${z} hoje. A Nelsy não cobra comissão sobre seus agendamentos: um único atendimento de ${e} por mês paga o seu plano.`,
     start: 'Começar meu teste grátis',
     starting: 'Iniciando seu teste...',
+    decideLater: 'Decidir depois',
+    decideLaterHint: "Crie sua página primeiro. Ela fica no ar quando você começar o teste.",
     terms: 'Termos',
     privacy: 'Privacidade',
     logout: 'Sair',
@@ -708,6 +720,8 @@ const de: SignupCopy = {
     covers: (z, e) => `Heute ${z}. Nelsy nimmt 0 % Provision auf deine Buchungen: Ein einziger Termin für ${e} im Monat bezahlt deinen Tarif.`,
     start: 'Kostenlosen Test starten',
     starting: 'Dein Test wird gestartet...',
+    decideLater: 'Später entscheiden',
+    decideLaterHint: "Erstelle zuerst deine Seite. Sie geht online, sobald du deinen Test startest.",
     terms: 'AGB',
     privacy: 'Datenschutz',
     logout: 'Abmelden',

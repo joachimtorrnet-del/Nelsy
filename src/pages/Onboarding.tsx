@@ -774,6 +774,12 @@ export default function Onboarding() {
   const errorBox = <ErrorBox>{error}</ErrorBox>;
   const legalLink = 'flex h-11 items-center px-2 underline underline-offset-2';
 
+  // "Decide later" on the trial screen: into the dashboard with an unpublished page.
+  const decideLater = () => {
+    track('onboarding_trial_skipped', { plan: interval, resumed, trial_eligible: trialEligible });
+    navigate('/dashboard');
+  };
+
   // ── Card form (after "Start my free trial") ────────────────────────────────
   if (name === 'trial' && card) {
     return (
@@ -873,13 +879,22 @@ export default function Onboarding() {
             <PrimaryPill type="submit" disabled={busy} className="h-[61px] text-[19px] font-semibold">
               {busy ? t.trial.starting : trialEligible ? t.trial.start : t.reactivate.submit}
             </PrimaryPill>
+            {/* Decide later: she goes in and builds her page. It stays unpublished (the dashboard says so and
+                offers the trial again) until she starts the trial. Added 2026-12-11: with the card as the only
+                way forward, 4 of 52 accounts started a trial. */}
+            <button
+              type="button"
+              onClick={decideLater}
+              disabled={busy}
+              data-testid="decide-later"
+              className="mt-3 flex h-[52px] w-full items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[17px] font-semibold text-[#1A1A1A] transition active:scale-[0.98] disabled:opacity-40"
+            >
+              {t.trial.decideLater}
+            </button>
+            <p className="mt-2 text-center text-[13.5px] leading-snug" style={{ color: MUTED }}>{t.trial.decideLaterHint}</p>
             <div className="flex min-h-[60px] flex-wrap items-center justify-around text-[13.5px]" style={{ color: MUTED }}>
               <a href="/terms" target="_blank" rel="noopener noreferrer" className={legalLink}>{t.trial.terms}</a>
               <a href="/privacy" target="_blank" rel="noopener noreferrer" className={legalLink}>{t.trial.privacy}</a>
-              {resumed && (
-                // Came from the dashboard or the app: a way back that does not sign her out
-                <button type="button" className={legalLink} onClick={() => navigate('/dashboard')} disabled={busy}>{t.notNow}</button>
-              )}
               <button type="button" className={legalLink} onClick={() => void logout()} disabled={busy}>{t.trial.logout}</button>
             </div>
           </div>

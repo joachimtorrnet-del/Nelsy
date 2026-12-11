@@ -530,6 +530,12 @@ export default function Onboarding() {
         error={errorBox}
         onStart={() => (appleOffers ? void buyWithApple() : applePreview ? setAppleNote('Preview: the Apple payment sheet (Face ID) opens here. Nothing is charged in this preview.') : void onNext())}
         onLogout={() => void logout()}
+        onLater={() => {
+          // "Decide later": into the app with an unpublished page. Home says the page is not live and
+          // leads to the plan screen. Added 2026-12-11: 0 of the first 6 app signups started the trial.
+          track('app_onboarding_trial_skipped', { interval: appleInterval, tapped_start_before: !!appleNote });
+          navigate('/home', { replace: true });
+        }}
         apple={
           appleOffers
             ? { interval: appleInterval, setInterval: setAppleInterval, offers: appleOffers, note: appleNote, onRestore: () => void restoreWithApple() }
@@ -947,6 +953,7 @@ function TrialScreen({
   error,
   onStart,
   onLogout,
+  onLater,
   apple,
 }: {
   /** Apple in-app subscription version: charged by Apple after the trial, cancel anytime before. */
@@ -960,6 +967,8 @@ function TrialScreen({
   error: ReactNode;
   onStart: () => void;
   onLogout: () => void;
+  /** Go in without starting the trial: the page stays unpublished until she does. */
+  onLater: () => void;
 }) {
   const plan = PLANS[tier];
   const offer = apple?.offers[apple.interval];
@@ -1071,6 +1080,22 @@ function TrialScreen({
         <PrimaryPill onClick={onStart} disabled={busy} className="h-[61px] text-[19px] font-semibold">
           {busy ? 'Starting your trial...' : failed ? 'Continue to my studio' : 'Start my free trial'}
         </PrimaryPill>
+        {!failed && (
+          <>
+            <button
+              type="button"
+              onClick={onLater}
+              disabled={busy}
+              className="mt-3 flex h-[52px] w-full items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[17px] font-semibold transition active:scale-[0.98] disabled:opacity-40"
+              style={{ color: INK }}
+            >
+              Decide later
+            </button>
+            <p className="mt-2 text-center text-[13.5px] leading-snug" style={{ color: MUTED }}>
+              Build your page first. It goes live when you start your trial.
+            </p>
+          </>
+        )}
         <div className="flex h-[60px] items-center justify-around text-[13.5px]" style={{ color: MUTED }}>
           <button type="button" className="h-11 px-2 underline underline-offset-2" onClick={() => openExternal(WEB.terms)}>
             Terms
