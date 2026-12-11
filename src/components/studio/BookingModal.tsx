@@ -938,9 +938,14 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                       step === STEP_TIME || step === STEP_EXTRAS ? 'items-center' : 'flex-col'
                     }`}
                   >
-                    <p className="min-w-0 flex-1 text-sm text-gray-600 truncate" aria-live="polite">
+                    <p className={`min-w-0 flex-1 text-sm text-gray-600 ${step === STEP_TIME || step === STEP_EXTRAS ? '' : 'truncate'}`} aria-live="polite">
                       {whenShort ? (
-                        <><span className="font-semibold text-gray-900">{whenShort}</span> · {dueLine}</>
+                        // Beside the button there is no room for one line: date on the first, what is due on the second
+                        step === STEP_TIME || step === STEP_EXTRAS ? (
+                          <><span className="block truncate font-semibold text-gray-900">{whenShort}</span><span className="block truncate">{dueLine}</span></>
+                        ) : (
+                          <><span className="font-semibold text-gray-900">{whenShort}</span> · {dueLine}</>
+                        )
                       ) : (
                         <>{selectedService.name} · {formatCurrency(totals.price)}</>
                       )}

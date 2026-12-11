@@ -74,7 +74,9 @@ export default function Demo() {
 
           <div className="mx-auto">
             <div className="rounded-[36px] border-[10px] border-[#1A1A1A] overflow-hidden shadow-2xl bg-white" style={{ width: 390, maxWidth: 'calc(100vw - 32px)' }}>
-              <div className="h-[720px] overflow-y-auto">
+              {/* relative: the example page has absolutely positioned parts; without a positioned scroller they escape
+                  the frame and stretch the whole page, leaving a blank area under the footer */}
+              <div className="relative h-[720px] overflow-y-auto">
                 <PublicStudioView key={template.id} merchant={merchant} mode="preview" />
               </div>
             </div>
