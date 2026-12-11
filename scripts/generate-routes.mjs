@@ -17,6 +17,17 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ARTICLES_DIR = resolve(__dirname, '../src/pages/learn/articles');
 const OUT_FILE = resolve(__dirname, '../dist/learn-routes.json');
 
+const TODAY = new Date().toISOString().slice(0, 10);
+
+// Should pros' booking pages (getnelsy.com/<slug>) be listed in sitemap.xml for Google?
+// FOUNDER DECISION PENDING (audit 2026-12-11, B3). Until it is made this stays false, which is what
+// the site did in practice: the list was meant to be included, but a bug (TODAY was read before it
+// was defined) made every build skip it with "Could not load studios". The bug is fixed; the switch
+// keeps the result unchanged. Set to true to list the complete, live studios (see fetchIndexableStudios).
+// Either way studio pages are not prerendered: api/page.ts serves them with fresh tags on each visit,
+// and a prerendered copy would go stale and hide that function.
+const STUDIO_PAGES_IN_SITEMAP = false;
+
 // ── Studio pages ──────────────────────────────────────────────────────────────
 // Read Supabase settings from the environment (Vercel) or the local .env files.
 function loadEnv() {
@@ -37,6 +48,8 @@ const RESERVED = new Set(['about', 'admin', 'affiliate', 'affiliates', 'alternat
   'compare', 'contact', 'dashboard', 'demo', 'features', 'for', 'forgot-password', 'glossary', 'help', 'learn', 'login', 'nelsy',
   'onboarding', 'onboarding-stripe', 'pricing', 'privacy', 'reset-password', 'settings', 'signup', 'stripe', 'studio',
   'support', 'terms', 'tools', 'use-cases', 'www', 'en', 'fr', 'es', 'pt', 'de',
+  'legal', 'manage', 'review', 'waitlist', 'dev', 'nail-tech-deposits', 'instagram-booking-for-nail-techs',
+  'fresha-alternative-nail-techs', 'booksy-alternative-nail-techs', 'best-booking-app-for-nail-techs',
   // commercial pages (src/pages/seo/seoPages.ts)
   'glossgenius-alternative-nail-techs', 'vagaro-alternative-nail-techs', 'square-appointments-alternative-nail-techs', 'acuity-alternative-nail-techs', 'styleseat-alternative-nail-techs', 'setmore-alternative-nail-techs', 'calendly-alternative-nail-techs', 'online-booking-system-for-nail-techs', 'nail-tech-scheduling-app', 'no-show-protection-for-nail-techs', 'appointment-reminders-for-nail-techs', 'card-payments-for-nail-techs', 'no-commission-booking-app-nail-techs', 'free-booking-app-for-nail-techs', 'link-in-bio-for-nail-techs', 'tiktok-booking-link-for-nail-techs', 'nail-tech-website', 'nail-service-menu-online', 'client-management-for-nail-techs', 'nail-salon-booking-software', 'booking-app-for-nail-techs-uk', 'booking-app-for-nail-techs-canada', 'booking-app-for-nail-techs-australia', 'booking-app-for-nail-techs-ireland', 'booking-app-for-nail-techs-south-africa']); // keep in sync with src/lib/reservedSlugs.ts
 
@@ -61,7 +74,7 @@ async function fetchIndexableStudios() {
     const profiles = await profilesRes.json();
     const withServices = new Set((await servicesRes.json()).map((s) => s.profile_id));
     return profiles
-      .filter((p) => p.slug && /^[a-z0-9-]+$/.test(p.slug) && !RESERVED.has(p.slug))
+      .filter((p) => p.slug && /^[a-z0-9_-]+$/.test(p.slug) && !RESERVED.has(p.slug))
       .filter((p) => withServices.has(p.id)
         && (p.bio ?? '').trim().length >= STUDIO_MIN_BIO
         && (p.location ?? '').trim()
@@ -73,8 +86,7 @@ async function fetchIndexableStudios() {
   }
 }
 
-const studioRoutes = await fetchIndexableStudios();
-const TODAY = new Date().toISOString().slice(0, 10);
+const studioRoutes = STUDIO_PAGES_IN_SITEMAP ? await fetchIndexableStudios() : [];
 
 // Glossary term pages: slugs read from src/lib/glossary.ts (one `slug: '...'` per term)
 const GLOSSARY_FILE = resolve(__dirname, '../src/lib/glossary.ts');
@@ -205,7 +217,6 @@ const manifest = {
   prerender: [
     ...STATIC_SEO_ROUTES.map((r) => r.path),
     ...articleRoutes.map((r) => r.path),
-    ...studioRoutes.map((r) => r.path),
     ...LOCALE_HOMES, // the landing page in each language (src/i18n/locales.ts)
     '/', // must be last — overwrites dist/index.html used as SPA fallback
   ],
@@ -223,6 +234,6 @@ writeFileSync(OUT_FILE, JSON.stringify(manifest, null, 2));
 
 console.log(`✅  Generated learn-routes.json`);
 console.log(`   ${articleRoutes.length} article routes discovered`);
-console.log(`   ${studioRoutes.length} indexable studio routes`);
+console.log(`   ${studioRoutes.length} studio pages in the sitemap${STUDIO_PAGES_IN_SITEMAP ? '' : ' (STUDIO_PAGES_IN_SITEMAP is off)'}`);
 console.log(`   ${manifest.prerender.length} total prerender routes`);
 console.log(`   ${manifest.sitemap.length} total sitemap URLs`);
