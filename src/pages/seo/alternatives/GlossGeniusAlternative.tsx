@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -98,6 +99,7 @@ const TOC_ITEMS = [
   { id: 'where-it-does-not-fit', label: 'Where GlossGenius is more than a solo nail tech needs' },
   { id: 'comparison-table', label: 'GlossGenius vs Nelsy: comparison table' },
   { id: 'same-price-different-shape', label: 'Same price, different shape' },
+  { id: 'what-nelsy-looks-like', label: 'What Nelsy looks like' },
   { id: 'stay-or-switch', label: 'Stay with GlossGenius, or move to Nelsy?' },
   { id: 'how-to-move', label: 'How to move from GlossGenius to Nelsy' },
   { id: 'other-alternatives', label: 'Other GlossGenius alternatives' },
@@ -340,6 +342,11 @@ export default function GlossGeniusAlternative() {
             </div>
 
             <ContentSection {...SECTIONS[2]} />
+
+            {/* Real captures of the product */}
+            <motion.div {...fadeUp()}>
+              <ProductShots />
+            </motion.div>
 
             {/* Stay or switch */}
             <div id="stay-or-switch" className="scroll-mt-20">

@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -94,6 +95,7 @@ const TOC_ITEMS = [
   { id: 'where-it-does-not-fit', label: 'Where Square does not fit a nail tech who books from Instagram' },
   { id: 'comparison-table', label: 'Square Appointments vs Nelsy: comparison table' },
   { id: 'the-free-plan', label: 'The $0 plan, honestly' },
+  { id: 'what-nelsy-looks-like', label: 'What Nelsy looks like' },
   { id: 'stay-or-switch', label: 'Stay on Square, or switch to Nelsy?' },
   { id: 'how-to-move', label: 'How to move from Square Appointments to Nelsy' },
   { id: 'other-alternatives', label: 'Other Square Appointments alternatives' },
@@ -334,6 +336,11 @@ export default function SquareAppointmentsAlternative() {
             </div>
 
             <ContentSection {...SECTIONS[2]} />
+
+            {/* Real captures of the product */}
+            <motion.div {...fadeUp()}>
+              <ProductShots />
+            </motion.div>
 
             {/* Stay or switch */}
             <div id="stay-or-switch" className="scroll-mt-20">

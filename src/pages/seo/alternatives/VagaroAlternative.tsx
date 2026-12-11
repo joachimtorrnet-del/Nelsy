@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -94,6 +95,7 @@ const TOC_ITEMS = [
   { id: 'where-it-does-not-fit', label: 'Where Vagaro does not fit an independent nail tech' },
   { id: 'comparison-table', label: 'Vagaro vs Nelsy: comparison table' },
   { id: 'add-ons', label: 'What the add-ons do to a small bill' },
+  { id: 'what-nelsy-looks-like', label: 'What Nelsy looks like' },
   { id: 'stay-or-switch', label: 'Keep Vagaro, or change to Nelsy?' },
   { id: 'how-to-move', label: 'How to move from Vagaro to Nelsy' },
   { id: 'other-alternatives', label: 'Other Vagaro alternatives' },
@@ -330,6 +332,11 @@ export default function VagaroAlternative() {
             </div>
 
             <ContentSection {...SECTIONS[2]} />
+
+            {/* Real captures of the product */}
+            <motion.div {...fadeUp()}>
+              <ProductShots />
+            </motion.div>
 
             {/* Stay or switch */}
             <div id="stay-or-switch" className="scroll-mt-20">

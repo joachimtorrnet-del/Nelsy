@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -152,6 +153,7 @@ const TOC_ITEMS = [
   { id: 'booksy', label: 'Booksy' },
   { id: 'glossgenius', label: 'GlossGenius' },
   { id: 'more-apps', label: 'Square Appointments, Acuity, StyleSeat and Vagaro' },
+  { id: 'what-nelsy-looks-like', label: 'What a Nelsy booking page looks like' },
   { id: 'best-fit', label: 'Best fit by nail tech type' },
   { id: 'real-cost', label: 'Work out the real monthly cost' },
   { id: 'test-before-committing', label: 'How to test an app before you commit' },
@@ -551,6 +553,11 @@ export default function BestBookingApp() {
                 </div>
               </motion.div>
             </div>
+
+            {/* Real captures of the product */}
+            <motion.div {...fadeUp()}>
+              <ProductShots title="What a Nelsy booking page looks like" />
+            </motion.div>
 
             {/* Best fit */}
             <div id="best-fit" className="scroll-mt-20">

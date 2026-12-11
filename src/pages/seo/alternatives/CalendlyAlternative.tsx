@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -90,6 +91,7 @@ const TOC_ITEMS = [
   { id: 'where-it-does-not-fit', label: 'Where Calendly does not fit a nail tech' },
   { id: 'comparison-table', label: 'Calendly vs Nelsy: comparison table' },
   { id: 'meeting-or-appointment', label: 'A meeting and a nail appointment are different things' },
+  { id: 'what-nelsy-looks-like', label: 'What Nelsy looks like' },
   { id: 'stay-or-switch', label: 'Keep Calendly, or move to Nelsy?' },
   { id: 'how-to-move', label: 'How to move from Calendly to Nelsy' },
   { id: 'faq', label: 'FAQ' },
@@ -310,6 +312,11 @@ export default function CalendlyAlternative() {
             </div>
 
             <ContentSection {...SECTIONS[2]} />
+
+            {/* Real captures of the product */}
+            <motion.div {...fadeUp()}>
+              <ProductShots />
+            </motion.div>
 
             {/* Stay or switch */}
             <div id="stay-or-switch" className="scroll-mt-20">

@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -94,6 +95,7 @@ const TOC_ITEMS = [
   { id: 'where-it-does-not-fit', label: 'Where Acuity does not fit a nail tech who lives on Instagram' },
   { id: 'comparison-table', label: 'Acuity Scheduling vs Nelsy: comparison table' },
   { id: 'scheduler-or-storefront', label: 'Scheduler or storefront: a quick test' },
+  { id: 'what-nelsy-looks-like', label: 'What Nelsy looks like' },
   { id: 'stay-or-switch', label: 'Stay with Acuity, or pick Nelsy?' },
   { id: 'how-to-move', label: 'How to move from Acuity to Nelsy' },
   { id: 'other-alternatives', label: 'Other Acuity Scheduling alternatives' },
@@ -331,6 +333,11 @@ export default function AcuityAlternative() {
             </div>
 
             <ContentSection {...SECTIONS[2]} />
+
+            {/* Real captures of the product */}
+            <motion.div {...fadeUp()}>
+              <ProductShots />
+            </motion.div>
 
             {/* Stay or switch */}
             <div id="stay-or-switch" className="scroll-mt-20">

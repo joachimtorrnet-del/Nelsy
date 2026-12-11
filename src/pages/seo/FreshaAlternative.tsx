@@ -5,6 +5,7 @@ import SEOMeta from '@/components/SEOMeta';
 import Breadcrumb from '@/components/Breadcrumb';
 import TableOfContents from '@/components/TableOfContents';
 import ShortAnswer from '@/components/seo/ShortAnswer';
+import ProductShots from '@/components/seo/ProductShots';
 import SeoCTA from '@/components/SeoCTA';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -82,6 +83,7 @@ const TOC_ITEMS = [
   { id: 'comparison', label: 'Fresha vs Nelsy comparison table' },
   { id: 'pricing', label: 'Fresha prices and fees, from Fresha\'s own page' },
   { id: 'difference', label: 'The fundamental difference' },
+  { id: 'what-nelsy-looks-like', label: 'What Nelsy looks like' },
   { id: 'best-fit', label: 'When each platform is the better choice' },
   { id: 'stay', label: 'When to stay with Fresha' },
   { id: 'switch', label: 'How to move from Fresha to Nelsy' },
@@ -316,6 +318,13 @@ export default function FreshaAlternative() {
                 </p>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* ── Real captures of the product ── */}
+        <section className="py-14 sm:py-20 bg-white px-4 border-t border-gray-100">
+          <div className="max-w-3xl mx-auto">
+            <ProductShots />
           </div>
         </section>
 
