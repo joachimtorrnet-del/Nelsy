@@ -73,26 +73,37 @@ async function prerender() {
   const server = await startServer(PORT)
   console.log(`Static server listening on http://127.0.0.1:${PORT}`)
 
-  const browser = await launchBrowser()
+  let browser = await launchBrowser()
   let ok = 0
+  let sinceLaunch = 0
   const failed = []
+  // Headless Chrome sometimes dies partway through 300+ pages ("Connection closed"). One dead browser
+  // must not fail every page after it: start a fresh one when it is gone, and every 60 pages anyway.
+  const freshBrowser = async () => {
+    await browser.close().catch(() => {})
+    browser = await launchBrowser()
+    sinceLaunch = 0
+  }
 
   try {
     for (const route of ROUTES) {
       let done = false
-      for (let attempt = 1; attempt <= 2 && !done; attempt++) {
+      for (let attempt = 1; attempt <= 3 && !done; attempt++) {
         try {
+          if (!browser.connected || sinceLaunch >= 60) await freshBrowser()
           await renderRoute(browser, PORT, route)
+          sinceLaunch++
           ok++
           done = true
         } catch (err) {
           console.warn(`⚠️  ${route} attempt ${attempt} failed: ${err instanceof Error ? err.message : err}`)
+          await freshBrowser().catch(() => {})
         }
       }
       if (!done) failed.push(route)
     }
   } finally {
-    await browser.close()
+    await browser.close().catch(() => {})
     server.close()
   }
 
