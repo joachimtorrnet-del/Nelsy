@@ -169,14 +169,14 @@ export function LayoutCreator({ merchant, theme, variant, isPreview, photos, onB
       boxShadow: ring ? `0 0 0 4px ${ring}` : undefined,
     }}>
       {avatar
-        ? <img src={avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        ? <img src={avatar} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         : <span style={{ color: accentText, fontWeight: 700, fontSize: size * 0.34 }}>{initials(name)}</span>}
     </div>
   );
 
   const photoEl = (style: CSSProperties) => (
     <div style={{ overflow: 'hidden', background: `linear-gradient(135deg, ${accent}66, ${accent}22)`, ...style }}>
-      {photo && <img src={photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+      {photo && <img src={photo} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
     </div>
   );
 
@@ -319,7 +319,7 @@ export function LayoutCreator({ merchant, theme, variant, isPreview, photos, onB
   );
   const image = (s: Service, style: CSSProperties) => (
     <div style={{ overflow: 'hidden', flexShrink: 0, background: `${accent}22`, ...style }}>
-      {s.image_url && <img src={s.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
+      {s.image_url && <img src={s.image_url} alt={s.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />}
     </div>
   );
 

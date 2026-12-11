@@ -73,7 +73,7 @@ function OverlapCard({ service, thumb, accent, accentText, isPreview, onBook, is
           backgroundColor: '#E8E0D8',
         }}>
           {thumb ? (
-            <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src={thumb} alt={service.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           ) : (
             <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${accent}30, ${accent}60)` }} />
           )}
@@ -139,7 +139,7 @@ function ImageLedCard({ service, thumb, accent, accentText, isPreview, onBook }:
       {/* Full-width photo */}
       {thumb ? (
         <div style={{ width: '100%', height: 190, overflow: 'hidden' }}>
-          <img src={thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={thumb} alt={service.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
       ) : (
         <div style={{ width: '100%', height: 190, background: `linear-gradient(160deg, ${accent}25, ${accent}55)` }} />
@@ -260,7 +260,7 @@ export function LayoutEditorial({ merchant, theme, isPreview, photos, onBook, pr
         {heroUrl ? (
           <img
             src={heroUrl}
-            alt=""
+            alt={merchant.salon_name || merchant.name}
             style={{
               width: '100%', height: '100%',
               objectFit: 'cover', objectPosition: 'center 20%',

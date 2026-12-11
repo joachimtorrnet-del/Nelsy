@@ -4,7 +4,7 @@ import FeaturePage from './FeaturePage';
 export default function AudienceCapturePage() {
   return (
     <FeaturePage
-      title="Audience Capture for Beauty Pros: Build an Email List You Own | Nelsy"
+      title="Audience Capture for Beauty Pros: An Email List You Own | Nelsy"
       metaDescription="Offer a free guide on your Nelsy page, collect the emails of the people who want it, and export your contact list anytime. Consent is built in."
       canonical="/features/audience-capture"
       h1="Own your audience beyond social media"

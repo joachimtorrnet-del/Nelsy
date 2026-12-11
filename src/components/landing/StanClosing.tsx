@@ -32,7 +32,7 @@ function Phone({ src, alt, className = '' }: { src: string; alt: string; classNa
 }
 
 function Thumb({ n, className }: { n: 1 | 2 | 3; className: string }) {
-  return <img src={`/landing/closing-thumb-${n}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" className={`shrink-0 object-cover ${className}`} />;
+  return <img src={`/landing/closing-thumb-${n}.webp`} alt="" aria-hidden="true" width={96} height={96} loading="lazy" decoding="async" className={`shrink-0 object-cover ${className}`} />;
 }
 
 function OfferCard({ n, name, price, className }: { n: 1 | 2 | 3; name: string; price: string; className: string }) {
