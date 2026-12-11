@@ -386,23 +386,6 @@ export interface GalleryPhoto {
   order_index: number;
 }
 
-export interface Testimonial {
-  id: string;
-  client_name: string;
-  client_avatar: string | null;
-  rating: number;
-  text: string;
-  created_at: string;
-}
-
-export interface BusinessHour {
-  id: string;
-  day_of_week: number;
-  open_time: string | null;
-  close_time: string | null;
-  is_closed: boolean;
-}
-
 export async function addGalleryPhoto(
   profileId: string,
   imageUrl: string,
@@ -451,28 +434,6 @@ export async function getGalleryPhotos(profileId: string): Promise<GalleryPhoto[
     .order('order_index', { ascending: true })
     .limit(12);
   return (data ?? []) as GalleryPhoto[];
-}
-
-export async function getApprovedTestimonials(profileId: string): Promise<Testimonial[]> {
-  if (!supabase) return [];
-  const { data } = await supabase
-    .from('testimonials')
-    .select('id, client_name, client_avatar, rating, text, created_at')
-    .eq('profile_id', profileId)
-    .eq('approved', true)
-    .order('created_at', { ascending: false })
-    .limit(20);
-  return (data ?? []) as Testimonial[];
-}
-
-export async function getBusinessHours(profileId: string): Promise<BusinessHour[]> {
-  if (!supabase) return [];
-  const { data } = await supabase
-    .from('business_hours')
-    .select('id, day_of_week, open_time, close_time, is_closed')
-    .eq('profile_id', profileId)
-    .order('day_of_week', { ascending: true });
-  return (data ?? []) as BusinessHour[];
 }
 
 // ============ SERVICE COLLECTIONS ============

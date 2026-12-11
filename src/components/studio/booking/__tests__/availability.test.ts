@@ -4,6 +4,9 @@ const getAvailableSlots = vi.fn();
 vi.mock('@/lib/bookings', () => ({ getAvailableSlots: (...args: unknown[]) => getAvailableSlots(...args) }));
 
 import {
+  BOOKING_WINDOW_DAYS,
+  bookingWindowNote,
+  buildMonthGrids,
   addDays,
   addMinutes,
   buildStripDays,
@@ -17,6 +20,7 @@ import {
 import { bookingAccent } from '../accent';
 import { getTheme } from '@/lib/themes';
 import { buildIcs } from '@/lib/ics';
+import { clientFormat } from '@/lib/clientFormat';
 
 describe('calendar days', () => {
   it('reads today in the pro timezone, not the device one', () => {
@@ -44,6 +48,38 @@ describe('calendar days', () => {
   it('formats the next-available label', () => {
     expect(shortDayLabel('2026-12-01', '2026-11-28')).toBe('Tue 1 Dec');
     expect(shortDayLabel('2026-11-29', '2026-11-28')).toBe('Tomorrow');
+    // A US studio writes the month first
+    expect(shortDayLabel('2026-12-01', '2026-11-28', clientFormat({ timezone: 'America/Chicago' }))).toBe('Tue, Dec 1');
+  });
+
+  it('says where the calendar ends in plain words', () => {
+    expect(bookingWindowNote()).toBe(`Booking opens up to ${BOOKING_WINDOW_DAYS / 7} weeks ahead`);
+    expect(bookingWindowNote(28)).toBe('Booking opens up to 4 weeks ahead');
+    expect(bookingWindowNote(7)).toBe('Booking opens up to 1 week ahead');
+    expect(bookingWindowNote(45)).toBe('Booking opens up to 45 days ahead');
+  });
+
+  it('reaches at least the visit after next for a client who comes every 4 weeks', () => {
+    expect(BOOKING_WINDOW_DAYS).toBeGreaterThan(28);
+  });
+
+  it('lays the booking window out as one calendar per month', () => {
+    // Thursday Dec 10 2026, 8 weeks: Dec 10 to Feb 3
+    const days = buildStripDays('2026-12-10', 56);
+    const sundayFirst = buildMonthGrids(days, 0);
+    expect(sundayFirst.map((m) => m.label)).toEqual(['December 2026', 'January 2027', 'February 2027']);
+    // Every day of the window appears exactly once
+    expect(sundayFirst.flatMap((m) => m.weeks.flat()).filter(Boolean).map((d) => d!.date)).toEqual(days.map((d) => d.date));
+    // December starts on its first bookable day, in the Thursday column
+    expect(sundayFirst[0].weeks[0].map((d) => d?.day ?? null)).toEqual([null, null, null, null, 10, 11, 12]);
+    expect(sundayFirst[0].weeks[1].map((d) => d?.day ?? null)).toEqual([13, 14, 15, 16, 17, 18, 19]);
+    // January 1 2027 is a Friday; the window ends on Wednesday Feb 3
+    expect(sundayFirst[1].weeks[0].map((d) => d?.day ?? null)).toEqual([null, null, null, null, null, 1, 2]);
+    expect(sundayFirst[2].weeks[0].map((d) => d?.day ?? null)).toEqual([null, 1, 2, 3, null, null, null]);
+    // Monday first: the same Thursday sits in the fourth column
+    const mondayFirst = buildMonthGrids(days, 1);
+    expect(mondayFirst[0].weeks[0].map((d) => d?.day ?? null)).toEqual([null, null, null, 10, 11, 12, 13]);
+    expect(mondayFirst.every((m) => m.weeks.every((w) => w.length === 7))).toBe(true);
   });
 });
 

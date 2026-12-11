@@ -3,22 +3,15 @@ import type { ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import { CalendarDays, CheckCircle2, Loader2, XCircle } from 'lucide-react';
 import {
-  cancelManagedBooking, dayKeyInZone, loadManageSlots, loadManagedBooking, moveManagedBooking, slotLabel, upcomingDays,
+  cancelManagedBooking, dayKeyInZone, loadManageSlots, loadManagedBooking, moveManagedBooking, upcomingDays,
 } from '@/lib/manageBooking';
 import type { ManagedBooking } from '@/lib/manageBooking';
+import { clientFormat, formatInstant, formatLongDay, formatShortDay, formatSlotTime } from '@/lib/clientFormat';
 
 type Mode = 'view' | 'move' | 'cancel';
 type Done = 'moved' | 'cancelled' | null;
 
 const DAYS_AHEAD = 45;
-
-function fmtWhen(iso: string, timeZone: string) {
-  const d = new Date(iso);
-  return {
-    date: d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', timeZone }),
-    time: d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone }),
-  };
-}
 
 function dayChip(key: string) {
   const d = new Date(`${key}T12:00:00Z`);
@@ -26,7 +19,6 @@ function dayChip(key: string) {
     weekday: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
     day: d.toLocaleDateString('en-US', { day: 'numeric', timeZone: 'UTC' }),
     month: d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
-    long: d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }),
   };
 }
 
@@ -61,6 +53,8 @@ export default function ManageBooking() {
   }, [token]);
 
   const tz = booking?.timezone ?? 'UTC';
+  // Dates and times the way the studio's country writes them ("9:00 AM", "Monday, December 28")
+  const fmt = useMemo(() => clientFormat({ timezone: booking?.timezone }), [booking?.timezone]);
   const days = useMemo(() => upcomingDays(new Date(), tz, DAYS_AHEAD), [tz]);
   const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -142,7 +136,7 @@ export default function ManageBooking() {
     );
   }
 
-  const when = fmtWhen(booking.start, tz);
+  const when = formatInstant(booking.start, tz, fmt);
   const studioHref = booking.slug ? `/${encodeURIComponent(booking.slug)}` : null;
   const cancelled = booking.status === 'cancelled';
 
@@ -282,7 +276,7 @@ export default function ManageBooking() {
                     type="button"
                     role="option"
                     aria-selected={selected}
-                    aria-label={chip.long}
+                    aria-label={formatLongDay(key, fmt)}
                     onClick={() => pickDay(key)}
                     ref={selected ? (el) => { el?.scrollIntoView({ block: 'nearest', inline: 'center' }); } : undefined}
                     className={`flex h-[68px] w-[54px] flex-shrink-0 flex-col items-center justify-center rounded-2xl border text-center transition ${
@@ -319,7 +313,7 @@ export default function ManageBooking() {
                       s === time ? 'border-[#F52B8C] bg-[#F52B8C] text-white' : 'border-gray-200 bg-white text-[#1A1A1A] hover:border-[#F52B8C]'
                     }`}
                   >
-                    {slotLabel(s)}
+                    {formatSlotTime(s, fmt)}
                   </button>
                 ))}
               </div>
@@ -336,7 +330,7 @@ export default function ManageBooking() {
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1A1A] px-4 py-3 text-base font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              {day && time ? `Move to ${dayChip(day).weekday} ${dayChip(day).day} ${dayChip(day).month}, ${slotLabel(time)}` : 'Pick a time'}
+              {day && time ? `Move to ${formatShortDay(day, fmt)}, ${formatSlotTime(time, fmt)}` : 'Pick a time'}
             </button>
             <button
               type="button"

@@ -10,7 +10,8 @@ import { CurrencyProvider } from '@/lib/currency';
 import { buildStudioSeo, isStudioIndexable } from '@/lib/studioSeo';
 import { useBookingStore } from '@/store/bookingStore';
 import { parseBookingLink } from '@/lib/followups';
-import { addDays, todayInTimezone } from '@/components/studio/booking/availability';
+import { BOOKING_WINDOW_DAYS, addDays, todayInTimezone } from '@/components/studio/booking/availability';
+import { STUDIO_COLUMN_CLASS } from '@/components/studio/bookNow';
 
 function NotFound({ accent }: { accent: string }) {
   return (
@@ -65,8 +66,8 @@ export default function Studio() {
     if (!service) return;
     const { openModal, setSelectedDate } = useBookingStore.getState();
     openModal(service);
-    // The booking sheet shows 28 days: a later day just opens the sheet on the first opening.
-    if (date && date <= addDays(today, 27)) setSelectedDate(date);
+    // A day past the booking window just opens the sheet on the first opening.
+    if (date && date <= addDays(today, BOOKING_WINDOW_DAYS - 1)) setSelectedDate(date);
   }, [merchant, search]);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export default function Studio() {
       ) : !loading ? (
         <SEOMeta title="Studio not found" description="This studio doesn't exist on Nelsy yet." noindex />
       ) : null}
-      <div className="w-full max-w-[480px] md:max-w-[560px] mx-auto min-h-dvh relative">
+      <div className={`${STUDIO_COLUMN_CLASS} mx-auto min-h-dvh relative`}>
         {loading ? (
           <PreviewSkeleton bgColor={theme.pageBg} />
         ) : !merchant && unavailable ? (

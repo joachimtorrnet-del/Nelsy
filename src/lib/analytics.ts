@@ -34,7 +34,7 @@ export function trackBookingStarted(profileId: string, serviceId: string) {
 /** A day picked in the booking day strip ("strip") or through the next-available shortcut. */
 export function trackBookingDaySelected(
   profileId: string,
-  props: { days_ahead: number; source: 'strip' | 'next_available' },
+  props: { days_ahead: number; source: 'strip' | 'next_available' | 'calendar' },
 ) {
   track('booking_day_selected', { profile_id: profileId, ...props });
 }

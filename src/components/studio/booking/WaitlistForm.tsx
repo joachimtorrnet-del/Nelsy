@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Check, Loader2, X } from 'lucide-react';
-import { addDays, describeDay } from './availability';
+import { addDays } from './availability';
+import { FORMAT_24H, formatLongDay } from '@/lib/clientFormat';
+import type { ClientFormat } from '@/lib/clientFormat';
 import { joinWaitlist } from '@/lib/followups';
 
 const FOCUS_RING = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--bk-ink)]';
@@ -21,11 +23,8 @@ interface Props {
   /** The full day the client was looking at ('YYYY-MM-DD', studio time). */
   day: string;
   onClose: () => void;
-}
-
-function longDay(day: string): string {
-  const d = describeDay(day);
-  return `${d.weekdayLong} ${d.day} ${d.monthLong}`;
+  /** Date habits of the pro's country ("Monday, December 28"). */
+  format?: ClientFormat;
 }
 
 /**
@@ -33,7 +32,8 @@ function longDay(day: string): string {
  * on that day is cancelled, the client gets an email with a link to book. Nothing is held for her:
  * first come, first served.
  */
-export function WaitlistForm({ profileId, studioName, service, day, onClose }: Props) {
+export function WaitlistForm({ profileId, studioName, service, day, onClose, format = FORMAT_24H }: Props) {
+  const longDay = (d: string) => formatLongDay(d, format);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [rangeDays, setRangeDays] = useState<number>(0);
