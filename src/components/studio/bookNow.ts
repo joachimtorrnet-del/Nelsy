@@ -40,3 +40,9 @@ export function bookNow(merchant: Merchant, open: (service: Service) => void, ac
  * the bar is 72 px tall plus the iPhone home-indicator area, and 24 px of air above it.
  */
 export const STICKY_BOOK_CLEARANCE = 'calc(96px + env(safe-area-inset-bottom, 0px))';
+
+/**
+ * Width of a live page: one phone-sized column, centred on a wide screen. The page (Studio.tsx)
+ * and the fixed "Book now" bar share it, so the bar never spans the whole window on a computer.
+ */
+export const STUDIO_COLUMN_CLASS = 'w-full max-w-[480px] md:max-w-[560px]';

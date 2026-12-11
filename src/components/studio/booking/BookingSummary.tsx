@@ -1,8 +1,10 @@
 import { CalendarDays, Clock, Video, MapPin } from 'lucide-react';
 import type { Merchant, Service } from '@/types';
 import { useMoney } from '@/lib/currency';
-import { formatDate, getInitials } from '@/lib/utils';
-import { addMinutes } from './availability';
+import { getInitials } from '@/lib/utils';
+import { formatLongDay, formatTimeRange } from '@/lib/clientFormat';
+import type { ClientFormat } from '@/lib/clientFormat';
+import { mapsUrl } from '@/lib/studioAddress';
 import { bookingTotals } from '@/lib/addons';
 import type { AddonLike } from '@/lib/addons';
 
@@ -33,13 +35,18 @@ interface Props {
   showStudio?: boolean;
   /** Extras the client picked (added to the service price and duration). */
   addons?: AddonLike[];
+  /** Date and time habits of the pro's country. */
+  format: ClientFormat;
 }
 
-export function BookingSummary({ merchant, service, plan, selectedDate, selectedTime, online, timezone, showStudio = true, addons = [] }: Props) {
+export function BookingSummary({ merchant, service, plan, selectedDate, selectedTime, online, timezone, showStudio = true, addons = [], format }: Props) {
   const money = useMoney();
   // Service + extras; exactly the service's own values when there are none
   const totals = bookingTotals({ price: service.price, duration: service.duration }, addons);
   const studioName = merchant.salon_name || merchant.name;
+  // Where to go: the studio's address, never for a video session
+  const address = !online ? merchant.location?.trim() || null : null;
+  const addressLink = address ? mapsUrl(address) : null;
 
   return (
     <div className="text-[13px]" data-testid="booking-summary">
@@ -55,15 +62,7 @@ export function BookingSummary({ merchant, service, plan, selectedDate, selected
               {getInitials(studioName)}
             </span>
           )}
-          <div className="min-w-0">
-            <p className="font-semibold text-gray-900 truncate">{studioName}</p>
-            {merchant.location && !online && (
-              <p className="text-xs text-gray-500 truncate flex items-center gap-1 mt-0.5">
-                <MapPin className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
-                {merchant.location}
-              </p>
-            )}
-          </div>
+          <p className="min-w-0 font-semibold text-gray-900 truncate">{studioName}</p>
         </div>
       )}
 
@@ -98,17 +97,37 @@ export function BookingSummary({ merchant, service, plan, selectedDate, selected
         <p className="flex items-center gap-2.5">
           <CalendarDays className="w-4 h-4 flex-shrink-0 text-gray-400" aria-hidden="true" />
           {selectedDate
-            ? <span className="font-medium text-gray-900">{formatDate(selectedDate)}</span>
+            ? <span className="font-medium text-gray-900">{formatLongDay(selectedDate, format)}</span>
             : <span className="text-gray-400">Choose a day</span>}
         </p>
         <p className="flex items-center gap-2.5">
           <Clock className="w-4 h-4 flex-shrink-0 text-gray-400" aria-hidden="true" />
           {selectedTime
-            ? <span className="font-medium text-gray-900 tabular-nums">{selectedTime} to {addMinutes(selectedTime, totals.duration)}</span>
+            ? <span className="font-medium text-gray-900 tabular-nums">{formatTimeRange(selectedTime, totals.duration, format)}</span>
             : <span className="text-gray-400">Choose a time</span>}
         </p>
         {online && timezone && (
           <p className="text-xs text-gray-500 pl-[26px]">Times are in {timezone}</p>
+        )}
+        {address && (
+          <p className="flex items-start gap-2.5" data-testid="summary-address">
+            <MapPin className="w-4 h-4 flex-shrink-0 text-gray-400 mt-0.5" aria-hidden="true" />
+            <span className="min-w-0">
+              <span className="sr-only">Address: </span>
+              <span className="font-medium text-gray-900 break-words">{address}</span>
+              {addressLink && (
+                <a
+                  href={addressLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-fit mt-0.5 py-1 text-[13px] font-semibold underline underline-offset-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--bk-ink)]"
+                  style={{ color: 'var(--bk-ink)' }}
+                >
+                  Open in Maps
+                </a>
+              )}
+            </span>
+          </p>
         )}
       </div>
 

@@ -3,7 +3,7 @@ import { useBookingStore } from '@/store/bookingStore';
 import type { Merchant } from '@/types';
 import { getTheme } from '@/lib/themes';
 import { bookingAccent } from './booking/accent';
-import { bookNow } from './bookNow';
+import { STUDIO_COLUMN_CLASS, bookNow } from './bookNow';
 
 interface Props {
   merchant: Merchant;
@@ -22,15 +22,24 @@ export function StickyBookCTA({ merchant, show }: Props) {
   return (
     <AnimatePresence>
       {visible && (
+        // The bar is as wide as the page column and sits under it: full width on a phone, a
+        // centred column on a computer. The fixed frame lets taps through on both sides.
+        <div
+          key="sticky-book"
+          style={{
+            position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 35,
+            display: 'flex', justifyContent: 'center', pointerEvents: 'none',
+          }}
+        >
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: 'spring', damping: 30, stiffness: 300, mass: 0.8 }}
+          className={STUDIO_COLUMN_CLASS}
+          data-testid="sticky-book"
           style={{
-            position: 'fixed',
-            bottom: 0, left: 0, right: 0,
-            zIndex: 35,
+            pointerEvents: 'auto',
             padding: '10px 16px',
             paddingBottom: 'calc(10px + env(safe-area-inset-bottom, 0px))',
             backdropFilter: 'blur(14px)',
@@ -56,6 +65,7 @@ export function StickyBookCTA({ merchant, show }: Props) {
             Book now →
           </button>
         </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );

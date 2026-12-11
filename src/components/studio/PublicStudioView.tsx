@@ -8,8 +8,6 @@ import { StudioHeroV2 } from './StudioHeroV2';
 import { FeaturedService } from './FeaturedService';
 import { StudioServiceList } from './StudioServiceList';
 import { StudioGallery } from './StudioGallery';
-import { StudioTestimonials } from './StudioTestimonials';
-import { StudioHours } from './StudioHours';
 import { StickyBookCTA } from './StickyBookCTA';
 import { PlgCTA } from './PlgCTA';
 import { STICKY_BOOK_CLEARANCE } from './bookNow';
@@ -99,7 +97,7 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
   const accent = theme.defaultAccent;
   const isPreview = mode === 'preview';
 
-  const { photos, testimonials, hours, collections } = useStudioPublic(merchant.id);
+  const { photos, collections } = useStudioPublic(merchant.id);
   // Merge live collections into the merchant object for layout components
   const merchantWithCollections = { ...merchant, collections: merchant.collections ?? collections };
 
@@ -275,18 +273,6 @@ function PublicStudioViewInner({ merchant, mode = 'live' }: Props) {
 
       {/* ── Products (digital, Creator plan) ─────────────────── */}
       {productsSection(themeTone)}
-
-      {/* ── Reviews — real data only ──────────────────────────── */}
-      {testimonials.length > 0 && (
-        <StudioTestimonials testimonials={testimonials} accentColor={accent} />
-      )}
-
-      {/* ── Hours — real data only ────────────────────────────── */}
-      {hours.length > 0 && (
-        <div style={{ padding: '0 16px' }}>
-          <StudioHours hours={hours} accentColor={accent} />
-        </div>
-      )}
 
       {/* ── Footer ───────────────────────────────────────────── */}
       {isPreview ? (

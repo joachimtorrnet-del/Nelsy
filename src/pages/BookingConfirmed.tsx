@@ -4,6 +4,7 @@ import { Check, Calendar, CalendarPlus, Clock, Mail, Video } from 'lucide-react'
 import { supabase } from '../lib/supabase';
 import { isValidVideoUrl, timezoneLabel } from '../lib/onlineSessions';
 import { downloadIcs } from '../lib/ics';
+import { clientFormat, formatInstant } from '../lib/clientFormat';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function addToCalendar(booking: any) {
@@ -102,6 +103,13 @@ export default function BookingConfirmed({ devBooking }: { devBooking?: any } = 
     );
   }
 
+  // Same date and time format as the booking sheet: the habits of the studio's country
+  const when = formatInstant(
+    booking.booking_datetime,
+    booking.salon_timezone,
+    clientFormat({ timezone: booking.salon_timezone, currency: booking.salon_currency }),
+  );
+
   return (
     <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center p-4">
       <div className="max-w-md w-full">
@@ -122,22 +130,8 @@ export default function BookingConfirmed({ devBooking }: { devBooking?: any } = 
             <Calendar className="w-5 h-5 text-[#F52B8C] mt-0.5" />
             <div>
               <p className="text-sm text-gray-500">Date & Time</p>
-              <p className="font-semibold text-gray-900">
-                {new Date(booking.booking_datetime).toLocaleDateString('en-US', {
-                  weekday: 'long',
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                  timeZone: booking.salon_timezone ?? undefined,
-                })}
-              </p>
-              <p className="text-gray-700">
-                {new Date(booking.booking_datetime).toLocaleTimeString('en-US', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  timeZone: booking.salon_timezone ?? undefined,
-                })}
-              </p>
+              <p className="font-semibold text-gray-900">{when.date}</p>
+              <p className="text-gray-700">{when.time}</p>
               {booking.location_type === 'online' && booking.salon_timezone && (
                 <p className="text-xs text-gray-500 mt-1">
                   Time zone: {timezoneLabel(booking.salon_timezone, new Date(booking.booking_datetime))}

@@ -15,11 +15,15 @@ import {
   CalendarPlus,
   X,
   Video,
+  MapPin,
 } from 'lucide-react';
 import { useMoney } from '@/lib/currency';
 import { useBookingStore, STEP_EXTRAS } from '@/store/bookingStore';
 import type { Merchant } from '@/types';
-import { formatDate, zonedTimeToUtcIso } from '@/lib/utils';
+import { zonedTimeToUtcIso } from '@/lib/utils';
+import { clientFormat, formatLongDay, formatSlotTime, formatTimeRange } from '@/lib/clientFormat';
+import { suggestEmail } from '@/lib/emailSuggest';
+import { mapsUrl } from '@/lib/studioAddress';
 import {
   trackBookingStarted,
   trackBookingDaySelected,
@@ -38,7 +42,9 @@ import PaymentForm from './PaymentForm';
 import { isOnline, timezoneLabel } from '@/lib/onlineSessions';
 import { bookingAccent } from './booking/accent';
 import {
-  addMinutes,
+  BOOKING_WINDOW_DAYS,
+  FIRST_BATCH,
+  NEXT_BATCH,
   buildStripDays,
   findNextAvailable,
   invalidateAvailability,
@@ -47,6 +53,7 @@ import {
   useDayAvailability,
 } from './booking/availability';
 import { DateTimeStep } from './booking/DateTimeStep';
+import type { DaySource } from './booking/DateTimeStep';
 import { BookingSummary } from './booking/BookingSummary';
 import { ExtrasStep } from './booking/ExtrasStep';
 import { bookingTotals, offeredAddons, serviceWithAddonsLabel } from '@/lib/addons';
@@ -59,10 +66,11 @@ import type { PublicPolicy } from '@/lib/noShow';
 
 // ── Schema ────────────────────────────────────────────────────────────────────
 
+// An empty field asks for the value; a filled but wrong one says what is wrong
 const clientSchema = z.object({
-  name: z.string().min(2, 'Name too short'),
-  email: z.string().email('Invalid email'),
-  phone: z.string().min(8, 'Invalid phone number'),
+  name: z.string().trim().min(1, 'Enter your name').min(2, 'Name too short'),
+  email: z.string().trim().min(1, 'Enter your email').email('Invalid email'),
+  phone: z.string().trim().min(1, 'Enter your phone number').min(8, 'Invalid phone number'),
 });
 type ClientForm = z.infer<typeof clientSchema>;
 
@@ -74,9 +82,8 @@ const STEP_DETAILS = 2;
 const STEP_PAYMENT = 3;
 const STEP_CONFIRMED = 4;
 
-/** Days shown in the strip, and how many are checked before the client scrolls further. */
-const STRIP_DAYS = 28;
-const FIRST_BATCH = 14;
+// The booking window (BOOKING_WINDOW_DAYS) and the lazy loading of its days (FIRST_BATCH, then
+// NEXT_BATCH more each time the client looks further) live in booking/availability.ts.
 
 const DETAILS_FORM_ID = 'nelsy-booking-details';
 
@@ -143,13 +150,18 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
   // The strip lists calendar days in the pro's timezone, like the slots themselves
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const todayStr = useMemo(() => todayInTimezone(proTz), [proTz, isOpen]);
-  const days = useMemo(() => buildStripDays(todayStr, STRIP_DAYS), [todayStr]);
+  const days = useMemo(() => buildStripDays(todayStr, BOOKING_WINDOW_DAYS), [todayStr]);
+  // Dates and times are written the way the pro's country writes them ("9:00 AM", "Monday, December 28")
+  const format = useMemo(() => clientFormat({ timezone: merchant.timezone, currency: merchant.currency }), [merchant.timezone, merchant.currency]);
   const requestedDates = useMemo(() => days.slice(0, requestedCount).map((d) => d.date), [days, requestedCount]);
   const { slotsByDate, refreshDay } = useDayAvailability(
     merchant.id, duration, proTz, requestedDates,
     isOpen && !!selectedService && step === STEP_TIME,
   );
-  const needMoreDays = useCallback(() => setRequestedCount(STRIP_DAYS), []);
+  // Availability is checked a batch at a time: only ever grows, never past the booking window
+  const needDays = useCallback((count: number) => {
+    setRequestedCount((c) => Math.max(c, Math.min(BOOKING_WINDOW_DAYS, count)));
+  }, []);
 
   // Lock scroll when open
   useEffect(() => {
@@ -196,18 +208,25 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
     const first = findNextAvailable(requestedDates, slotsByDate, null);
     if (first === undefined) return;
     if (first) setSelectedDate(first);
-    else if (requestedCount < STRIP_DAYS) setRequestedCount(STRIP_DAYS);
+    else if (requestedCount < BOOKING_WINDOW_DAYS) needDays(requestedCount + NEXT_BATCH);
     else setSelectedDate(todayStr);
-  }, [isOpen, step, selectedDate, requestedDates, slotsByDate, requestedCount, todayStr, setSelectedDate]);
+  }, [isOpen, step, selectedDate, requestedDates, slotsByDate, requestedCount, todayStr, setSelectedDate, needDays]);
 
   // Chosen day is full and nothing else in the first batch: look further ahead
   useEffect(() => {
-    if (!isOpen || step !== STEP_TIME || !selectedDate || requestedCount >= STRIP_DAYS) return;
+    if (!isOpen || step !== STEP_TIME || !selectedDate || requestedCount >= BOOKING_WINDOW_DAYS) return;
     const slots = slotsByDate[selectedDate];
     if (slots && slots.length === 0 && findNextAvailable(requestedDates, slotsByDate, selectedDate) === null) {
-      setRequestedCount(STRIP_DAYS);
+      needDays(requestedCount + NEXT_BATCH);
     }
-  }, [isOpen, step, selectedDate, slotsByDate, requestedDates, requestedCount]);
+  }, [isOpen, step, selectedDate, slotsByDate, requestedDates, requestedCount, needDays]);
+
+  // A day picked far ahead (calendar, link from an email): check the days up to it and a bit beyond
+  useEffect(() => {
+    if (!isOpen || step !== STEP_TIME || !selectedDate) return;
+    const idx = days.findIndex((d) => d.date === selectedDate);
+    if (idx >= requestedCount - 2) needDays(idx + NEXT_BATCH);
+  }, [isOpen, step, selectedDate, days, requestedCount, needDays]);
 
   // The chosen time was taken in the meantime: drop it rather than let the booking fail later
   useEffect(() => {
@@ -216,16 +235,22 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
     if (slots && !slots.includes(selectedTime)) setSelectedTime(null);
   }, [step, selectedDate, selectedTime, slotsByDate, setSelectedTime]);
 
-  const { register, handleSubmit, formState: { errors, isDirty }, reset } = useForm<ClientForm>({
+  const { register, handleSubmit, formState: { errors, isDirty }, reset, watch, setValue, setFocus } = useForm<ClientForm>({
     resolver: zodResolver(clientSchema),
   });
+  // "Did you mean sarah@gmail.com?": offered once she has left the field (or autofill filled it),
+  // never while she is still typing. It never blocks the booking.
+  const [emailFocused, setEmailFocused] = useState(false);
+  const typedEmail = watch('email');
+  const emailSuggestion = !emailFocused && typedEmail ? suggestEmail(typedEmail) : null;
+  const emailField = register('email', { onBlur: () => setEmailFocused(false) });
 
   const goTo = (next: number) => {
     setDirection(next > step ? 1 : -1);
     setStep(next);
   };
 
-  const handleDaySelect = (dateStr: string, source: 'strip' | 'next_available') => {
+  const handleDaySelect = (dateStr: string, source: DaySource) => {
     if (dateStr !== selectedDate) setSelectedTime(null);
     setSelectedDate(dateStr);
     refreshDay(dateStr);
@@ -452,7 +477,10 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
     // A different length can make the chosen time impossible: pick it again
     setSelectedTime(null);
   };
-  const whenShort = selectedDate && selectedTime ? `${shortDayLabel(selectedDate, todayStr)} at ${selectedTime}` : null;
+  const whenShort = selectedDate && selectedTime ? `${shortDayLabel(selectedDate, todayStr, format)} at ${formatSlotTime(selectedTime, format)}` : null;
+  // Where the appointment takes place: the studio's address, never for a video session
+  const address = !online ? merchant.location?.trim() || null : null;
+  const addressLink = address ? mapsUrl(address) : null;
   const tzLabel = online ? timezoneLabel(proTz) : null;
   const dueLine = payOnArrival ? `${formatCurrency(totals.price)} ${payPlace}` : `${formatCurrency(plan.dueToday)} today`;
 
@@ -467,6 +495,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
       timezone={tzLabel}
       showStudio={showStudio}
       addons={chosenAddons}
+      format={format}
     />
   );
 
@@ -624,9 +653,10 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                           requestedCount={requestedCount}
                           selectedDate={selectedDate}
                           selectedTime={selectedTime}
+                          format={format}
                           onSelectDay={handleDaySelect}
                           onSelectTime={handleTimeSelect}
-                          onNeedMoreDays={needMoreDays}
+                          onNeedDays={needDays}
                           timezoneNote={online ? `Video call. Times are in ${tzLabel}.` : null}
                           onJoinWaitlist={canJoinWaitlist(followups, selectedDate) ? () => setWaitlistDay(selectedDate) : undefined}
                         />
@@ -667,16 +697,38 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                           </Field>
                           <Field id="bk-email" label="Email" error={errors.email?.message} hint="Your confirmation is sent here.">
                             <input
-                              {...register('email')}
+                              {...emailField}
+                              onFocus={() => setEmailFocused(true)}
                               id="bk-email"
                               type="email"
                               inputMode="email"
                               placeholder="you@email.com"
                               autoComplete="email"
+                              autoCapitalize="none"
+                              autoCorrect="off"
+                              spellCheck={false}
                               aria-invalid={!!errors.email}
                               aria-describedby={errors.email ? 'bk-email-error' : 'bk-email-hint'}
                               className={inputClass(!!errors.email)}
                             />
+                            <div aria-live="polite">
+                              {emailSuggestion && (
+                                <button
+                                  type="button"
+                                  data-testid="email-suggestion"
+                                  onClick={() => {
+                                    setValue('email', emailSuggestion, { shouldDirty: true, shouldValidate: true });
+                                    setFocus('phone');
+                                  }}
+                                  className={`mt-1.5 -mb-1 min-h-[44px] w-full flex items-center gap-1 rounded-xl px-3 text-left text-sm text-gray-700 ${FOCUS_RING}`}
+                                  style={{ backgroundColor: 'var(--bk-soft)' }}
+                                >
+                                  <span className="min-w-0 break-words">
+                                    Did you mean <span className="font-semibold underline underline-offset-2" style={{ color: 'var(--bk-ink)' }}>{emailSuggestion}</span>?
+                                  </span>
+                                </button>
+                              )}
+                            </div>
                           </Field>
                           <Field id="bk-phone" label="Phone" error={errors.phone?.message}>
                             <input
@@ -779,12 +831,33 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
 
                           <dl className="rounded-2xl border border-gray-200 text-sm text-left divide-y divide-gray-100 mb-5">
                             <ConfirmRow label="Service" value={serviceWithAddonsLabel(selectedService.name, chosenAddons.map((a) => a.name))} />
-                            <ConfirmRow label="Studio" value={merchant.salon_name} />
-                            <ConfirmRow label="Date" value={selectedDate ? formatDate(selectedDate) : ''} />
+                            <ConfirmRow label="Studio" value={studioName} />
+                            <ConfirmRow label="Date" value={selectedDate ? formatLongDay(selectedDate, format) : ''} />
                             <ConfirmRow
                               label="Time"
-                              value={selectedTime ? `${selectedTime} to ${addMinutes(selectedTime, totals.duration)}` : ''}
+                              value={selectedTime ? formatTimeRange(selectedTime, totals.duration, format) : ''}
                             />
+                            {address && (
+                              <ConfirmRow
+                                label="Address"
+                                value={
+                                  <span data-testid="confirm-address">
+                                    {address}
+                                    {addressLink && (
+                                      <a
+                                        href={addressLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`mt-1 flex items-center justify-end gap-1 text-[13px] font-semibold underline underline-offset-2 rounded ${FOCUS_RING}`}
+                                        style={{ color: 'var(--bk-ink)' }}
+                                      >
+                                        <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> Open in Maps
+                                      </a>
+                                    )}
+                                  </span>
+                                }
+                              />
+                            )}
                             {online && (
                               <>
                                 <ConfirmRow label="Time zone" value={timezoneLabel(proTz)} />
@@ -816,7 +889,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                                 start: zonedTimeToUtcIso(selectedDate, selectedTime, proTz),
                                 durationMinutes: totals.duration,
                                 summary: `${selectedService.name} with ${studioName}`,
-                                location: online ? null : merchant.location,
+                                location: address,
                                 description: online ? 'Online session. The video link is in your confirmation email.' : null,
                               });
                             }}
@@ -834,7 +907,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
 
                           <a
                             href={`https://wa.me/?text=${encodeURIComponent(
-                              `Booked: "${selectedService.name}" at ${merchant.salon_name}, ${selectedDate ? formatDate(selectedDate) : ''} at ${selectedTime}`
+                              `Booked: "${selectedService.name}" at ${studioName}, ${selectedDate ? formatLongDay(selectedDate, format) : ''} at ${selectedTime ? formatSlotTime(selectedTime, format) : ''}`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -884,6 +957,7 @@ export function BookingModal({ merchant }: { merchant: Merchant }) {
                   studioName={studioName}
                   service={{ id: selectedService.id, name: selectedService.name }}
                   day={waitlistDay}
+                  format={format}
                   onClose={() => setWaitlistDay(null)}
                 />
               )}

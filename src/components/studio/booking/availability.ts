@@ -6,6 +6,8 @@
 // have no openings. The availability rules themselves live server side.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getAvailableSlots } from '@/lib/bookings';
+import { FORMAT_24H, formatShortDay } from '@/lib/clientFormat';
+import type { ClientFormat } from '@/lib/clientFormat';
 
 // ── Calendar days (pure) ──────────────────────────────────────────────────────
 
@@ -73,10 +75,55 @@ export function buildStripDays(startStr: string, count: number): StripDay[] {
   return Array.from({ length: count }, (_, i) => describeDay(addDays(startStr, i), startStr));
 }
 
-/** "Tue 1 Dec", or "Today" / "Tomorrow" when it applies. */
-export function shortDayLabel(dateStr: string, todayStr?: string): string {
+/** "Tue, Dec 1" (or "Tue 1 Dec" outside the US), or "Today" / "Tomorrow" when it applies. */
+export function shortDayLabel(dateStr: string, todayStr?: string, format: ClientFormat = FORMAT_24H): string {
   const d = describeDay(dateStr, todayStr);
-  return d.relative ?? `${d.weekday} ${d.day} ${d.month}`;
+  return d.relative ?? formatShortDay(dateStr, format);
+}
+
+// ── Booking window ────────────────────────────────────────────────────────────
+
+/**
+ * How far ahead a client can book: 8 weeks. Nail clients come back every 2 to 4 weeks, so the
+ * calendar has to reach past the next visit (4 weeks was exactly one day short of it).
+ */
+export const BOOKING_WINDOW_DAYS = 56;
+/** Days checked when the sheet opens, and how many more each time the client looks further. */
+export const FIRST_BATCH = 14;
+export const NEXT_BATCH = 14;
+
+/** "Booking opens up to 8 weeks ahead": the plain-words end of the calendar. */
+export function bookingWindowNote(days: number = BOOKING_WINDOW_DAYS): string {
+  const weeks = Math.round(days / 7);
+  return days % 7 === 0 ? `Booking opens up to ${weeks} ${weeks === 1 ? 'week' : 'weeks'} ahead` : `Booking opens up to ${days} days ahead`;
+}
+
+export interface MonthGrid {
+  /** 'YYYY-MM' */
+  key: string;
+  /** "December 2026" */
+  label: string;
+  /** Rows of 7 cells; null for a day outside the month or outside the booking window. */
+  weeks: (StripDay | null)[][];
+}
+
+/** The bookable days laid out as one small calendar per month. `weekStart`: 0 Sunday, 1 Monday. */
+export function buildMonthGrids(days: StripDay[], weekStart: 0 | 1): MonthGrid[] {
+  const grids: MonthGrid[] = [];
+  for (const day of days) {
+    const key = day.date.slice(0, 7);
+    let grid = grids[grids.length - 1];
+    if (!grid || grid.key !== key) {
+      grid = { key, label: `${day.monthLong} ${day.year}`, weeks: [] };
+      grids.push(grid);
+    }
+    const column = (utcDate(day.date).getUTCDay() - weekStart + 7) % 7;
+    let week = grid.weeks[grid.weeks.length - 1];
+    // Days come in order: a new row starts with the month and on each first day of the week
+    if (!week || column === 0) { week = Array<StripDay | null>(7).fill(null); grid.weeks.push(week); }
+    week[column] = day;
+  }
+  return grids;
 }
 
 // ── Slots (pure) ──────────────────────────────────────────────────────────────
