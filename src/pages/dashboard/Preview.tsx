@@ -17,6 +17,7 @@ import {
   getServices, deleteService, toggleServiceActive, updateProfile, uploadImage,
   setFeaturedService, clearFeaturedService, reorderServices, createService,
 } from '../../lib/supabase-queries';
+import { uploadErrorMessage } from '../../lib/imageUpload';
 import { supabase } from '../../lib/supabase';
 import { buildLiveMerchant } from '../../lib/liveMerchant';
 import { STUDIO_FONTS, ensureStudioFontLoaded, getStudioFont } from '../../lib/studioFonts';
@@ -609,7 +610,7 @@ function EditProfilePanel({ profile, onBack }: { profile: Profile | null; onBack
       await updateProfile(profile.id, { logo_url: url });
       setAvatarUrl(url);
       showSuccess('Photo updated');
-    } catch { showError('Upload failed'); }
+    } catch (err) { showError(uploadErrorMessage(err, 'Upload failed')); }
     finally { setUploadingAvatar(false); if (avatarRef.current) avatarRef.current.value = ''; }
   };
 
@@ -622,7 +623,7 @@ function EditProfilePanel({ profile, onBack }: { profile: Profile | null; onBack
       await updateProfile(profile.id, { cover_url: url });
       setCoverUrl(url);
       showSuccess('Cover updated');
-    } catch { showError('Upload failed'); }
+    } catch (err) { showError(uploadErrorMessage(err, 'Upload failed')); }
     finally { setUploadingCover(false); if (coverRef.current) coverRef.current.value = ''; }
   };
 

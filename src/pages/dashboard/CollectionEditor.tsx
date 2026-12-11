@@ -12,6 +12,7 @@ import {
   addCollectionMember,
   getCollectionsForProfile, upsertSubcategory,
 } from '@/lib/supabase-queries';
+import { uploadErrorMessage } from '@/lib/imageUpload';
 import { Sidebar } from '@/components/dashboard/Sidebar';
 import { ServiceCollectionCard } from '@/components/studio/ServiceCollectionCard';
 import { getTheme } from '@/lib/themes';
@@ -308,9 +309,9 @@ export default function CollectionEditor() {
     try {
       const url = await uploadImage(file, 'collections');
       setImageUrl(url);
-    } catch {
+    } catch (err) {
       setImageUrl(prev);
-      setErrors((p) => ({ ...p, image: 'Upload failed. Please try again.' }));
+      setErrors((p) => ({ ...p, image: uploadErrorMessage(err, 'Upload failed. Please try again.') }));
     } finally {
       setUploadingImage(false);
       if (imageRef.current) imageRef.current.value = '';

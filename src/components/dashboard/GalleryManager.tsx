@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Plus, Trash2, Loader2 } from 'lucide-react';
 import { uploadImage, addGalleryPhoto, deleteGalleryPhoto } from '../../lib/supabase-queries';
+import { uploadErrorMessage } from '../../lib/imageUpload';
 import type { GalleryPhoto } from '../../lib/supabase-queries';
 
 interface Props {
@@ -33,8 +34,7 @@ export default function GalleryManager({ profileId, photos, onPhotosChange }: Pr
       onPhotosChange(newPhotos);
     } catch (err) {
       console.error('Gallery upload error:', err);
-      const msg = err instanceof Error ? err.message : String(err);
-      setUploadError(msg);
+      setUploadError(uploadErrorMessage(err, 'Upload failed. Please try again.'));
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';

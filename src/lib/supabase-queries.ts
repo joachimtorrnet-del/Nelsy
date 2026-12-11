@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { ImageUploadError, IMAGE_SIGNED_OUT_MESSAGE, imageFileProblem, imageObjectPath } from './imageUpload';
 
 // ============ BOOKINGS (Appointments) ============
 
@@ -198,16 +199,26 @@ export async function updateProfile(userId: string, updates: Record<string, unkn
     .single();
 }
 
+/**
+ * Uploads a photo to the public `images` bucket and returns its public URL.
+ * The file lands under `<user id>/<folder>/`: the storage policies only let a signed-in user write to
+ * her own folder. Photos uploaded before 2026-12-11 sit at `<folder>/<file>` and keep displaying.
+ * Throws an ImageUploadError (message ready to show) for a file that is too large or not an image.
+ */
 export async function uploadImage(file: File, folder: string) {
   if (!supabase) throw new Error('Supabase not initialized');
 
-  const fileExt = file.name.split('.').pop();
-  const fileName = `${Math.random()}.${fileExt}`;
-  const filePath = `${folder}/${fileName}`;
+  const problem = imageFileProblem(file);
+  if (problem) throw new ImageUploadError(problem);
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user) throw new ImageUploadError(IMAGE_SIGNED_OUT_MESSAGE);
+
+  const filePath = imageObjectPath(session.user.id, folder, file.type, crypto.randomUUID());
 
   const { error: uploadError } = await supabase.storage
     .from('images')
-    .upload(filePath, file);
+    .upload(filePath, file, { contentType: file.type, upsert: false });
 
   if (uploadError) throw uploadError;
 
