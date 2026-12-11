@@ -28,6 +28,7 @@ import type { CategoryId, QuestionStep } from '@/components/onboarding/choices';
 import { ErrorBox, IntervalSwitch, PasswordField, PhoneField, SlugHint, TextLink, TrialTimeline } from '@/components/onboarding/pieces';
 import type { SlugState } from '@/components/onboarding/pieces';
 import { cleanUsername } from '@/lib/username';
+import { saveSetupState } from '@/lib/setup';
 import { suggestEmail } from '@/lib/emailSuggest';
 
 // Website signup: the same screens, order, layout and (in English) wording as the app's signup
@@ -774,9 +775,12 @@ export default function Onboarding() {
   const errorBox = <ErrorBox>{error}</ErrorBox>;
   const legalLink = 'flex h-11 items-center px-2 underline underline-offset-2';
 
-  // "Decide later" on the trial screen: into the dashboard with an unpublished page.
-  const decideLater = () => {
+  // "Decide later" on the trial screen: straight into the dashboard with an unpublished page.
+  // The three-screen guided setup is marked as passed (the same mark its own "Skip for now" leaves),
+  // so she lands on Home with the getting-started checklist, not on more steps.
+  const decideLater = async () => {
     track('onboarding_trial_skipped', { plan: interval, resumed, trial_eligible: trialEligible });
+    if (userId) await saveSetupState(userId, { completed_at: new Date().toISOString() }).catch(() => {});
     navigate('/dashboard');
   };
 
@@ -884,7 +888,7 @@ export default function Onboarding() {
                 way forward, 4 of 52 accounts started a trial. */}
             <button
               type="button"
-              onClick={decideLater}
+              onClick={() => void decideLater()}
               disabled={busy}
               data-testid="decide-later"
               className="mt-3 flex h-[52px] w-full items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[17px] font-semibold text-[#1A1A1A] transition active:scale-[0.98] disabled:opacity-40"
