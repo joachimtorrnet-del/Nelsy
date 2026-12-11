@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Camera, X } from 'lucide-react';
 import { updateProfile, uploadImage } from '../../lib/supabase-queries';
+import { uploadErrorMessage } from '../../lib/imageUpload';
 import { validatePhone, sanitizeInput } from '../../utils/validation';
 
 interface Props {
@@ -43,7 +44,7 @@ export default function EditProfileModal({ isOpen, onClose, onSuccess, profile }
       onSuccess();
     } catch (error) {
       console.error('Error uploading photo:', error);
-      setErrors((prev) => ({ ...prev, photo: 'Could not upload this photo. Try another one.' }));
+      setErrors((prev) => ({ ...prev, photo: uploadErrorMessage(error, 'Could not upload this photo. Try another one.') }));
     } finally {
       setUploadingPhoto(false);
       if (photoInput.current) photoInput.current.value = '';

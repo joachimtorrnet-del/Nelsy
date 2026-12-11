@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Camera, Loader2, Trash2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { createService, deleteService, updateService, uploadImage } from '@/lib/supabase-queries';
+import { imageFileProblem, uploadErrorMessage } from '@/lib/imageUpload';
 import { SERVICE_REBOOK_CHOICES, delayLabel } from '@/lib/followups';
 import { currencySymbol } from '@/lib/currency';
 import { track } from '@/lib/analytics';
@@ -211,8 +212,9 @@ export default function ServiceEditor() {
   const pickPhoto = async (file: File | undefined) => {
     if (!file || uploading) return;
     setSaveError('');
-    if (file.size > 8 * 1024 * 1024) {
-      setSaveError('This photo is over 8 MB. Pick a smaller one.');
+    const problem = imageFileProblem(file);
+    if (problem) {
+      setSaveError(problem);
       return;
     }
     if (demo) {
@@ -226,7 +228,7 @@ export default function ServiceEditor() {
       setImageChanged(true);
     } catch (err) {
       console.error('Uploading the service photo failed:', err);
-      setSaveError('We could not upload this photo. Check your connection and try again.');
+      setSaveError(uploadErrorMessage(err, 'We could not upload this photo. Check your connection and try again.'));
     } finally {
       setUploading(false);
     }

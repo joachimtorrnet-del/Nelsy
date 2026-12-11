@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Star, Loader2 } from 'lucide-react';
 import { createService, updateService, uploadImage } from '../../lib/supabase-queries';
+import { uploadErrorMessage } from '../../lib/imageUpload';
 import { validatePrice, sanitizeInput } from '../../utils/validation';
 
 interface Service {
@@ -108,8 +109,8 @@ export default function AddEditServiceModal({ isOpen, onClose, onSuccess, servic
     try {
       const url = await uploadImage(file, 'services');
       setImageUrl(url);
-    } catch {
-      setErrors((prev) => ({ ...prev, submit: 'Failed to upload image. Please try again.' }));
+    } catch (err) {
+      setErrors((prev) => ({ ...prev, submit: uploadErrorMessage(err, 'Failed to upload image. Please try again.') }));
     } finally {
       setUploadingImage(false);
       if (imageFileRef.current) imageFileRef.current.value = '';

@@ -9,6 +9,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { track } from '@/lib/analytics';
 import { updateService, createService, deleteService, uploadImage } from '@/lib/supabase-queries';
+import { uploadErrorMessage } from '@/lib/imageUpload';
 import { validatePrice } from '@/utils/validation';
 import { Sidebar } from '@/components/dashboard/Sidebar';
 import { PublicStudioView } from '@/components/studio/PublicStudioView';
@@ -602,9 +603,9 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
     try {
       const url = await uploadImage(file, 'services');
       setThumbnailUrl(url);
-    } catch {
+    } catch (err) {
       setThumbnailUrl(prev); // restore on failure
-      setErrors((p) => ({ ...p, thumb: 'Upload failed. Please try again.' }));
+      setErrors((p) => ({ ...p, thumb: uploadErrorMessage(err, 'Upload failed. Please try again.') }));
     } finally {
       setUploadingThumb(false);
       if (thumbRef.current) thumbRef.current.value = '';
@@ -621,9 +622,9 @@ export default function OfferEditor({ devSandbox }: { devSandbox?: OfferEditorSa
       const url = await uploadImage(file, 'services');
       setHeroUrl(url);
       setThumbnailUrl(url); // hero and thumbnail share image_url until hero_url column is added
-    } catch {
+    } catch (err) {
       setHeroUrl(prev);
-      setErrors((p) => ({ ...p, hero: 'Upload failed. Please try again.' }));
+      setErrors((p) => ({ ...p, hero: uploadErrorMessage(err, 'Upload failed. Please try again.') }));
     } finally {
       setUploadingHero(false);
       if (heroRef.current) heroRef.current.value = '';
