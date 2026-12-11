@@ -8,7 +8,7 @@ import { Children, cloneElement, isValidElement } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator, CalendarCheck, ArrowRight } from 'lucide-react';
-import type { Article, ArticleCategory } from '@/lib/articles';
+import type { Article, ArticleCategory, ArticleSummary } from '@/lib/articles';
 import { CORE_TOOLS, TOOL_LINKS, PAGE_LINKS, CATEGORY_LINKS, coverPhotoFor, pickArticlePhotos } from '@/lib/blogLinks';
 import type { PagePath, ToolPath } from '@/lib/blogLinks';
 import { ArticleImage, HeroMockupImage, TRIAL_PATH } from './ArticleBodyComponents';
@@ -138,7 +138,7 @@ export function NelsyPagesBox({ pages }: { pages: PagePath[] }) {
   );
 }
 
-export function KeepReadingInline({ articles }: { articles: Article[] }) {
+export function KeepReadingInline({ articles }: { articles: ArticleSummary[] }) {
   if (!articles.length) return null;
   return (
     <aside aria-label="Keep reading" className="not-prose rounded-2xl border-l-4 border-[#F52B8C] bg-white px-5 py-4 shadow-sm">
@@ -213,7 +213,7 @@ export function ArticleBody({
   onMidCtaClick,
 }: {
   article: Article;
-  keepReading: Article[];
+  keepReading: ArticleSummary[];
   onMidCtaClick?: () => void;
 }) {
   const root = article.content();

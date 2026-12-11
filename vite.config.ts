@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
+import { articleIndex } from './scripts/lib/vite-article-index.mjs'
 export default defineConfig({
-  plugins: [react()],
+  // articleIndex: the light list of blog articles (virtual:article-index), see scripts/lib/vite-article-index.mjs
+  plugins: [react(), articleIndex()],
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
@@ -20,6 +22,8 @@ export default defineConfig({
           'vendor-recharts': ['recharts'],
           // Supabase client
           'vendor-supabase': ['@supabase/supabase-js'],
+          // Icons: one file instead of one tiny request per icon shared between pages
+          'vendor-icons': ['lucide-react'],
           // React core
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
         },

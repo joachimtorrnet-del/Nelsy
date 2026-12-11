@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { ArticleMeta } from '@/lib/articles';
+import type { ArticleMeta, ArticleSummary } from '@/lib/articles';
 import { CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articles';
 import { coverPhotoFor } from '@/lib/blogLinks';
 
@@ -68,7 +68,7 @@ export function ArticleCover({
 }
 
 interface Props {
-  article: ArticleMeta;
+  article: ArticleSummary;
   size?: 'featured' | 'spotlight' | 'grid';
   /** Image loading: 'high' for the LCP card, 'eager' for the first row, 'lazy' below the fold. */
   priority?: 'high' | 'eager' | 'lazy';

@@ -6,7 +6,7 @@ import type { UpcomingPlan } from '@/components/UpcomingPlanCTA';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
-import { getArticle } from '@/lib/articleRegistry';
+import { getArticleSummary } from '@/lib/articleIndex';
 import { FEATURES, USE_CASE_PERSONAS, USE_CASE_GOALS } from '@/lib/navData';
 import {
   Calendar, Wallet, CreditCard, Gift, Layers,
@@ -104,7 +104,7 @@ export default function UseCasePage({
   }).filter((x): x is NonNullable<typeof x> => x !== null);
 
   const postItems = (relatedPostSlugs ?? [])
-    .map(slug => getArticle(slug))
+    .map(slug => getArticleSummary(slug))
     .filter((a): a is NonNullable<typeof a> => a !== undefined);
 
   const jsonLd = [

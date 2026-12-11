@@ -1,7 +1,7 @@
 import { useParams, Link, useLocation } from 'react-router-dom';
 import NotFound from '@/pages/NotFound';
 import { useEffect } from 'react';
-import { getArticle, getRelatedArticles, getMoreInCategory, isProArticle, PRO_GUIDES, INSPO_PRO_GUIDES, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articleRegistry';
+import { useArticle, loadArticle, getRelatedArticles, getMoreInCategory, isProArticle, PRO_GUIDES, INSPO_PRO_GUIDES, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articleRegistry';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -18,10 +18,14 @@ const ORIGIN = 'https://getnelsy.com';
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 
+/** Called by the router preload (src/App.tsx) before the first render: the article arrives with the page. */
+// eslint-disable-next-line react-refresh/only-export-components -- read by lazyPage (src/lib/lazyPage.tsx)
+export const preload = ({ slug }: { slug?: string }) => (slug ? loadArticle(slug) : Promise.resolve());
+
 export default function BlogArticlePage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const { pathname } = useLocation();
-  const article = getArticle(slug);
+  const article = useArticle(slug);
 
   useEffect(() => {
     if (article) trackArticleLandingView(pathname, article.slug, article.category);

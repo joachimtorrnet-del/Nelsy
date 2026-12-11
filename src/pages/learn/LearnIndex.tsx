@@ -4,7 +4,7 @@ import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
 import ArticleCard from '@/components/article/ArticleCard';
-// articleRegistry uses import.meta.glob to auto-import all article files
+// Lists read the light article index (no article body)
 import {
   getAllArticles,
   getFeaturedArticle,
@@ -12,7 +12,7 @@ import {
   searchArticles,
   CATEGORY_LABELS,
   CATEGORY_COLORS,
-} from '@/lib/articleRegistry';
+} from '@/lib/articleIndex';
 import type { ArticleCategory } from '@/lib/articles';
 
 const PINK = '#F52B8C';

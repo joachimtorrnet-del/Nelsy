@@ -122,7 +122,21 @@ export interface Article extends ArticleMeta {
   content: ArticleContentFn;
 }
 
-// ─── Registry ────────────────────────────────────────────────────────────────
+/**
+ * The light version of an article, used by every list (blog home, related articles, use case pages).
+ * Built at compile time by scripts/lib/vite-article-index.mjs and served as `virtual:article-index`,
+ * so a list never downloads an article body. `tldr` is only kept for featured articles (the featured
+ * card on the blog home is the only card that prints it).
+ */
+export type ArticleSummary = Pick<
+  ArticleMeta,
+  'slug' | 'title' | 'coverTitle' | 'excerpt' | 'category' | 'audience' | 'craft' | 'tags' | 'heroImage'
+  | 'heroImageAlt' | 'publishedAt' | 'updatedAt' | 'featured' | 'spotlight' | 'relatedSlugs'
+> & { tldr?: { answer: string } };
+
+// ─── Registry of loaded articles ─────────────────────────────────────────────
+// An article file registers itself when it is imported. In the browser that happens one article at a
+// time (src/lib/articleRegistry.ts); build scripts import every file (scripts/lib/load-articles.mjs).
 
 const registry = new Map<string, Article>();
 
@@ -130,93 +144,40 @@ export function registerArticle(article: Article) {
   registry.set(article.slug, article);
 }
 
-export function getArticle(slug: string): Article | undefined {
+/** The full article, when its file has been loaded. */
+export function getLoadedArticle(slug: string): Article | undefined {
   return registry.get(slug);
 }
 
-export function getAllArticles(): Article[] {
+/** Every article whose file has been loaded, newest first. Build scripts only: lists use articleIndex.ts. */
+export function getRegisteredArticles(): Article[] {
   return Array.from(registry.values()).sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 }
 
-export function getAudiences(a: ArticleMeta): ArticleAudience[] {
+type AudienceFields = Pick<ArticleMeta, 'audience' | 'category'>;
+
+export function getAudiences(a: AudienceFields): ArticleAudience[] {
   if (a.audience) return Array.isArray(a.audience) ? a.audience : [a.audience];
   if (a.category === 'beauty-creators') return ['creators'];
   if (a.category === 'salons') return ['salons'];
   return ['pros'];
 }
 
-export function getCraft(a: ArticleMeta): ArticleCraft {
+export function getCraft(a: Pick<ArticleMeta, 'craft'>): ArticleCraft {
   return a.craft ?? 'nails';
 }
 
 /** An article matches a craft filter when it is about that craft or about every craft. */
-export function matchesCraft(a: ArticleMeta, craft: ArticleCraft): boolean {
+export function matchesCraft(a: Pick<ArticleMeta, 'craft'>, craft: ArticleCraft): boolean {
   const c = getCraft(a);
   return craft === 'all' || c === craft || c === 'all';
 }
 
-export function getArticlesByCategory(category: ArticleCategory): Article[] {
-  return getAllArticles().filter((a) => a.category === category);
-}
-
-export function getFeaturedArticle(): Article | undefined {
-  return getAllArticles().find((a) => a.featured);
-}
-
-export function getSpotlightArticles(): Article[] {
-  return getAllArticles().filter((a) => a.spotlight).slice(0, 3);
-}
-
-// Deterministic pseudo-random order so links spread evenly across a category
-function linkHash(a: string, b: string): number {
-  let h = 2166136261;
-  for (const ch of `${a}|${b}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return h >>> 0;
-}
-
-function keywords(a: Article): Set<string> {
-  return new Set(
-    [a.title, ...a.tags].join(' ').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3),
-  );
-}
-
-/** Hand-picked related slugs first, then the closest articles of the same category. */
-export function getRelatedArticles(slug: string, limit = 3): Article[] {
-  const article = getArticle(slug);
-  if (!article) return [];
-  const picked = (article.relatedSlugs ?? [])
-    .map((s) => getArticle(s))
-    .filter((a): a is Article => !!a && a.slug !== slug);
-  if (picked.length >= limit) return picked.slice(0, limit);
-
-  const own = keywords(article);
-  const ownTags = new Set(article.tags.map((t) => t.toLowerCase()));
-  const taken = new Set([slug, ...picked.map((a) => a.slug)]);
-  // Same category first, scored by shared tags (strong signal) then shared title/tag words
-  const fill = getAllArticles()
-    .filter((a) => !taken.has(a.slug) && a.category === article.category)
-    .map((a) => {
-      let overlap = 0;
-      for (const t of a.tags) if (ownTags.has(t.toLowerCase())) overlap += 3;
-      for (const w of keywords(a)) if (own.has(w)) overlap++;
-      return { a, overlap, h: linkHash(slug, a.slug) };
-    })
-    .sort((x, y) => y.overlap - x.overlap || x.h - y.h)
-    .map((x) => x.a);
-  return [...picked, ...fill].slice(0, limit);
-}
-
-/** More articles of the same category, spread so every article receives inbound links. */
-export function getMoreInCategory(slug: string, exclude: string[] = [], limit = 6): Article[] {
-  const article = getArticle(slug);
-  if (!article) return [];
-  const skip = new Set([slug, ...exclude]);
-  return getAllArticles()
-    .filter((a) => !skip.has(a.slug) && a.category === article.category)
-    .sort((x, y) => linkHash(slug, x.slug) - linkHash(slug, y.slug))
-    .slice(0, limit);
+/** Client-facing inspiration content doesn't get the pro guides block. */
+export function isProArticle(article: AudienceFields): boolean {
+  return article.category !== 'nail-inspo' && getAudiences(article).includes('pros');
 }
 
 // Pages that convert nail techs: linked from every article written for pros
@@ -239,19 +200,3 @@ export const INSPO_PRO_GUIDES = PRO_GUIDES.filter((g) =>
   ['/best-booking-app-for-nail-techs', '/instagram-booking-for-nail-techs', '/nail-tech-deposits', '/tools/nail-tech-pricing-calculator'].includes(g.path),
 );
 
-/** Client-facing inspiration content doesn't get the pro guides block. */
-export function isProArticle(article: Article): boolean {
-  return article.category !== 'nail-inspo' && getAudiences(article).includes('pros');
-}
-
-export function searchArticles(query: string): Article[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return getAllArticles();
-  return getAllArticles().filter(
-    (a) =>
-      a.title.toLowerCase().includes(q) ||
-      a.excerpt.toLowerCase().includes(q) ||
-      a.tags.some((t) => t.toLowerCase().includes(q)) ||
-      CATEGORY_LABELS[a.category].toLowerCase().includes(q),
-  );
-}

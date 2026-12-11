@@ -7,7 +7,7 @@
  * fails the build on a broken internal link, so only add routes that exist.
  */
 import type { ArticleCategory } from './articles';
-import { getAllArticles } from './articles';
+import { getAllArticles } from './articleIndex';
 
 // ─── Tools ───────────────────────────────────────────────────────────────────
 

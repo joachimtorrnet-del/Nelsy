@@ -4,7 +4,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import posthog from 'posthog-js'
 import { analyticsPersistence } from './lib/consent'
 import './index.css'
-import App from './App.tsx'
+import App, { preloadRoute } from './App.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
 
 if (import.meta.env.VITE_PUBLIC_POSTHOG_KEY) {
@@ -48,12 +48,16 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload();
 });
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <HelmetProvider>
-      <ErrorBoundary>
-        <App />
-      </ErrorBoundary>
-    </HelmetProvider>
-  </StrictMode>,
-)
+// Every page is its own chunk. Load the one for this URL first, then render: the prerendered HTML
+// stays on screen until the real page replaces it, with no blank frame in between.
+preloadRoute(window.location.pathname).then(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <HelmetProvider>
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
+      </HelmetProvider>
+    </StrictMode>,
+  )
+})

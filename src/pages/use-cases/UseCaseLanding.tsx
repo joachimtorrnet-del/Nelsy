@@ -14,8 +14,9 @@ import ArticleCard from '@/components/article/ArticleCard';
 import { PublicStudioView } from '@/components/studio/PublicStudioView';
 import { StudioTitleTag } from '@/components/studio/StudioTitle';
 import { STUDIO_TEMPLATES, TEMPLATE_DEMOS } from '@/lib/templateDemos';
-import { getArticle, getAudiences } from '@/lib/articleRegistry';
-import type { ArticleAudience } from '@/lib/articleRegistry';
+import { getArticleSummary } from '@/lib/articleIndex';
+import { getAudiences } from '@/lib/articles';
+import type { ArticleAudience } from '@/lib/articles';
 import { planKey } from '@/lib/plans';
 import { track, trackSeoCTAClicked } from '@/lib/analytics';
 import type { Merchant } from '@/types';
@@ -598,7 +599,7 @@ function Pricing({ p }: { p: UseCaseLandingProps }) {
 function Articles({ p }: { p: UseCaseLandingProps }) {
   const d = p.articles;
   const items = d.slugs
-    .map((s) => getArticle(s))
+    .map((s) => getArticleSummary(s))
     .filter((a): a is NonNullable<typeof a> => !!a && getAudiences(a).includes(d.audience));
   if (!items.length) return null;
   return (

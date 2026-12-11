@@ -1,6 +1,6 @@
 import { useParams, Navigate } from 'react-router-dom';
-// articleRegistry uses import.meta.glob to auto-import all article files
-import { getArticle, getRelatedArticles, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articleRegistry';
+// articleRegistry loads the article's own file on demand
+import { useArticle, getRelatedArticles, CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/articleRegistry';
 import SEOMeta from '@/components/SEOMeta';
 import SiteNav from '@/components/layout/SiteNav';
 import SiteFooter from '@/components/layout/SiteFooter';
@@ -13,7 +13,7 @@ import { useLocation } from 'react-router-dom';
 export default function ArticlePage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const { pathname } = useLocation();
-  const article = getArticle(slug);
+  const article = useArticle(slug);
 
   if (!article) return <Navigate to="/blog" replace />;
 

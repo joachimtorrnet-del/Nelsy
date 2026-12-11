@@ -16,8 +16,8 @@ import {
   CATEGORY_LABELS,
   AUDIENCE_LABELS,
   CRAFT_LABELS,
-} from '@/lib/articleRegistry';
-import type { Article, ArticleAudience, ArticleCategory, ArticleCraft } from '@/lib/articles';
+} from '@/lib/articleIndex';
+import type { ArticleSummary, ArticleAudience, ArticleCategory, ArticleCraft } from '@/lib/articles';
 import { CORE_TOOLS, TOOL_LINKS } from '@/lib/blogLinks';
 import { track } from '@/lib/analytics';
 
@@ -71,10 +71,10 @@ const DOORS: Array<{ audience: ArticleAudience; line: string; icon: typeof Spark
 const CRAFTS = Object.keys(CRAFT_LABELS) as Array<Exclude<ArticleCraft, 'all'>>;
 
 /** "Start here": one pick per audience, spotlight articles first, then the most recent. */
-function startHerePicks(all: Article[], featuredSlug?: string): Article[] {
+function startHerePicks(all: ArticleSummary[], featuredSlug?: string): ArticleSummary[] {
   const used = new Set<string>(featuredSlug ? [featuredSlug] : []);
   const pick = (aud: ArticleAudience, exclusive: boolean) => {
-    const fits = (a: Article) =>
+    const fits = (a: ArticleSummary) =>
       !used.has(a.slug) && getAudiences(a).includes(aud) && (!exclusive || getAudiences(a).length === 1);
     const hit = all.find((a) => a.spotlight && fits(a)) ?? all.find(fits);
     if (hit) used.add(hit.slug);
@@ -84,7 +84,7 @@ function startHerePicks(all: Article[], featuredSlug?: string): Article[] {
   const salons = pick('salons', false);
   const creators = pick('creators', false);
   const pros = pick('pros', true);
-  return [pros, creators, salons].filter((a): a is Article => !!a);
+  return [pros, creators, salons].filter((a): a is ArticleSummary => !!a);
 }
 
 function blogUrl(category: ArticleCategory | 'all', audience: ArticleAudience | 'all', craft: ArticleCraft) {
