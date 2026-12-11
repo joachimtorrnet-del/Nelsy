@@ -84,7 +84,7 @@ registerArticle({
           <li>The remaining time isn't enough to complete a meaningful service safely</li>
           <li>They've been habitually late across multiple appointments</li>
         </ul>
-        <p className="text-gray-700 mt-4 leading-relaxed">Apply your no-show policy in this case: deposit forfeit. See: <Link to="/blog/nail-tech-no-show-policy-examples" className="underline text-[#F52B8C]">nail tech no-show policy examples</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Apply your <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policy</Link> in this case: deposit forfeit. See: <Link to="/blog/nail-tech-no-show-policy-examples" className="underline text-[#F52B8C]">nail tech no-show policy examples</Link>.</p>
       </section>
 
       <section id="scripts">

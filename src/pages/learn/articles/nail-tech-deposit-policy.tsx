@@ -71,7 +71,7 @@ registerArticle({
           I used to get 3–4 no-shows a month. Since adding a £20 deposit I've had maybe 2 in the last year. The clients who were ghosting me weren't serious: the deposit just made that clear before it cost me a slot.
         </ArticleQuote>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          A deposit policy has two effects: it reduces the number of no-shows (clients who have paid something are far less likely to ghost) and it ensures that when a cancellation does happen, you have partial compensation for the lost slot.
+          A <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">deposit policy</Link> has two effects: it reduces the number of <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-shows</Link> (clients who have paid something are far less likely to ghost) and it ensures that when a cancellation does happen, you have partial compensation for the lost slot.
         </p>
         <ArticleCallout variant="info" title="Deposits vs no deposits">
           <ArticleTable

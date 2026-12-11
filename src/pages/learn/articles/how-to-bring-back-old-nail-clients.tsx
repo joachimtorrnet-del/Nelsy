@@ -51,7 +51,7 @@ registerArticle({
 
       <section id="when-to-reach-out">
         <h2 className="font-serif text-2xl font-bold mb-4">When to reach out</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Timing a win-back message requires knowing when a client last booked. This is where client history in your booking system becomes useful: a weekly check of "clients who haven't booked in 6+ weeks" surfaces the win-back list naturally.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Timing a win-back message requires knowing when a client last booked. This is where <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client history</Link> in your booking system becomes useful: a weekly check of "clients who haven't booked in 6+ weeks" surfaces the win-back list naturally.</p>
         <p className="text-gray-700 leading-relaxed">Good moments to send a win-back message: before a seasonal high period (pre-Christmas, pre-summer), when you have specific availability to fill, or when you've added a new service or seasonal design they'd likely be interested in.</p>
       </section>
 

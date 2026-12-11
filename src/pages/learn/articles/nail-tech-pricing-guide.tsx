@@ -176,7 +176,7 @@ registerArticle({
       <section id="service-menu">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Structuring your service menu</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          A clear service menu removes ambiguity, reduces back-and-forth messages, and makes it easier for clients to book the right service. The most common service menu mistakes:
+          A clear <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">service menu</Link> removes ambiguity, reduces back-and-forth messages, and makes it easier for clients to book the right service. The most common service menu mistakes:
         </p>
         <ArticleChecklist
           title="Service menu mistakes to avoid"

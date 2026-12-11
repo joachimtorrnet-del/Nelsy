@@ -82,7 +82,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Adding extras professionally">
           "I can definitely add that: it'll be an extra £[X] and about [Y] minutes. Want to go ahead?"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Don't apologise for charging for your time and materials. Adding this to your service menu clearly (so clients can see prices before they arrive) reduces the frequency of mid-appointment scope creep.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Don't apologise for charging for your time and materials. Adding this to your <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">service menu</Link> clearly (so clients can see prices before they arrive) reduces the frequency of mid-appointment scope creep.</p>
       </section>
 
       <section id="chronic-complainers">

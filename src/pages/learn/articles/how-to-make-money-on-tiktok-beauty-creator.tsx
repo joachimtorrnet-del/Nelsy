@@ -74,7 +74,7 @@ registerArticle({
             ['Your audience', 'Bookings, guides, coaching, courses', 'A clear offer and trust', 'High: you own it'],
           ]}
         />
-        <p className={p}>A steadier setup combines one of each, with the third row as the base. The reason is simple: views can drop after an algorithm change, but a client list, an email list and your own products stay yours.</p>
+        <p className={p}>A steadier setup combines one of each, with the third row as the base. The reason is simple: views can drop after an algorithm change, but a <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client list</Link>, an email list and your own products stay yours.</p>
       </section>
 
       <section id="programs">
@@ -126,7 +126,7 @@ registerArticle({
 
       <section id="bookings">
         <h2 className={h2}>7. Bookings for beauty pros</h2>
-        <p className={p}>TikTok is not only for national reach. Videos tagged with your city and filmed in your studio can bring local clients. Add your city to your bio and captions, answer comments asking &quot;where are you based?&quot;, and send people to a booking page with your services and prices. More in <Link to="/blog/how-to-get-nail-clients-from-tiktok" className={a}>how to get clients from TikTok</Link>.</p>
+        <p className={p}>TikTok is not only for national reach. Videos tagged with your city and filmed in your studio can bring local clients. Add your city to your bio and captions, answer comments asking &quot;where are you based?&quot;, and send people to a <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> with your services and prices. More in <Link to="/blog/how-to-get-nail-clients-from-tiktok" className={a}>how to get clients from TikTok</Link>.</p>
         <ArticleImage src="photo-1631214540553-ff044a3ff1d4" alt="Open mascara tube and wand on a pink background" />
       </section>
 
@@ -188,7 +188,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>For beauty pros, Nelsy is the booking page behind your link: services, prices, free slots and a deposit at booking, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link> and <Link to="/features/link-in-bio" className={a}>link in bio</Link>.</p>
+        <p className={p}>For beauty pros, Nelsy is the booking page behind your link: services, prices, free slots and a <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">deposit at booking</Link>, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link> and <Link to="/features/link-in-bio" className={a}>link in bio</Link>.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

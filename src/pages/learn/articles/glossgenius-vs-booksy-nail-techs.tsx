@@ -137,7 +137,7 @@ registerArticle({
       <section id="deposits">
         <h2 className="font-serif text-2xl font-bold mb-4">Deposits and no-shows</h2>
         <p className="text-gray-700 leading-relaxed">
-          Both support deposits, card on file and cancellation or no-show policies. GlossGenius also lists an automated waitlist. On both, card fees apply to deposits and no-show charges. See <Link to="/nail-tech-deposits" className={ext}>how to take deposits as a nail tech</Link> for amounts that work.
+          Both support deposits, card on file and cancellation or <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link>. GlossGenius also lists an automated waitlist. On both, card fees apply to deposits and no-show charges. See <Link to="/nail-tech-deposits" className={ext}>how to take deposits as a nail tech</Link> for amounts that work.
         </p>
       </section>
 
@@ -166,6 +166,9 @@ registerArticle({
           <li><strong>Pick Booksy</strong> if clients in your area use the Booksy app and you want it to send you new clients, accepting 30% of their first visit.</li>
           <li><strong>Check the extras</strong>: if you need Google Booking or text marketing on GlossGenius, the Gold plan ($48 to $56) is the one to compare.</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy</Link> and <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius</Link>, with prices quoted from each vendor's own page.
+        </p>
       </section>
 
       <section id="alternative">

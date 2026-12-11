@@ -97,7 +97,7 @@ registerArticle({
       <section id="acuity">
         <h2 className="font-serif text-2xl font-bold mb-4">2. Acuity Scheduling</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Acuity is a flexible scheduler. Starter ($16/month billed annually, $20 monthly) includes one calendar, payments through Stripe, Square, PayPal or Venmo, email reminders and custom client forms. Standard ($27/$34) adds text reminders, a waitlist, packages and gift certificates. All plans have a 7-day trial with no card required.
+          Acuity is a flexible scheduler. Starter ($16/month billed annually, $20 monthly) includes one calendar, payments through Stripe, Square, PayPal or Venmo, <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">email reminders</Link> and custom client forms. Standard ($27/$34) adds text reminders, a waitlist, packages and gift certificates. All plans have a 7-day trial with no card required.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> MUAs who want intake forms and lesson packages at a low price.</p>
         <ArticleComparison
@@ -111,7 +111,7 @@ registerArticle({
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">3. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius offers a custom booking website, built-in deposits and no-show policies, with a card reader for in-person payments. Standard is $24/month billed annually ($28 monthly) and Gold is $48/$56, which adds forms and waivers. 14-day trial.
+          GlossGenius offers a custom booking website, built-in deposits and <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link>, with a card reader for in-person payments. Standard is $24/month billed annually ($28 monthly) and Gold is $48/$56, which adds forms and waivers. 14-day trial.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US makeup artists with a studio who take most payments by card.</p>
       </section>
@@ -127,7 +127,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store. Each service has its own payment mode: pay on arrival for a quick event look, a deposit for a lesson, or full payment upfront for a bridal trial. You can record cash or card paid in person, and sell courses, tutorials, coaching or memberships from the same link. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page and <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link-in-bio</Link> store. Each service has its own payment mode: pay on arrival for a quick event look, a deposit for a lesson, or full payment upfront for a bridal trial. You can record cash or card paid in person, and sell courses, tutorials, coaching or memberships from the same link. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> makeup artists who get booked from Instagram and also teach or sell online.</p>
         <ArticleComparison
@@ -149,6 +149,9 @@ registerArticle({
         <ArticleTip>Many bridal artists combine two tools: a contract tool for weddings, and a simple booking page in their bio for everything else. Only do this if the second tool saves you more time than it costs.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">
           See how a Nelsy page with services and products works in the <Link to="/demo" className={ext}>live demo</Link>.
+        </p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link>, <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius</Link> and <Link to="/acuity-alternative-nail-techs" className="underline text-[#F52B8C]">Acuity</Link>, with prices quoted from each vendor's own page.
         </p>
       </section>
     </div>

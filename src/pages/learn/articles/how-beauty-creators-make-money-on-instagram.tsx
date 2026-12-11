@@ -179,7 +179,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>If bookings are your first income stream, Nelsy gives you the booking page for your link in bio: services, prices, available times and a deposit at booking, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/use-cases/turn-followers-into-bookings" className={a}>turn followers into bookings</Link>.</p>
+        <p className={p}>If bookings are your first income stream, Nelsy gives you the booking page for your link in bio: services, prices, available times and a <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">deposit at booking</Link>, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/use-cases/turn-followers-into-bookings" className={a}>turn followers into bookings</Link>.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

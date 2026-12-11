@@ -89,7 +89,7 @@ registerArticle({
       <section id="beacons">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Beacons</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Beacons is the closest like-for-like alternative: it is positioned as a link in bio with a storefront, a media kit and brand deal tools, plus an AI assistant called Beam and Smart Reply for DMs. Beacons does not show its prices on a public page we could check; see its site for current plans.
+          Beacons is the closest like-for-like alternative: it is positioned as a <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link> with a storefront, a media kit and brand deal tools, plus an AI assistant called Beam and Smart Reply for DMs. Beacons does not show its prices on a public page we could check; see its site for current plans.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> beauty creators who earn from brand partnerships as much as from products.</p>
         <ArticleComparison

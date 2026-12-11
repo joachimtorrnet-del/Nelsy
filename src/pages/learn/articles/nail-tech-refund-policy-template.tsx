@@ -134,7 +134,7 @@ registerArticle({
           <li><strong>Aftercare message:</strong> one line with the fix window and how to contact you.</li>
           <li><strong>Instagram Highlight:</strong> a &quot;Policies&quot; Highlight for clients who look before they book.</li>
         </ol>
-        <p className="text-gray-700 leading-relaxed">Nelsy helps with the deposit part of this: the client pays a deposit or the full price when she books from the link in your bio, so the deposit rule is applied before the appointment is confirmed. Nelsy does not decide refunds for you. Your policy does. If you still need the cancellation side written, use the <Link to="/tools/nail-tech-cancellation-policy-generator" className={link}>cancellation policy generator</Link>, and read how <Link to="/no-show-protection-for-nail-techs" className={link}>no-show protection for nail techs</Link> works.</p>
+        <p className="text-gray-700 leading-relaxed">Nelsy helps with the deposit part of this: the client <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">pays a deposit</Link> or the full price when she books from the link in your bio, so the deposit rule is applied before the appointment is confirmed. Nelsy does not decide refunds for you. Your policy does. If you still need the cancellation side written, use the <Link to="/tools/nail-tech-cancellation-policy-generator" className={link}>cancellation policy generator</Link>, and read how <Link to="/no-show-protection-for-nail-techs" className={link}>no-show protection for nail techs</Link> works.</p>
       </section>
     </div>
   ),

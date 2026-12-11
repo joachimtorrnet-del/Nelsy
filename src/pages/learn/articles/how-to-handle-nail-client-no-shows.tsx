@@ -102,7 +102,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Second no-show message">
           &quot;Hi [name], this is the second appointment missed without notice. I understand life gets busy, but I can&apos;t hold slots without knowing they&apos;ll be used. From now on, I&apos;ll need full payment upfront to secure any booking with me. If that works for you, here&apos;s my link: [link]. No hard feelings either way, I just need to protect my time.&quot;
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Note every no-show in the client record with the date, so your decisions are based on facts rather than memory.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Note every no-show in the <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client record</Link> with the date, so your decisions are based on facts rather than memory.</p>
       </section>
 
       <section id="prevention">

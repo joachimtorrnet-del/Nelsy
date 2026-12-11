@@ -129,7 +129,7 @@ registerArticle({
 
       <section id="one-link">
         <h2 className="font-serif text-2xl font-bold mb-4">Put everything behind one link</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Your audience arrives through one place: the link in your bio. If it only leads to a booking app, your guide and coaching offer stay invisible; if it leads to a list of five links, people drop off.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Your audience arrives through one place: the <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in your bio</Link>. If it only leads to a <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">booking app</Link>, your guide and coaching offer stay invisible; if it leads to a list of five links, people drop off.</p>
         <p className="text-gray-700 leading-relaxed">With Nelsy you can start with bookings today: services, deposits and payments behind your link in bio, on the Independent plan ($29.99/month, 14-day free trial, 0% Nelsy commission). Selling guides and courses is part of the upcoming Creator plan; <a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={a}>join the waitlist</a>. See also <Link to="/blog/how-to-set-up-nail-tech-link-in-bio" className={a}>how to set up your link in bio</Link>.</p>
       </section>
     </div>

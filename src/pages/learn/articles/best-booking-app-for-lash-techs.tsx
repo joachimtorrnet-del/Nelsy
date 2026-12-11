@@ -84,7 +84,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store for independent beauty pros. For each service you choose how the client pays: on arrival, a deposit, or full payment upfront. So a full set can require a deposit while a quick lash lift is pay on arrival. You can record cash or card paid at the studio, and sell aftercare guides, a lash course or coaching on the same page. $29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> and link-in-bio store for independent beauty pros. For each service you choose how the client pays: on arrival, a deposit, or full payment upfront. So a full set can <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">require a deposit</Link> while a quick lash lift is pay on arrival. You can record cash or card paid at the studio, and sell aftercare guides, a lash course or coaching on the same page. $29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> solo lash techs whose bookings come from Instagram and TikTok.</p>
         <ArticleComparison
@@ -98,7 +98,7 @@ registerArticle({
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">2. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius offers a custom booking website, built-in deposits and cancellation and no-show policies. Standard is $24/month billed annually ($28 monthly), Gold $48/$56 and Platinum $148/$168, with a 14-day trial. Gold adds forms and waivers and an automated waitlist, which lash techs who use consent forms may want.
+          GlossGenius offers a custom booking website, built-in deposits and cancellation and <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link>. Standard is $24/month billed annually ($28 monthly), Gold $48/$56 and Platinum $148/$168, with a 14-day trial. Gold adds forms and waivers and an automated waitlist, which lash techs who use consent forms may want.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US lash techs who want a salon-grade booking site with card payments.</p>
         <ArticleComparison
@@ -150,6 +150,9 @@ registerArticle({
         <ArticleTip>Set your deposit policy before you choose an app, then check the app can apply it to the exact services you need. Guidance in our <Link to="/blog/how-much-deposit-should-nail-tech-charge" className={ext}>deposit amount guide</Link> applies to lashes too.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">
           Try a Nelsy booking page in the <Link to="/demo" className={ext}>live demo</Link>.
+        </p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link>, <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha</Link> and <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy</Link>, with prices quoted from each vendor's own page.
         </p>
       </section>
     </div>

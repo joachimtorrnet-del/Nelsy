@@ -87,7 +87,7 @@ registerArticle({
       <section id="linktree">
         <h2 className="font-serif text-2xl font-bold mb-4">Linktree</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Linktree is one of the best known link in bio tools. Its plans are Free, Starter, Pro and Premium. Its pricing page does not publish prices (it says pricing varies by region and is shown in local currency), so check its site for your country. Linktree&apos;s help center says selling paid digital products is available on Pro and Premium, with a Linktree fee that is a percentage of the sale price depending on your plan, plus Stripe&apos;s 2.9% + $0.30 per purchase.
+          Linktree is one of the best known <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link> tools. Its plans are Free, Starter, Pro and Premium. Its pricing page does not publish prices (it says pricing varies by region and is shown in local currency), so check its site for your country. Linktree&apos;s help center says selling paid digital products is available on Pro and Premium, with a Linktree fee that is a percentage of the sale price depending on your plan, plus Stripe&apos;s 2.9% + $0.30 per purchase.
         </p>
         <p className="text-gray-700 mb-4 leading-relaxed">
           Linktree now has a Bookings link: you connect Google Calendar, set availability and offer free or paid sessions. Free and Starter plans can offer free bookings; paid bookings are available on Pro and Premium in certain countries. Its help article says you set your own cancellation policy and issue refunds from Stripe, but it does not mention deposits.
@@ -132,7 +132,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page for the link in bio of independent beauty pros and beauty creators. Clients book your services online, and you choose per service whether they pay on arrival, pay a deposit or pay in full upfront. You can record cash or card paid at the studio. Selling courses, digital products and coaching on the same page is part of the upcoming Creator plan (<a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>). The Independent plan costs $29.99/month or $25/month billed yearly, with a 14-day free trial and 0% Nelsy commission (standard Stripe processing fees apply).
+          Nelsy is a booking page for the link in bio of independent beauty pros and beauty creators. Clients book your services online, and you choose per service whether they pay on arrival, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">pay a deposit</Link> or pay in full upfront. You can record cash or card paid at the studio. Selling courses, digital products and coaching on the same page is part of the upcoming Creator plan (<a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={ext}>join the waitlist</a>). The Independent plan costs $29.99/month or $25/month billed yearly, with a 14-day free trial and 0% Nelsy commission (standard Stripe processing fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> makeup artists, lash artists, nail techs and other pros who create content and also take clients in person.</p>
         <ArticleComparison

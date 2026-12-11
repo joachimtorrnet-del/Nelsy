@@ -155,7 +155,7 @@ registerArticle({
             ['Your own website', 'Full control of the design', 'More setup: checkout, delivery, tax'],
           ]}
         />
-        <p className={p}>If most of your audience comes from Instagram or TikTok, a link-in-bio page is the shortest path from a post to a purchase. We compared the main options in <Link to="/blog/best-link-in-bio-for-beauty-creators" className={a}>best link in bio for beauty creators</Link> and <Link to="/blog/stan-store-alternatives-for-beauty-creators" className={a}>Stan Store alternatives</Link>.</p>
+        <p className={p}>If most of your audience comes from Instagram or TikTok, a <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link-in-bio page</Link> is the shortest path from a post to a purchase. We compared the main options in <Link to="/blog/best-link-in-bio-for-beauty-creators" className={a}>best link in bio for beauty creators</Link> and <Link to="/blog/stan-store-alternatives-for-beauty-creators" className={a}>Stan Store alternatives</Link>.</p>
       </section>
 
       <section id="launch">

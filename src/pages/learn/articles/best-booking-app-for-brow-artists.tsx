@@ -86,7 +86,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store for independent beauty pros. You set the payment mode per service: pay on arrival for a shape or tint, a deposit for lamination, full payment upfront for microblading if you prefer. You can record cash or card paid at the studio, and sell a brow mapping course or aftercare guide on the same page. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> and link-in-bio store for independent beauty pros. You set the payment mode per service: pay on arrival for a shape or tint, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">a deposit</Link> for lamination, full payment upfront for microblading if you prefer. You can record cash or card paid at the studio, and sell a brow mapping course or aftercare guide on the same page. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> solo brow artists booked from Instagram who mix quick services and PMU.</p>
         <ArticleComparison
@@ -108,7 +108,7 @@ registerArticle({
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">3. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius combines a custom booking website, built-in deposits, no-show policies and a card reader. Standard is $24/month billed annually ($28 monthly). Gold ($48/$56) adds forms and waivers and an automated waitlist. 14-day trial.
+          GlossGenius combines a custom booking website, built-in deposits, <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link> and a card reader. Standard is $24/month billed annually ($28 monthly). Gold ($48/$56) adds forms and waivers and an automated waitlist. 14-day trial.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US brow studios that take most payments by card in person.</p>
       </section>
@@ -141,6 +141,9 @@ registerArticle({
         <ArticleTip>Write your deposit and patch-test policy first, then pick the app that can apply it service by service. Our <Link to="/tools/nail-tech-cancellation-policy-generator" className={ext}>cancellation policy generator</Link> works for brow services too.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">
           Try a Nelsy booking page in the <Link to="/demo" className={ext}>live demo</Link>.
+        </p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha</Link>, <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link> and <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy</Link>, with prices quoted from each vendor's own page.
         </p>
       </section>
     </div>

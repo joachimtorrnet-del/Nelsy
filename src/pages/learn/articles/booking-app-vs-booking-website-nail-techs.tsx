@@ -36,7 +36,7 @@ registerArticle({
       <section id="what-each-is">
         <h2 className="font-serif text-2xl font-bold mb-4">What each option is</h2>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>A booking app</strong> is software (typically a platform like Fresha, Booksy, Nelsy, GlossGenius) that gives you a shareable booking page where clients can see your services, availability, and prices, and book directly. Many also include marketplace discovery.</p>
-        <p className="text-gray-700 leading-relaxed"><strong>A booking website</strong> is a custom website you build and host yourself (Squarespace, Wix, WordPress, etc.) that includes a booking function, either through the website platform's native scheduling tool or embedded from a third-party booking app.</p>
+        <p className="text-gray-700 leading-relaxed"><strong>A booking website</strong> is a custom website you build and host yourself (Squarespace, Wix, WordPress, etc.) that includes a booking function, either through the website platform's native <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">scheduling tool</Link> or embedded from a third-party <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">booking app</Link>.</p>
       </section>
 
       <section id="booking-app-pros">
@@ -92,7 +92,7 @@ registerArticle({
             ['Salon or multi-tech', 'Booking app (Fresha/Booksy handle multi-staff); website for brand'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">For building a nail tech website: <Link to="/blog/how-to-build-nail-tech-website" className="underline text-[#F52B8C]">how to build a nail tech website</Link>. For choosing the right booking app: <Link to="/blog/how-to-choose-booking-app-nail-business" className="underline text-[#F52B8C]">how to choose a booking app for your nail business</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">For building a <Link to="/nail-tech-website" className="underline text-[#F52B8C]">nail tech website</Link>: <Link to="/blog/how-to-build-nail-tech-website" className="underline text-[#F52B8C]">how to build a nail tech website</Link>. For choosing the right booking app: <Link to="/blog/how-to-choose-booking-app-nail-business" className="underline text-[#F52B8C]">how to choose a booking app for your nail business</Link>.</p>
       </section>
     </div>
   ),

@@ -64,7 +64,7 @@ registerArticle({
 
       <section id="reminder-strategy">
         <h2 className="font-serif text-2xl font-bold mb-4">The reminder strategy</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">For clients who don\'t rebook on the day, a timed reminder message recaptures many of them:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">For clients who don\'t rebook on the day, a timed <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">reminder message</Link> recaptures many of them:</p>
         <ArticleTable
           headers={['Timing', 'Message focus', 'Example']}
           rows={[
@@ -73,7 +73,7 @@ registerArticle({
             ['End of calendar month', 'Monthly availability post on Stories', '"[Month] bookings are now open: link in bio. These fill fast!"'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">Automating this via your booking platform's follow-up messages removes the manual effort. Most booking platforms that offer client messaging support timed post-appointment messages.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Automating this via your <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking platform</Link>'s follow-up messages removes the manual effort. Most booking platforms that offer client messaging support timed post-appointment messages.</p>
       </section>
 
       <section id="booking-platform">
@@ -85,7 +85,7 @@ registerArticle({
           <li><strong>Easy rebooking link:</strong> A direct link to book again (ideally the same service) that you can send in 1 tap</li>
           <li><strong>Calendar visibility:</strong> A clear view of upcoming availability so you can confidently offer specific slots at the end of an appointment</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">Nelsy includes client history, appointment tracking, and a direct rebooking link: <Link to="/" className="underline text-[#F52B8C]">start free →</Link></p>
+        <p className="text-gray-700 leading-relaxed">Nelsy includes <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client history</Link>, appointment tracking, and a direct rebooking link: <Link to="/" className="underline text-[#F52B8C]">start free →</Link></p>
       </section>
 
       <section id="handling-not-sure">

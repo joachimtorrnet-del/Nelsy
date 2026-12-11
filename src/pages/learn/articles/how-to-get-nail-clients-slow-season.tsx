@@ -98,7 +98,7 @@ registerArticle({
 
       <section id="use-the-time">
         <h2 className="font-serif text-2xl font-bold mb-4">What to do with the quieter time</h2>
-        <p className="text-gray-700 leading-relaxed">Slow season is genuinely useful time. Organise your client database, audit your Google Business Profile, update your pricing page, photograph your portfolio properly, do a product review and restock, and plan your content calendar for the next 3 months. A nail tech who uses January productively enters spring better prepared than one who just waits for it to get busy again.</p>
+        <p className="text-gray-700 leading-relaxed">Slow season is genuinely useful time. Organise your <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client database</Link>, audit your Google Business Profile, update your pricing page, photograph your portfolio properly, do a product review and restock, and plan your content calendar for the next 3 months. A nail tech who uses January productively enters spring better prepared than one who just waits for it to get busy again.</p>
       </section>
     </div>
   ),

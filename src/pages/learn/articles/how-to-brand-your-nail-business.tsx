@@ -53,7 +53,7 @@ registerArticle({
       <section id="what-branding-is">
         <h2 className="font-serif text-2xl font-bold mb-4">What branding actually is</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Branding is everything a potential client notices about your business before they meet you: your Instagram aesthetic, your name, how you write captions, what your booking confirmation says, and the atmosphere when they arrive.</p>
-        <p className="text-gray-700 leading-relaxed">A nail brand isn&apos;t just a logo. It is an impression, and it builds up: a client who sees you as professional and reliable before booking is more likely to book, pay a deposit without hesitation, and come back.</p>
+        <p className="text-gray-700 leading-relaxed">A nail brand isn&apos;t just a logo. It is an impression, and it builds up: a client who sees you as professional and reliable before booking is more likely to book, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">pay a deposit</Link> without hesitation, and come back.</p>
       </section>
 
       <section id="positioning">
@@ -77,7 +77,7 @@ registerArticle({
 
       <section id="visual-identity">
         <h2 className="font-serif text-2xl font-bold mb-4">Visual identity</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">For a nail tech, visual identity is mostly your Instagram and booking page. The core elements:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">For a nail tech, visual identity is mostly your Instagram and <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link>. The core elements:</p>
         <ul className="list-disc list-inside space-y-3 text-gray-700">
           <li><strong>Colour palette:</strong> 2 to 3 colours across your Highlight covers, graphics and booking page. Soft pinks and cream feel minimal and premium; deep jewel tones feel dramatic; black and white feels editorial.</li>
           <li><strong>Photography style:</strong> the same lighting, background and framing every time. Your nail styles can vary while the photos still look cohesive.</li>

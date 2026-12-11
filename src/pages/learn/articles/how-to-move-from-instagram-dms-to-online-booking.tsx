@@ -52,7 +52,7 @@ registerArticle({
 
       <section id="setup">
         <h2 className="font-serif text-2xl font-bold mb-4">Setting up your booking page</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Your booking page is the thing that needs to do the work your DMs were doing: show your services, let clients pick a time, and collect their deposit. The key is making it feel like you, not a generic system.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Your <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> is the thing that needs to do the work your DMs were doing: show your services, let clients pick a time, and collect their deposit. The key is making it feel like you, not a generic system.</p>
         <ArticleSteps steps={[
           { title: 'Choose a platform and create an account', body: 'Start with Nelsy, Fresha, or another nail-tech-focused platform. Most offer a free trial without a credit card requirement.' },
           { title: 'Set up your service menu', body: 'Add every service you offer with accurate prices, durations, and descriptions. If you do nail art, add it as an add-on to base services rather than a separate service: this gives clients accurate time estimates.' },
@@ -92,7 +92,7 @@ registerArticle({
         <ArticleCallout variant="info" title="DM redirect script">
           "Hey! The best way to book is through my online booking page: you can see all my availability and secure your spot with a deposit in one go. Link in bio 🙂"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">After 2–3 weeks of consistent redirects, the habit shifts and most clients will go directly to the booking page without DM-ing first. For more reminder message templates: <Link to="/tools/nail-tech-appointment-reminder-templates" className="underline text-[#F52B8C]">free appointment reminder templates</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">After 2–3 weeks of consistent redirects, the habit shifts and most clients will go directly to the booking page without DM-ing first. For more <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">reminder message</Link> templates: <Link to="/tools/nail-tech-appointment-reminder-templates" className="underline text-[#F52B8C]">free appointment reminder templates</Link>.</p>
       </section>
 
       <section id="troubleshooting">

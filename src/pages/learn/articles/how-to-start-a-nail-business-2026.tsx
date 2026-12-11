@@ -78,7 +78,7 @@ registerArticle({
 
       <section id="booking">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 5: Booking and admin</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Set up your booking system before you announce your first availability. A booking page with deposit collection, automatic reminders, and a shareable link saves hours of admin per week and dramatically reduces no-shows.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Set up your <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking system</Link> before you announce your first availability. A booking page with deposit collection, <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">automatic reminders</Link>, and a shareable link saves hours of admin per week and dramatically <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">reduces no-shows</Link>.</p>
         <ArticleCallout variant="info" title="Set up booking before marketing">
           It's tempting to start posting on Instagram before your booking system is ready. Don't. If someone finds you and wants to book but there's no clear way to do it, you lose them. Set up booking first.
         </ArticleCallout>

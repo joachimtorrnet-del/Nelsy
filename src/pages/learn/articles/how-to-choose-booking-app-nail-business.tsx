@@ -96,7 +96,7 @@ registerArticle({
 
       <section id="switching">
         <h2 className="font-serif text-2xl font-bold mb-4">Switching from one platform to another</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Switching booking apps is common: most nail techs try 2–3 before settling. The main tasks when switching:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Switching <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">booking apps</Link> is common: most nail techs try 2–3 before settling. The main tasks when switching:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Export your client list from the old platform before cancelling</li>
           <li>Update your Instagram bio link, any website booking links, and any saved DM templates you use</li>

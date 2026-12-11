@@ -119,7 +119,7 @@ registerArticle({
       <section id="beacons">
         <h2 className="font-serif text-2xl font-bold mb-4">4. Beacons</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Beacons is positioned as a link in bio with a storefront, a media kit and brand deal tools, plus an AI assistant called Beam and Smart Reply for DMs. Beacons does not show its prices on a public page we could check; see its site for current plans. Check course limits and the seller fee on the plan you would use.
+          Beacons is positioned as a <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link> with a storefront, a media kit and brand deal tools, plus an AI assistant called Beam and Smart Reply for DMs. Beacons does not show its prices on a public page we could check; see its site for current plans. Check course limits and the seller fee on the plan you would use.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> creators who also need a media kit for brand deals.</p>
       </section>

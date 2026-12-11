@@ -63,7 +63,7 @@ registerArticle({
       <section id="unclear-booking">
         <h2 className="font-serif text-2xl font-bold mb-4">No clear path to booking</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Many nail tech profiles are beautiful to look at but provide no clear instruction on how to book. Potential clients have to figure it out themselves, and many won't bother.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed">The fix is simple: be explicit. Your bio should contain the words "Book via link below" or equivalent. Your posts should end with "Book via link in bio." Your Stories should link directly to your booking page.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">The fix is simple: be explicit. Your bio should contain the words "Book via link below" or equivalent. Your posts should end with "Book via <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link>." Your Stories should link directly to your <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link>.</p>
         <ArticleTip>Test your own profile as if you know nothing about you. Open it on your phone, pretend you're a client. How quickly can you figure out how to book? If it takes more than 10 seconds, something's missing.</ArticleTip>
       </section>
 

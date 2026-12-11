@@ -126,7 +126,7 @@ registerArticle({
 
       <section id="booking">
         <h2 className={h2}>4. Set up bookings in your bio</h2>
-        <p className={p}>Your audience already taps your link in bio. Put the bookings there instead of taking appointments in DMs.</p>
+        <p className={p}>Your audience already taps your <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link>. Put the bookings there instead of taking appointments in DMs.</p>
         <ArticleSteps
           steps={[
             { title: 'List your services', body: 'Name, length, price and a one-line description per service. Add a photo of the result.' },
@@ -142,7 +142,7 @@ registerArticle({
 
       <section id="policies">
         <h2 className={h2}>5. Deposits and policies</h2>
-        <p className={p}>An online audience is big, but some followers book on impulse and forget. A deposit and a clear policy protect your client days.</p>
+        <p className={p}>An online audience is big, but some followers book on impulse and forget. <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">A deposit</Link> and a clear policy protect your client days.</p>
         <ArticleChecklist
           title="Before you open bookings"
           items={[
@@ -203,7 +203,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>This is what Nelsy does today: a booking page for your link in bio with your services, prices and availability, a deposit or full payment per service, and automatic reminders, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link>, <Link to="/features/deposits" className={a}>deposits</Link> and the <Link to="/demo" className={a}>live demo</Link>.</p>
+        <p className={p}>This is what Nelsy does today: a booking page for your link in bio with your services, prices and availability, a deposit or full payment per service, and <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">automatic reminders</Link>, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link>, <Link to="/features/deposits" className={a}>deposits</Link> and the <Link to="/demo" className={a}>live demo</Link>.</p>
         <p className={p}>Selling guides and courses next to your bookings is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

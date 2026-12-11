@@ -43,7 +43,7 @@ registerArticle({
 
       <section id="the-foundation">
         <h2 className="font-serif text-2xl font-bold mb-4">The foundation: systems before marketing</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Many nail techs try to get booked out by doing more marketing before they have the right systems in place. The result: you attract clients but lose them to a poor booking experience, no-shows without deposits, or inconsistent communication.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Many nail techs try to get booked out by doing more marketing before they have the right systems in place. The result: you attract clients but lose them to a poor booking experience, <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-shows</Link> without deposits, or inconsistent communication.</p>
         <ArticleChecklist title="Systems you need before scaling marketing" items={[
           'Online booking with automatic deposit collection',
           '24-hour reminder configured and running automatically',

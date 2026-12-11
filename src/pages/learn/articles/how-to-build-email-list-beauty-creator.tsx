@@ -199,7 +199,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>If you take clients, Nelsy handles the booking side from your link in bio: services, deposits, payments and automatic reminders, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link>.</p>
+        <p className={p}>If you take clients, Nelsy handles the booking side from your link in bio: services, deposits, payments and <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">automatic reminders</Link>, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/features/bookings" className={a}>bookings</Link>.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

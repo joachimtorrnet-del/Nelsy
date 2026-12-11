@@ -80,6 +80,9 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Our take</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">For most solo nail techs, Fresha is the stronger choice: it's built for beauty, has marketplace visibility, and doesn't charge a monthly subscription. Square Appointments serves a specific use case (existing Square ecosystem, POS hardware needs) well, but that use case is narrower.</p>
         <p className="text-gray-700 leading-relaxed">For nail techs who want something built specifically for nail tech businesses: <Link to="/" className="underline text-[#F52B8C]">Nelsy →</Link>. For the full Fresha review: <Link to="/blog/should-nail-techs-use-fresha" className="underline text-[#F52B8C]">should nail techs use Fresha?</Link></p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link> and <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha</Link>, with prices quoted from each vendor's own page.
+        </p>
       </section>
     </div>
   ),

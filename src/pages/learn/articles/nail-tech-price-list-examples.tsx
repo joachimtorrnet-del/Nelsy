@@ -163,7 +163,7 @@ registerArticle({
           <li><strong>Instagram bio link:</strong> goes to the booking page where prices are listed.</li>
           <li><strong>DMs:</strong> reply with one saved message: &quot;All my prices and times are on my booking page, link in bio! 💅&quot;</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">For building a full service menu: <Link to="/blog/how-to-create-nail-service-menu" className={link}>how to create a nail service menu</Link>. For pricing methodology: <Link to="/blog/nail-tech-pricing-guide" className={link}>how to price nail services for profit</Link>.</p>
+        <p className="text-gray-700 leading-relaxed">For building a full <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">service menu</Link>: <Link to="/blog/how-to-create-nail-service-menu" className={link}>how to create a nail service menu</Link>. For pricing methodology: <Link to="/blog/nail-tech-pricing-guide" className={link}>how to price nail services for profit</Link>.</p>
       </section>
     </div>
   ),

@@ -54,7 +54,7 @@ registerArticle({
 
       <section id="service-menu">
         <h2 className="font-serif text-2xl font-bold mb-4">Your service menu</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">A good service menu answers every question a client might have before they decide to book. For each service:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">A good <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">service menu</Link> answers every question a client might have before they decide to book. For each service:</p>
         <ArticleTable
           headers={['Field', 'Example', 'Why it matters']}
           rows={[
@@ -84,7 +84,7 @@ registerArticle({
 
       <section id="location">
         <h2 className="font-serif text-2xl font-bold mb-4">Location and access info</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">You don't need to put your full address on a public booking page, especially if you work from home. What clients need to know at booking time:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">You don't need to put your full address on a public <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link>, especially if you work from home. What clients need to know at booking time:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           <li>The area or neighbourhood you're based in (e.g. "East London, E3")</li>
           <li>Whether there's parking or which tube/train station is closest</li>

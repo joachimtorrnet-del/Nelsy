@@ -143,7 +143,7 @@ registerArticle({
       <section id="deposits">
         <h2 className="font-serif text-2xl font-bold mb-4">Deposits and no-shows</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Both platforms let you take a payment upfront and charge a fee for late cancellations or no-shows. Neither sets the amount for you: you choose your own policy. Card fees from the table above apply to deposits. For how much to charge, see our guide to <Link to="/nail-tech-deposits" className={ext}>deposits for nail techs</Link>.
+          Both platforms let you take a payment upfront and charge a fee for late cancellations or <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-shows</Link>. Neither sets the amount for you: you choose your own policy. Card fees from the table above apply to deposits. For how much to charge, see our guide to <Link to="/nail-tech-deposits" className={ext}>deposits for nail techs</Link>.
         </p>
       </section>
 
@@ -162,7 +162,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">
-          Card fees are the largest line on both platforms, more than the subscription. Add marketplace fees if new clients come from either app.
+          Card fees are the largest line on both platforms, more than the subscription. Add <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">marketplace fees</Link> if new clients come from either app.
         </p>
       </section>
 

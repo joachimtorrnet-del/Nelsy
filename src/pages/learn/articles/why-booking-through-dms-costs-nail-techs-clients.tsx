@@ -74,7 +74,7 @@ registerArticle({
 
       <section id="the-no-show-problem">
         <h2 className="font-serif text-2xl font-bold mb-4">DMs and no-shows</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">DM bookings have higher no-show rates than online bookings with deposits, and the reason is straightforward. When a client books through DMs, they haven't committed anything. There's no deposit paid, no formal confirmation, and it's easy to forget or decide not to bother.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">DM bookings have higher <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show rates</Link> than online bookings with deposits, and the reason is straightforward. When a client books through DMs, they haven't committed anything. There's no deposit paid, no formal confirmation, and it's easy to forget or decide not to bother.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Online booking with automatic deposit collection changes this. A client who has paid a deposit has a financial reason to show up or cancel in advance. This doesn't eliminate no-shows but it significantly reduces them.</p>
         <ArticleTip>The deposit doesn't need to be large. Even £10–15 reduces no-shows substantially because it creates a commitment. Clients who were never going to show up won't pay a deposit, which filters them out before they waste your time.</ArticleTip>
       </section>

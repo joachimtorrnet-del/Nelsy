@@ -86,7 +86,7 @@ registerArticle({
       <section id="acuity">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Acuity Scheduling</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Acuity includes payments (via Stripe, Square, PayPal or Venmo), email reminders and custom client forms on every plan, starting at $16/month billed annually ($20 monthly). Standard ($27/$34) adds text reminders, a waitlist, packages with payment plans, memberships and gift certificates. Premium ($55/$69) adds a HIPAA Business Associate Agreement and removes Acuity branding. 7-day trial, no card required.
+          Acuity includes payments (via Stripe, Square, PayPal or Venmo), <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">email reminders</Link> and custom client forms on every plan, starting at $16/month billed annually ($20 monthly). Standard ($27/$34) adds text reminders, a waitlist, packages with payment plans, memberships and gift certificates. Premium ($55/$69) adds a HIPAA Business Associate Agreement and removes Acuity branding. 7-day trial, no card required.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> solo estheticians who want forms and packages without paying spa-software prices.</p>
         <ArticleComparison
@@ -100,7 +100,7 @@ registerArticle({
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">2. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius has a Beauty and Wellness range (Standard $24/$28, Gold $48/$56, Platinum $148/$168) and a separate Medspa and Aesthetics range from $148/month billed annually. Gold adds forms and waivers and an automated waitlist. Deposits and no-show policies are built in, with a 14-day trial.
+          GlossGenius has a Beauty and Wellness range (Standard $24/$28, Gold $48/$56, Platinum $148/$168) and a separate Medspa and Aesthetics range from $148/month billed annually. Gold adds forms and waivers and an automated waitlist. Deposits and <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link> are built in, with a 14-day trial.
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US estheticians who want a polished booking website and in-person card payments.</p>
         <ArticleComparison
@@ -136,7 +136,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy is a booking page and link-in-bio store. Each treatment can be set to pay on arrival, a deposit or full payment upfront, and you can record cash or card paid at the studio. On the same page you can sell a skincare routine guide, a course, virtual coaching or a membership. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy is a booking page and link-in-bio store. Each treatment can be set to pay on arrival, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">a deposit</Link> or full payment upfront, and you can record cash or card paid at the studio. On the same page you can sell a skincare routine guide, a course, virtual coaching or a membership. $29.99/month or $25/month billed yearly, 14-day trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> estheticians who build their client base on Instagram and sell education or digital products.</p>
         <ArticleComparison
@@ -159,6 +159,9 @@ registerArticle({
         <ArticleTip>If intake forms are a must, test the full first-visit flow in the free trial: book as a client, fill the form, and check you receive it before the appointment.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">
           See a Nelsy booking page in the <Link to="/demo" className={ext}>live demo</Link>, or compare plans on the <Link to="/pricing" className={ext}>pricing page</Link>.
+        </p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link>, <Link to="/acuity-alternative-nail-techs" className="underline text-[#F52B8C]">Acuity</Link> and <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius</Link>, with prices quoted from each vendor's own page.
         </p>
       </section>
     </div>

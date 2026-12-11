@@ -44,7 +44,7 @@ registerArticle({
 
       <section id="your-offer">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Define your offer</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">What services will you offer? Write them out with prices and durations. This is your service menu: it defines what you sell and how much time each item takes.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">What services will you offer? Write them out with prices and durations. This is your <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">service menu</Link>: it defines what you sell and how much time each item takes.</p>
         <ArticleTable
           headers={['Service', 'Price', 'Duration', 'Notes']}
           rows={[

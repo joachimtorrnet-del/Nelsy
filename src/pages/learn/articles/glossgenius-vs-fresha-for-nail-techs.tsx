@@ -83,7 +83,7 @@ registerArticle({
       <section id="new-clients">
         <h2 className="font-serif text-2xl font-bold mb-4">Fee on new clients</h2>
         <p className="text-gray-700 leading-relaxed">
-          Fresha charges a one-time fee on brand new clients who find you through the Fresha marketplace; returning clients and bookings from Instagram, Facebook or your own link are free. Its pricing page doesn&apos;t give the percentage. GlossGenius&apos;s pricing and payments pages don&apos;t mention a marketplace or a fee on new clients.
+          Fresha charges a one-time fee on brand new clients who find you through the Fresha marketplace; returning clients and <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">bookings from Instagram</Link>, Facebook or your own link are free. Its pricing page doesn&apos;t give the percentage. GlossGenius&apos;s pricing and payments pages don&apos;t mention a marketplace or a fee on new clients.
         </p>
       </section>
 
@@ -116,6 +116,9 @@ registerArticle({
           <li><strong>Choose Fresha</strong> if you&apos;re in Europe or the UK, want the lowest entry price and card fees, and want a marketplace to bring new clients.</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">Full reviews: <Link to="/blog/is-glossgenius-worth-it-nail-techs" className={ext}>Is GlossGenius worth it?</Link> and <Link to="/blog/should-nail-techs-use-fresha" className={ext}>Fresha review</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha</Link> and <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius</Link>, with prices quoted from each vendor's own page.
+        </p>
       </section>
 
       <section id="alternative">

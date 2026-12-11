@@ -104,7 +104,7 @@ registerArticle({
 
       <section id="sell">
         <h2 className="font-serif text-2xl font-bold mb-4">6. Sell it from your link in bio</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Your students find you on Instagram and TikTok, so sell where they already click: your link in bio. Keep the course next to your bookings so clients and students land on the same page, and use a checkout that delivers access automatically after payment.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Your students find you on Instagram and TikTok, so sell where they already click: your <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link>. Keep the course next to your bookings so clients and students land on the same page, and use a checkout that delivers access automatically after payment.</p>
         <p className="text-gray-700 leading-relaxed">With Nelsy you can start with bookings today: services, deposits and payments behind your link in bio, on the Independent plan ($29.99/month, 14-day free trial, 0% Nelsy commission). Selling guides and courses is part of the upcoming Creator plan; <a href="mailto:hello@getnelsy.com?subject=Creator%20waitlist" className={a}>join the waitlist</a>. See <Link to="/blog/how-to-set-up-nail-tech-link-in-bio" className={a}>how to set up your link in bio</Link>.</p>
       </section>
 

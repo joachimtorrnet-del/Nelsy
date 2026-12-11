@@ -82,7 +82,7 @@ registerArticle({
 
       <section id="setup-deposits">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 5: Configure deposits and policies</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Turn on deposit collection. This is one of the most impactful steps for reducing no-shows:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Turn on deposit collection. This is one of the most impactful steps for <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">reducing no-shows</Link>:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Set deposit amount (20–50% of service price, or a flat fee)</li>
           <li>Set your cancellation window (e.g. deposit non-refundable if cancelling within 48 hours)</li>
@@ -93,7 +93,7 @@ registerArticle({
 
       <section id="launch">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 6: Launch and share your link</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Before going live: test the full booking flow yourself as a client. Make a test booking, pay a deposit, check the confirmation and reminder. Fix anything that looks wrong.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Before going live: test the full booking flow yourself as a client. Make a test booking, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">pay a deposit</Link>, check the confirmation and reminder. Fix anything that looks wrong.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Then share your booking link:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Instagram bio link</li>

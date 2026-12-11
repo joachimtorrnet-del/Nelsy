@@ -174,7 +174,7 @@ registerArticle({
       <section id="deposits">
         <h2 className="font-serif text-2xl font-bold mb-4">5. Use deposits to protect your calendar</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          A full calendar with frequent no-shows is worse than a slightly quieter calendar with reliable clients. A deposit to hold the appointment gives clients a reason to show up or cancel properly, and filters out people who were never going to come.
+          A full calendar with frequent <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-shows</Link> is worse than a slightly quieter calendar with reliable clients. A deposit to hold the appointment gives clients a reason to show up or cancel properly, and filters out people who were never going to come.
         </p>
         <ArticleCallout variant="success" title="How much to charge as a deposit">
           A simple rule: about 25 to 30% of the service price, rounded. Example: a £60 set × 30% = £18, rounded to £20. For long appointments (full sets or nail art over 2 hours), 50% or full payment upfront is reasonable.

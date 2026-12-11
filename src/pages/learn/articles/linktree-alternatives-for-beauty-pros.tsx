@@ -62,7 +62,7 @@ registerArticle({
           Linktree is a good link list, and its Bookings link is a real step forward: Google Calendar sync, availability, buffers and free or paid sessions. But it is designed around sessions like coaching calls and consultations. Paid bookings need Pro or Premium, Linktree&apos;s help article does not mention deposits, and nothing in it covers recording what a client paid at the studio.
         </p>
         <p className="text-gray-700 leading-relaxed">
-          For a nail tech, lash artist, brow artist or hairstylist, the bio link is the front door to the appointment book. That is where a booking-first tool earns its place.
+          For a nail tech, lash artist, brow artist or hairstylist, the <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">bio link</Link> is the front door to the appointment book. That is where a booking-first tool earns its place.
         </p>
       </section>
 
@@ -95,7 +95,7 @@ registerArticle({
       <section id="nelsy">
         <h2 className="font-serif text-2xl font-bold mb-4">1. Nelsy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Nelsy replaces your link list with one page that is both a booking page and a link-in-bio store. Clients pick a service and a time; for each service you choose pay on arrival, a deposit or full payment upfront. You can record cash or card paid at the studio, and sell courses, digital products, coaching or memberships on the same page. $29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
+          Nelsy replaces your link list with one page that is both a <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> and a link-in-bio store. Clients pick a service and a time; for each service you choose pay on arrival, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">a deposit</Link> or full payment upfront. You can record cash or card paid at the studio, and sell courses, digital products, coaching or memberships on the same page. $29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission (standard Stripe fees apply).
         </p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> independent pros whose clients come from Instagram and TikTok.</p>
         <ArticleComparison
@@ -158,6 +158,9 @@ registerArticle({
         <ArticleTip>Whatever you pick, put the booking link first in your bio and mention it in your highlights, so followers never have to DM to ask for availability.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">
           See how a Nelsy booking page looks in the <Link to="/demo" className={ext}>live demo</Link>, or read <Link to="/blog/how-to-set-up-nail-tech-link-in-bio" className={ext}>how to set up a link in bio page</Link>.
+        </p>
+        <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
+          Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link>, <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha</Link> and <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy</Link>, with prices quoted from each vendor's own page.
         </p>
       </section>
     </div>

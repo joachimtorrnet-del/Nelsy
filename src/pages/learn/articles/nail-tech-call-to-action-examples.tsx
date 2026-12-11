@@ -59,7 +59,7 @@ registerArticle({
 
       <section id="enquiry-ctas">
         <h2 className="font-serif text-2xl font-bold mb-4">Enquiry and DM CTAs</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">These work when you want to qualify the client before booking or don't yet have an online booking system:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">These work when you want to qualify the client before booking or don't yet have an <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">online booking system</Link>:</p>
         <ArticleTable
           headers={['Situation', 'CTA copy']}
           rows={[
@@ -78,7 +78,7 @@ registerArticle({
           Weak: "Book via the link in my bio."<br />
           Strong: "Check my availability and book your slot in the link in my bio: slots go fast at the start of each month."
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Add context to the link in bio reference: what will they find there, why should they click now? The additional specificity converts more than the generic instruction.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Add context to the <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio</Link> reference: what will they find there, why should they click now? The additional specificity converts more than the generic instruction.</p>
         <p className="text-gray-700 mt-4 leading-relaxed">For setting up your link in bio page effectively: <Link to="/blog/how-to-set-up-nail-tech-link-in-bio" className="underline text-[#F52B8C]">how to set up a nail tech link in bio page</Link>.</p>
       </section>
 

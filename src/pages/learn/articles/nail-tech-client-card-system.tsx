@@ -89,7 +89,7 @@ registerArticle({
 
       <section id="updating-records">
         <h2 className="font-serif text-2xl font-bold mb-4">Keeping records updated</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">A client card is only useful if it's current. Build updating into your post-appointment routine:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">A <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client card</Link> is only useful if it's current. Build updating into your post-appointment routine:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>After each appointment, note the service, colour, and any issues (2 minutes maximum)</li>
           <li>At each appointment, ask "anything changed since we last spoke? Any new allergies or sensitivities?"</li>

@@ -51,7 +51,7 @@ registerArticle({
 
       <section id="before-appointment">
         <h2 className="font-serif text-2xl font-bold mb-4">Before the appointment</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">A reminder message 24–48 hours before isn't just a practical tool. It's an opportunity to build anticipation and show attentiveness:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">A <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">reminder message</Link> 24–48 hours before isn't just a practical tool. It's an opportunity to build anticipation and show attentiveness:</p>
         <ArticleCallout variant="tip" title="Reminder message tone">
           "Looking forward to seeing you tomorrow at [time]! Just a reminder to arrive with bare nails / remove any existing polish before your appointment. Let me know if anything changes 💅"
         </ArticleCallout>
