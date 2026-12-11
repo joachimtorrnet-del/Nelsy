@@ -296,8 +296,16 @@ async function writeSetupState(profileId: string, patch: SetupState): Promise<vo
   }
 }
 
+/**
+ * The three-screen guided setup (services, hours, share) shown before the dashboard to a brand-new pro.
+ * Off since 2026-12-11, founder decision: everyone lands on the dashboard right after signup, and does
+ * those steps from the "Getting started" checklist on Home. Set back to true to bring the screens back.
+ */
+export const GUIDED_SETUP_ENABLED: boolean = false;
+
 /** Show the guided setup when the pro has no service and has not been through it yet. */
-export function shouldShowSetup(input: { servicesCount: number; setup: SetupState; subscriptionStatus?: string | null }): boolean {
+export function shouldShowSetup(input: { servicesCount: number; setup: SetupState; subscriptionStatus?: string | null }, enabled: boolean = GUIDED_SETUP_ENABLED): boolean {
+  if (!enabled) return false;
   if (input.servicesCount > 0 || input.setup.completed_at) return false;
   // Paused or cancelled accounts see the reactivation panel instead.
   return ['trial', 'trialing', 'active', 'inactive'].includes(input.subscriptionStatus ?? '');

@@ -101,11 +101,13 @@ describe('progress', () => {
   });
 
   it('shows setup only to a pro with no service who has not been through it', () => {
-    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'trialing' })).toBe(true);
-    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'inactive' })).toBe(true);
-    expect(shouldShowSetup({ servicesCount: 2, setup: {}, subscriptionStatus: 'trialing' })).toBe(false);
-    expect(shouldShowSetup({ servicesCount: 0, setup: { completed_at: 'x' }, subscriptionStatus: 'trialing' })).toBe(false);
-    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'cancelled' })).toBe(false);
+    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'trialing' }, true)).toBe(true);
+    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'inactive' }, true)).toBe(true);
+    expect(shouldShowSetup({ servicesCount: 2, setup: {}, subscriptionStatus: 'trialing' }, true)).toBe(false);
+    expect(shouldShowSetup({ servicesCount: 0, setup: { completed_at: 'x' }, subscriptionStatus: 'trialing' }, true)).toBe(false);
+    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'cancelled' }, true)).toBe(false);
+    // Turned off by default since 2026-12-11: a brand-new pro lands on the dashboard
+    expect(shouldShowSetup({ servicesCount: 0, setup: {}, subscriptionStatus: 'trialing' })).toBe(false);
   });
 
   it('checklist: default hours do not count until confirmed', () => {
