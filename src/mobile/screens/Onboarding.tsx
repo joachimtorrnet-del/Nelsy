@@ -24,6 +24,7 @@ import { planLinksAllowed } from '../lib/storePolicy';
 import { iapPreview, loadIapOffers, previewOffers, purchaseIap, restoreIap } from '../lib/iap';
 import type { IapInterval, IapOffer } from '../lib/iap';
 import { cleanUsername } from '@/lib/username';
+import { suggestEmail } from '@/lib/emailSuggest';
 
 // Native signup, laid out like the Stan app onboarding:
 //   signup (username + email + password, account created here) → details (name + phone)
@@ -590,6 +591,16 @@ export default function Onboarding() {
             value={form.email}
             onChange={(e) => set({ email: e.target.value.trim() })}
           />
+          {suggestEmail(form.email) && (
+            <button
+              type="button"
+              onClick={() => set({ email: suggestEmail(form.email) ?? form.email })}
+              className="-mt-1 min-h-[40px] w-full px-[18px] text-left text-[14.5px] leading-[1.35]"
+              style={{ color: MUTED }}
+            >
+              Did you mean <span className="font-semibold underline underline-offset-2">{suggestEmail(form.email)}</span>?
+            </button>
+          )}
           <PasswordField value={form.password} onChange={(password) => set({ password })} invalid={errorField === 'password'} />
         </div>
         {errorBox}

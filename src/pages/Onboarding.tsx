@@ -28,6 +28,7 @@ import type { CategoryId, QuestionStep } from '@/components/onboarding/choices';
 import { ErrorBox, IntervalSwitch, PasswordField, PhoneField, SlugHint, TextLink, TrialTimeline } from '@/components/onboarding/pieces';
 import type { SlugState } from '@/components/onboarding/pieces';
 import { cleanUsername } from '@/lib/username';
+import { suggestEmail } from '@/lib/emailSuggest';
 
 // Website signup: the same screens, order, layout and (in English) wording as the app's signup
 // (src/mobile/screens/Onboarding.tsx):
@@ -936,6 +937,16 @@ export default function Onboarding() {
             onChange={(e) => set({ email: e.target.value.trim() })}
           />
           </div>
+          {!accountExists && suggestEmail(formData.email) && (
+            <button
+              type="button"
+              onClick={() => set({ email: suggestEmail(formData.email) ?? formData.email })}
+              className="-mt-1 min-h-[40px] w-full px-[18px] text-left text-[14.5px] leading-[1.35]"
+              style={{ color: MUTED }}
+            >
+              {t.details.didYouMean} <span className="font-semibold underline underline-offset-2">{suggestEmail(formData.email)}</span>?
+            </button>
+          )}
           {accountExists ? (
             <p className="px-[18px] text-center text-[13.5px] leading-[1.35]" style={{ color: MUTED }}>{t.signup.accountReady}</p>
           ) : (

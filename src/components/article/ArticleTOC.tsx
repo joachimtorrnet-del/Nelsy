@@ -122,7 +122,8 @@ export default function ArticleTOC({ sections, children }: Props) {
 
 function ShareButtons() {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== 'undefined' ? window.location.href : '';
+  // Always the public address: the prerender runs on a local host, and that host must not end up in share links
+  const url = typeof window !== 'undefined' ? `https://getnelsy.com${window.location.pathname}` : '';
   const encodedUrl = encodeURIComponent(url);
 
   function copyLink() {

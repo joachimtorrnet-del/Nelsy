@@ -51,6 +51,8 @@ export interface SignupCopy {
     phone: string;
     /** Placeholder of the phone field: she can leave it empty. */
     phoneOptional: string;
+    /** Start of "Did you mean sarah@gmail.com?", the address and the question mark follow. */
+    didYouMean: string;
     countryAria: (name: string, code: string) => string;
     search: string;
     close: string;
@@ -150,6 +152,7 @@ const en: SignupCopy = {
     fullName: 'Full Name',
     phone: 'Phone number',
     phoneOptional: 'Phone (optional)',
+    didYouMean: 'Did you mean',
     countryAria: (name, code) => `Country code ${name} ${code}`,
     search: 'Search country',
     close: 'Close',
@@ -275,6 +278,7 @@ const fr: SignupCopy = {
     fullName: 'Nom complet',
     phone: 'Numéro de téléphone',
     phoneOptional: 'Téléphone (facultatif)',
+    didYouMean: 'Vouliez-vous dire',
     countryAria: (name, code) => `Indicatif du pays ${name} ${code}`,
     search: 'Rechercher un pays',
     close: 'Fermer',
@@ -400,6 +404,7 @@ const es: SignupCopy = {
     fullName: 'Nombre completo',
     phone: 'Número de teléfono',
     phoneOptional: 'Teléfono (opcional)',
+    didYouMean: '¿Quisiste decir',
     countryAria: (name, code) => `Prefijo del país ${name} ${code}`,
     search: 'Buscar país',
     close: 'Cerrar',
@@ -525,6 +530,7 @@ const pt: SignupCopy = {
     fullName: 'Nome completo',
     phone: 'Número de telefone',
     phoneOptional: 'Telefone (opcional)',
+    didYouMean: 'Você quis dizer',
     countryAria: (name, code) => `Código do país ${name} ${code}`,
     search: 'Buscar país',
     close: 'Fechar',
@@ -650,6 +656,7 @@ const de: SignupCopy = {
     fullName: 'Vollständiger Name',
     phone: 'Telefonnummer',
     phoneOptional: 'Telefon (optional)',
+    didYouMean: 'Meintest du',
     countryAria: (name, code) => `Ländervorwahl ${name} ${code}`,
     search: 'Land suchen',
     close: 'Schließen',
