@@ -25,11 +25,14 @@ describe('getnelsy.com/app smart link', () => {
   it('sends iPhones to the App Store only where the app is available', () => {
     expect(destination({ platform: 'ios', country: 'US', src: 'bio', appAvailable: true }))
       .toBe('https://apps.apple.com/us/app/id6843351642?ct=bio&mt=8');
+    // Bio link where the app is not available: the homepage, not the bare signup form
     expect(destination({ platform: 'ios', country: 'FR', src: 'bio', appAvailable: false }))
-      .toBe('https://getnelsy.com/onboarding?plan=independent_monthly&utm_source=bio&utm_medium=app_link&utm_campaign=app_link');
+      .toBe('https://getnelsy.com/?utm_source=bio&utm_medium=app_link&utm_campaign=app_link');
+    expect(destination({ platform: 'android', country: 'DE', src: 'direct', appAvailable: false }))
+      .toBe('https://getnelsy.com/?utm_source=direct&utm_medium=app_link&utm_campaign=app_link');
   });
 
-  it('sends Android and computers to the website signup', () => {
+  it('sends Android and computers straight to signup when she asked for the link', () => {
     for (const platform of ['android', 'desktop'] as const) {
       expect(destination({ platform, country: 'US', src: 'manychat', appAvailable: true }))
         .toBe('https://getnelsy.com/onboarding?plan=independent_monthly&utm_source=manychat&utm_medium=app_link&utm_campaign=app_link');

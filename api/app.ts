@@ -3,7 +3,10 @@
 //  - iPhone / iPad, where the Nelsy app is on the App Store in the visitor's country
 //      -> the App Store page (with an App Store campaign tag, so App Store Connect shows the source)
 //  - everyone else (Android, computers, or a country where the app is not available yet)
-//      -> signup on the website (with UTM tags, so PostHog shows the source)
+//      -> the website (with UTM tags, so PostHog shows the source):
+//         the homepage for a visitor who only tapped the link in a bio, so she first sees what Nelsy
+//         is and what it costs (since 2026-12-11: half of them left the bare signup form within 5 s);
+//         straight to signup for the sources where she already asked to start (SIGNUP_SOURCES).
 //
 // Availability is read live from Apple's public lookup API, per country, and cached for a few
 // minutes. So the link sends iPhones to the website before the app is released, and switches by
@@ -23,6 +26,9 @@ declare const process: { env: Record<string, string | undefined> };
 export const APP_STORE_ID = '6843351642';
 const SITE = 'https://getnelsy.com';
 const SIGNUP_PATH = '/onboarding?plan=independent_monthly';
+// She asked for the link in a DM (manychat) or tapped "Create your own page" on a booking page
+// (studio_plg): she has decided to start, so she lands in signup. Every other source lands on the homepage.
+export const SIGNUP_SOURCES = new Set(['manychat', 'studio_plg']);
 
 export type Platform = 'ios' | 'android' | 'desktop';
 
@@ -59,7 +65,7 @@ export function destination(input: { platform: Platform; country: string; src: s
   }
   const params = new URLSearchParams({ utm_source: input.src, utm_medium: 'app_link', utm_campaign: 'app_link' });
   if (input.ref) params.set('ref', input.ref);
-  return `${SITE}${SIGNUP_PATH}&${params.toString()}`;
+  return SIGNUP_SOURCES.has(input.src) ? `${SITE}${SIGNUP_PATH}&${params.toString()}` : `${SITE}/?${params.toString()}`;
 }
 
 // Per-isolate cache: country -> { available, until }.
