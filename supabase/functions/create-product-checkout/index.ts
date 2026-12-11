@@ -5,11 +5,16 @@
 // The order is marked paid only by stripe-webhooks (payment_intent.succeeded with
 // metadata.kind === 'product_order'), or by get-product-download after it re-reads the
 // PaymentIntent from Stripe.
+//
+// Rate limit: 20 checkout starts per IP per hour, counted before any lookup. Over it: 429
+// { error: 'rate_limited', message }. A buyer starts one or two; this stops a script from piling
+// up pending orders and PaymentIntents on a pro's Stripe account.
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'npm:stripe@13.11.0'
 import { planHasFeature } from '../_shared/plans.ts'
 import { isValidEmail, minimumSmallest } from '../_shared/product-orders.ts'
+import { rateKey } from '../_shared/contacts.ts'
 
 const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY')
 if (!stripeSecretKey) throw new Error('STRIPE_SECRET_KEY is not set')
@@ -40,6 +45,25 @@ function json(body: unknown, status = 200) {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const PUBLIC_STATUSES_BLOCKED = ['inactive', 'incomplete', 'canceled', 'cancelled']
+const IP_MAX_PER_HOUR = 20
+
+// ── Per-IP rate limit (rate_limit_hit, same as waitlist / review / claim-free-resource) ──
+const TOO_MANY = { error: 'rate_limited', message: 'Too many requests. Please try again a little later.' }
+
+function clientIp(req: Request): string {
+  const fwd = req.headers.get('x-forwarded-for') ?? ''
+  return (fwd.split(',')[0] || req.headers.get('cf-connecting-ip') || req.headers.get('x-real-ip') || 'unknown').trim()
+}
+
+async function underLimit(bucket: string, windowSeconds: number, max: number): Promise<boolean> {
+  const { data, error } = await supabase.rpc('rate_limit_hit', { p_bucket: bucket, p_window_seconds: windowSeconds, p_max: max })
+  if (error) {
+    // Fail open, unlike the form endpoints: a limiter problem must not stop a sale.
+    console.error('[create-product-checkout] rate_limit_hit failed:', error.message)
+    return true
+  }
+  return data === true
+}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
@@ -56,6 +80,9 @@ serve(async (req) => {
     if (!isValidEmail(buyerEmail)) return json({ error: 'Invalid email address' }, 400)
 
     const buyerName = String(body.buyer_name ?? '').trim().slice(0, 100)
+
+    // Rate limit before any lookup (hashed key, never a raw IP)
+    if (!(await underLimit(`pco:ip:${await rateKey(clientIp(req))}`, 3600, IP_MAX_PER_HOUR))) return json(TOO_MANY, 429)
 
     // ── 2. Product: active, sellable type, has a file, has a price ───────────
     const { data: product } = await supabase

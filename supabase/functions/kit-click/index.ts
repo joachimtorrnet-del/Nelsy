@@ -7,11 +7,19 @@
 // Only items visible in public_kit_items count (active, published studio, plan with
 // the feature). record_kit_click() is SECURITY DEFINER and executable by service_role only.
 //
-// Privacy: no IP, user agent or cookie is stored. The per-visitor rate limit below keys
-// on a SHA-256 of (IP + item) kept in this isolate's memory for one minute, never persisted.
+// Two limits:
+//   - per IP, all items together: 120 requests per hour (rate_limit_hit, shared by every
+//     isolate). Over it: 429 { error: 'rate_limited', message }, nothing is looked up.
+//   - per visitor and item: 10 per minute, in this isolate's memory. Over it the visitor is
+//     still sent on, the click is just not counted.
+//
+// Privacy: no IP, user agent or cookie is stored. The per-IP bucket is a keyed hash of the IP
+// (rateKey), dropped after 2 days. The per-item key is a SHA-256 of (IP + item) kept in memory
+// for one minute, never persisted.
 // `ref` is the host of the page that sent the visitor to the studio (e.g. instagram.com).
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { rateKey } from '../_shared/contacts.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -33,6 +41,25 @@ function json(body: unknown, status = 200) {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const HOST_RE = /^[a-z0-9.-]{1,253}$/
+const IP_MAX_PER_HOUR = 120
+
+// ── Per-IP rate limit (rate_limit_hit, same as waitlist / review / claim-free-resource) ──
+const TOO_MANY = { error: 'rate_limited', message: 'Too many requests. Please try again a little later.' }
+
+function clientIp(req: Request): string {
+  const fwd = req.headers.get('x-forwarded-for') ?? ''
+  return (fwd.split(',')[0] || req.headers.get('cf-connecting-ip') || req.headers.get('x-real-ip') || 'unknown').trim()
+}
+
+async function underLimit(bucket: string, windowSeconds: number, max: number): Promise<boolean> {
+  const { data, error } = await supabase.rpc('rate_limit_hit', { p_bucket: bucket, p_window_seconds: windowSeconds, p_max: max })
+  if (error) {
+    // Fail open, unlike the form endpoints: the click is only a counter.
+    console.error('[kit-click] rate_limit_hit failed:', error.message)
+    return true
+  }
+  return data === true
+}
 
 /** Keeps only a bare lowercase host ("www.instagram.com" -> "instagram.com"). */
 function cleanHost(raw: unknown): string | null {
@@ -48,7 +75,7 @@ function cleanHost(raw: unknown): string | null {
   return HOST_RE.test(host) ? host : null
 }
 
-// ── Per-visitor rate limit (memory only) ─────────────────────────────────────
+// ── Per-visitor, per-item rate limit (memory only) ───────────────────────────
 const WINDOW_MS = 60_000
 const MAX_PER_WINDOW = 10
 const hits = new Map<string, { n: number; reset: number }>()
@@ -101,6 +128,9 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
 
   try {
+    if (req.method !== 'GET' && req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
+    if (!(await underLimit(`kc:ip:${await rateKey(clientIp(req))}`, 3600, IP_MAX_PER_HOUR))) return json(TOO_MANY, 429)
+
     if (req.method === 'GET') {
       const params = new URL(req.url).searchParams
       const url = await resolve(req, params.get('id') ?? '', params.get('ref'))
@@ -111,14 +141,10 @@ serve(async (req) => {
       })
     }
 
-    if (req.method === 'POST') {
-      const body = await req.json().catch(() => ({})) as Record<string, unknown>
-      const url = await resolve(req, typeof body.id === 'string' ? body.id : '', body.ref)
-      if (!url) return json({ error: 'not_found' }, 404)
-      return json({ url })
-    }
-
-    return json({ error: 'Method not allowed' }, 405)
+    const body = await req.json().catch(() => ({})) as Record<string, unknown>
+    const url = await resolve(req, typeof body.id === 'string' ? body.id : '', body.ref)
+    if (!url) return json({ error: 'not_found' }, 404)
+    return json({ url })
   } catch (err) {
     console.error('kit-click error', err instanceof Error ? err.message : err)
     return json({ error: 'server_error' }, 500)
