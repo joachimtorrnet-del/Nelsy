@@ -24,7 +24,7 @@ import { sendEmail, esc, row, layout } from '../_shared/email.ts'
 import { formatMoney, parseSnapshot } from '../_shared/no-show-fees.ts'
 import type { PolicySnapshot } from '../_shared/no-show-fees.ts'
 import { manageLinkHtml } from '../_shared/manage-link.ts'
-import { notifyPro, movedMessage } from '../_shared/push.ts'
+import { notifyPro, movedMessage, cancellationMessage } from '../_shared/push.ts'
 import { CHANGEABLE, MAX_CLIENT_MOVES, blockedReason as changeBlocked, canMove, cutoffHours as cutoffOf, moveCount, movesLeft } from '../_shared/manage-rules.ts'
 import type { Blocked } from '../_shared/manage-rules.ts'
 
@@ -175,14 +175,21 @@ function view(l: Loaded, now: Date) {
 }
 
 async function slotsFor(l: Loaded, date: string): Promise<string[]> {
-  const { data, error } = await supabase.rpc('get_available_slots', {
+  const args = {
     p_profile_id: l.profile.id,
     p_date: date,
     p_timezone: l.tz,
     p_duration_minutes: Number(l.booking.duration_minutes) || 30,
-  })
+  }
+  // get_move_slots ignores the booking being moved, so she can move it 30 or 60 minutes earlier or
+  // later. If that function is missing (migration not applied), fall back to the public one.
+  let { data, error } = await supabase.rpc('get_move_slots', { ...args, p_exclude_booking_id: l.booking.id })
+  if (error) ({ data, error } = await supabase.rpc('get_available_slots', args))
   if (error || !data) return []
+  // Her current time is not a move.
+  const current = new Date(String(l.booking.booking_datetime)).getTime()
   return (data as Array<{ slot_time: string }>).map((r) => r.slot_time)
+    .filter((t) => zonedToUtc(date, t, l.tz).getTime() !== current)
 }
 
 async function notify(l: Loaded, kind: 'cancelled' | 'moved', token: string, newStartIso?: string, late = false) {
@@ -233,7 +240,15 @@ async function notify(l: Loaded, kind: 'cancelled' | 'moved', token: string, new
     console.error('[manage-booking] notification emails failed', e)
   }
   // Push to the pro's phone, after the emails. notifyPro never throws and does nothing until
-  // PUSH_ENABLED is set. (A cancellation from this page sends no push today: unchanged.)
+  // PUSH_ENABLED is set.
+  if (kind === 'cancelled') {
+    await notifyPro(supabase, String(l.profile.id), cancellationMessage({
+      clientName: String(l.booking.client_name ?? ''),
+      serviceName: l.serviceName,
+      bookingDatetime: String(l.booking.booking_datetime),
+      timezone: l.tz,
+    }))
+  }
   if (kind === 'moved' && newStartIso) {
     await notifyPro(supabase, String(l.profile.id), movedMessage({
       clientName: String(l.booking.client_name ?? ''),

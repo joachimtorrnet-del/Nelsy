@@ -36,5 +36,5 @@ export async function manageUrlFor(supabase: any, bookingId: string | null | und
 /** Small centred link for client emails. Empty string when there is no link. */
 export function manageLinkHtml(url: string | null): string {
   if (!url) return ''
-  return `<div style="text-align:center;margin:0 0 20px"><a href="${url}" style="color:#111827;font-weight:600;font-size:14px;text-decoration:underline">Cancel or move this appointment</a></div>`
+  return `<div style="text-align:center;margin:0 0 20px"><a href="${url}" style="color:#111827;font-weight:600;font-size:14px;text-decoration:underline">Move or cancel this appointment</a></div>`
 }
