@@ -13,6 +13,11 @@ export interface ManagedBooking {
   status: string;
   client_first_name: string;
   can_change: boolean;
+  /** False when she cannot move it (same rules as cancelling, plus the limit). Absent on older servers: use can_change. */
+  can_move?: boolean;
+  /** Moves she still has on this booking. */
+  moves_left?: number;
+  max_moves?: number;
   blocked: ManageBlocked | null;
   cutoff_hours: number;
   has_deposit: boolean;

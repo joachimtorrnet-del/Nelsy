@@ -94,6 +94,23 @@ export function cancellationMessage(b: BookingPushInput): PushMessage {
   return { kind: 'cancellation', title: '❌ Booking cancelled', body: bookingLine(b), route: '/bookings' }
 }
 
+/**
+ * A client moved her own appointment (manage page). It is a calendar change like a new booking,
+ * so it follows the new-booking toggle: no extra setting in the app.
+ */
+export function movedMessage(b: BookingPushInput & { previousDatetime: string | null | undefined }): PushMessage {
+  const was = formatWhen(b.previousDatetime, b.timezone)
+  const now = formatWhen(b.bookingDatetime, b.timezone)
+  const who = firstName(b.clientName, 'A client')
+  const service = clip(String(b.serviceName ?? '').trim() || 'Appointment', 60)
+  return {
+    kind: 'new_booking',
+    title: '🔁 Appointment moved',
+    body: was && now ? `${who} · ${service} · from ${was} to ${now}` : bookingLine(b),
+    route: '/bookings',
+  }
+}
+
 export function productSaleMessage(p: { title: string | null | undefined; amount: number; currency: string }): PushMessage {
   return {
     kind: 'payment',

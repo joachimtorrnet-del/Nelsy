@@ -9,13 +9,24 @@
 //   - a booking with a card on file whose policy has a late-cancellation fee can still be cancelled
 //     inside the window (not moved): the page warns that the fee may be charged, and the pro decides
 //     whether to charge it (charge-booking-fee). cancelled_by is 'client' on every cancellation here.
-//   - a new time must be one of the slots get_available_slots offers; the database overlap
-//     constraint (23P01) has the last word.
+//   - a new time must be one of the slots get_available_slots offers (opening hours, blocked
+//     times, buffer, minimum notice: the same rules as a new booking); the database overlap
+//     constraint bookings_no_overlap (23P01) has the last word, so two people can never win the
+//     same time.
+//   - a move changes booking_datetime only (booking_end_datetime is generated from it). Service,
+//     extras, price, payment and any saved card stay as they are. reminder_sent_at is cleared so
+//     the reminder goes out again for the new time.
+//   - a client can move one booking MAX_CLIENT_MOVES times (bookings.client_reschedule_count).
+//     After that she can still cancel, or contact the pro.
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sendEmail, esc, row, layout } from '../_shared/email.ts'
 import { formatMoney, parseSnapshot } from '../_shared/no-show-fees.ts'
 import type { PolicySnapshot } from '../_shared/no-show-fees.ts'
+import { manageLinkHtml } from '../_shared/manage-link.ts'
+import { notifyPro, movedMessage } from '../_shared/push.ts'
+import { CHANGEABLE, MAX_CLIENT_MOVES, blockedReason as changeBlocked, canMove, cutoffHours as cutoffOf, moveCount, movesLeft } from '../_shared/manage-rules.ts'
+import type { Blocked } from '../_shared/manage-rules.ts'
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL') ?? '',
@@ -35,7 +46,6 @@ function json(body: unknown, status = 200) {
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
-const CHANGEABLE = ['confirmed', 'paid']
 
 function safeTimezone(tz: unknown): string {
   const zone = typeof tz === 'string' && tz.trim() ? tz.trim() : 'UTC'
@@ -77,6 +87,8 @@ interface Loaded {
   tz: string
   /** Policy she accepted with a saved card, when the booking has one. */
   card: { policy: PolicySnapshot; usable: boolean } | null
+  /** Times she already moved this booking. null when the column is not there yet (limit not enforced). */
+  moves: number | null
 }
 
 async function load(token: string): Promise<Loaded | null> {
@@ -108,25 +120,26 @@ async function load(token: string): Promise<Loaded | null> {
     const policy = parseSnapshot(g?.policy)
     if (g && policy) card = { policy, usable: !!g.consent_at && !!g.stripe_payment_method_id }
   } catch { /* no card */ }
-  return { booking, profile, serviceName: String(service?.name ?? 'Appointment'), tz: safeTimezone(profile.timezone), card }
+  // Read on its own so this function keeps working if it is deployed before the migration
+  // 20261211_01_client_reschedule_count.sql: without the column the limit is simply not enforced.
+  let moves: number | null = null
+  const { data: counter, error: counterErr } = await supabase
+    .from('bookings').select('client_reschedule_count').eq('id', booking.id).maybeSingle()
+  if (!counterErr && counter) moves = moveCount((counter as Record<string, unknown>).client_reschedule_count)
+  return { booking, profile, serviceName: String(service?.name ?? 'Appointment'), tz: safeTimezone(profile.timezone), card, moves }
 }
 
-type Blocked = 'disabled' | 'cancelled' | 'not_confirmed' | 'past' | 'too_late'
-
 function cutoffHours(profile: Record<string, unknown>): number {
-  const h = Number(profile.cancellation_hours)
-  return Number.isFinite(h) && h >= 0 && h <= 720 ? h : 24
+  return cutoffOf(profile.cancellation_hours)
 }
 
 function blockedReason(l: Loaded, now: Date): Blocked | null {
-  const status = String(l.booking.status)
-  if (status === 'cancelled') return 'cancelled'
-  if (!CHANGEABLE.includes(status)) return 'not_confirmed'
-  const start = new Date(String(l.booking.booking_datetime)).getTime()
-  if (start <= now.getTime()) return 'past'
-  if (l.profile.client_changes_enabled === false) return 'disabled'
-  if (start - now.getTime() < cutoffHours(l.profile) * 3600_000) return 'too_late'
-  return null
+  return changeBlocked({
+    status: l.booking.status,
+    start: l.booking.booking_datetime,
+    changesEnabled: l.profile.client_changes_enabled,
+    cancellationHours: l.profile.cancellation_hours,
+  }, now)
 }
 
 /** Inside the window, a card on file with a late-cancellation fee still lets her cancel (with a warning). */
@@ -150,6 +163,9 @@ function view(l: Loaded, now: Date) {
     status: l.booking.status,
     client_first_name: String(l.booking.client_name ?? '').trim().split(/\s+/)[0] ?? '',
     can_change: blocked === null,
+    can_move: canMove(blocked, l.moves),
+    moves_left: movesLeft(l.moves),
+    max_moves: MAX_CLIENT_MOVES,
     blocked,
     cutoff_hours: cutoffHours(l.profile),
     has_deposit: Number(l.booking.deposit_paid) > 0,
@@ -169,7 +185,7 @@ async function slotsFor(l: Loaded, date: string): Promise<string[]> {
   return (data as Array<{ slot_time: string }>).map((r) => r.slot_time)
 }
 
-async function notify(l: Loaded, kind: 'cancelled' | 'moved', newStartIso?: string, late = false) {
+async function notify(l: Loaded, kind: 'cancelled' | 'moved', token: string, newStartIso?: string, late = false) {
   try {
     const studio = String(l.profile.salon_name || l.profile.full_name || 'your beauty pro')
     const client = String(l.booking.client_name ?? 'Your client').trim() || 'Your client'
@@ -208,12 +224,24 @@ async function notify(l: Loaded, kind: 'cancelled' | 'moved', newStartIso?: stri
         'Your appointment is moved',
         `${esc(studio)} has been told.`,
         row('Service', esc(l.serviceName)) + row('Was', esc(was)) + row('Now', esc(now), true),
-        '',
+        // Same private link as in her confirmation, so this email is enough to change it again.
+        manageLinkHtml(`https://getnelsy.com/manage/${token}`),
       )))
     }
     await Promise.all(sends)
   } catch (e) {
     console.error('[manage-booking] notification emails failed', e)
+  }
+  // Push to the pro's phone, after the emails. notifyPro never throws and does nothing until
+  // PUSH_ENABLED is set. (A cancellation from this page sends no push today: unchanged.)
+  if (kind === 'moved' && newStartIso) {
+    await notifyPro(supabase, String(l.profile.id), movedMessage({
+      clientName: String(l.booking.client_name ?? ''),
+      serviceName: l.serviceName,
+      previousDatetime: String(l.booking.booking_datetime),
+      bookingDatetime: newStartIso,
+      timezone: l.tz,
+    }))
   }
 }
 
@@ -261,32 +289,46 @@ serve(async (req) => {
         // Dispute evidence: she cancelled herself, with her private link.
         await supabase.from('booking_guarantees').update({ client_cancelled_via_link_at: new Date().toISOString() }).eq('booking_id', l.booking.id)
       }
-      await notify(l, 'cancelled', undefined, lateCancel)
+      await notify(l, 'cancelled', token, undefined, lateCancel)
       const fresh = await load(token)
       return json({ ok: true, booking: fresh ? view(fresh, new Date()) : null })
     }
 
     if (action === 'reschedule') {
+      if (!canMove(blocked, l.moves)) return json({ error: 'not_allowed', blocked: 'move_limit', booking: view(l, now) }, 409)
       const date = typeof body.date === 'string' ? body.date : ''
       const time = typeof body.time === 'string' ? body.time : ''
       if (!DATE_RE.test(date) || !TIME_RE.test(time)) return json({ error: 'bad_request' }, 400)
       const offered = await slotsFor(l, date)
       if (!offered.includes(time)) return json({ error: 'slot_taken', slots: offered }, 409)
       const newStart = zonedToUtc(date, time, l.tz)
-      // The new time must respect the same cut-off as the change itself.
+      // get_available_slots already applies the pro's minimum notice; this only guards the clock.
       if (newStart.getTime() <= now.getTime()) return json({ error: 'slot_taken', slots: offered }, 409)
-      const { data: updated, error } = await supabase
+      // One guarded UPDATE: it only applies if the booking is still confirmed, still at the time
+      // she was shown, and nobody used one of her moves meanwhile (two tabs, double tap). The
+      // overlap constraint is checked by the database in the same statement.
+      let update = supabase
         .from('bookings')
-        .update({ booking_datetime: newStart.toISOString(), reminder_sent_at: null })
+        .update({
+          booking_datetime: newStart.toISOString(),
+          reminder_sent_at: null,
+          ...(l.moves === null ? {} : { client_reschedule_count: l.moves + 1 }),
+        })
         .eq('id', l.booking.id)
+        .eq('booking_datetime', String(l.booking.booking_datetime))
         .in('status', CHANGEABLE)
-        .select('id')
+      if (l.moves !== null) update = update.eq('client_reschedule_count', l.moves)
+      const { data: updated, error } = await update.select('id')
       if (error) {
         if (error.code === '23P01') return json({ error: 'slot_taken', slots: await slotsFor(l, date) }, 409)
         throw error
       }
-      if (!updated?.length) return json({ error: 'not_allowed', blocked: 'not_confirmed' }, 409)
-      await notify(l, 'moved', newStart.toISOString())
+      if (!updated?.length) {
+        // It changed under her (cancelled, or already moved from another tab): show what is true now.
+        const current = await load(token)
+        return json({ error: 'not_allowed', blocked: 'changed', booking: current ? view(current, new Date()) : null }, 409)
+      }
+      await notify(l, 'moved', token, newStart.toISOString())
       const fresh = await load(token)
       return json({ ok: true, booking: fresh ? view(fresh, new Date()) : null })
     }
