@@ -145,6 +145,8 @@ export default function ManageBooking() {
   const when = fmtWhen(booking.start, tz);
   const studioHref = booking.slug ? `/${encodeURIComponent(booking.slug)}` : null;
   const cancelled = booking.status === 'cancelled';
+  // Older servers do not send can_move: fall back to the shared rule.
+  const canMove = booking.can_move ?? booking.can_change;
 
   const blockedText: Record<string, string> = {
     too_late: `Changes close ${booking.cutoff_hours} hours before the appointment. To change it now, contact ${booking.studio} directly.`,
@@ -186,13 +188,19 @@ export default function ManageBooking() {
 
       {mode === 'view' && !cancelled && booking.can_change && (
         <div className="mt-6 space-y-3">
-          <button
-            type="button"
-            onClick={startMove}
-            className="flex h-12 w-full items-center justify-center rounded-2xl bg-[#1A1A1A] text-base font-semibold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2"
-          >
-            Move to another time
-          </button>
+          {canMove ? (
+            <button
+              type="button"
+              onClick={startMove}
+              className="flex h-12 w-full items-center justify-center rounded-2xl bg-[#1A1A1A] text-base font-semibold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1A1A] focus-visible:ring-offset-2"
+            >
+              Move to another time
+            </button>
+          ) : (
+            <p className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
+              You have already moved this appointment {booking.max_moves ?? 3} times. To move it again, contact {booking.studio} directly.
+            </p>
+          )}
           <button
             type="button"
             onClick={() => { setMode('cancel'); setError(null); }}
@@ -202,6 +210,7 @@ export default function ManageBooking() {
           </button>
           <p className="text-center text-[13px] text-gray-500">
             You can change it until {booking.cutoff_hours} hours before.
+            {canMove && booking.moves_left === 1 && ' You can move it one more time.'}
           </p>
         </div>
       )}
