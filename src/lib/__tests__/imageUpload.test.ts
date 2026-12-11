@@ -18,13 +18,13 @@ import {
 const UID = '0b6e5773-60c8-4d9f-8336-2fc55f40f2f1';
 
 describe('imageFileProblem', () => {
-  it('accepts the formats the buckets allow, up to 5 MB', () => {
+  it('accepts the formats the buckets allow, up to 8 MB', () => {
     for (const type of ['image/jpeg', 'image/png', 'image/webp', 'image/gif']) {
       expect(imageFileProblem({ size: IMAGE_MAX_BYTES, type })).toBeNull();
     }
   });
 
-  it('rejects a file over 5 MB with a message to show', () => {
+  it('rejects a file over 8 MB with a message to show', () => {
     expect(imageFileProblem({ size: IMAGE_MAX_BYTES + 1, type: 'image/jpeg' })).toBe(IMAGE_TOO_LARGE_MESSAGE);
   });
 

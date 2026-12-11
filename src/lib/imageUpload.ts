@@ -1,9 +1,9 @@
 // Rules for photos uploaded to the `images` bucket (logo, cover, service photo, gallery, collection).
 // They mirror the bucket settings and the storage policies in
-// supabase/migrations/20261211_01_storage_lockdown.sql: 5 MB, images only, and every file goes under
+// supabase/migrations/20261211_01_storage_lockdown.sql: 8 MB, images only, and every file goes under
 // a folder named after the signed-in user, which is what lets her (and only her) replace or delete it.
 
-export const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+export const IMAGE_MAX_BYTES = 8 * 1024 * 1024;
 
 const EXTENSION_BY_MIME: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -14,7 +14,7 @@ const EXTENSION_BY_MIME: Record<string, string> = {
 
 export const IMAGE_MIME_TYPES = Object.keys(EXTENSION_BY_MIME);
 
-export const IMAGE_TOO_LARGE_MESSAGE = 'This photo is over 5 MB. Pick a smaller one.';
+export const IMAGE_TOO_LARGE_MESSAGE = 'This photo is over 8 MB. Pick a smaller one.';
 export const IMAGE_WRONG_TYPE_MESSAGE = 'This file type is not supported. Use a JPG, PNG, WEBP or GIF photo.';
 export const IMAGE_SIGNED_OUT_MESSAGE = 'Your session has expired. Sign in again to upload photos.';
 

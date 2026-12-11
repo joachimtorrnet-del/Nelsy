@@ -16,7 +16,7 @@
 --   Images   Public read only. The bucket is empty and nothing in the code writes to it, so it gets
 --            no write policy at all (the service role still can).
 --   avatars  Same rules as before, declared once, for signed-in users.
---   All three: 5 MB per file, and only image/jpeg, image/png, image/webp, image/gif (every object
+--   All three: 8 MB per file, and only image/jpeg, image/png, image/webp, image/gif (every object
 --            stored today is a JPEG or a PNG; HEIC is left out because Chrome cannot display it).
 --
 -- TRANSITION, to remove later: the iPhone app 1.1 and 1.2 and any website tab opened before the new
@@ -27,7 +27,7 @@
 -- it in a new migration:
 --   DROP POLICY IF EXISTS images_legacy_path_insert ON storage.objects;
 --
--- Careful: 5 of the 88 files stored in `images` today are over 5 MB (the largest is 8.2 MB). They
+-- Careful: 5 of the 88 files stored in `images` today are over 5 MB and one is over the 8 MB limit (8.2 MB). They
 -- stay and keep displaying, the limit only applies to new uploads.
 --
 -- Rollback (puts back the policies and bucket settings as they were):
@@ -64,9 +64,9 @@
 
 BEGIN;
 
--- ── Bucket limits: 5 MB, images only ─────────────────────────────────────────
+-- ── Bucket limits: 8 MB, images only ─────────────────────────────────────────
 UPDATE storage.buckets
-   SET file_size_limit = 5242880,
+   SET file_size_limit = 8388608,
        allowed_mime_types = ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif']
  WHERE id IN ('images', 'Images', 'avatars');
 
