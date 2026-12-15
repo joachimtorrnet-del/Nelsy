@@ -28,7 +28,14 @@ export function trackServiceView(profileId: string, serviceId: string) {
 }
 
 export function trackBookingStarted(profileId: string, serviceId: string) {
-  track('booking_started', { profile_id: profileId, service_id: serviceId });
+  // How far down the page the client was when she opened a booking (0 = top, 1 = bottom): tells
+  // whether clients who scroll down to the reviews still book now that no "Book now" bar follows them.
+  let scrollDepth: number | undefined;
+  if (typeof window !== 'undefined') {
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    scrollDepth = room > 0 ? Math.round((window.scrollY / room) * 100) / 100 : 0;
+  }
+  track('booking_started', { profile_id: profileId, service_id: serviceId, scroll_depth: scrollDepth, sticky_book_bar: false });
 }
 
 /** A day picked in the booking day strip ("strip") or through the next-available shortcut. */

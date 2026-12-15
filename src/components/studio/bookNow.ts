@@ -36,10 +36,10 @@ export function bookNow(merchant: Merchant, open: (service: Service) => void, ac
 }
 
 /**
- * Space to leave under the last thing on a live page so the fixed "Book now" bar never covers it:
- * the bar is 72 px tall plus the iPhone home-indicator area, and 24 px of air above it.
+ * Space to leave under the last thing on a live page so the fixed Nelsy bar never covers it:
+ * the bar (44 px) and its 10 px margin, the iPhone home-indicator area, and 24 px of air.
  */
-export const STICKY_BOOK_CLEARANCE = 'calc(96px + env(safe-area-inset-bottom, 0px))';
+export const STICKY_BOOK_CLEARANCE = 'calc(78px + env(safe-area-inset-bottom, 0px))';
 
 /**
  * Width of a live page: one phone-sized column, centred on a wide screen. The page (Studio.tsx)

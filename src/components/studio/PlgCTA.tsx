@@ -103,3 +103,41 @@ export function PoweredByNelsy({ profileId, isPreview, color, brandColor, fontSi
     </a>
   );
 }
+
+/**
+ * The bar fixed at the bottom of every live page, like Stan's "Try 14 Days Free": the Nelsy
+ * name on the left, the free trial on the right. It goes through the smart link (iPhones to the
+ * App Store, others to signup) with the pro's id as the referral.
+ */
+export function NelsyBar({ profileId }: { profileId: string }) {
+  const viewTracked = useRef(false);
+  useEffect(() => {
+    if (viewTracked.current) return;
+    viewTracked.current = true;
+    trackPlgCtaView(profileId);
+  }, [profileId]);
+
+  return (
+    <a
+      href={`https://getnelsy.com/app?src=studio_plg&ref=${encodeURIComponent(profileId)}`}
+      target="_blank"
+      rel="noopener"
+      onClick={() => trackPlgCtaClick(profileId)}
+      data-testid="nelsy-bar"
+      style={{
+        pointerEvents: 'auto',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+        height: 44, padding: '0 16px 0 10px', borderRadius: 999,
+        backgroundColor: '#FFFFFF', color: '#1A1A1A', textDecoration: 'none',
+        boxShadow: '0 4px 18px rgba(0,0,0,0.14)', border: '1px solid rgba(0,0,0,0.05)',
+        fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+      }}
+    >
+      <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <img src="/favicon.svg" alt="" width={24} height={24} style={{ borderRadius: 7, display: 'block' }} />
+        <span style={{ fontSize: 16, fontWeight: 800, letterSpacing: '-0.02em' }}>Nelsy</span>
+      </span>
+      <span style={{ fontSize: 14, fontWeight: 700, color: '#D6246E' }}>Try 14 days free</span>
+    </a>
+  );
+}
