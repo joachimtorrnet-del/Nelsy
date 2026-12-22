@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://www.setmore.com/pricing';
 const SOURCE_LABEL = 'setmore.com/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Setmore Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'Setmore\'s free plan suits many nail techs, but deposits are on Pro. Compare Setmore and Nelsy on price, deposits, reminders, branding and the booking page.';
+const TITLE = 'Setmore Alternative for Nail Techs: Nelsy vs Setmore (2026)';
+const DESCRIPTION = `Nelsy vs Setmore for nail techs: Setmore has a $0 plan but deposits are on Pro. Nelsy is $${PLANS.independent.monthly} a month, deposits included. Reminders and branding compared.`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -62,7 +62,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Setmore Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -249,8 +249,8 @@ export default function SetmoreAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              A Setmore Alternative{' '}
-              <span style={{ color: PINK }}>for Nail Techs Who Take Deposits.</span>
+              Nelsy vs Setmore:{' '}
+              <span style={{ color: PINK }}>A Setmore Alternative for Nail Techs Who Take Deposits.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">

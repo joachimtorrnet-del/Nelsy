@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://calendly.com/pricing';
 const SOURCE_LABEL = 'calendly.com/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Calendly Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'Calendly books meetings well, but a nail appointment needs a menu, prices and a deposit. Compare Calendly and Nelsy for nail techs, with official pricing.';
+const TITLE = 'Calendly Alternative for Nail Techs: Nelsy vs Calendly (2026)';
+const DESCRIPTION = `Nelsy vs Calendly for nail techs: Calendly Free has one event type and payments start at $10 a seat. Nelsy is $${PLANS.independent.monthly} a month with a menu and deposits.`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -62,7 +62,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Calendly Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -250,8 +250,8 @@ export default function CalendlyAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              A Calendly Alternative{' '}
-              <span style={{ color: PINK }}>for Nail Techs.</span>
+              Nelsy vs Calendly:{' '}
+              <span style={{ color: PINK }}>A Calendly Alternative for Nail Techs.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">

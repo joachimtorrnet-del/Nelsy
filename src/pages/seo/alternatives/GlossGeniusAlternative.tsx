@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://glossgenius.com/pricing';
 const SOURCE_LABEL = 'glossgenius.com/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'GlossGenius Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'Using GlossGenius as a solo nail tech? Compare it with Nelsy on price, deposits, card fees, reminders and booking page, with figures from the official page.';
+const TITLE = 'GlossGenius Alternative for Nail Techs: Nelsy vs GlossGenius';
+const DESCRIPTION = `Nelsy vs GlossGenius for solo nail techs: $${PLANS.independent.monthly} vs $28 a month, card fees, deposits, reminders and booking page. GlossGenius prices checked 1 Dec 2026.`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -70,7 +70,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'GlossGenius Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -280,8 +280,8 @@ export default function GlossGeniusAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              A GlossGenius Alternative{' '}
-              <span style={{ color: PINK }}>for Solo Nail Techs.</span>
+              Nelsy vs GlossGenius:{' '}
+              <span style={{ color: PINK }}>A GlossGenius Alternative for Solo Nail Techs.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">

@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://www.vagaro.com/pro/pricing';
 const SOURCE_LABEL = 'vagaro.com/pro/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Vagaro Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'Vagaro or Nelsy for an independent nail tech? See the base price, the add-ons, marketplace fees, deposits and reminders, quoted from Vagaro\'s pricing page.';
+const TITLE = 'Vagaro Alternative for Nail Techs: Nelsy vs Vagaro (2026)';
+const DESCRIPTION = `Nelsy vs Vagaro for nail techs who work alone: $${PLANS.independent.monthly} a month with no add-ons, vs £30 a month before add-ons on Vagaro's UK pricing page (Dec 2026).`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -66,7 +66,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Vagaro Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -270,8 +270,8 @@ export default function VagaroAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              A Vagaro Alternative{' '}
-              <span style={{ color: PINK }}>for Nail Techs Who Work Alone.</span>
+              Nelsy vs Vagaro:{' '}
+              <span style={{ color: PINK }}>A Vagaro Alternative for Nail Techs Who Work Alone.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">

@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://acuityscheduling.com/pricing';
 const SOURCE_LABEL = 'acuityscheduling.com/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Acuity Scheduling Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'Acuity Scheduling or Nelsy for a nail tech? Acuity is cheaper and a stronger scheduler. See prices, deposits, reminders and when a branded page matters.';
+const TITLE = 'Acuity Scheduling Alternative for Nail Techs: Nelsy vs Acuity';
+const DESCRIPTION = `Nelsy vs Acuity Scheduling for nail techs: Acuity starts at $20 a month, Nelsy is $${PLANS.independent.monthly}. Prices, deposits, reminders and when a branded page is worth it.`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -66,7 +66,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Acuity Scheduling Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -271,8 +271,8 @@ export default function AcuityAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              An Acuity Scheduling Alternative{' '}
-              <span style={{ color: PINK }}>for Nail Techs.</span>
+              Nelsy vs Acuity Scheduling:{' '}
+              <span style={{ color: PINK }}>An Acuity Scheduling Alternative for Nail Techs.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">

@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://squareup.com/us/en/appointments/pricing';
 const SOURCE_LABEL = 'squareup.com/us/en/appointments/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Square Appointments Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'Square Appointments has a $0 plan. See when it is the right call for a nail tech and when Nelsy fits better: fees, deposits, no-show rules, booking page.';
+const TITLE = 'Square Appointments Alternative for Nail Techs: Nelsy vs Square';
+const DESCRIPTION = `Nelsy vs Square Appointments for nail techs: Square Free is $0 a month, Nelsy is $${PLANS.independent.monthly} with 0% commission. Card fees, deposits and no-show rules compared.`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -66,7 +66,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Square Appointments Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -274,8 +274,8 @@ export default function SquareAppointmentsAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              A Square Appointments Alternative{' '}
-              <span style={{ color: PINK }}>for Nail Techs.</span>
+              Nelsy vs Square Appointments:{' '}
+              <span style={{ color: PINK }}>A Square Appointments Alternative for Nail Techs.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">

@@ -26,6 +26,9 @@ const CHECKED = 'checked 1 December 2026';
 
 const NELSY_PRICE = `$${PLANS.independent.monthly}/month, or $${PLANS.independent.yearly}/month billed yearly`;
 
+const TITLE = 'Fresha Alternative for Nail Techs: Nelsy vs Fresha (2026)';
+const DESCRIPTION = `Nelsy vs Fresha for nail techs: Fresha lists €14.95 a month plus a fee on new marketplace clients. Nelsy is $${PLANS.independent.monthly} a month with 0% commission.`;
+
 // One list for the page and for the structured data, so the two can never disagree.
 const FAQ: { q: string; a: string }[] = [
   {
@@ -58,8 +61,8 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Fresha Alternative for Nail Techs',
-    description: 'Comparing Fresha and Nelsy for independent nail techs: plan price, marketplace fee, card fees, reminders, branding and how to switch.',
+    name: TITLE,
+    description: DESCRIPTION,
     url: 'https://getnelsy.com/fresha-alternative-nail-techs',
     dateModified: '2026-12-01',
     isPartOf: { '@type': 'WebSite', url: 'https://getnelsy.com' },
@@ -162,8 +165,8 @@ export default function FreshaAlternative() {
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
       <SEOMeta
-        title="Fresha Alternative for Nail Techs: Fresha vs Nelsy"
-        description="Fresha vs Nelsy for independent nail techs: plan price, marketplace fee, card fees and reminders, quoted from Fresha's own pricing page, plus how to switch."
+        title={TITLE}
+        description={DESCRIPTION}
         canonical="/fresha-alternative-nail-techs"
         jsonLd={JSON_LD}
       />
@@ -191,8 +194,8 @@ export default function FreshaAlternative() {
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.05 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: 16 }}
             >
-              Looking for a Fresha Alternative?<br />
-              <span style={{ color: PINK }}>Here's Why Nail Techs Switch to Nelsy.</span>
+              Nelsy vs Fresha:<br />
+              <span style={{ color: PINK }}>A Fresha Alternative for Independent Nail Techs.</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.1 }}

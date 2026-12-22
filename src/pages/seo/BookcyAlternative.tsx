@@ -26,6 +26,9 @@ const CHECKED = 'checked 1 December 2026';
 
 const NELSY_PRICE = `$${PLANS.independent.monthly}/month, or $${PLANS.independent.yearly}/month billed yearly`;
 
+const TITLE = 'Booksy Alternative for Nail Techs: Nelsy vs Booksy (2026)';
+const DESCRIPTION = `Nelsy vs Booksy for nail techs: both list $${PLANS.independent.monthly} a month. Booksy's optional Boost takes 30% of a first visit, up to $100. Nelsy takes 0% commission.`;
+
 // One list for the page and for the structured data, so the two can never disagree.
 const FAQ: { q: string; a: string }[] = [
   {
@@ -58,8 +61,8 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Booksy Alternative for Nail Techs',
-    description: 'Comparing Booksy and Nelsy for independent nail techs: price, Boost fee, card fees, branding and how to move your booking link.',
+    name: TITLE,
+    description: DESCRIPTION,
     url: 'https://getnelsy.com/booksy-alternative-nail-techs',
     dateModified: '2026-12-01',
     isPartOf: { '@type': 'WebSite', url: 'https://getnelsy.com' },
@@ -162,8 +165,8 @@ export default function BookcyAlternative() {
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
       <SEOMeta
-        title="Booksy Alternative for Nail Techs: Booksy vs Nelsy"
-        description="Booksy vs Nelsy for independent nail techs: monthly price, Boost fee, card fees and branding, with figures from Booksy's own pricing page, and how to switch."
+        title={TITLE}
+        description={DESCRIPTION}
         canonical="/booksy-alternative-nail-techs"
         jsonLd={JSON_LD}
       />
@@ -191,8 +194,8 @@ export default function BookcyAlternative() {
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.05 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: 16 }}
             >
-              The Booksy Alternative<br />
-              <span style={{ color: PINK }}>Built for Independent Nail Techs.</span>
+              Nelsy vs Booksy:<br />
+              <span style={{ color: PINK }}>The Booksy Alternative for Independent Nail Techs.</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.1 }}

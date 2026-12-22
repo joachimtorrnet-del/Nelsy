@@ -20,8 +20,8 @@ const SOURCE_URL = 'https://www.styleseat.com/pro';
 const SOURCE_LABEL = 'styleseat.com/pro';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'StyleSeat Alternative for Nail Techs | Nelsy';
-const DESCRIPTION = 'StyleSeat finds you clients and charges growth fees for it. If your own Instagram fills your books, compare it with Nelsy: flat price and 0% commission.';
+const TITLE = 'StyleSeat Alternative for Nail Techs: Nelsy vs StyleSeat';
+const DESCRIPTION = `Nelsy vs StyleSeat for nail techs: StyleSeat lists $19 a month plus growth fees, Nelsy is $${PLANS.independent.monthly} flat with 0% commission. For pros with their own audience.`;
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -62,7 +62,7 @@ const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'StyleSeat Alternative for Nail Techs',
+    name: TITLE,
     description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
@@ -251,8 +251,8 @@ export default function StyleSeatAlternative() {
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
               style={{ fontSize: 'clamp(1.9rem, 5.5vw, 3rem)', fontWeight: 900, color: '#0D0D0D', lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 16 }}>
-              A StyleSeat Alternative{' '}
-              <span style={{ color: PINK }}>for Nail Techs With Their Own Audience.</span>
+              Nelsy vs StyleSeat:{' '}
+              <span style={{ color: PINK }}>A StyleSeat Alternative for Nail Techs With Their Own Audience.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
               className="text-base sm:text-lg text-gray-500 leading-relaxed">
