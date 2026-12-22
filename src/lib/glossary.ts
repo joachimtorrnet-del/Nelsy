@@ -10,6 +10,10 @@ export type GlossaryTerm = {
   term: string;
   /** One quotable sentence. */
   short: string;
+  /** Page title in search results. Default: "<term>: Definition for Beauty Pros". */
+  seoTitle?: string;
+  /** Meta description in search results. Default: `short`. */
+  seoDescription?: string;
   /** 2 to 4 short paragraphs. */
   body: string[];
   /** Existing pages only: /blog/<article>, /tools/<tool> or site pages. */
@@ -22,6 +26,8 @@ const terms: GlossaryTerm[] = [
   {
     slug: 'nail-retention',
     term: 'Nail retention',
+    seoTitle: 'Nail Retention: What It Means + the 4 Prep Steps Behind It',
+    seoDescription: 'Nail retention is how long gel or enhancements stay on without lifting, chipping or popping off. It depends mostly on 4 prep steps. See which ones.',
     short: 'Nail retention is how long a manicure, gel or set of enhancements stays intact on the natural nail without lifting, chipping or popping off.',
     body: [
       'Retention is the word nail techs use for wear time. Good retention means the client comes back for an infill or removal at the planned date, not early for a repair.',

@@ -25,7 +25,7 @@ export default function GlossaryTermPage() {
   const index = GLOSSARY.findIndex((t) => t.slug === term.slug);
   const prev = GLOSSARY[(index - 1 + GLOSSARY.length) % GLOSSARY.length];
   const next = GLOSSARY[(index + 1) % GLOSSARY.length];
-  const description = term.short.length > 160 ? `${term.short.slice(0, 156).replace(/\s+\S*$/, '')}...` : term.short;
+  const description = term.seoDescription ?? (term.short.length > 160 ? `${term.short.slice(0, 156).replace(/\s+\S*$/, '')}...` : term.short);
 
   const jsonLd = [
     {
@@ -49,7 +49,7 @@ export default function GlossaryTermPage() {
 
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
-      <SEOMeta title={`${term.term}: Definition for Beauty Pros`} description={description} canonical={`/glossary/${term.slug}`} jsonLd={jsonLd} />
+      <SEOMeta title={term.seoTitle ?? `${term.term}: Definition for Beauty Pros`} description={description} canonical={`/glossary/${term.slug}`} jsonLd={jsonLd} />
       <SiteNav />
       <div style={{ paddingTop: 56 }}>
         <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Glossary', href: '/glossary' }, { label: term.term }]} />

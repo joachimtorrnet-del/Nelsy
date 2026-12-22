@@ -51,12 +51,14 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
+const DESCRIPTION = "Nail techs take cards 2 ways: a deposit or full price online at booking, or a card reader at the studio. What Stripe is, the fees, Nelsy's 0% commission.";
+
 const JSON_LD = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'How to Take Card Payments as a Nail Tech',
-    description: 'Paying online at booking or paying at the studio, what Stripe is, where the money goes and which fees apply, explained for independent nail techs.',
+    description: DESCRIPTION,
     url: `https://getnelsy.com${ROUTE}`,
     datePublished: '2026-12-01',
     dateModified: '2026-12-01',
@@ -185,8 +187,8 @@ export default function CardPaymentsNailTechs() {
   return (
     <div className="font-sans min-h-screen bg-white antialiased">
       <SEOMeta
-        title="How to Take Card Payments as a Nail Tech"
-        description="How nail techs take card payments: a deposit or full price online at booking, or card at the studio. What Stripe is, where the money goes, which fees apply."
+        title="How to Take Card Payments as a Nail Tech: 2 Ways + Fees"
+        description={DESCRIPTION}
         canonical={ROUTE}
         ogType="article"
         jsonLd={JSON_LD}

@@ -109,8 +109,8 @@ export default function UsernameGenerator() {
     <ToolPage
       slug="username-generator"
       name="Link-in-Bio Username Generator"
-      seoTitle="Username Generator for Beauty Pros: Instagram and TikTok"
-      seoDescription="Free username generator for nail techs, lash artists and beauty pros: handle ideas from your name and craft that follow Instagram and TikTok rules."
+      seoTitle="Free Username Generator for Beauty Pros: 30 Handle Ideas"
+      seoDescription="Free username generator for nail techs, lash techs and beauty pros: up to 30 handle ideas that fit Instagram's 30-character limit and TikTok's 24."
       h1="Username Generator for Beauty Pros"
       intro="Get Instagram and TikTok handle ideas from your name or brand and what you do. Every suggestion is lowercase, uses only letters, numbers, periods and underscores, and fits Instagram's 30-character limit."
       calculator={calculator}
