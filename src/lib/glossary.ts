@@ -204,7 +204,7 @@ const terms: GlossaryTerm[] = [
       { label: 'No-show cost calculator', href: '/tools/no-show-cost-calculator' },
       { label: 'How to handle nail client no-shows', href: '/blog/how-to-handle-nail-client-no-shows' },
       { label: 'Nail tech no-show policy examples', href: '/blog/nail-tech-no-show-policy-examples' },
-      { label: 'Reduce no-shows', href: '/use-cases/reduce-no-shows' },
+      { label: 'No-show protection for nail techs', href: '/no-show-protection-for-nail-techs' },
     ],
   },
   {

@@ -4,6 +4,10 @@ Written 2026-12-22 for task S3 of `docs/audits/2026-12-11-seo-geo-audit.md`. Reg
 `node scripts/lib/in-text-links.mjs --all`. A link counts when it sits inside the article body, in a paragraph,
 list item or callout that holds real words besides the link (footer, template boxes and bare link lists do not count).
 
+Update 2026-12-22: three articles listed below were merged away afterwards (`best-tools-running-nail-business`,
+`booking-app-vs-booking-website-nail-techs`, `how-to-set-up-online-booking-nail-business`), so the counts here are
+the ones before those merges. Every commercial page still has at least 5; rerun the command above for today's numbers.
+
 ## Counts
 
 | | Before this pass | After |

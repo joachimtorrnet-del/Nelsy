@@ -164,8 +164,6 @@ const STATIC_SEO_ROUTES = [
   { path: '/use-cases/nail-techs', priority: '0.9', changefreq: 'monthly', lastmod: '2026-11-27' },
   { path: '/use-cases/nail-salons', priority: '0.9', changefreq: 'monthly', lastmod: '2026-11-27' },
   { path: '/use-cases/lash-techs', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-23' },
-  { path: '/use-cases/reduce-no-shows', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-23' },
-  { path: '/use-cases/turn-followers-into-bookings', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/demo', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-24' },
   { path: '/contact', priority: '0.4', changefreq: 'yearly', lastmod: '2026-11-24' },
   { path: '/privacy', priority: '0.2', changefreq: 'yearly', lastmod: '2026-12-05' },

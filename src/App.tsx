@@ -73,8 +73,6 @@ const BeautyCreatorsPage = lazyPage(() => import('./pages/use-cases/BeautyCreato
 const IndependentBeautyProsPage = lazyPage(() => import('./pages/use-cases/IndependentBeautyPros'));
 const NailSalonsPage = lazyPage(() => import('./pages/use-cases/NailSalons'));
 const LashTechsPage = lazyPage(() => import('./pages/use-cases/LashTechs'));
-const ReduceNoShowsPage = lazyPage(() => import('./pages/use-cases/ReduceNoShows'));
-const TurnFollowersPage = lazyPage(() => import('./pages/use-cases/TurnFollowersIntoBookings'));
 
 // App routes
 const OfferEditor = lazyPage(() => import('./pages/dashboard/OfferEditor'));
@@ -241,8 +239,6 @@ const ROUTES = (
     <Route path="/use-cases/independent-beauty-pros" element={<IndependentBeautyProsPage />} />
     <Route path="/use-cases/nail-salons" element={<NailSalonsPage />} />
     <Route path="/use-cases/lash-techs" element={<LashTechsPage />} />
-    <Route path="/use-cases/reduce-no-shows" element={<ReduceNoShowsPage />} />
-    <Route path="/use-cases/turn-followers-into-bookings" element={<TurnFollowersPage />} />
 
     {/* ── Blog / editorial hub (/blog is canonical; /learn redirects) */}
     <Route path="/blog" element={<BlogIndex />} />

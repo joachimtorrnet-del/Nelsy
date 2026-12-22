@@ -67,7 +67,7 @@ registerArticle({
 
       <section id="test-process">
         <h2 className="font-serif text-2xl font-bold mb-4">How to properly test a booking platform</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Most nail techs evaluate booking platforms by looking at the admin dashboard: the calendar view, the settings pages. That's the wrong approach. Evaluate the <em>client-facing</em> experience first. Not sure you need an app at all? Start with <Link to="/blog/booking-app-vs-booking-website-nail-techs" className="underline text-[#F52B8C]">booking app vs booking website</Link>.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Most nail techs evaluate booking platforms by looking at the admin dashboard: the calendar view, the settings pages. That's the wrong approach. Evaluate the <em>client-facing</em> experience first. Not sure you need an app at all? Start with whether you need <Link to="/nail-tech-website" className="underline text-[#F52B8C]">a nail tech website or a booking page</Link>.</p>
         <ArticleSteps steps={[
           { title: 'Create a free account and set up a basic service menu', body: 'Add 2–3 real services with accurate prices and durations. Set a deposit amount. This tests how flexible the service setup is.' },
           { title: 'Send yourself the booking link', body: 'Open it on your phone as if you were a new client seeing it for the first time. How does it look? Is it clear? Can you find the services easily?' },

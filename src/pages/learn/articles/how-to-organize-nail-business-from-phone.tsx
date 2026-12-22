@@ -25,7 +25,7 @@ registerArticle({
     { id: 'communication', label: 'Client communication' },
     { id: 'systems', label: 'Systems that reduce phone admin' },
   ],
-  relatedSlugs: ['best-business-apps-nail-techs', 'best-tools-running-nail-business', 'nail-tech-expense-list', 'how-to-batch-nail-content'],
+  relatedSlugs: ['best-business-apps-nail-techs', 'nail-tech-expense-list', 'how-to-batch-nail-content'],
   faq: [
     { q: 'Should I have a separate phone for my nail business?', a: 'Most solo nail techs use their personal phone for their nail business: a second phone is rarely necessary or practical. A better approach: a separate WhatsApp Business account, a professional email address (not your personal Gmail), and organised folders/albums on your existing phone keep the business organised without needing separate hardware.' },
     { q: 'How do I stop business messages taking over my phone?', a: 'WhatsApp Business allows you to separate business messages from personal WhatsApp. For Instagram, check DMs at set times rather than having notifications on all day: constant DM notifications fragment your focus. Use your booking app to handle routine booking communication, so fewer things reach your personal DMs.' },

@@ -47,7 +47,7 @@ registerArticle({
     { id: 'nelsy', label: 'Where Nelsy fits' },
   ],
   relatedSlugs: ['how-to-make-money-as-a-beauty-creator', 'how-to-get-brand-deals-beauty-creator', 'what-to-put-in-link-in-bio-beauty-creators'],
-  relatedLinks: { tool: '/tools/instagram-engagement-calculator', pages: ['/features/link-in-bio', '/use-cases/turn-followers-into-bookings'] },
+  relatedLinks: { tool: '/tools/instagram-engagement-calculator', pages: ['/features/link-in-bio', '/instagram-booking-for-nail-techs'] },
   faq: [
     { q: 'How do beauty influencers make money on Instagram?', a: 'Mostly from what Instagram sends them to: their own services and products (appointments, guides, courses, coaching) and work with brands (sponsored posts, UGC, affiliate links and discount codes). Some also use Instagram\'s creator tools, such as subscriptions or gifts, where those are available.' },
     { q: 'How many followers do you need to make money on Instagram?', a: 'There is no fixed number for selling your own services or products: a beauty pro with a small local following can fill a calendar. Brand deals and affiliate income usually grow with audience size and engagement. Instagram\'s own monetization tools have eligibility rules that Instagram sets and changes, shown in your professional dashboard.' },
@@ -179,7 +179,7 @@ registerArticle({
 
       <section id="nelsy">
         <h2 className={h2}>Where Nelsy fits</h2>
-        <p className={p}>If bookings are your first income stream, Nelsy gives you the booking page for your link in bio: services, prices, available times and a <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">deposit at booking</Link>, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See <Link to="/use-cases/turn-followers-into-bookings" className={a}>turn followers into bookings</Link>.</p>
+        <p className={p}>If bookings are your first income stream, Nelsy gives you the booking page for your link in bio: services, prices, available times and a <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">deposit at booking</Link>, on the Independent plan ($29.99/month or $25/month billed yearly, 14-day free trial, 0% Nelsy commission; Stripe processing fees apply). See how <Link to="/instagram-booking-for-nail-techs" className={a}>Instagram booking</Link> works from your bio link.</p>
         <p className={p}>Selling guides and courses is part of the upcoming Creator plan; <a href={WAITLIST} className={a}>join the waitlist</a> to hear when it opens.</p>
       </section>
     </div>

@@ -78,7 +78,7 @@ export default function NoShowCostCalculator() {
         { label: 'How to handle nail client no-shows', href: '/blog/how-to-handle-nail-client-no-shows' },
         { label: 'Nail tech no-show policy examples', href: '/blog/nail-tech-no-show-policy-examples' },
         { label: 'How to fill last-minute nail appointments', href: '/blog/how-to-fill-last-minute-nail-appointments' },
-        { label: 'Reduce no-shows with Nelsy', href: '/use-cases/reduce-no-shows' },
+        { label: 'No-show protection for nail techs', href: '/no-show-protection-for-nail-techs' },
         { label: 'Deposit calculator', href: '/tools/deposit-calculator' },
       ]}
     >

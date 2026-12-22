@@ -322,8 +322,7 @@ export default function OnlineBookingSystemNailTechs() {
                   ))}
                 </ul>
                 <p className="text-gray-600 leading-relaxed mt-5">
-                  Ready to set it up? Follow our guide on{' '}
-                  <Link to="/blog/how-to-set-up-online-booking-nail-business" className={LINK}>how to set up online booking for your nail business</Link>, and write your rules first with the guide to a{' '}
+                  Ready to set it up? Write your rules first with the guide to a{' '}
                   <Link to="/blog/nail-tech-deposit-policy" className={LINK}>nail tech deposit policy</Link>.
                 </p>
               </motion.div>

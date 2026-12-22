@@ -41,7 +41,7 @@ registerArticle({
     { id: 'fresha', label: 'Fresha' },
     { id: 'verdict', label: 'Verdict' },
   ],
-  relatedSlugs: ['best-link-in-bio-for-beauty-creators', 'how-to-set-up-nail-tech-link-in-bio', 'how-to-move-from-instagram-dms-to-online-booking', 'booking-app-vs-booking-website-nail-techs'],
+  relatedSlugs: ['best-link-in-bio-for-beauty-creators', 'how-to-set-up-nail-tech-link-in-bio', 'how-to-move-from-instagram-dms-to-online-booking'],
   faq: [
     { q: 'Can you take bookings on Linktree?', a: 'Yes. Linktree has a Bookings link: you connect Google Calendar, set availability and offer free or paid sessions. Paid bookings are available on Pro and Premium in certain countries, and Free and Starter plans can offer free bookings. Its help article does not mention deposits.' },
     { q: 'What is the best Linktree alternative for nail techs and lash artists?', a: 'A link in bio that is also a booking page. Nelsy, GlossGenius and Square Appointments all give you a booking link to put in your Instagram bio. Nelsy also lets you set pay on arrival, a deposit or full payment per service and sell products on the same page.' },
@@ -49,7 +49,7 @@ registerArticle({
     { q: 'Should I keep Linktree and add a booking link?', a: 'You can, but each extra tap loses some clients. If most of your bio traffic is people wanting an appointment, sending them straight to a booking page is simpler.' },
   ],
   relatedFeatureSlugs: ['link-in-bio', 'bookings', 'deposits'],
-  relatedLinks: { tool: '/tools/instagram-engagement-calculator', pages: ['/features/link-in-bio', '/use-cases/turn-followers-into-bookings', '/features/bookings'] },
+  relatedLinks: { tool: '/tools/instagram-engagement-calculator', pages: ['/features/link-in-bio', '/instagram-booking-for-nail-techs', '/features/bookings'] },
   content: () => (
     <div className="space-y-12 text-[#1A1A1A]">
       <ArticleCallout variant="info" title="How we sourced these figures">

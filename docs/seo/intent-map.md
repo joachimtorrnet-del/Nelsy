@@ -3,6 +3,12 @@
 Written 2026-12-22 for task S4 of `docs/audits/2026-12-11-seo-geo-audit.md` ("One page per intent").
 
 **Status: this is a map and a proposal. Nothing has been merged, redirected, retitled or relinked.**
+
+**Update 2026-12-22 (after the owner's answer):** merges M1, M2, P1, P3 and P4 of section 4 are done
+(pages removed, permanent redirects in `vercel.json`, internal links repointed). P2
+(`/blog/how-to-create-nail-service-menu`) was declined and stays. The rest of this document describes
+the site before those five merges.
+
 The merges in section 4 need the owner's approval before any redirect. Retitles in section 3 touch
 pages that already rank, so they also need her go (the audit's "after 12-20" rule).
 
@@ -401,8 +407,9 @@ differ by craft only. Keep; the nail one links up to the beauty one.
 
 ## 4. Merges to show the owner
 
-**NOTHING HERE HAS BEEN DONE. No redirect exists for any line below. Each line needs the owner's
-yes.** Before saying yes, look at each "from" URL in Search Console (clicks and position over 3
+**Update 2026-12-22: M1, M2, P1, P3 and P4 were approved and done; P2 was declined; M3 is not done.**
+What follows is the proposal as it was shown. At that time: nothing here had been done, no redirect
+existed for any line below, and each line needed the owner's yes. Before saying yes, look at each "from" URL in Search Console (clicks and position over 3
 months): that number is missing for every line and it is the main risk.
 
 ### Recommended

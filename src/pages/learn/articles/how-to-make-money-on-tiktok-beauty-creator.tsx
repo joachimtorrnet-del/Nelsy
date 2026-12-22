@@ -48,7 +48,7 @@ registerArticle({
     { id: 'nelsy', label: 'Where Nelsy fits' },
   ],
   relatedSlugs: ['how-beauty-creators-make-money-on-instagram', 'ugc-for-beauty-brands', 'how-to-get-nail-clients-from-tiktok'],
-  relatedLinks: { tool: '/tools/creator-rate-calculator', pages: ['/features/link-in-bio', '/use-cases/turn-followers-into-bookings'] },
+  relatedLinks: { tool: '/tools/creator-rate-calculator', pages: ['/features/link-in-bio', '/instagram-booking-for-nail-techs'] },
   faq: [
     { q: 'How many followers do you need to make money on TikTok?', a: 'It depends on the method. TikTok\'s own programs, LIVE gifts and the link in bio have eligibility rules (such as age, follower count and region) that TikTok sets and updates in the app. Brand deals grow with audience size. Selling your own services, guides or coaching has no follower minimum: it depends on trust and a clear offer.' },
     { q: 'Does TikTok pay for views?', a: 'TikTok runs creator programs that pay eligible creators for qualifying videos. Which program exists in your country, the requirements and how payouts are calculated are set by TikTok and change, so check the Creator tools section of the app rather than relying on numbers you read online.' },

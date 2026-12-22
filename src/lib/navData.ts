@@ -229,8 +229,8 @@ export const USE_CASE_PERSONAS: UseCasePersona[] = [
 ];
 
 export const USE_CASE_GOALS: UseCaseGoal[] = [
-  { slug: 'turn-followers-into-bookings', title: 'Get Booked from Instagram', route: '/use-cases/turn-followers-into-bookings' },
-  { slug: 'reduce-no-shows',              title: 'Reduce No-Shows',           route: '/use-cases/reduce-no-shows' },
+  { slug: 'instagram-booking',  title: 'Get Booked from Instagram', route: '/instagram-booking-for-nail-techs' },
+  { slug: 'no-show-protection', title: 'Reduce No-Shows',           route: '/no-show-protection-for-nail-techs' },
 ];
 
 // ─── Nav helpers (header + footer) ────────────────────────────────────────────
@@ -313,5 +313,5 @@ export const NAV_MENU_FEATURE_COLUMNS: { slug: NavMenuFeature; icon: LucideIcon 
 export const featureRoute = (slug: NavMenuFeature) => FEATURES.find((f) => f.slug === slug)?.route ?? '/';
 
 /** Use cases menu: links next to the three audiences. Routes that exist (USE_CASE_GOALS, live crafts). */
-export const NAV_USE_CASE_GOALS = ['/use-cases/turn-followers-into-bookings', '/use-cases/reduce-no-shows'] as const;
+export const NAV_USE_CASE_GOALS = ['/instagram-booking-for-nail-techs', '/no-show-protection-for-nail-techs'] as const;
 export const NAV_USE_CASE_MORE = ['/use-cases/lash-techs', '/use-cases/independent-beauty-pros'] as const;

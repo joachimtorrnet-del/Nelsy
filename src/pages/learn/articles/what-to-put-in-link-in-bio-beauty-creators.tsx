@@ -46,7 +46,7 @@ registerArticle({
     { id: 'nelsy', label: 'Where Nelsy fits' },
   ],
   relatedSlugs: ['best-link-in-bio-for-beauty-creators', 'how-to-set-up-nail-tech-link-in-bio', 'how-to-build-email-list-beauty-creator'],
-  relatedLinks: { tool: '/tools/instagram-engagement-calculator', pages: ['/features/link-in-bio', '/use-cases/turn-followers-into-bookings'] },
+  relatedLinks: { tool: '/tools/instagram-engagement-calculator', pages: ['/features/link-in-bio', '/instagram-booking-for-nail-techs'] },
   faq: [
     { q: 'What should I put in my link in bio?', a: 'Your main offer first (booking, a product, a waitlist), then a free resource that collects emails, your best content or results, and a way to contact you. Keep it to about three to six links so people do not get lost.' },
     { q: 'How many links should a link in bio have?', a: 'As few as possible. Every extra link takes attention from the main one. One main button and three to five secondary links, grouped by theme, is a good starting point.' },

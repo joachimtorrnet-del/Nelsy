@@ -29,7 +29,7 @@
   "redirects": [
     {
       "source": "/use-cases/get-more-clients",
-      "destination": "/use-cases/turn-followers-into-bookings",
+      "destination": "/instagram-booking-for-nail-techs",
       "permanent": true
     },
     {
@@ -150,6 +150,46 @@
     {
       "source": "/:path+/",
       "destination": "/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-tools-running-nail-business",
+      "destination": "/blog/best-business-apps-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/best-tools-running-nail-business",
+      "destination": "/blog/best-business-apps-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/booking-app-vs-booking-website-nail-techs",
+      "destination": "/nail-tech-website",
+      "permanent": true
+    },
+    {
+      "source": "/learn/booking-app-vs-booking-website-nail-techs",
+      "destination": "/nail-tech-website",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-set-up-online-booking-nail-business",
+      "destination": "/online-booking-system-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/learn/how-to-set-up-online-booking-nail-business",
+      "destination": "/online-booking-system-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/use-cases/reduce-no-shows",
+      "destination": "/no-show-protection-for-nail-techs",
+      "permanent": true
+    },
+    {
+      "source": "/use-cases/turn-followers-into-bookings",
+      "destination": "/instagram-booking-for-nail-techs",
       "permanent": true
     },
     {

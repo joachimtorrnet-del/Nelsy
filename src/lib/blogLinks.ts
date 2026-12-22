@@ -53,19 +53,19 @@ export const PAGE_LINKS = {
   '/use-cases/beauty-creators': { label: 'Nelsy for beauty creators', desc: 'Start with bookings today; the Creator plan is on the way.' },
   '/use-cases/independent-beauty-pros': { label: 'Nelsy for independent beauty pros', desc: 'Everything a solo beauty business needs.' },
   '/use-cases/nail-salons': { label: 'Nelsy for nail salons', desc: 'Bookings and deposits today; the Salon plan for teams.' },
-  '/use-cases/reduce-no-shows': { label: 'Reduce no-shows', desc: 'Deposits, reminders and a clear policy.' },
-  '/use-cases/turn-followers-into-bookings': { label: 'Turn followers into bookings', desc: 'From Instagram to a booked appointment.' },
+  '/no-show-protection-for-nail-techs': { label: 'No-show protection', desc: 'Deposits, reminders and a clear policy.' },
+  '/instagram-booking-for-nail-techs': { label: 'Instagram booking', desc: 'From Instagram to a booked appointment.' },
 } as const;
 
 export type PagePath = keyof typeof PAGE_LINKS;
 
 /** Curated links per category: one tool beyond the core three, and feature / use-case pages. */
 export const CATEGORY_LINKS: Record<ArticleCategory, { tool: ToolPath; pages: PagePath[] }> = {
-  'get-clients':         { tool: '/tools/nail-tech-pricing-calculator', pages: ['/use-cases/turn-followers-into-bookings', '/features/bookings'] },
-  'instagram-content':   { tool: '/tools/instagram-engagement-calculator', pages: ['/use-cases/turn-followers-into-bookings', '/features/link-in-bio'] },
+  'get-clients':         { tool: '/tools/nail-tech-pricing-calculator', pages: ['/instagram-booking-for-nail-techs', '/features/bookings'] },
+  'instagram-content':   { tool: '/tools/instagram-engagement-calculator', pages: ['/instagram-booking-for-nail-techs', '/features/link-in-bio'] },
   'pricing-money':       { tool: '/tools/nail-tech-pricing-calculator', pages: ['/features/deposits', '/features/payments'] },
   'booking-software':    { tool: '/tools/nail-tech-appointment-reminder-templates', pages: ['/features/bookings', '/use-cases/nail-techs'] },
-  'policies-clients':    { tool: '/tools/nail-tech-cancellation-policy-generator', pages: ['/use-cases/reduce-no-shows', '/features/deposits'] },
+  'policies-clients':    { tool: '/tools/nail-tech-cancellation-policy-generator', pages: ['/no-show-protection-for-nail-techs', '/features/deposits'] },
   'start-your-business': { tool: '/tools/nail-tech-pricing-calculator', pages: ['/use-cases/nail-techs', '/features/bookings'] },
   'nail-education':      { tool: '/tools/nail-tech-pricing-calculator', pages: ['/use-cases/nail-techs', '/features/bookings'] },
   'nail-inspo':          { tool: '/tools/nail-tech-pricing-calculator', pages: ['/use-cases/nail-techs', '/features/link-in-bio'] },

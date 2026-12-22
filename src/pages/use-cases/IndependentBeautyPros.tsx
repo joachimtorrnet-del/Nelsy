@@ -46,7 +46,7 @@ export default function IndependentBeautyPros() {
         { q: 'Can I record cash payments?', a: 'Yes. Record cash or card payments taken at the studio so your income and client history stay complete.' },
       ]}
       relatedFeatures={['bookings', 'deposits', 'payments', 'link-in-bio', 'crm', 'analytics']}
-      relatedUseCases={['nail-techs', 'lash-techs', 'reduce-no-shows', 'beauty-creators']}
+      relatedUseCases={['nail-techs', 'lash-techs', 'no-show-protection', 'beauty-creators']}
       relatedPostSlugs={['how-to-get-more-nail-clients', 'how-much-deposit-should-nail-tech-charge', 'how-to-handle-nail-client-no-shows']}
     />
   );

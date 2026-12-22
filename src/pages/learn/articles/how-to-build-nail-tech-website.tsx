@@ -76,7 +76,7 @@ registerArticle({
             ['Custom build', 'Full flexibility; not necessary for most independent nail techs', '£500–£3,000+'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed"><Link to="/blog/booking-app-vs-booking-website-nail-techs" className="underline text-[#F52B8C]">Booking app vs booking website</Link> explains which of the two you need first.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Not sure you need a full site yet? <Link to="/nail-tech-website" className="underline text-[#F52B8C]">Do you need a nail tech website?</Link> explains when a booking page is enough.</p>
       </section>
 
       <section id="booking-integration">

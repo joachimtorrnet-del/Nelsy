@@ -62,7 +62,7 @@ const APP_PAGES = new Set([
   '/features/digital-products', '/features/coaching', '/features/memberships', '/features/gift-cards', '/features/packages',
   '/features/custom-products',
   '/use-cases/nail-techs', '/use-cases/beauty-creators', '/use-cases/independent-beauty-pros', '/use-cases/nail-salons',
-  '/use-cases/lash-techs', '/use-cases/reduce-no-shows', '/use-cases/turn-followers-into-bookings',
+  '/use-cases/lash-techs',
   '/onboarding', '/onboarding/success', '/dashboard', '/login', '/forgot-password', '/reset-password',
   '/onboarding-stripe', '/stripe/return', '/booking-confirmed',
 ]);
