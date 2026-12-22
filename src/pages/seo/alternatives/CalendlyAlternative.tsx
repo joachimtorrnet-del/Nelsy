@@ -20,7 +20,7 @@ const SOURCE_URL = 'https://calendly.com/pricing';
 const SOURCE_LABEL = 'calendly.com/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Calendly Alternative for Nail Techs: Nelsy vs Calendly (2026)';
+const TITLE = 'Calendly Alternative for Nail Techs: Nelsy vs Calendly';
 const DESCRIPTION = `Nelsy vs Calendly for nail techs: Calendly Free has one event type and payments start at $10 a seat. Nelsy is $${PLANS.independent.monthly} a month with a menu and deposits.`;
 
 const fadeUp = (delay = 0) => ({

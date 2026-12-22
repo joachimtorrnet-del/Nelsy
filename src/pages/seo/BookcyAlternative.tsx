@@ -26,7 +26,7 @@ const CHECKED = 'checked 1 December 2026';
 
 const NELSY_PRICE = `$${PLANS.independent.monthly}/month, or $${PLANS.independent.yearly}/month billed yearly`;
 
-const TITLE = 'Booksy Alternative for Nail Techs: Nelsy vs Booksy (2026)';
+const TITLE = 'Booksy Alternative for Nail Techs: Nelsy vs Booksy';
 const DESCRIPTION = `Nelsy vs Booksy for nail techs: both list $${PLANS.independent.monthly} a month. Booksy's optional Boost takes 30% of a first visit, up to $100. Nelsy takes 0% commission.`;
 
 // One list for the page and for the structured data, so the two can never disagree.

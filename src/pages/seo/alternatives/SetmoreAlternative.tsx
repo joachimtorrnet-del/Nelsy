@@ -20,7 +20,7 @@ const SOURCE_URL = 'https://www.setmore.com/pricing';
 const SOURCE_LABEL = 'setmore.com/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Setmore Alternative for Nail Techs: Nelsy vs Setmore (2026)';
+const TITLE = 'Setmore Alternative for Nail Techs: Nelsy vs Setmore';
 const DESCRIPTION = `Nelsy vs Setmore for nail techs: Setmore has a $0 plan but deposits are on Pro. Nelsy is $${PLANS.independent.monthly} a month, deposits included. Reminders and branding compared.`;
 
 const fadeUp = (delay = 0) => ({

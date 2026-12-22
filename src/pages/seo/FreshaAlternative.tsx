@@ -26,7 +26,7 @@ const CHECKED = 'checked 1 December 2026';
 
 const NELSY_PRICE = `$${PLANS.independent.monthly}/month, or $${PLANS.independent.yearly}/month billed yearly`;
 
-const TITLE = 'Fresha Alternative for Nail Techs: Nelsy vs Fresha (2026)';
+const TITLE = 'Fresha Alternative for Nail Techs: Nelsy vs Fresha';
 const DESCRIPTION = `Nelsy vs Fresha for nail techs: Fresha lists €14.95 a month plus a fee on new marketplace clients. Nelsy is $${PLANS.independent.monthly} a month with 0% commission.`;
 
 // One list for the page and for the structured data, so the two can never disagree.

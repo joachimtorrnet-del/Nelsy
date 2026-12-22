@@ -20,7 +20,7 @@ const SOURCE_URL = 'https://www.vagaro.com/pro/pricing';
 const SOURCE_LABEL = 'vagaro.com/pro/pricing';
 const CHECKED = '1 December 2026';
 
-const TITLE = 'Vagaro Alternative for Nail Techs: Nelsy vs Vagaro (2026)';
+const TITLE = 'Vagaro Alternative for Nail Techs: Nelsy vs Vagaro';
 const DESCRIPTION = `Nelsy vs Vagaro for nail techs who work alone: $${PLANS.independent.monthly} a month with no add-ons, vs £30 a month before add-ons on Vagaro's UK pricing page (Dec 2026).`;
 
 const fadeUp = (delay = 0) => ({
