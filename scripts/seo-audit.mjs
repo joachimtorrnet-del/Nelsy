@@ -8,6 +8,8 @@
  *   - prerendered page without exactly one <h1>
  *   - internal link to a route that doesn't exist
  *   - sitemap and prerendered pages out of sync
+ *   - a commercial page with fewer than 5 links from inside the text of blog articles
+ *     (counted in the article source files by scripts/lib/in-text-links.mjs)
  * Everything else is reported as a warning, with a score out of 100.
  *
  * SEO_AUDIT_STRICT=0 turns critical errors into warnings (emergency deploys).
@@ -15,6 +17,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { measureInTextLinks, MIN_IN_TEXT_LINKS, GOAL_IN_TEXT_LINKS } from './lib/in-text-links.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -119,6 +122,18 @@ for (const c of missingCovers) critical.push(`missing blog cover ${c} (run: node
 for (const r of routes) if (!sitemap.includes(r)) warnings.push(`prerendered but not in sitemap: ${r}`);
 for (const [r, n] of Object.entries(inbound)) if (n === 0 && r !== '/') warnings.push(`orphan page (no internal link): ${r}`);
 
+// In-text links: the blog holds most of the traffic, so every commercial page must be reachable from inside
+// the sentences of several articles, not only from the footer and the boxes every page shares.
+// Under MIN the build fails; between MIN and GOAL it is a warning. Full table: node scripts/lib/in-text-links.mjs --all
+const inText = measureInTextLinks(ROOT);
+for (const p of inText.commercial) {
+  const n = inText.counts[p];
+  if (n < MIN_IN_TEXT_LINKS) critical.push(`commercial page with only ${n} in-text link(s) from articles (minimum ${MIN_IN_TEXT_LINKS}): ${p}`);
+  else if (n < GOAL_IN_TEXT_LINKS) warnings.push(`commercial page with ${n} in-text links from articles (goal ${GOAL_IN_TEXT_LINKS}): ${p}`);
+}
+const proUnlinked = inText.unlinkedArticles.filter((s) => inText.articles[s].category !== 'nail-inspo');
+for (const s of proUnlinked) warnings.push(`article with no in-text link from another article: /blog/${s}`);
+
 // Collapse repeated broken links into one line each
 const collapse = (list) => {
   const counts = {};
@@ -130,6 +145,7 @@ const warn = collapse(warnings);
 
 const score = Math.max(0, Math.round(100 - crit.length * 5 - Math.min(warn.length, 100) * 0.2));
 console.log(`\n🔎 SEO audit: ${routes.length} pages · score ${score}/100 · ${crit.length} critical · ${warn.length} warnings`);
+console.log(`   in-text links: ${inText.commercial.length - inText.under(MIN_IN_TEXT_LINKS).length}/${inText.commercial.length} commercial pages with ${MIN_IN_TEXT_LINKS}+ from articles, ${inText.commercial.length - inText.under(GOAL_IN_TEXT_LINKS).length} with ${GOAL_IN_TEXT_LINKS}+ · ${inText.unlinkedArticles.length} articles with none from another article (${proUnlinked.length} outside nail inspiration)`);
 for (const c of crit) console.log(`  ❌ ${c}`);
 for (const w of warn.slice(0, 15)) console.log(`  ⚠️  ${w}`);
 if (warn.length > 15) console.log(`  … and ${warn.length - 15} more warnings`);
