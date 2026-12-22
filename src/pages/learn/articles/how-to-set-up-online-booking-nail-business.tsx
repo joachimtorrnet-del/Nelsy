@@ -44,6 +44,7 @@ registerArticle({
           <li><strong>What's your budget?</strong> All the main apps now charge monthly: Fresha from €14.95, GlossGenius from $24, Booksy from $29.99 in the US</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">Full comparison: <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Comparing specific tools? We put Nelsy next to <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius</Link>, <Link to="/setmore-alternative-nail-techs" className="underline text-[#F52B8C]">Setmore</Link> and <Link to="/acuity-alternative-nail-techs" className="underline text-[#F52B8C]">Acuity</Link> for nail techs, using each vendor's published prices.</p>
       </section>
 
       <section id="setup-profile">
@@ -89,11 +90,12 @@ registerArticle({
           <li>Add your policies to the booking page description or in the platform's policy field</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">Deposit policy guide: <Link to="/blog/nail-tech-deposit-policy" className="underline text-[#F52B8C]">nail tech deposit policy</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">With Nelsy, card deposits need Stripe to be available where you work. It is in <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">Ireland</Link>, <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link> and <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australia</Link>; in <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">South Africa</Link> clients book online and pay at the studio.</p>
       </section>
 
       <section id="launch">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 6: Launch and share your link</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Before going live: test the full booking flow yourself as a client. Make a test booking, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">pay a deposit</Link>, check the confirmation and reminder. Fix anything that looks wrong.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Before going live: test the full booking flow yourself as a client. Make a test booking, <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">pay a deposit</Link>, check the confirmation and reminder. Fix anything that looks wrong. Moving from another tool? See <Link to="/blog/how-to-switch-nail-booking-software" className="underline text-[#F52B8C]">how to switch booking software without losing clients</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Then share your booking link:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Instagram bio link</li>

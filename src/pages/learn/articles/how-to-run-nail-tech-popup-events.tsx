@@ -69,6 +69,7 @@ registerArticle({
           'Portfolio photos or iPad to show clients your work',
         ]} />
         <ArticleTip>Bring a portable ring light, even at a well-lit venue, your own light gives you consistent content for your Instagram and makes the nail colour look better to clients choosing their shade.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Decide how people will pay on the day. The options for taking cards are in <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">card payments for nail techs</Link>. If you work on the move regularly, see <Link to="/blog/best-booking-apps-mobile-nail-techs" className="underline text-[#F52B8C]">best booking apps for mobile nail techs</Link>.</p>
       </section>
 
       <section id="pricing">

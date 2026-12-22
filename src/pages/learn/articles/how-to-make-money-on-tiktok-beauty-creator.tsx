@@ -158,6 +158,7 @@ registerArticle({
           ]}
         />
         <ArticleImage src="photo-1678695692040-e9a39502c357" alt="Makeup brushes arranged on a pink and burgundy background" />
+        <p className="text-gray-700 mt-4 leading-relaxed">For the bookings part, here is how to add <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">a booking link to your TikTok bio</Link>.</p>
       </section>
 
       <section id="start">

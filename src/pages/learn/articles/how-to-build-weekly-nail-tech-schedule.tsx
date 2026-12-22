@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -54,6 +55,7 @@ registerArticle({
           <li><strong>Afternoon block:</strong> Schedule simpler or shorter appointments in the afternoon. Infills, gel polish, returning regular clients who require less consultation time</li>
           <li><strong>End of day buffer:</strong> Leave the last 15–30 minutes of each day unbooked. For cleaning, preparing for the next day, and handling any overrun</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Not sure how long each block should be? See <Link to="/blog/how-long-to-book-each-nail-service" className="underline text-[#F52B8C]">how much time to book for each nail service</Link>.</p>
       </section>
 
       <section id="booking-window">
@@ -65,6 +67,7 @@ registerArticle({
           <li>Open the next week's slots on a set day each week (e.g., every Monday) so clients know when to check for new availability: this creates a predictable release moment rather than random slot opening</li>
         </ul>
         <ArticleTip>If you're new and building a book, open more availability. If you're established and consistently full, tighten the window: this is a signal that it's time to raise prices or build a waitlist.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Whatever <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">scheduling app for nail techs</Link> you use, set these rules there, so clients only see the slots you want to work.</p>
       </section>
 
       <section id="admin-time">
@@ -75,6 +78,7 @@ registerArticle({
           <li>One morning per week of pure admin (no clients) works well for many nail techs who find admin time fragmented and inefficient when squeezed between appointments</li>
           <li>Content creation (photos, reels, social posts) is a meaningful driver of bookings for most nail businesses: treat it as a non-optional business activity, not a nice-to-have</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">If your days end up full of holes, <Link to="/blog/how-to-reduce-gaps-nail-appointments" className="underline text-[#F52B8C]">how to reduce gaps between nail appointments</Link> helps.</p>
       </section>
 
       <section id="rest">

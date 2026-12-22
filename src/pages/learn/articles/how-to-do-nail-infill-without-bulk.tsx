@@ -97,6 +97,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For builder gel application technique and specific errors: <Link to="/blog/common-builder-gel-mistakes" className="underline text-[#F52B8C]">common builder gel mistakes and how to fix them</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">When an infill is no longer the right call, see <Link to="/blog/how-to-remove-nail-extensions-without-damage" className="underline text-[#F52B8C]">how to remove nail extensions without damage</Link>.</p>
       </section>
     </div>
   ),

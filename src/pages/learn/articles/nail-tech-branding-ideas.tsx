@@ -93,6 +93,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">More bio templates: <Link to="/blog/best-instagram-bio-ideas-for-nail-techs" className="underline text-[#F52B8C]">best Instagram bio ideas for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">The link under that bio matters as much as the words: see <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">how to take bookings from Instagram</Link>.</p>
       </section>
 
       <section id="communication-details">

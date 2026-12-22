@@ -96,8 +96,7 @@ registerArticle({
       <section id="marketplace">
         <h2 className="font-serif text-2xl font-bold mb-4">Commission on new clients</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          This is the biggest difference for nail techs, because a full set can cost $60 to $120 and a percentage of that adds up quickly.
-        </p>
+          This is the biggest difference for nail techs, because a full set can cost $60 to $120 and a percentage of that adds up quickly. StyleSeat works on a similar idea, with growth fees on the clients it brings you: see our <Link to="/styleseat-alternative-nail-techs" className="underline text-[#F52B8C]">StyleSeat alternative</Link>.</p>
         <ArticleTable
           headers={['', 'Fresha marketplace', 'Booksy Boost']}
           rows={[
@@ -123,6 +122,7 @@ registerArticle({
         <p className="text-gray-700 mt-4 leading-relaxed">
           Fresha also offers Klarna at 4.99% + €0.50 and a card terminal from €7.95/month or €119 upfront. Sources: <a href="https://www.fresha.com/for-business/features/payments" rel="nofollow noopener" target="_blank" className={ext}>Fresha payments</a>, <a href="https://biz.booksy.com/features/payments" rel="nofollow noopener" target="_blank" className={ext}>Booksy payments</a>.
         </p>
+        <p className="text-gray-700 mt-4 leading-relaxed">If a card reader is your priority, see <Link to="/blog/square-vs-fresha-nail-techs" className="underline text-[#F52B8C]">Square Appointments vs Fresha</Link>.</p>
       </section>
 
       <section id="messages">
@@ -173,6 +173,7 @@ registerArticle({
           <li><strong>Pick Booksy</strong> if Booksy is the app clients use in your city, you send a lot of marketing texts, and you want one plan with no add-ons.</li>
           <li><strong>Skip both marketplaces</strong> if your bookings come from Instagram and referrals: you would pay for discovery you don&apos;t use.</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Both apps publish UK prices. For the Nelsy side in the same markets, see the <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">booking app page for UK nail techs</Link> and <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">the one for Ireland</Link>.</p>
       </section>
 
       <section id="alternative">

@@ -81,6 +81,7 @@ registerArticle({
           <li><strong>Small gift:</strong> A mini cuticle oil or nail care item. Tangible value, low cost to you</li>
           <li><strong>Loyalty program:</strong> A reward that compounds over time rather than a one-off discount</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">A loyalty reward often does the same job without cutting your price: see <Link to="/blog/nail-tech-loyalty-program-ideas" className="underline text-[#F52B8C]">nail tech loyalty program ideas</Link>.</p>
       </section>
 
       <section id="framework">

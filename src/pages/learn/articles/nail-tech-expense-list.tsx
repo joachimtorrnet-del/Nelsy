@@ -104,6 +104,7 @@ registerArticle({
           'Email marketing software',
           'Photo editing app subscriptions',
         ]} />
+        <p className="text-gray-700 mt-4 leading-relaxed">Check what each tool really costs you. Some <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">free booking apps</Link> earn on card fees or new-client fees instead of a subscription. Setmore's free plan, for example, keeps deposits for its paid tier: see our <Link to="/setmore-alternative-nail-techs" className="underline text-[#F52B8C]">Setmore alternative for nail techs</Link>.</p>
       </section>
 
       <section id="training">
@@ -138,6 +139,7 @@ registerArticle({
           <li>Compare monthly spending to your budget: are products costing more than expected? Is a specific category growing?</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">For calculating per-service product costs: <Link to="/blog/how-to-calculate-product-cost" className="underline text-[#F52B8C]">how to calculate your nail product cost</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Once the list is complete, use it to find <Link to="/blog/nail-tech-break-even-point" className="underline text-[#F52B8C]">your break-even point</Link>.</p>
       </section>
     </div>
   ),

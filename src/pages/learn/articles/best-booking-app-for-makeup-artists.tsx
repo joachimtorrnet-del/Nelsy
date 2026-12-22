@@ -119,8 +119,7 @@ registerArticle({
       <section id="square">
         <h2 className="font-serif text-2xl font-bold mb-4">4. Square Appointments</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          The Free plan gives you an online booking site and reminders at $0 per location. Plus at $49/month per location adds cancellation policies and no-show fees. Square lists appointment deposits and &ldquo;prepayments and automatic contracts&rdquo; as features, but its pricing page does not say which plan includes them.
-        </p>
+          The Free plan gives you an online booking site and reminders at $0 per location. Plus at $49/month per location adds cancellation policies and no-show fees. Square lists appointment deposits and &ldquo;prepayments and automatic contracts&rdquo; as features, but its pricing page does not say which plan includes them. More on what a $0 plan includes in <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">free booking apps for nail techs</Link>.</p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> MUAs already using Square for payments who want a free booking link.</p>
       </section>
 

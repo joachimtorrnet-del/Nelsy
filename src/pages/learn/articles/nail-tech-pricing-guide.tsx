@@ -108,8 +108,7 @@ registerArticle({
       <section id="minimum-hourly-rate">
         <h2 className="font-serif text-2xl font-bold mb-4">Worked example: your minimum hourly rate</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Many nail techs set prices by looking at what others nearby charge and going slightly lower. Start the other way round: work out what you need to earn, then check whether your market supports it.
-        </p>
+          Many nail techs set prices by looking at what others nearby charge and going slightly lower. Start the other way round: work out what you need to earn, then check whether your market supports it. For a reality check on earnings, see <Link to="/blog/how-much-do-nail-techs-make" className="underline text-[#F52B8C]">how much nail techs make</Link>.</p>
         <ArticleCallout variant="info" title="The calculation">
           (Monthly business costs + target monthly income) ÷ billable hours per month = minimum hourly rate
         </ArticleCallout>
@@ -169,8 +168,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">
-          Positioning in the premium tier doesn't require a salon. Many of the highest-earning nail techs in the UK are home or mobile based. Premium positioning is about quality, presentation, and consistency, not location.
-        </p>
+          Positioning in the premium tier doesn't require a salon. Many of the highest-earning nail techs in the UK are home or mobile based. Premium positioning is about quality, presentation, and consistency, not location. It is also why discounting is rarely the answer: <Link to="/blog/should-nail-techs-offer-discounts" className="underline text-[#F52B8C]">should nail techs offer discounts?</Link></p>
       </section>
 
       <section id="service-menu">
@@ -220,8 +218,7 @@ registerArticle({
       <section id="raising-prices">
         <h2 className="font-serif text-2xl font-bold mb-4">7. How to raise your prices</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Price increases are feared more than they need to be. Most loyal clients accept reasonable price increases when they're communicated clearly and with enough notice.
-        </p>
+          Price increases are feared more than they need to be. Most loyal clients accept reasonable price increases when they're communicated clearly and with enough notice. Wording you can copy: <Link to="/blog/nail-tech-price-increase-message-templates" className="underline text-[#F52B8C]">price increase message templates</Link>.</p>
         <ArticleSteps
           steps={[
             {

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -64,6 +65,7 @@ registerArticle({
           If you need to cancel or reschedule, please give me at least 48 hours' notice. Your deposit is non-refundable for late cancellations or no-shows.<br /><br />
           Any questions? Message me at [contact]. Can't wait! ✨
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">What gets sent, and when, is laid out in <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">appointment reminders for nail techs</Link>.</p>
       </section>
 
       <section id="manual">
@@ -101,6 +103,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Deposit received, thank you! ✅ Your [service] on [day] at [time] is locked in. Looking forward to it!
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">Asking for the deposit comes first: see the <Link to="/blog/nail-tech-deposit-request-message-templates" className="underline text-[#F52B8C]">deposit request message templates</Link>.</p>
       </section>
     </div>
   ),

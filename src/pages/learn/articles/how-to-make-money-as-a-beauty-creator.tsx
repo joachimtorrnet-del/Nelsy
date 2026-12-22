@@ -78,6 +78,7 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">1. Client bookings</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">If you&apos;re a beauty pro, your content is already a booking engine. The money is lost between &quot;I love this set&quot; and an actual appointment: DMs back and forth, no deposit, no-shows. A booking link in your bio with services, prices and a deposit fixes that.</p>
         <p className="text-gray-700 leading-relaxed">Read: <Link to="/blog/how-to-get-nail-clients-from-instagram" className={a}>how to turn followers into clients</Link> and <Link to="/nail-tech-deposits" className={a}>how to take deposits</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">A creator who has not taken clients yet can start with <Link to="/blog/how-to-add-in-person-bookings-creator-business" className="underline text-[#F52B8C]">adding in-person bookings to a creator business</Link>.</p>
       </section>
 
       <section id="courses">
@@ -94,7 +95,7 @@ registerArticle({
 
       <section id="coaching">
         <h2 className="font-serif text-2xl font-bold mb-4">4. Coaching and mentoring</h2>
-        <p className="text-gray-700 leading-relaxed">New techs pay for shortcuts: how you priced your services, how you got your first clients, how you set up your studio. A 1:1 video call or a portfolio review is quick to launch and needs no product creation. Book it like a service, with payment upfront.</p>
+        <p className="text-gray-700 leading-relaxed">New techs pay for shortcuts: how you priced your services, how you got your first clients, how you set up your studio. A 1:1 video call or a portfolio review is quick to launch and needs no product creation. Book it like a service, with payment upfront. If you already use Calendly for calls, see <Link to="/calendly-alternative-nail-techs" className="underline text-[#F52B8C]">how Calendly compares with a booking page made for appointments</Link>.</p>
       </section>
 
       <section id="brand-deals">

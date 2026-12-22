@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTable, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -75,6 +76,7 @@ registerArticle({
           <li>Without buffer time, a single appointment that runs 10 minutes long causes every subsequent appointment to be late</li>
           <li>Some booking systems let you set a "clean-up time" per service type, which automatically adds a gap after each appointment</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">The cleaning part of that buffer is listed in the <Link to="/blog/nail-tech-sanitation-checklist" className="underline text-[#F52B8C]">nail tech sanitation checklist</Link>.</p>
       </section>
 
       <section id="setting-up">
@@ -85,6 +87,7 @@ registerArticle({
           <li>Review your average actual appointment times monthly for the first six months and adjust your booking durations to match reality</li>
           <li>A booking system that reflects how long things actually take prevents double-booking, client lateness, and a day that spirals from the first overrun</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Durations and buffers only help if your calendar enforces them. That is the job of <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">a scheduling app built for nail appointments</Link>.</p>
       </section>
     </div>
   ),

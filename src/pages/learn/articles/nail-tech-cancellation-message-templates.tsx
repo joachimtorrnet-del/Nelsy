@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -57,6 +58,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Why it's okay to enforce your policy">
           Consistently enforcing your cancellation policy is professional, not rude. Clients who booked agreed to it. A warm tone + clear reference to the policy is all you need.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">If late cancellations keep happening, the fix sits before the message: <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show and late cancellation protection for nail techs</Link>.</p>
       </section>
 
       <section id="you-cancel">
@@ -94,6 +96,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Whenever you want to rebook, I'm here! [link]
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">A <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">scheduling app</Link> that lets the client pick a new slot herself saves you this message.</p>
       </section>
     </div>
   ),

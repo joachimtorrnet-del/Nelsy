@@ -69,7 +69,7 @@ registerArticle({
 
       <section id="no-prices">
         <h2 className="font-serif text-2xl font-bold mb-4">Prices nowhere to be found</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Not having your prices visible is one of the fastest ways to lose potential clients. Most people won't DM to ask: they'll assume you're out of their budget and move on.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Not having your prices visible is one of the fastest ways to lose potential clients. Most people won't DM to ask: they'll assume you're out of their budget and move on. <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">A service menu online</Link>, with prices, fixes that.</p>
         <p className="text-gray-700 leading-relaxed">Put prices on your booking page. If you don't want them on your main Instagram profile, add a "Pricing" highlight. When people DM to ask for prices, respond immediately: delayed replies on pricing questions are almost always lost bookings.</p>
       </section>
 

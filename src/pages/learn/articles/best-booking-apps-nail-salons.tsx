@@ -52,7 +52,7 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Best platforms for nail salons</h2>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Fresha</strong>: Multi-staff scheduling; individual tech profiles within a salon account; marketplace visibility; Team plan at €9.95 per team member per month, plus a one-time fee on new marketplace clients. One of the most widely used salon-scale platforms globally.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Multi-tech scheduling; marketplace; strong client-side app. Subscription scales with team size. Well-known to clients in major markets.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Vagaro</strong>: Feature-rich with payroll, POS, marketing, and scheduling in one. Better suited to larger salons that need management depth. Monthly subscription; US-focused.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Vagaro</strong>: Feature-rich with payroll, POS, marketing, and scheduling in one. Better suited to larger salons that need management depth. Monthly subscription; US-focused. Working alone? See <Link to="/vagaro-alternative-nail-techs" className="underline text-[#F52B8C]">Vagaro compared with Nelsy for a solo nail tech</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Square Appointments</strong>: Solid multi-staff scheduling; deep payment integration; POS hardware for salon till setups. Not beauty-specific but handles the operational side of larger nail businesses.</p>
         <ArticleCallout variant="info" title="For booth-rental models">
           If your salon runs a booth-rental model (techs paying to rent space and operating independently), the booking software model is different: each tech typically manages their own booking independently rather than through a central salon account. Read: <Link to="/blog/booth-rental-vs-commission-nail-techs" className="underline text-[#F52B8C]">booth rental vs commission for nail techs</Link>.
@@ -71,11 +71,12 @@ registerArticle({
             ['Square Appointments', 'Yes', 'No', 'Yes', 'Salons already in Square ecosystem'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Salons that also offer lash, brow or skin services can check the same comparison for <Link to="/blog/best-booking-app-for-lash-techs" className="underline text-[#F52B8C]">lash techs</Link>, <Link to="/blog/best-booking-app-for-brow-artists" className="underline text-[#F52B8C]">brow artists</Link>, <Link to="/blog/best-booking-app-for-estheticians" className="underline text-[#F52B8C]">estheticians</Link> and <Link to="/blog/best-booking-app-for-makeup-artists" className="underline text-[#F52B8C]">makeup artists</Link>.</p>
       </section>
 
       <section id="commission-vs-booth">
         <h2 className="font-serif text-2xl font-bold mb-4">Commission vs booth rental and booking</h2>
-        <p className="text-gray-700 leading-relaxed">The way your salon is structured affects how booking is managed. Commission-model salons typically manage bookings centrally: one platform, one calendar, salon-level brand. Booth-rental salons typically have each tech managing their own bookings independently, even if they share physical space. Before choosing a platform, be clear on your salon's model: it determines whether you need a unified or individual setup.</p>
+        <p className="text-gray-700 leading-relaxed">The way your salon is structured affects how booking is managed. Commission-model salons typically manage bookings centrally: one platform, one calendar, salon-level brand. Booth-rental salons typically have each tech managing their own bookings independently, even if they share physical space. Before choosing a platform, be clear on your salon's model: it determines whether you need a unified or individual setup. A one-person salon or a rented chair is a simpler case, covered in <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">nail salon booking software</Link>.</p>
       </section>
     </div>
   ),

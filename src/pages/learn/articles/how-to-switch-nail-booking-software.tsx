@@ -47,6 +47,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Don't close the old platform immediately">
           Keep access to your old booking platform for at least 4 weeks after switching. Clients with existing bookings may need to contact you through it, and you'll want to reference any booking history.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Still deciding where to go? We compared Nelsy with <Link to="/styleseat-alternative-nail-techs" className="underline text-[#F52B8C]">StyleSeat</Link>, <Link to="/vagaro-alternative-nail-techs" className="underline text-[#F52B8C]">Vagaro</Link> and <Link to="/setmore-alternative-nail-techs" className="underline text-[#F52B8C]">Setmore</Link> for solo nail techs, with each vendor's published prices.</p>
       </section>
 
       <section id="client-data">
@@ -108,6 +109,7 @@ registerArticle({
           <li>Keep the old platform account open for a month before closing</li>
           <li>Review after 30 days: is the new platform working as expected? Any client friction?</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">If the review turns up gaps, check them against <Link to="/blog/nail-tech-booking-software-features" className="underline text-[#F52B8C]">the booking software features that actually matter</Link> before you blame the tool.</p>
       </section>
     </div>
   ),

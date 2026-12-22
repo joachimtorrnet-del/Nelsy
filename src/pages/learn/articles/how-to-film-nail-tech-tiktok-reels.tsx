@@ -112,6 +112,7 @@ registerArticle({
             ['Too long with no edit', 'A 4-minute raw application clip needs editing down to 30–60 seconds of highlights'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">One more mistake: a good video with nowhere to book. Put <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">a booking link in your TikTok bio</Link> before you post.</p>
       </section>
     </div>
   ),

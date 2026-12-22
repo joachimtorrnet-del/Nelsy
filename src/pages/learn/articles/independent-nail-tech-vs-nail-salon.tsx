@@ -80,7 +80,7 @@ registerArticle({
           At 20 clients a week: (20 × £35) − £60 = £640, which is £220 more than the wage.<br />
           At 10 clients a week: (10 × £35) − £60 = £290, which is £130 less.
         </ArticleCallout>
-        <p className="text-gray-700 mb-4 leading-relaxed">Remember that as an independent you also set aside money for tax, holidays and quiet weeks. A simple rule: compare the independent figure against your wage plus the value of paid holiday, not the wage alone.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Remember that as an independent you also set aside money for tax, holidays and quiet weeks. A simple rule: compare the independent figure against your wage plus the value of paid holiday, not the wage alone. A simple <Link to="/blog/nail-tech-business-plan" className="underline text-[#F52B8C]">nail tech business plan</Link> makes that comparison concrete.</p>
         <p className="text-gray-700 leading-relaxed">To find your own profit per service, use the <Link to="/tools/nail-tech-pricing-calculator" className={link}>nail tech pricing calculator</Link>.</p>
       </section>
 
@@ -105,6 +105,7 @@ registerArticle({
             'You are not ready to find your own clients yet',
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Going independent does not mean buying salon software: <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">what a one-person nail business needs from booking software</Link> is a much shorter list.</p>
       </section>
 
       <section id="hybrid">

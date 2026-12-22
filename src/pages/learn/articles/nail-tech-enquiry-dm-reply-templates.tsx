@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -43,6 +44,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Hi! My [service] starts from £[price] and [service] is £[price]. You can see the full menu and book directly at [link] 💕
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">A <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">service menu online</Link> with every price answers this question before it is asked.</p>
       </section>
 
       <section id="availability">
@@ -99,7 +101,7 @@ registerArticle({
           <li><strong>Instagram:</strong> Settings → Creator/Business → Saved Replies</li>
           <li><strong>WhatsApp Business:</strong> Settings → Business Tools → Quick Replies</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">Set up saved replies for: pricing, availability, new client info, your booking link, your cancellation policy, and your location. These 5–6 templates cover the majority of your DM volume and save hours per week.</p>
+        <p className="text-gray-700 leading-relaxed">Set up saved replies for: pricing, availability, new client info, your booking link, your cancellation policy, and your location. These 5–6 templates cover the majority of your DM volume and save hours per week. The step after that is to stop booking in DMs at all: <Link to="/blog/how-to-move-from-instagram-dms-to-online-booking" className="underline text-[#F52B8C]">how to move from Instagram DMs to online booking</Link>.</p>
       </section>
     </div>
   ),

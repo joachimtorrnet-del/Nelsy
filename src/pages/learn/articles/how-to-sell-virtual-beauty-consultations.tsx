@@ -115,6 +115,7 @@ registerArticle({
           ]}
         />
         <ArticleTip>Ask clients to sit facing a window for makeup and skincare calls. Daylight on their face makes shade matching and skin reading much easier than any filter.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For in-person services the needs change (a menu, durations, deposits): see how <Link to="/calendly-alternative-nail-techs" className="underline text-[#F52B8C]">Calendly</Link> and <Link to="/acuity-alternative-nail-techs" className="underline text-[#F52B8C]">Acuity</Link> compare with Nelsy for nail techs.</p>
       </section>
 
       <section id="price">

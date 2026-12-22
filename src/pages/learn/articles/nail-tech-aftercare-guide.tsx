@@ -37,7 +37,7 @@ registerArticle({
       <section id="why-aftercare">
         <h2 className="font-serif text-2xl font-bold mb-4">Why aftercare matters (and why to send it in writing)</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Good nail prep and application gets the client to the door with great nails. What happens in the first 24–48 hours after the appointment, and in the weeks between, determines how long they last. Clients who follow aftercare instructions have significantly better retention and fewer repair requests.</p>
-        <p className="text-gray-700 leading-relaxed">Sending aftercare instructions in writing serves two purposes: it educates clients so their nails last longer, and it establishes a paper trail, if a client contacts you about lifting and you can show they received clear aftercare guidance, the conversation about responsibility is much easier.</p>
+        <p className="text-gray-700 leading-relaxed">Sending aftercare instructions in writing serves two purposes: it educates clients so their nails last longer, and it establishes a paper trail, if a client contacts you about lifting and you can show they received clear aftercare guidance, the conversation about responsibility is much easier. The same goes for a signed <Link to="/blog/nail-tech-consent-and-patch-test-form" className="underline text-[#F52B8C]">consent form and patch test record</Link>.</p>
       </section>
 
       <section id="gel-polish">
@@ -75,6 +75,7 @@ registerArticle({
           'Book your infill every 2–3 weeks to prevent lifting and maintain nail health',
           'Don\'t attempt to remove acrylics yourself: improper removal causes significant nail damage',
         ]} />
+        <p className="text-gray-700 mt-4 leading-relaxed">When a set does need to come off, <Link to="/blog/how-to-remove-nail-extensions-without-damage" className="underline text-[#F52B8C]">how to remove nail extensions without damage</Link> covers each system.</p>
       </section>
 
       <section id="biab">

@@ -64,7 +64,7 @@ registerArticle({
 
       <section id="tax-provision">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 3: Provision for tax</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">As a self-employed sole trader in the UK, you pay income tax and National Insurance on your profit (revenue minus allowable business expenses). The amount depends on your profit level and your Personal Allowance.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">As a self-employed sole trader in the UK, you pay income tax and National Insurance on your profit (revenue minus allowable business expenses). The amount depends on your profit level and your Personal Allowance. Working in the UK? Here is <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">how Nelsy works for UK nail techs</Link>, with prices and deposits in pounds.</p>
         <ArticleCallout variant="info" title="Tax provision approach">
           A commonly used rule of thumb for UK self-employed people is to set aside approximately 20–30% of profit for tax and National Insurance, depending on your profit level. This is a planning estimate only: your actual tax bill depends on your circumstances. Check HMRC guidance or speak to an accountant for accurate figures.
         </ArticleCallout>
@@ -106,6 +106,7 @@ registerArticle({
           <li><strong>Reduce overheads</strong>: audit what you pay for and whether it generates value</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">For setting income targets: <Link to="/blog/nail-tech-revenue-goals" className="underline text-[#F52B8C]">nail tech revenue goals: how to set them</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">To see which services earn the most for the time they take, read <Link to="/blog/nail-tech-profit-margin-explained" className="underline text-[#F52B8C]">nail tech profit margin explained</Link>.</p>
       </section>
     </div>
   ),

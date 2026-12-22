@@ -63,7 +63,7 @@ registerArticle({
 
       <section id="pricing-up">
         <h2 className="font-serif text-2xl font-bold mb-4">Raising prices when fully booked</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Being consistently fully booked is the clearest signal to raise your prices. You're providing more value than your current pricing reflects, and demand is outstripping supply.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Being consistently fully booked is the clearest signal to raise your prices. You're providing more value than your current pricing reflects, and demand is outstripping supply. When you do it, the <Link to="/blog/nail-tech-price-increase-message-templates" className="underline text-[#F52B8C]">price increase message templates</Link> give you the wording.</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>A price increase when you're fully booked is well-timed: clients are clearly committed</li>
           <li>Expect to lose some clients, that's fine; you want the schedule to be slightly less than fully booked at the new price so you're not constantly overextended</li>

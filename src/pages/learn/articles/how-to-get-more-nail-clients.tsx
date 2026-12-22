@@ -136,13 +136,13 @@ registerArticle({
         <p className="text-gray-700 mt-4 leading-relaxed">
           Tag your city and neighbourhood on every post and use one or two local hashtags. More ideas: <Link to="/blog/100-nail-tech-content-ideas" className={link}>100 nail tech content ideas</Link>.
         </p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Not on Instagram, or tired of it? See <Link to="/blog/how-to-get-nail-clients-without-instagram" className="underline text-[#F52B8C]">how to get nail clients without Instagram</Link>.</p>
       </section>
 
       <section id="booking-friction">
         <h2 className="font-serif text-2xl font-bold mb-4">4. Reduce booking friction</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Booking friction is the gap between someone wanting to book you and actually doing it. Every extra step (a DM that waits a day for a reply, a price question, a back-and-forth about times) gives them a chance to book someone else.
-        </p>
+          Booking friction is the gap between someone wanting to book you and actually doing it. Every extra step (a DM that waits a day for a reply, a price question, a back-and-forth about times) gives them a chance to book someone else. Removing those steps is the job of <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">a scheduling app built for nail techs</Link>.</p>
         <ArticleCallout variant="info" title="Example: what friction costs">
           Example: 40 people a month tap your bio wanting to book. If half drop off while waiting for DM replies, you get 20 bookings. If a direct booking page keeps 3 in 4 of them, you get 30. At £45 a set, that is 10 × £45 = £450 a month from the same audience.
         </ArticleCallout>
@@ -249,8 +249,7 @@ registerArticle({
       <section id="empty-slots">
         <h2 className="font-serif text-2xl font-bold mb-4">9. Find and fill the gaps in your book</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          More clients only helps if they land in the slots that are empty. Before you promote anything, find out why your book has gaps.
-        </p>
+          More clients only helps if they land in the slots that are empty. Before you promote anything, find out why your book has gaps. <Link to="/blog/how-to-reduce-gaps-nail-appointments" className="underline text-[#F52B8C]">How to reduce gaps between appointments</Link> walks through the usual causes.</p>
         <ArticleTable
           headers={['Gap type', 'Common cause', 'What to do']}
           rows={[

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip, ArticleCallout, ArticleSteps, ArticleTable, ArticleChecklist } from '@/components/article/ArticleBodyComponents';
 
@@ -104,6 +105,7 @@ registerArticle({
           <li>Apply top coat to the nail around the embellishments, taking care not to flood the charm base with top coat (which can pop off on curing)</li>
           <li>Cap the free edge with top coat to protect the nail structure regardless of embellishment placement</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Chrome needs its own sealing routine: see <Link to="/blog/how-to-make-chrome-nails-last-longer" className="underline text-[#F52B8C]">chrome nail retention tips</Link>.</p>
       </section>
 
       <section id="placement">

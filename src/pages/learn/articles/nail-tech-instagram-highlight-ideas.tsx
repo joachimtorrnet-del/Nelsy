@@ -54,6 +54,7 @@ registerArticle({
             ['FAQ', 'Answers to your most common DM questions', 'Optional'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Whatever you name the booking highlight, it should end in the same place as your bio: <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">your Instagram booking page</Link>.</p>
       </section>
 
       <section id="what-to-put-in-each">

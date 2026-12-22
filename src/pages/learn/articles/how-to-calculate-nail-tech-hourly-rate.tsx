@@ -71,7 +71,7 @@ registerArticle({
 
       <section id="comparing">
         <h2 className="font-serif text-2xl font-bold mb-4">Comparing to your current prices</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Work backwards from your current pricing: take your most common service, divide the price by the time it takes (including setup and cleanup), and compare to your required hourly rate. If your effective hourly rate is below your required rate, your prices are too low for your cost structure and income goals.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Work backwards from your current pricing: take your most common service, divide the price by the time it takes (including setup and cleanup), and compare to your required hourly rate. If your effective hourly rate is below your required rate, your prices are too low for your cost structure and income goals. <Link to="/blog/nail-tech-profit-margin-explained" className="underline text-[#F52B8C]">Nail tech profit margin explained</Link> shows where the money goes.</p>
         <ArticleTable
           headers={['Service', 'Price', 'Time', 'Effective hourly rate']}
           rows={[

@@ -52,8 +52,8 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Top platform picks for home-based nail techs</h2>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Nelsy</strong>: Built for nail techs, including home-based. Booking page with deposits, <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client management</Link>, and no marketplace exposure of your address. <Link to="/" className="underline text-[#F52B8C]">See how Nelsy works →</Link></p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Fresha</strong>: from €14.95/month; strong globally. Privacy settings allow area-level display rather than full address on the marketplace. Good for home-based techs who want new client discovery without broadcasting their home location publicly.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>GlossGenius (US)</strong>: Clean, simple booking experience for solo techs. Not a marketplace, so no address exposed publicly. US only.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Marketplace with privacy options; strong <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">automated reminders</Link>. Subscription required.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>GlossGenius (US)</strong>: Clean, simple booking experience for solo techs. Not a marketplace, so no address exposed publicly. US only. Outside the US, see our <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">booking app page for nail techs in Canada</Link> or <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">the one for Australia</Link>.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Marketplace with privacy options; strong <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">automated reminders</Link>. Subscription required. For the fee on new marketplace clients, see <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy compared with Nelsy</Link>.</p>
         <ArticleTip>For home-based nail techs, the most critical booking app feature isn't aesthetics or reporting: it's deposit collection and automatic reminders. Prioritise those over any other feature.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">These picks are specific to working from home. For the general comparison on deposits, branding and pricing, see the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>
@@ -61,7 +61,7 @@ registerArticle({
       <section id="deposit-priority">
         <h2 className="font-serif text-2xl font-bold mb-4">Why deposits matter more at home</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">A no-show at a commercial salon means a lost revenue slot. A no-show at your home means the same lost revenue, plus you've given a stranger your home address and prepared your personal space for a client who didn't arrive.</p>
-        <p className="text-gray-700 leading-relaxed">Deposits create commitment. A client who's paid a £20 deposit to secure a slot is far more likely to show up or give you advance notice than one who booked with no financial commitment. Choose a platform that makes deposit collection easy and mandatory at the point of booking, not optional.</p>
+        <p className="text-gray-700 leading-relaxed">Deposits create commitment. A client who's paid a £20 deposit to secure a slot is far more likely to show up or give you advance notice than one who booked with no financial commitment. Choose a platform that makes deposit collection easy and mandatory at the point of booking, not optional. The <Link to="/blog/how-to-set-up-online-booking-nail-business" className="underline text-[#F52B8C]">online booking setup guide</Link> shows where that setting goes.</p>
         <p className="text-gray-700 mt-4 leading-relaxed">Deposit policy guidance: <Link to="/blog/nail-tech-deposit-policy" className="underline text-[#F52B8C]">nail tech deposit policy</Link>.</p>
       </section>
 
@@ -73,6 +73,7 @@ registerArticle({
           <li>Consider using a general area description ("South London", "Manchester city centre") as your public location</li>
           <li>Use the booking app's messaging to confirm address details on the day before the appointment, not at booking</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">If you travel to clients instead, see <Link to="/blog/best-booking-apps-mobile-nail-techs" className="underline text-[#F52B8C]">best booking apps for mobile nail techs</Link>.</p>
       </section>
     </div>
   ),

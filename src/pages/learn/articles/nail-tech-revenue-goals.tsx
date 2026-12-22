@@ -59,6 +59,7 @@ registerArticle({
           ]}
         />
         <ArticleTip>Knowing your daily revenue target makes daily decisions concrete. "I need to generate £215 today: I have 5 appointments at £43 average. If I can add one chrome (£12) to any of them, I\'m at £255." Numbers make goal-directed behaviour possible.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed"><Link to="/blog/how-much-do-nail-techs-make" className="underline text-[#F52B8C]">How much do nail techs make</Link> gives you a method to sanity-check the target.</p>
       </section>
 
       <section id="gap-analysis">

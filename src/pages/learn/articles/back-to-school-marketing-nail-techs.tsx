@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -62,6 +63,7 @@ registerArticle({
           Hi [Name]! Hope you had a lovely summer 🌞 It's that time of year: back to routine, and back to fresh nails! I have availability coming up in September if you fancy treating yourself. Book at [link] 💅
         </blockquote>
         <p className="text-gray-700 leading-relaxed">For more win-back templates: nail-tech-client-follow-up-templates.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">More win-back wording is in <Link to="/blog/how-to-bring-back-old-nail-clients" className="underline text-[#F52B8C]">how to bring back old nail clients</Link>.</p>
       </section>
 
       <section id="autumn-transition">

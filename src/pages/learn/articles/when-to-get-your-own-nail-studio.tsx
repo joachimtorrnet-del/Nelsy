@@ -69,6 +69,7 @@ registerArticle({
           <li>You understand the tax implications of the additional business expense</li>
         </ul>
         <ArticleTip>Run the numbers for 3 scenarios: a strong month, your average month, and a quiet month. Can you cover rent in all three? If the quiet month scenario is unmanageable, you're not financially ready.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Run the studio's rent through <Link to="/blog/nail-tech-break-even-point" className="underline text-[#F52B8C]">your break-even point</Link> before you sign anything.</p>
       </section>
 
       <section id="what-to-look-for">
@@ -81,6 +82,7 @@ registerArticle({
           <li><strong>Condition of the space:</strong> Budget for any setup, decoration, or equipment needed</li>
           <li><strong>Location relative to your existing client base:</strong> Moving to a new area may require rebuilding your client base</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Your booking needs barely change if you still work alone: see <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">nail salon booking software for one person</Link>. Planning to hire later? <Link to="/blog/best-booking-apps-nail-salons" className="underline text-[#F52B8C]">Best booking apps for nail salons</Link> covers the tools built for teams.</p>
       </section>
 
       <section id="common-mistakes">
@@ -93,6 +95,7 @@ registerArticle({
           <li>Expecting the studio to drive new clients: you still need to market</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">For the transition process: <Link to="/blog/how-to-transition-home-nail-tech-to-studio" className="underline text-[#F52B8C]">how to transition from home nail tech to a studio</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Another common mistake is buying salon-sized software for a one-chair studio. See how <Link to="/vagaro-alternative-nail-techs" className="underline text-[#F52B8C]">Vagaro</Link> and <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments</Link> compare with a solo tool before you commit.</p>
       </section>
     </div>
   ),

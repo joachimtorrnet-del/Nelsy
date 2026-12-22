@@ -88,6 +88,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="The in-appointment upsell">
           Ask at the start of the appointment, not partway through: "Are you thinking about any extras today: chrome, nail art, or any special finishes?" Asking at the start allows you to factor the time into your service flow. Asking when you\'re already halfway through the appointment creates time pressure.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">List each add-on with its price on your <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">online service menu</Link> so the client chooses before she arrives.</p>
       </section>
 
       <section id="common-mistakes">

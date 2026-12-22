@@ -89,8 +89,7 @@ registerArticle({
       <section id="how-much">
         <h2 className="font-serif text-2xl font-bold mb-4">2. How much to charge as a deposit</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          The right deposit amount is large enough to feel meaningful (deterring casual bookings) without being a barrier to serious clients. Most UK nail techs charge £15–25 for standard appointments and higher for longer or more complex services.
-        </p>
+          The right deposit amount is large enough to feel meaningful (deterring casual bookings) without being a barrier to serious clients. Most UK nail techs charge £15–25 for standard appointments and higher for longer or more complex services. If you work in Britain, the <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">booking app page for UK nail techs</Link> explains how deposits in pounds work.</p>
         <ArticleTable
           caption="Deposit amount guidance by service type"
           headers={['Service type', 'Appointment value', 'Suggested deposit']}
@@ -176,6 +175,7 @@ registerArticle({
             },
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Ready-made wording is in the <Link to="/blog/nail-tech-deposit-request-message-templates" className="underline text-[#F52B8C]">deposit request message templates</Link>.</p>
       </section>
 
       <section id="handling-objections">
@@ -224,8 +224,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">
-          <ArticleCTAInline to="/">Nelsy</ArticleCTAInline> collects deposits automatically when a client books: no bank transfers to chase, no manual tracking. The deposit is deducted from the final amount on the day.
-        </p>
+          <ArticleCTAInline to="/">Nelsy</ArticleCTAInline> collects deposits automatically when a client books: no bank transfers to chase, no manual tracking. The deposit is deducted from the final amount on the day. Online deposits depend on a card processor that works where you live. In South Africa, for example, Nelsy shows prices in rand but clients pay at the studio: <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">booking app for nail techs in South Africa</Link>.</p>
       </section>
 
       <section id="useful-resources">

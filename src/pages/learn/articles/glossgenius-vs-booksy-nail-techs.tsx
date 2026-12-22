@@ -116,8 +116,7 @@ registerArticle({
       <section id="new-clients">
         <h2 className="font-serif text-2xl font-bold mb-4">Commission on new clients</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius&apos;s pricing and payments pages do not mention a marketplace or a fee on new clients. Booksy&apos;s Boost is free to turn on and charges a one-time 30% fee on a Boost client&apos;s first visit, up to $100. From the second visit it is 0%, and clients who find you through your own marketing never trigger it.
-        </p>
+          GlossGenius&apos;s pricing and payments pages do not mention a marketplace or a fee on new clients. Booksy&apos;s Boost is free to turn on and charges a one-time 30% fee on a Boost client&apos;s first visit, up to $100. From the second visit it is 0%, and clients who find you through your own marketing never trigger it. If nearly all your clients come from your own marketing, a <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">booking app with no commission</Link> removes the question.</p>
         <p className="text-gray-700 leading-relaxed">
           On a $90 full set, that first-visit fee is $27. Whether that is worth it depends on how many new clients the Booksy app actually sends you in your city.
         </p>

@@ -71,7 +71,7 @@ registerArticle({
       <section id="points-system">
         <h2 className="font-serif text-2xl font-bold mb-4">Points system</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">A points system gives clients 1 point per £ spent (or a flat points amount per appointment). Points accumulate and can be redeemed against future services. Works well if you have clients who book expensive services: they accumulate value faster and feel more rewarded.</p>
-        <p className="text-gray-700 leading-relaxed">The downside of points vs stamps: they require more tracking. A simple spreadsheet or booking system note can handle this for most nail techs: you don't need specialist loyalty software.</p>
+        <p className="text-gray-700 leading-relaxed">The downside of points vs stamps: they require more tracking. A simple spreadsheet or booking system note can handle this for most nail techs: you don't need specialist loyalty software. A client list with visit history is enough: see <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client management for nail techs</Link>.</p>
       </section>
 
       <section id="vip-tier">

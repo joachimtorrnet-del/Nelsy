@@ -82,7 +82,7 @@ registerArticle({
 
       <section id="bookings">
         <h2 className={h2}>1. Bookings from your profile</h2>
-        <p className={p}>If you do beauty services, this is the most direct income Instagram can bring. People see your work, they want it, and the only question is how easy it is to book. Every extra DM (&quot;how much?&quot;, &quot;are you free Friday?&quot;) loses some of them.</p>
+        <p className={p}>If you do beauty services, this is the most direct income Instagram can bring. People see your work, they want it, and the only question is how easy it is to book. Every extra DM (&quot;how much?&quot;, &quot;are you free Friday?&quot;) loses some of them. <Link to="/blog/how-to-add-in-person-bookings-creator-business" className="underline text-[#F52B8C]">From creator to studio</Link> covers the first steps if you do not take clients yet.</p>
         <ArticleSteps
           steps={[
             { title: 'Say what you do and where in your bio', body: 'For example: "Soft glam and bridal makeup, Austin. Book below." The location matters for local search.' },

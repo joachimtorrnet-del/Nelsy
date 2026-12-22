@@ -84,6 +84,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Always add a booking CTA after a social proof story">
           Follow every review or client testimonial story with: "If you'd love nails like this: link in bio to book" or "DM me BOOK for availability."
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Save the best of these to a highlight: see <Link to="/blog/nail-tech-instagram-highlight-ideas" className="underline text-[#F52B8C]">Instagram highlight ideas for nail techs</Link>.</p>
       </section>
 
       <section id="interactive">

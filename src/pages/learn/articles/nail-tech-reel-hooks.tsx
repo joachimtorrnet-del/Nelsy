@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -91,6 +92,7 @@ registerArticle({
           <li>"Why I turned down a client today"</li>
           <li>"I only work [X] days a week: here's why"</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Need the video to go with the hook? See <Link to="/blog/50-instagram-reel-ideas-for-nail-techs" className="underline text-[#F52B8C]">50 Instagram Reel ideas for nail techs</Link>.</p>
       </section>
 
       <section id="inspo-hooks">
@@ -169,6 +171,7 @@ registerArticle({
           <li>"The nails that got the most saves this [year/season]"</li>
           <li>"Running a sold-out [seasonal] nail booking, how I did it"</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Hooks work the same on TikTok. Just make sure viewers can book: <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">TikTok booking link for nail techs</Link>.</p>
       </section>
     </div>
   ),

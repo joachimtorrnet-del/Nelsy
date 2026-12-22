@@ -76,6 +76,7 @@ registerArticle({
             ['Custom build', 'Full flexibility; not necessary for most independent nail techs', '£500–£3,000+'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed"><Link to="/blog/booking-app-vs-booking-website-nail-techs" className="underline text-[#F52B8C]">Booking app vs booking website</Link> explains which of the two you need first.</p>
       </section>
 
       <section id="booking-integration">
@@ -90,6 +91,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Your booking page IS your website">
           If your booking platform gives you a branded page with your name, services, prices, photos, and booking form, that page can function as your website. Add a custom domain (usually available for a small annual fee) and you have a professional web presence without building a separate site.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">If you do not want to build and maintain a full site, a booking page can do the job on its own: see <Link to="/nail-tech-website" className="underline text-[#F52B8C]">nail tech website: booking page or full site</Link>.</p>
       </section>
 
       <section id="seo-basics">

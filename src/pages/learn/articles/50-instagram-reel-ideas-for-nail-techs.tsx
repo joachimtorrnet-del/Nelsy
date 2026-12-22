@@ -122,6 +122,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Business Reels convert directly">
           A simple "here are my services and how to book" Reel doesn't go viral, but it converts the people who see it. Include it in your rotation once a month.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">End these with where to book. One line pointing at <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">your Instagram booking link</Link> is enough.</p>
       </section>
 
       <section id="filming-tips">

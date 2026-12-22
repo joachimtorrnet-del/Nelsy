@@ -107,7 +107,7 @@ registerArticle({
             ['(Optional) Sunday', 'Inspo/personal content or a repeat of best-performing post'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">Adjust for your actual schedule. The important thing is the CTA-to-content ratio: at least one booking CTA for every 3 pieces of pure portfolio content.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Adjust for your actual schedule. The important thing is the CTA-to-content ratio: at least one booking CTA for every 3 pieces of pure portfolio content. And make sure the CTA leads somewhere: <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">Instagram booking for nail techs</Link> explains the set-up.</p>
         <p className="text-gray-700 mt-4 leading-relaxed">See: <Link to="/blog/100-nail-tech-content-ideas" className="underline text-[#F52B8C]">100 nail tech content ideas</Link> for more.</p>
       </section>
     </div>

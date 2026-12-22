@@ -47,6 +47,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Enable push notifications for bookings">
           Turn on push notifications from your booking app so you know immediately when a booking comes in. Missing a new booking notification and not seeing it until hours later creates a poor client experience.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">If your current calendar tool was built for meetings rather than appointments, compare it with a nail-specific one: <Link to="/setmore-alternative-nail-techs" className="underline text-[#F52B8C]">Setmore vs Nelsy</Link>, <Link to="/calendly-alternative-nail-techs" className="underline text-[#F52B8C]">Calendly vs Nelsy</Link>.</p>
       </section>
 
       <section id="finance-phone">
@@ -62,6 +63,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For what to track: <Link to="/blog/nail-tech-expense-list" className="underline text-[#F52B8C]">nail tech expense list</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Card payments fit on the same phone: see <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">how nail techs take card payments</Link>, online at booking or at the studio.</p>
       </section>
 
       <section id="content-phone">
@@ -84,6 +86,7 @@ registerArticle({
           <li><strong>Email:</strong> A professional email address through Gmail or similar; mobile app for checking and replying</li>
           <li><strong>Booking app messaging:</strong> Use your booking app's built-in messaging for appointment-specific communication so it's tracked in the booking context</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Most of these messages can be saved once and reused: start with the <Link to="/blog/nail-tech-booking-confirmation-templates" className="underline text-[#F52B8C]">booking confirmation templates</Link>.</p>
       </section>
 
       <section id="systems">

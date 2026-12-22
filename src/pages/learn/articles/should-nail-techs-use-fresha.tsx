@@ -82,13 +82,13 @@ registerArticle({
           ]}
         />
         <ArticleTip>Many older articles still describe Fresha as free. Its current pricing page shows paid plans only, with a 7-day trial.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Based in the UK or Ireland? See how a Nelsy page works there, with prices in <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">pounds for UK nail techs</Link> or <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">euro for nail techs in Ireland</Link>.</p>
       </section>
 
       <section id="marketplace">
         <h2 className="font-serif text-2xl font-bold mb-4">The marketplace fee on new clients</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Fresha applies a one-time fee to brand new clients who discover your business on the Fresha marketplace. A new client is someone who has never booked with you on Fresha before. Returning clients never trigger it, and bookings from Facebook, Instagram or your direct link are listed as free.
-        </p>
+          Fresha applies a one-time fee to brand new clients who discover your business on the Fresha marketplace. A new client is someone who has never booked with you on Fresha before. Returning clients never trigger it, and bookings from Facebook, Instagram or your direct link are listed as free. If you would rather never pay a fee on a new client, see <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">no-commission booking apps for nail techs</Link>.</p>
         <p className="text-gray-700 leading-relaxed">
           Fresha&apos;s pricing and marketplace pages do not state the percentage, so ask Fresha for the exact rate before relying on the marketplace. For comparison, Booksy publishes 30% of the first visit for Boost clients (see <Link to="/blog/fresha-vs-booksy-for-nail-techs" className={ext}>Fresha vs Booksy</Link>).
         </p>
@@ -107,8 +107,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">
-          On a €70 set paid in person, the fee is about €0.56; paid online, about €1.05. These are among the lowest published rates of the big booking apps.
-        </p>
+          On a €70 set paid in person, the fee is about €0.56; paid online, about €1.05. These are among the lowest published rates of the big booking apps. For the card-reader side, see <Link to="/blog/square-vs-fresha-nail-techs" className="underline text-[#F52B8C]">Square Appointments vs Fresha</Link>.</p>
       </section>
 
       <section id="messages">
@@ -147,6 +146,7 @@ registerArticle({
             },
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">In the US and hesitating between the two? See <Link to="/blog/glossgenius-vs-fresha-for-nail-techs" className="underline text-[#F52B8C]">GlossGenius vs Fresha</Link>.</p>
       </section>
 
       <section id="who">

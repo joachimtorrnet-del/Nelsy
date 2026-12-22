@@ -146,7 +146,7 @@ registerArticle({
 
       <section id="update">
         <h2 className={h2}>Keep it working</h2>
-        <p className={p}>Treat your link page like a shop window. Change the main button when your focus changes: a launch week, a slow month when you want bookings, a holiday season with gift cards. Look at which links get clicks (most link tools show this) and remove the ones nobody uses.</p>
+        <p className={p}>Treat your link page like a shop window. Change the main button when your focus changes: a launch week, a slow month when you want bookings, a holiday season with gift cards. Look at which links get clicks (most link tools show this) and remove the ones nobody uses. If you are still choosing a tool, see <Link to="/blog/linktree-alternatives-for-beauty-pros" className="underline text-[#F52B8C]">Linktree alternatives for beauty pros who take bookings</Link>.</p>
         <p className={p}>For an email signup that works from your link, see <Link to="/blog/how-to-build-email-list-beauty-creator" className={a}>how to build an email list as a beauty creator</Link>. For a nail-tech specific setup, see <Link to="/blog/how-to-set-up-nail-tech-link-in-bio" className={a}>how to set up your link in bio</Link>.</p>
         <ArticleImage src="photo-1792792747504-35e67572f529" alt="Small beauty studio with two macrame chairs and a plant" />
       </section>

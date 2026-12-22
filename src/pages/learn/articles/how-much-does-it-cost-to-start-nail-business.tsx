@@ -128,6 +128,7 @@ registerArticle({
             ['Total ongoing', '£170–490'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Booking software is one of those monthly lines. If money is tight at the start, see <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">free booking apps for nail techs</Link> and what they charge instead.</p>
       </section>
 
       <section id="minimum-viable">
@@ -142,7 +143,7 @@ registerArticle({
           <li>HMRC registration: free</li>
           <li>Booking page: free trial on most platforms</li>
         </ul>
-        <p className="text-gray-700 mt-4 leading-relaxed"><strong>Minimum total: ~£470–830.</strong> This gets you started. Reinvest early income into a proper qualification and a broader product range.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed"><strong>Minimum total: ~£470–830.</strong> This gets you started. Reinvest early income into a proper qualification and a broader product range. These figures are in pounds; the <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">UK booking app page for nail techs</Link> shows what the software side costs from Britain.</p>
       </section>
     </div>
   ),

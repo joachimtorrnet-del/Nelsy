@@ -101,6 +101,7 @@ registerArticle({
             ['Remove shine from gel for infill', '180 grit lightly over existing product'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">For the filing itself, step by step, see <Link to="/blog/how-to-file-nail-extensions-into-shape" className="underline text-[#F52B8C]">how to file nail extensions into shape</Link>.</p>
       </section>
 
       <section id="grit-mistakes">

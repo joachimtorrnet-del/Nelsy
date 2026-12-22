@@ -47,6 +47,7 @@ registerArticle({
             ['Policy communication', 'Deposit, cancellation, and late arrival policy stated clearly before payment: no surprises'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed"><Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">An online service menu</Link> with prices and durations answers most questions before the client has to ask.</p>
       </section>
 
       <section id="before-appointment">
@@ -55,7 +56,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Reminder message tone">
           "Looking forward to seeing you tomorrow at [time]! Just a reminder to arrive with bare nails / remove any existing polish before your appointment. Let me know if anything changes 💅"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">This is also a good moment to include any prep instructions (remove old product, arrive with clean nails) that affect your workflow: said warmly, not as a demand.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">This is also a good moment to include any prep instructions (remove old product, arrive with clean nails) that affect your workflow: said warmly, not as a demand. Wording you can copy is in the <Link to="/blog/nail-tech-booking-confirmation-templates" className="underline text-[#F52B8C]">booking confirmation message templates</Link>.</p>
       </section>
 
       <section id="arrival">
@@ -97,7 +98,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Post-appointment follow-up">
           "Hey [name]! Just checking in, how are you getting on with your nails? Hope they're settling in beautifully 🤍"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">This message also creates a natural opening for the client to mention any issues early: a potential lifting problem addressed at day 3 is a small fix; the same problem at week 3 is a disappointed client.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">This message also creates a natural opening for the client to mention any issues early: a potential lifting problem addressed at day 3 is a small fix; the same problem at week 3 is a disappointed client. The <Link to="/blog/nail-tech-client-follow-up-templates" className="underline text-[#F52B8C]">client follow-up message templates</Link> give you the wording.</p>
         <p className="text-gray-700 leading-relaxed">For message templates across the client journey: <Link to="/blog/nail-client-welcome-message-templates" className="underline text-[#F52B8C]">nail client welcome message templates</Link>.</p>
       </section>
     </div>

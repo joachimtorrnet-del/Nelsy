@@ -67,6 +67,7 @@ registerArticle({
           'Ventilation (fan or open window)',
         ]} />
         <p className="text-gray-700 mt-4 leading-relaxed">Full equipment list: <Link to="/blog/nail-tech-starter-kit" className="underline text-[#F52B8C]">nail tech starter kit, what you actually need</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Budgeting for all this? See <Link to="/blog/how-much-does-it-cost-to-start-nail-business" className="underline text-[#F52B8C]">how much it costs to start a nail business</Link>.</p>
       </section>
 
       <section id="booking-admin">
@@ -82,6 +83,7 @@ registerArticle({
           'Get your shareable booking link ready',
         ]} />
         <p className="text-gray-700 mt-4 leading-relaxed">See: <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Card or cash? Decide early: <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">how nail techs take card payments</Link> explains the options. For the app itself, see <Link to="/blog/best-booking-apps-beginner-nail-techs" className="underline text-[#F52B8C]">best booking apps for beginner nail techs</Link>.</p>
       </section>
 
       <section id="instagram-marketing">
@@ -97,6 +99,7 @@ registerArticle({
           'Create Highlights: Portfolio, Pricing, How to Book',
           'Post your first availability announcement',
         ]} />
+        <p className="text-gray-700 mt-4 leading-relaxed">Make sure the link in your profile goes straight to booking: see <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">Instagram booking for nail techs</Link>.</p>
       </section>
 
       <section id="first-month">

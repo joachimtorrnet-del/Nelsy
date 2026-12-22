@@ -54,7 +54,7 @@ registerArticle({
       <section id="must-have">
         <h2 className="font-serif text-2xl font-bold mb-4">The must-have features for nail tech booking software</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Nail techs need different things from hair salons, spas or general service businesses: a detailed service menu with add-ons, deposits on most bookings, and a booking page that looks as polished as your work.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed">Many platforms are packed with features a solo nail tech doesn&apos;t use (staff management, inventory, payroll) while being weak where it matters (nail art add-ons, flexible deposits).</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Many platforms are packed with features a solo nail tech doesn&apos;t use (staff management, inventory, payroll) while being weak where it matters (nail art add-ons, flexible deposits). General schedulers are the usual example: see <Link to="/calendly-alternative-nail-techs" className="underline text-[#F52B8C]">Calendly for nail techs</Link> and <Link to="/acuity-alternative-nail-techs" className="underline text-[#F52B8C]">Acuity Scheduling for nail techs</Link>.</p>
         <ArticleChecklist title="Non-negotiable features" items={[
           'Deposit collection at the point of booking (automatic, not manual)',
           'Service menu with customisable prices and durations',
@@ -113,7 +113,7 @@ registerArticle({
 
       <section id="booking-link">
         <h2 className="font-serif text-2xl font-bold mb-4">A shareable booking link for Instagram</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Your booking link has to work in your Instagram bio and in DMs. Some platforms generate long URLs that look untrustworthy in a bio, or make clients download an app before they can book.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Your booking link has to work in your Instagram bio and in DMs. Some platforms generate long URLs that look untrustworthy in a bio, or make clients download an app before they can book. If you also post on TikTok, the same goes for your <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">TikTok booking link</Link>.</p>
         <ArticleChecklist title="What a good booking link looks like" items={[
           'Short and readable, with your name in it (for example yourbrand.com/book or a platform link ending in your name)',
           'No app download required for the client',
@@ -136,6 +136,7 @@ registerArticle({
             ['Analytics / reports', 'Revenue tracking, busiest times', 'Nice to have'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Staff calendars belong on this list only if you have staff. Where the line sits between a solo tool and a salon one is covered in <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">nail salon booking software</Link>.</p>
       </section>
 
       <section id="red-flags">
@@ -151,6 +152,7 @@ registerArticle({
             ['No client export', 'You should be able to take your client list with you'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Paying for salon-scale features you never open is a red flag in itself. If that is your case, see our <Link to="/vagaro-alternative-nail-techs" className="underline text-[#F52B8C]">Vagaro alternative for nail techs</Link> or <Link to="/square-appointments-alternative-nail-techs" className="underline text-[#F52B8C]">Square Appointments alternative for nail techs</Link>.</p>
       </section>
 
       <section id="scorecard">

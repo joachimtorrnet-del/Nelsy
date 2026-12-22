@@ -109,11 +109,12 @@ registerArticle({
             ['"Tag a friend who needs this set"', 'On especially popular posts: expands reach'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">If the calls to action are there and bookings still do not come, read <Link to="/blog/why-nail-page-gets-likes-but-no-bookings" className="underline text-[#F52B8C]">why your nail page gets likes but no bookings</Link>.</p>
       </section>
 
       <section id="dm-conversion">
         <h2 className="font-serif text-2xl font-bold mb-4">Converting DM enquiries</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">When someone DMs you after seeing your content, reply quickly (within a few hours at most). Speed matters: they may be messaging multiple nail techs.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">When someone DMs you after seeing your content, reply quickly (within a few hours at most). Speed matters: they may be messaging multiple nail techs. That delay is one reason <Link to="/blog/why-booking-through-dms-costs-nail-techs-clients" className="underline text-[#F52B8C]">booking through DMs costs nail techs clients</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Don't start a long back-and-forth. Direct them to your booking page:</p>
         <ArticleCallout variant="tip" title="DM reply template">
           "Hey! So glad you like my work 🙏 The easiest way to book is through my online booking page: you can see my availability and secure your slot with a deposit right there. Link in bio! Let me know if you have any questions."
@@ -134,6 +135,7 @@ registerArticle({
             ['No availability shown, so you look fully booked', 'Check your calendar settings and open more slots if you can'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">The shortest path is <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">a booking link in your Instagram bio</Link> that opens your services, prices and free slots.</p>
       </section>
 
       <section id="nurturing">

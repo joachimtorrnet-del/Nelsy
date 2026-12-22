@@ -49,7 +49,7 @@ registerArticle({
       <section id="what-is-booth-rental">
         <h2 className="font-serif text-2xl font-bold mb-4">What is booth rental?</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Booth rental (also called chair rental or station rental) means you pay the salon owner a fixed weekly or monthly fee to use a station in their salon. You are self-employed: you set your own prices, keep all your earnings, manage your own clients, and buy your own supplies. The salon provides the space, utilities, and sometimes reception.</p>
-        <p className="text-gray-700 leading-relaxed">You are essentially running your own nail business inside someone else&apos;s salon, which means you also need your own booking link, deposits and policies.</p>
+        <p className="text-gray-700 leading-relaxed">You are essentially running your own nail business inside someone else&apos;s salon, which means you also need your own booking link, deposits and policies. A rented chair counts as a solo business for booking: <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">nail salon booking software</Link> explains where the line sits.</p>
       </section>
 
       <section id="what-is-commission">
@@ -73,6 +73,7 @@ registerArticle({
             ['Earning potential', 'Grows with every extra client', 'Limited by the commission rate'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">If you manage a team, <Link to="/blog/best-booking-apps-nail-salons" className="underline text-[#F52B8C]">best booking apps for nail salons</Link> covers the tools built for that.</p>
       </section>
 
       <section id="income-example">

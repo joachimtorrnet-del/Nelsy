@@ -92,6 +92,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For late policy templates: <Link to="/blog/nail-tech-late-policy" className="underline text-[#F52B8C]">nail tech late policy examples</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">A reminder the day before does a lot of this work for you: see <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">appointment reminders for nail techs</Link>.</p>
       </section>
 
       <section id="chronic-latecomers">

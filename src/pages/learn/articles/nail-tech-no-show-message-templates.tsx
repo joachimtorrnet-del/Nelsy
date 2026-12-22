@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -62,6 +63,7 @@ registerArticle({
         <ArticleCallout variant="warning" title="This is the moment to start collecting deposits">
           No-shows without a deposit cost you money and fill the slot permanently. If you've experienced a no-show this week, set up deposit collection today. It's the single most effective change you can make.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">If you are sending this one often, it is time to <Link to="/nail-tech-deposits" className="underline text-[#F52B8C]">take a deposit at booking</Link>.</p>
       </section>
 
       <section id="repeat-no-show">
@@ -82,6 +84,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Hi [Name], I'd be happy to rebook you: however, given the previous missed appointment, I'll need full payment in advance to secure your spot. If you're happy with that, just let me know what dates work and I'll send a payment link. [Your name]
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">For what to decide before you write, see <Link to="/blog/how-to-handle-nail-client-no-shows" className="underline text-[#F52B8C]">how to handle nail client no-shows</Link>.</p>
       </section>
     </div>
   ),

@@ -100,6 +100,7 @@ registerArticle({
           <li><strong>Reduce product waste:</strong> Every pound of unnecessary waste adds to your per-appointment variable cost</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">For the revenue goal side of the equation: <Link to="/blog/nail-tech-revenue-goals" className="underline text-[#F52B8C]">nail tech revenue goals: how to set them</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Card fees are a cost per appointment too: <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">card payments for nail techs</Link> shows how they work.</p>
       </section>
     </div>
   ),

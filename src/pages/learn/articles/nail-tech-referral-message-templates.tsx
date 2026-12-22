@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -61,6 +62,7 @@ registerArticle({
           Just ask them to mention your name when they book at [link]. I love my community: thank you for spreading the love! ✨
         </blockquote>
         <ArticleTip>Keep your referral programme simple: one clear benefit, one action required. Complex multi-step referral programmes with codes are overkill for most solo nail techs.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the scheme behind these messages, see <Link to="/blog/how-to-build-nail-client-referral-program" className="underline text-[#F52B8C]">how to build a nail client referral program</Link>.</p>
       </section>
 
       <section id="when-they-refer">

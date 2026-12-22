@@ -87,6 +87,7 @@ registerArticle({
           <li><strong>Bundle booking:</strong> Gel manicure + pedicure package at a fixed price</li>
           <li><strong>Loyalty reward:</strong> Regular clients get priority booking access before you open publicly</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Planning further back in the calendar? <Link to="/blog/black-friday-ideas-nail-techs" className="underline text-[#F52B8C]">Black Friday ideas for nail techs</Link> covers late November without heavy discounting.</p>
       </section>
 
       <section id="client-communication">
@@ -96,6 +97,7 @@ registerArticle({
           Hi [Name]! Christmas bookings are now open 🎄 As a regular client, I'm giving you first access before I announce publicly. Slots fill fast in December: you can book at [link]. Let me know if you have any questions! ✨
         </blockquote>
         <p className="text-gray-700 leading-relaxed">For managing the full holiday rush: <Link to="/blog/how-to-handle-christmas-nail-rush" className="underline text-[#F52B8C]">how to handle the Christmas nail rush</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">And book January before December ends: see <Link to="/blog/how-to-fill-january-nail-appointments" className="underline text-[#F52B8C]">how to fill January nail appointments</Link>.</p>
       </section>
     </div>
   ),

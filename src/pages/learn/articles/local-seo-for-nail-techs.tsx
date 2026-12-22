@@ -87,6 +87,7 @@ registerArticle({
           <li>Write a clear "About" section that mentions your location and the areas you serve</li>
           <li>List specific services with names matching what clients search: "BIAB", "Gel-X", "Acrylic Nails"</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">A page of your own gives Google something to rank besides your profile: see <Link to="/nail-tech-website" className="underline text-[#F52B8C]">what a nail tech website needs</Link>.</p>
       </section>
 
       <section id="citations">

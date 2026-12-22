@@ -83,6 +83,7 @@ registerArticle({
           <li><strong>Content setup:</strong> Create a spot with a neutral or branded backdrop for nail photography</li>
           <li><strong>Wi-Fi and payment:</strong> Test both before your first client</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">A studio of your own does not mean salon-sized software. If you still work alone, see <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">booking software for a one-person nail salon</Link>.</p>
       </section>
 
       <section id="after-move">
@@ -94,6 +95,7 @@ registerArticle({
           <li>Track your income vs. rent for the first 3 months to confirm the move is financially working</li>
           <li>If your old clients who didn't follow up haven't booked in 6–8 weeks, send a gentle check-in</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">A move is also when many techs raise prices; the <Link to="/blog/nail-tech-price-increase-message-templates" className="underline text-[#F52B8C]">price increase message templates</Link> help you say it well.</p>
       </section>
     </div>
   ),
