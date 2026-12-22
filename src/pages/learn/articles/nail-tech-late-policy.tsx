@@ -58,18 +58,18 @@ registerArticle({
       <section id="templates">
         <h2 className="font-serif text-2xl font-bold mb-4">Policy templates</h2>
         <ArticleCallout variant="info" title="Short version (for booking page)">
-          Please arrive on time for your appointment. If you arrive late, I\'ll do my best to complete as much as possible within the remaining time. Clients arriving more than 15 minutes late may need to reschedule and will be treated as a no-show.
+          Please arrive on time for your appointment. If you arrive late, I'll do my best to complete as much as possible within the remaining time. Clients arriving more than 15 minutes late may need to reschedule and will be treated as a no-show.
         </ArticleCallout>
 
         <ArticleCallout variant="info" title="Warm version (for confirmation message)">
-          Just a reminder to arrive on time for your appointment: it helps me give you the full service without rushing! If you\'re running a little late, please message me as soon as you know. If you\'re more than 15 minutes late, I may need to shorten the service or reschedule, as I have clients booked after you.
+          Just a reminder to arrive on time for your appointment: it helps me give you the full service without rushing! If you're running a little late, please message me as soon as you know. If you're more than 15 minutes late, I may need to shorten the service or reschedule, as I have clients booked after you.
         </ArticleCallout>
       </section>
 
       <section id="communication">
         <h2 className="font-serif text-2xl font-bold mb-4">How to communicate your late policy</h2>
         <ol className="list-decimal list-inside space-y-2 text-gray-700">
-          <li>Include a brief mention in your booking confirmation: "Please arrive on time, if you\'re running late, message me."</li>
+          <li>Include a brief mention in your booking confirmation: "Please arrive on time, if you're running late, message me."</li>
           <li>Mention it in the 24-hour reminder for clients you suspect may be late (or for all, if you've had repeat issues).</li>
           <li>State it on your booking page in your policies section.</li>
         </ol>

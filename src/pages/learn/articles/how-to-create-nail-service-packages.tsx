@@ -61,7 +61,7 @@ registerArticle({
           <li><strong>Bundled price = sum of parts:</strong> No discount, but the package name and presentation creates a sense of it being curated and special. "The Autumn Edit" at £65 = gel £40 + nail art £15 + cuticle oil £10. Client sees a named offer, not three add-ons.</li>
           <li><strong>Bundled price = slight discount:</strong> £65 for services that individually total £70. The £5 discount is meaningful enough to feel like value but small enough to protect your margin.</li>
         </ul>
-        <ArticleTip>Always calculate the package price from your actual costs and time. A package that takes 2.5 hours and costs you significantly in materials should price accordingly: don\'t create a "deal" that undervalues your time.</ArticleTip>
+        <ArticleTip>Always calculate the package price from your actual costs and time. A package that takes 2.5 hours and costs you significantly in materials should price accordingly: don't create a "deal" that undervalues your time.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">Before you price a bundle below the sum of its parts, read <Link to="/blog/should-nail-techs-offer-discounts" className="underline text-[#F52B8C]">should nail techs offer discounts?</Link></p>
       </section>
 

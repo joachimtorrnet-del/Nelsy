@@ -42,8 +42,8 @@ registerArticle({
           DEPOSITS{'\n'}
           All appointments require a non-refundable deposit of £[X] to confirm your booking. This deposit is deducted from your final balance at the time of your appointment.{'\n\n'}
           CANCELLATIONS & RESCHEDULING{'\n'}
-          I ask for a minimum of 48 hours\' notice for any cancellation or rescheduling request.{'\n'}
-          • With 48+ hours\' notice: your deposit will be transferred to a future appointment.{'\n'}
+          I ask for a minimum of 48 hours' notice for any cancellation or rescheduling request.{'\n'}
+          • With 48+ hours' notice: your deposit will be transferred to a future appointment.{'\n'}
           • Within 48 hours: the deposit is non-refundable. A new deposit will be required to rebook.{'\n\n'}
           NO-SHOWS{'\n'}
           If you do not attend your appointment without contacting me, your deposit is forfeit. A new full-price deposit will be required for any future booking.{'\n\n'}
@@ -58,7 +58,7 @@ registerArticle({
       <section id="short-version">
         <h2 className="font-serif text-2xl font-bold mb-4">Short version (for booking pages)</h2>
         <ArticleCallout variant="info" title="Short booking policy">
-          All appointments require a £[X] deposit. 48 hours\' notice required to cancel or reschedule without losing your deposit. No-shows and late cancellations forfeit the deposit. Please arrive on time: clients more than 15 minutes late may receive a shortened service.
+          All appointments require a £[X] deposit. 48 hours' notice required to cancel or reschedule without losing your deposit. No-shows and late cancellations forfeit the deposit. Please arrive on time: clients more than 15 minutes late may receive a shortened service.
         </ArticleCallout>
       </section>
 

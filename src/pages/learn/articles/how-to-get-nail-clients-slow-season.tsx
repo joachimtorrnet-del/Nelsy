@@ -69,7 +69,7 @@ registerArticle({
           <li><strong>"New year, new nails" content:</strong> January clients respond to fresh-start framing. "Treat yourself to a clean slate for the new year"</li>
           <li><strong>Educational content:</strong> Nail care tips for winter (dryness, cuticle care) positions you as the expert and naturally leads to booking CTAs</li>
         </ul>
-        <ArticleTip>Post consistently during slow season even if engagement feels low. Staying visible means you\'re the first nail tech clients think of when they\'re ready to book, which may be two weeks after they saw your post.</ArticleTip>
+        <ArticleTip>Post consistently during slow season even if engagement feels low. Staying visible means you're the first nail tech clients think of when they're ready to book, which may be two weeks after they saw your post.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">A small local giveaway is one option: see <Link to="/blog/nail-tech-giveaway-ideas" className="underline text-[#F52B8C]">giveaway ideas that attract the right clients</Link>.</p>
       </section>
 

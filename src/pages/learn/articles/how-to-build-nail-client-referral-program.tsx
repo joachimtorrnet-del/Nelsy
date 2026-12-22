@@ -70,7 +70,7 @@ registerArticle({
           <li>In your booking confirmation: "Know someone who needs nails? Send them to my booking page and you'll both get £8 off your next appointment"</li>
           <li>On Instagram Stories: "Did you know I have a referral scheme? Refer a friend and you both save £8: DM me for details"</li>
         </ul>
-        <ArticleTip>Ask for referrals at the peak of client satisfaction, when they\'re admiring their fresh nails. The same ask a week later, when the nails are 5 days old, will get a much lower response rate.</ArticleTip>
+        <ArticleTip>Ask for referrals at the peak of client satisfaction, when they're admiring their fresh nails. The same ask a week later, when the nails are 5 days old, will get a much lower response rate.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">Words you can copy are in the <Link to="/blog/nail-tech-referral-message-templates" className="underline text-[#F52B8C]">referral message templates</Link>.</p>
       </section>
 
@@ -89,12 +89,12 @@ registerArticle({
 
       <section id="tracking">
         <h2 className="font-serif text-2xl font-bold mb-4">Tracking referrals</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Keep tracking simple or you won\'t do it:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Keep tracking simple or you won't do it:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Ask new clients "how did you hear about me?" at their first appointment or on their booking form</li>
-          <li>When a client is referred, note the referrer\'s name against the new booking</li>
-          <li>Apply the referrer\'s discount at the next appointment (a note on their booking: "£8 off: referred [new client name]")</li>
-          <li>For high volume, a simple spreadsheet or a column in your booking system notes field is enough: you don\'t need specialist software</li>
+          <li>When a client is referred, note the referrer's name against the new booking</li>
+          <li>Apply the referrer's discount at the next appointment (a note on their booking: "£8 off: referred [new client name]")</li>
+          <li>For high volume, a simple spreadsheet or a column in your booking system notes field is enough: you don't need specialist software</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">For more client growth strategies: <Link to="/blog/how-to-ask-nail-clients-for-reviews" className="underline text-[#F52B8C]">how to ask nail clients for reviews</Link> | <Link to="/blog/how-to-get-more-local-nail-clients" className="underline text-[#F52B8C]">how to get more local nail clients</Link>.</p>
       </section>

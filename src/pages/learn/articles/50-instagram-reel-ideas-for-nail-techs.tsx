@@ -87,7 +87,7 @@ registerArticle({
           <li>"How to choose the right nail shape for your hands"</li>
           <li>"What happens if you pick gel nails off"</li>
           <li>"The difference between infills and a new set"</li>
-          <li>"What\'s in my kit" product walkthrough</li>
+          <li>"What's in my kit" product walkthrough</li>
           <li>"Signs you need a nail break"</li>
           <li>"What to do if your nail breaks between appointments"</li>
         </ol>
@@ -117,7 +117,7 @@ registerArticle({
           <li>"Why I take a deposit for every booking" (short, direct explanation)</li>
           <li>A week in my diary: showing a full week of sets</li>
           <li>"Services I offer and prices" (direct, no-nonsense)</li>
-          <li>"I have slots this month: here\'s how to book" (simple CTA Reel)</li>
+          <li>"I have slots this month: here's how to book" (simple CTA Reel)</li>
         </ol>
         <ArticleCallout variant="info" title="Business Reels convert directly">
           A simple "here are my services and how to book" Reel doesn't go viral, but it converts the people who see it. Include it in your rotation once a month.

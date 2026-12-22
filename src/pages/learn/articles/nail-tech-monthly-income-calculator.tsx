@@ -43,7 +43,7 @@ registerArticle({
           <li>Retail product sales (if any)</li>
           <li>Training income (if you teach)</li>
         </ul>
-        <ArticleTip>Track revenue in the month it\'s earned (when the service is delivered), not when it was paid. A deposit taken in November for a December appointment is December revenue.</ArticleTip>
+        <ArticleTip>Track revenue in the month it's earned (when the service is delivered), not when it was paid. A deposit taken in November for a December appointment is December revenue.</ArticleTip>
       </section>
 
       <section id="subtract-expenses">

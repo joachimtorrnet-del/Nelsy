@@ -51,7 +51,7 @@ registerArticle({
             ['After a compliment or positive DM', '"Thank you so much! Would you be happy to leave a quick Google review? It really helps."'],
           ]}
         />
-        <ArticleTip>Don\'t ask for a review before the client has left the appointment. If something goes wrong between the appointment and when they post, you\'ve already set them up to review something that soured. Ask after they\'ve lived with the nails for a day or two.</ArticleTip>
+        <ArticleTip>Don't ask for a review before the client has left the appointment. If something goes wrong between the appointment and when they post, you've already set them up to review something that soured. Ask after they've lived with the nails for a day or two.</ArticleTip>
       </section>
 
       <section id="how-to-ask">
@@ -65,7 +65,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="After a client shares their nails on Instagram">
           "Love that you shared these! 😍 If you ever have a spare moment, a Google review would mean the world to me: [link]. You're the best!"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Note: always include the direct review link. Don\'t just say "leave us a Google review." Every extra step the client has to take reduces the chance they\'ll do it. A direct link to your Google review page reduces the ask to two taps. Ready-to-send wording is in the <Link to="/blog/nail-tech-review-request-templates" className="underline text-[#F52B8C]">review request message templates</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Note: always include the direct review link. Don't just say "leave us a Google review." Every extra step the client has to take reduces the chance they'll do it. A direct link to your Google review page reduces the ask to two taps. Ready-to-send wording is in the <Link to="/blog/nail-tech-review-request-templates" className="underline text-[#F52B8C]">review request message templates</Link>.</p>
       </section>
 
       <section id="where-to-direct">
@@ -79,7 +79,7 @@ registerArticle({
             ['Treatwell / Fresha (if listed)', 'In-platform reviews visible to searchers', 'Reviews stay within the platform'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">For most independent nail techs, Google reviews are the highest-priority channel. Even a handful of genuine, detailed reviews ("she transformed my nails, they lasted 4 weeks, I\'ve already reboooked") significantly impacts local search visibility and trust.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">For most independent nail techs, Google reviews are the highest-priority channel. Even a handful of genuine, detailed reviews ("she transformed my nails, they lasted 4 weeks, I've already reboooked") significantly impacts local search visibility and trust.</p>
       </section>
 
       <section id="using-reviews">

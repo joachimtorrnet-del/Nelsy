@@ -47,7 +47,7 @@ registerArticle({
             ['Aesthetic dissatisfaction reported at appointment', 'Address at the time: this isn\'t a repair; it\'s a consultation issue'],
           ]}
         />
-        <ArticleTip>The most important principle: you\'re not automatically responsible for every issue. You\'re responsible for issues that are clearly within your control: your prep, application, and product. Client aftercare and lifestyle factors that damage nails are outside your control.</ArticleTip>
+        <ArticleTip>The most important principle: you're not automatically responsible for every issue. You're responsible for issues that are clearly within your control: your prep, application, and product. Client aftercare and lifestyle factors that damage nails are outside your control.</ArticleTip>
       </section>
 
       <section id="assessment">

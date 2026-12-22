@@ -48,7 +48,7 @@ registerArticle({
           ]}
         />
         <ArticleCallout variant="tip" title="Lifting fix at appointment">
-          For a lifting nail at an infill: remove the lifted product entirely back to the natural nail. Don\'t just fill over a gap. Applying product over lifting creates a pocket that holds moisture and can lead to bacterial or fungal issues. Clean the area, reapply primer, and seal properly.
+          For a lifting nail at an infill: remove the lifted product entirely back to the natural nail. Don't just fill over a gap. Applying product over lifting creates a pocket that holds moisture and can lead to bacterial or fungal issues. Clean the area, reapply primer, and seal properly.
         </ArticleCallout>
         <p className="text-gray-700 mt-4 leading-relaxed">The full list of causes is in <Link to="/blog/why-do-acrylic-nails-lift" className="underline text-[#F52B8C]">why acrylic nails lift</Link>.</p>
       </section>
@@ -116,7 +116,7 @@ registerArticle({
           <li>Not checking the cuticle gap before curing</li>
         </ul>
         <ArticleCallout variant="tip" title="Fix for mild flooding">
-          If product has touched the cuticle, gently create a break in the product at the skin line with an orangewood stick or a cuticle tool before it cures: don\'t drag along the cuticle, but lift and separate the product from the skin. After curing, ensure there\'s a visible clean gap at the cuticle.
+          If product has touched the cuticle, gently create a break in the product at the skin line with an orangewood stick or a cuticle tool before it cures: don't drag along the cuticle, but lift and separate the product from the skin. After curing, ensure there's a visible clean gap at the cuticle.
         </ArticleCallout>
         <p className="text-gray-700 mt-4 leading-relaxed">The brush control behind this is covered in <Link to="/blog/how-to-prevent-flooded-cuticles" className="underline text-[#F52B8C]">how to prevent flooded cuticles</Link>.</p>
       </section>

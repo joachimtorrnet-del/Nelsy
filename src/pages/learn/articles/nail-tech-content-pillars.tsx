@@ -52,7 +52,7 @@ registerArticle({
             ['Social proof', 'Share client results, reviews, feedback', 'Reassure undecided potential clients'],
           ]}
         />
-        <ArticleTip>Most nail techs already have "portfolio" as a de facto pillar. The underused pillars that drive the most bookings are "booking/conversion" and "social proof." Add intentional posts from these two and you\'ll likely see an immediate uptick in enquiries.</ArticleTip>
+        <ArticleTip>Most nail techs already have "portfolio" as a de facto pillar. The underused pillars that drive the most bookings are "booking/conversion" and "social proof." Add intentional posts from these two and you'll likely see an immediate uptick in enquiries.</ArticleTip>
       </section>
 
       <section id="pillar-breakdown">

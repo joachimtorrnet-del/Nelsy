@@ -64,7 +64,7 @@ registerArticle({
           <li><strong>Bead 2 (apex):</strong> This is the apex bead. The largest bead, placed in the apex zone. Pick up a medium-wet bead and place it at the mid-nail. Press down into the nail and guide toward the free edge and cuticle to build the arch shape. This bead creates the structural high point.</li>
           <li><strong>Bead 3 (cuticle zone):</strong> A smaller bead at the cuticle area. Used to cover and blend the proximal nail. Kept thin.</li>
         </ul>
-        <ArticleTip>When placing the apex bead, don\'t flatten it completely: allow it to retain some height as it sets. Pressing too hard removes the apex before it\'s had a chance to build the arch. Guide the product with light, even pressure.</ArticleTip>
+        <ArticleTip>When placing the apex bead, don't flatten it completely: allow it to retain some height as it sets. Pressing too hard removes the apex before it's had a chance to build the arch. Guide the product with light, even pressure.</ArticleTip>
       </section>
 
       <section id="apex-in-gel">
@@ -85,7 +85,7 @@ registerArticle({
           <li><strong>Consistency check:</strong> Compare all ten nails from the side. The apex position should be consistently similar across all fingers.</li>
         </ol>
         <ArticleCallout variant="tip" title="Practice on nail tips">
-          Practice apex building on nail tips or practice hands before clients. The side-profile view is how you assess apex work: it\'s very different from the overhead view you naturally see while working. Developing the muscle memory to look from the side during application takes deliberate practice.
+          Practice apex building on nail tips or practice hands before clients. The side-profile view is how you assess apex work: it's very different from the overhead view you naturally see while working. Developing the muscle memory to look from the side during application takes deliberate practice.
         </ArticleCallout>
       </section>
 

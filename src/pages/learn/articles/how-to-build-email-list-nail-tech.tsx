@@ -51,7 +51,7 @@ registerArticle({
             ['Welcome email opt-in', 'After a new client\'s first appointment, send a follow-up that includes an invitation to join your list for priority booking access'],
           ]}
         />
-        <ArticleTip>Don\'t add clients to a marketing list without permission. Use a simple opt-in question at booking or in person: something like "Would you like to receive occasional emails about availability and new services?" Most happy clients say yes.</ArticleTip>
+        <ArticleTip>Don't add clients to a marketing list without permission. Use a simple opt-in question at booking or in person: something like "Would you like to receive occasional emails about availability and new services?" Most happy clients say yes.</ArticleTip>
       </section>
 
       <section id="what-to-send">

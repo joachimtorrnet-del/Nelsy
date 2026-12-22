@@ -59,7 +59,7 @@ registerArticle({
           <li><strong>Explain</strong>: calmly state what you believe happened (without being defensive)</li>
           <li><strong>Offer a resolution</strong>: see the section below on what to offer</li>
         </ul>
-        <ArticleTip>Don\'t apologise excessively or accept all responsibility immediately: you don\'t yet know the full picture. "I\'m sorry this has happened, let me take a look and understand what\'s going on" is better than "I\'m so sorry, this is terrible" before you\'ve assessed the situation.</ArticleTip>
+        <ArticleTip>Don't apologise excessively or accept all responsibility immediately: you don't yet know the full picture. "I'm sorry this has happened, let me take a look and understand what's going on" is better than "I'm so sorry, this is terrible" before you've assessed the situation.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">If the same client complains at every visit, that is a different problem: see <Link to="/blog/how-to-handle-difficult-nail-clients" className="underline text-[#F52B8C]">how to handle difficult nail clients</Link>.</p>
       </section>
 

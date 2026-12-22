@@ -55,7 +55,7 @@ registerArticle({
             ['Taking a break or season change', '1–2x/week: don\'t disappear entirely', 'Maintain presence for when you return'],
           ]}
         />
-        <ArticleTip>If you\'re fully booked, your Instagram posts should focus on maintaining client relationships, prompting rebooking ("your 3 weeks are up: link in bio"), and growing a waitlist. You don\'t need volume: you need intention.</ArticleTip>
+        <ArticleTip>If you're fully booked, your Instagram posts should focus on maintaining client relationships, prompting rebooking ("your 3 weeks are up: link in bio"), and growing a waitlist. You don't need volume: you need intention.</ArticleTip>
       </section>
 
       <section id="posts-vs-stories">

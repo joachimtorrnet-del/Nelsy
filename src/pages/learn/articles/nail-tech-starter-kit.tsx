@@ -66,7 +66,7 @@ registerArticle({
             ['Professional LED (Gelish 18G, etc.)', '£80–150', 'Fast cure, wide compatibility, long-lasting'],
           ]}
         />
-        <ArticleTip>Check that your lamp is specifically listed as compatible with your gel brand. Most professional gel brands publish a lamp compatibility list. If in doubt, buy the brand\'s own lamp.</ArticleTip>
+        <ArticleTip>Check that your lamp is specifically listed as compatible with your gel brand. Most professional gel brands publish a lamp compatibility list. If in doubt, buy the brand's own lamp.</ArticleTip>
       </section>
 
       <section id="products">

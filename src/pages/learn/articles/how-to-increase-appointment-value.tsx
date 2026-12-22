@@ -46,7 +46,7 @@ registerArticle({
             ['Both changes', '20', '£52', '£1,040 (+£240)'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">£240/week extra with the same client count = over £12,000/year additional revenue. That\'s the case for investing in AOV.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">£240/week extra with the same client count = over £12,000/year additional revenue. That's the case for investing in AOV.</p>
       </section>
 
       <section id="add-ons">
@@ -62,7 +62,7 @@ registerArticle({
             ['Glitter overlay', '5 min', '£8', '£80/week'],
           ]}
         />
-        <ArticleTip>The best add-ons are ones you\'re genuinely enthusiastic about. If you love chrome, you\'ll mention it naturally and your enthusiasm sells it better than any script.</ArticleTip>
+        <ArticleTip>The best add-ons are ones you're genuinely enthusiastic about. If you love chrome, you'll mention it naturally and your enthusiasm sells it better than any script.</ArticleTip>
       </section>
 
       <section id="upsell-techniques">
@@ -72,9 +72,9 @@ registerArticle({
         </ArticleCallout>
         <p className="text-gray-700 mt-4 mb-4 leading-relaxed">Other natural moments:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
-          <li><strong>On your Instagram:</strong> Post add-on results with a price mention. Clients see what\'s available before they arrive</li>
+          <li><strong>On your Instagram:</strong> Post add-on results with a price mention. Clients see what's available before they arrive</li>
           <li><strong>During booking confirmation:</strong> "You can add chrome or nail art at your appointment. Options and prices are on my booking page"</li>
-          <li><strong>When a client admires another client\'s nails:</strong> "That\'s the chrome effect, it\'s £12 to add, shall we do yours today?"</li>
+          <li><strong>When a client admires another client's nails:</strong> "That's the chrome effect, it's £12 to add, shall we do yours today?"</li>
           <li><strong>On a dry consultation:</strong> "Any occasion coming up? Birthday, event? We could do something a bit special."</li>
         </ul>
       </section>
@@ -98,7 +98,7 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Rebooking: the invisible revenue lever</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">A client who books every 3 weeks instead of every 4 weeks represents a 33% increase in annual revenue from that client, without any price change or add-on. Rebooking frequency is one of the most powerful (and underused) AOV levers.</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
-          <li>Mention rebooking at the end of every appointment: "Shall we book your next appointment now? I\'m filling up quickly for [next month]."</li>
+          <li>Mention rebooking at the end of every appointment: "Shall we book your next appointment now? I'm filling up quickly for [next month]."</li>
           <li>For extension clients: "Your infill will be ready in about 2–3 weeks: want to lock in a slot now?"</li>
           <li>For gel polish clients: "This colour usually lasts about 3 weeks: shall I book you in for then?"</li>
         </ul>

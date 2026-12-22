@@ -36,8 +36,8 @@ registerArticle({
     <div className="space-y-12 text-[#1A1A1A]">
       <section id="why-add-ons-matter">
         <h2 className="font-serif text-2xl font-bold mb-4">Why nail art add-ons matter for income</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Add-ons increase your revenue per appointment without requiring additional marketing or new clients. If 30% of your clients choose a £15 nail art add-on, and you see 20 clients per week, that\'s an additional £90/week (over £4,500 per year) without a single new booking.</p>
-        <p className="text-gray-700 leading-relaxed">Under-priced add-ons are one of the most common income losses for nail techs. Charging £3 for chrome that takes 15 minutes means you\'re earning £12/hour for that part of the appointment: probably below your standard hourly rate. Correct add-on pricing means you earn your target rate throughout the entire appointment, not just for the base service.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Add-ons increase your revenue per appointment without requiring additional marketing or new clients. If 30% of your clients choose a £15 nail art add-on, and you see 20 clients per week, that's an additional £90/week (over £4,500 per year) without a single new booking.</p>
+        <p className="text-gray-700 leading-relaxed">Under-priced add-ons are one of the most common income losses for nail techs. Charging £3 for chrome that takes 15 minutes means you're earning £12/hour for that part of the appointment: probably below your standard hourly rate. Correct add-on pricing means you earn your target rate throughout the entire appointment, not just for the base service.</p>
       </section>
 
       <section id="pricing-formula">
@@ -86,7 +86,7 @@ registerArticle({
           ]}
         />
         <ArticleCallout variant="tip" title="The in-appointment upsell">
-          Ask at the start of the appointment, not partway through: "Are you thinking about any extras today: chrome, nail art, or any special finishes?" Asking at the start allows you to factor the time into your service flow. Asking when you\'re already halfway through the appointment creates time pressure.
+          Ask at the start of the appointment, not partway through: "Are you thinking about any extras today: chrome, nail art, or any special finishes?" Asking at the start allows you to factor the time into your service flow. Asking when you're already halfway through the appointment creates time pressure.
         </ArticleCallout>
         <p className="text-gray-700 mt-4 leading-relaxed">List each add-on with its price on your <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">online service menu</Link> so the client chooses before she arrives.</p>
       </section>

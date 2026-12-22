@@ -49,7 +49,7 @@ registerArticle({
             ['Midnight Glam', 'Deep navy, black, gold', 'Dramatic, luxe, bold'],
           ]}
         />
-        <ArticleTip>Test your palette on your phone by creating a simple Instagram story with your chosen colours. Does it look like an account you\'d want to follow? Does it feel like you?</ArticleTip>
+        <ArticleTip>Test your palette on your phone by creating a simple Instagram story with your chosen colours. Does it look like an account you'd want to follow? Does it feel like you?</ArticleTip>
       </section>
 
       <section id="instagram-aesthetics">

@@ -36,7 +36,7 @@ registerArticle({
     <div className="space-y-12 text-[#1A1A1A]">
       <section id="why-clients-leave">
         <h2 className="font-serif text-2xl font-bold mb-4">Why clients stop coming back</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Most clients don\'t leave because they found someone better: they drift away because the friction of staying became higher than the perceived value. Understanding the common reasons helps you address them:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Most clients don't leave because they found someone better: they drift away because the friction of staying became higher than the perceived value. Understanding the common reasons helps you address them:</p>
         <ArticleTable
           headers={['Reason', 'Frequency', 'What to do']}
           rows={[
@@ -54,10 +54,10 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Quality and consistency</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Consistent quality is the foundation of retention. A client whose nails occasionally lift or whose appointment quality varies will always be partially available to a competitor. A client who gets the same reliable result every time has very little reason to look elsewhere.</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
-          <li>Use a standardised prep sequence for every service: no shortcuts on prep even when you\'re busy</li>
+          <li>Use a standardised prep sequence for every service: no shortcuts on prep even when you're busy</li>
           <li>Track retention issues per client so you can address patterns (specific clients who lift)</li>
-          <li>If a client\'s nails don\'t last as expected, address it proactively: "I noticed you got some lifting: let me take a look and see if there\'s anything different we should try"</li>
-          <li>Don\'t rush appointments: quality degradation when you\'re overbooked is a retention killer</li>
+          <li>If a client's nails don't last as expected, address it proactively: "I noticed you got some lifting: let me take a look and see if there's anything different we should try"</li>
+          <li>Don't rush appointments: quality degradation when you're overbooked is a retention killer</li>
         </ul>
         <ArticleTip>Proactively fixing a problem before a client mentions it creates far more loyalty than fixing it after they complain.</ArticleTip>
       </section>
@@ -82,7 +82,7 @@ registerArticle({
 
       <section id="communication">
         <h2 className="font-serif text-2xl font-bold mb-4">Communication between appointments</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Clients who see you regularly on Instagram and receive occasional relevant messages feel more connected to your business, and are more likely to rebook when they\'re ready:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Clients who see you regularly on Instagram and receive occasional relevant messages feel more connected to your business, and are more likely to rebook when they're ready:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li><strong>Instagram presence:</strong> Regular posts keep you top of mind; Stories about availability remind clients to book</li>
           <li><strong>Post-appointment message:</strong> A brief "how are you getting on with them?" 3–5 days after is simple and creates real warmth</li>
@@ -97,8 +97,8 @@ registerArticle({
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Remember their name, their usual service, and something personal (job, an event they mentioned)</li>
           <li>Reference previous appointments: "Last time you went with the terracotta, shall we switch it up or keep it?"</li>
-          <li>Notice milestones: a client who\'s been coming for a year, a 10th appointment, a birthday month</li>
-          <li>A complimentary nail art add-on for a long-standing client\'s birthday or milestone: costs minutes, builds loyalty that\'s worth far more</li>
+          <li>Notice milestones: a client who's been coming for a year, a 10th appointment, a birthday month</li>
+          <li>A complimentary nail art add-on for a long-standing client's birthday or milestone: costs minutes, builds loyalty that's worth far more</li>
         </ul>
         <ArticleCallout variant="info" title="Loyalty scheme">
           A simple stamp-card or points system (e.g. every 10th appointment gets a free add-on) gives clients a structural reason to stay with you specifically rather than spreading appointments across multiple techs. Keep it simple: a card or a note in your booking system is enough.

@@ -38,7 +38,7 @@ registerArticle({
       <section id="what-menu-includes">
         <h2 className="font-serif text-2xl font-bold mb-4">What a service menu includes</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">A service menu is the complete list of services you offer, with pricing and enough detail for a client to choose what they want and book confidently. It answers: what can I get, how long will it take, and what will it cost?</p>
-        <p className="text-gray-700 leading-relaxed">A well-built menu reduces booking friction (clients know what to book before they arrive), reduces DM time (clients can answer their own questions), and helps clients self-select: those who are aligned with your pricing book; those who aren\'t, don\'t contact you expecting different prices.</p>
+        <p className="text-gray-700 leading-relaxed">A well-built menu reduces booking friction (clients know what to book before they arrive), reduces DM time (clients can answer their own questions), and helps clients self-select: those who are aligned with your pricing book; those who aren't, don't contact you expecting different prices.</p>
       </section>
 
       <section id="structuring-menu">
@@ -55,7 +55,7 @@ registerArticle({
             ['Removal', 'Gel removal, acrylic removal, extension removal'],
           ]}
         />
-        <ArticleTip>Start with your most popular services at the top. New clients often look at the first option on a menu, if your most popular service is buried at the bottom, you\'re making bookings harder than they need to be.</ArticleTip>
+        <ArticleTip>Start with your most popular services at the top. New clients often look at the first option on a menu, if your most popular service is buried at the bottom, you're making bookings harder than they need to be.</ArticleTip>
       </section>
 
       <section id="naming-services">
@@ -70,7 +70,7 @@ registerArticle({
             ['"PolyGel"', '"Flex Gel Extensions" or "Structured Extension"'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">It\'s fine to include the product name in parentheses or as a note for clients who know what they\'re looking for: "Structured Gel Overlay (BIAB): £45." But the primary name should be descriptive.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">It's fine to include the product name in parentheses or as a note for clients who know what they're looking for: "Structured Gel Overlay (BIAB): £45." But the primary name should be descriptive.</p>
       </section>
 
       <section id="what-to-include">

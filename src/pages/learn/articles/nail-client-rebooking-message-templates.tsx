@@ -47,7 +47,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="If they say they'll let you know">
           "No problem: I'll send you my booking link so you have it when you're ready. The link goes straight to my calendar."
         </ArticleCallout>
-        <ArticleTip>Follow up the verbal mention with a message immediately after the appointment if they didn\'t rebook: "So good to see you today! Here\'s my booking link for when you\'re ready for your next appointment: [link] 💅"</ArticleTip>
+        <ArticleTip>Follow up the verbal mention with a message immediately after the appointment if they didn't rebook: "So good to see you today! Here's my booking link for when you're ready for your next appointment: [link] 💅"</ArticleTip>
       </section>
 
       <section id="follow-up-reminder">

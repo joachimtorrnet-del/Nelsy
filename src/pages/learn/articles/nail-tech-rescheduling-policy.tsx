@@ -56,14 +56,14 @@ registerArticle({
       <section id="templates">
         <h2 className="font-serif text-2xl font-bold mb-4">Policy templates</h2>
         <ArticleCallout variant="info" title="Simple version">
-          To reschedule, please give me at least 48 hours\' notice. With 48+ hours\' notice, your deposit will be carried over to your new appointment. Rescheduling requests with less than 48 hours\' notice will result in the deposit being forfeit, and a new deposit will be required to book another slot.
+          To reschedule, please give me at least 48 hours' notice. With 48+ hours' notice, your deposit will be carried over to your new appointment. Rescheduling requests with less than 48 hours' notice will result in the deposit being forfeit, and a new deposit will be required to book another slot.
         </ArticleCallout>
 
         <ArticleCallout variant="info" title="Detailed version">
           Rescheduling Policy{'\n\n'}
           I understand that plans change. If you need to reschedule your appointment:{'\n\n'}
-          48+ hours\' notice: Your deposit will be transferred to your new appointment date.{'\n\n'}
-          Less than 48 hours\' notice: As I\'m unlikely to fill the slot at short notice, the deposit will not be transferred. A new deposit will be required to book a future appointment.{'\n\n'}
+          48+ hours' notice: Your deposit will be transferred to your new appointment date.{'\n\n'}
+          Less than 48 hours' notice: As I'm unlikely to fill the slot at short notice, the deposit will not be transferred. A new deposit will be required to book a future appointment.{'\n\n'}
           Please note: I can only accommodate one reschedule per booking. If the rescheduled appointment needs to change again, a new deposit will be required.
         </ArticleCallout>
         <p className="text-gray-700 mt-4 leading-relaxed">For the messages that go with these, see the <Link to="/blog/nail-tech-cancellation-message-templates" className="underline text-[#F52B8C]">cancellation message templates</Link>.</p>

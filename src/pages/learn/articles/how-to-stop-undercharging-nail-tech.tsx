@@ -72,7 +72,7 @@ registerArticle({
           <li>You feel embarrassed to say your prices out loud</li>
           <li>Calculating your hourly rate reveals you're below minimum wage after expenses</li>
         </ul>
-        <ArticleTip>If every single enquiry converts to a booking with zero price hesitation, you\'re probably undercharging. Some price resistance is healthy: it signals you\'re positioned appropriately for the value you deliver.</ArticleTip>
+        <ArticleTip>If every single enquiry converts to a booking with zero price hesitation, you're probably undercharging. Some price resistance is healthy: it signals you're positioned appropriately for the value you deliver.</ArticleTip>
       </section>
 
       <section id="mindset">

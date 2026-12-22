@@ -56,7 +56,7 @@ registerArticle({
           <li><strong>Discounting under pressure:</strong> Agreeing to lower prices when a client hints they might leave rewards the behaviour and sets a precedent</li>
           <li><strong>Discounting as the only response to a slow period:</strong> Devalues your work; attracts price-sensitive clients; doesn't address the underlying reason for the quiet period</li>
         </ul>
-        <ArticleTip>Once you set a precedent with a client: "she always gives me £5 off": it\'s very difficult to walk back. Be intentional about any discount you offer.</ArticleTip>
+        <ArticleTip>Once you set a precedent with a client: "she always gives me £5 off": it's very difficult to walk back. Be intentional about any discount you offer.</ArticleTip>
       </section>
 
       <section id="which-types-work">

@@ -38,7 +38,7 @@ registerArticle({
       <section id="why-gbp">
         <h2 className="font-serif text-2xl font-bold mb-4">Why Google Business Profile matters for nail techs</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">When someone searches "nail tech near me" or "gel nails [your town]", the results that appear first are Google Business Profiles: the map listings with photos, reviews, and a direct booking or contact option. These searches represent high-intent clients actively looking to book, not casual browsers.</p>
-        <p className="text-gray-700 leading-relaxed">Instagram is important for brand building, but it doesn\'t capture search intent. A client searching for a nail tech in your area on Google is actively ready to book, and a strong Google Business Profile puts you directly in front of them.</p>
+        <p className="text-gray-700 leading-relaxed">Instagram is important for brand building, but it doesn't capture search intent. A client searching for a nail tech in your area on Google is actively ready to book, and a strong Google Business Profile puts you directly in front of them.</p>
       </section>
 
       <section id="setup">
@@ -54,7 +54,7 @@ registerArticle({
             ['Add a business description', 'Write a clear, keyword-rich description: what services you offer, your location, what makes you different'],
           ]}
         />
-        <ArticleTip>Your primary business category ("Nail Salon") is one of the most important signals for local search. Don\'t pick a vague category like "Beauty Salon": be specific.</ArticleTip>
+        <ArticleTip>Your primary business category ("Nail Salon") is one of the most important signals for local search. Don't pick a vague category like "Beauty Salon": be specific.</ArticleTip>
       </section>
 
       <section id="optimising">
@@ -68,7 +68,7 @@ registerArticle({
             ['Prominence', 'More reviews, higher review ratings, more photos, more engagement on your listing all improve prominence. This is the factor you can most actively improve.'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">Also ensure your business name, address, and phone number (NAP) are consistent across your Google profile, Instagram bio, and booking page. Inconsistency can confuse Google\'s local ranking signals. If you have no site to put in the website field, a booking page works: see <Link to="/nail-tech-website" className="underline text-[#F52B8C]">do you need a nail tech website</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Also ensure your business name, address, and phone number (NAP) are consistent across your Google profile, Instagram bio, and booking page. Inconsistency can confuse Google's local ranking signals. If you have no site to put in the website field, a booking page works: see <Link to="/nail-tech-website" className="underline text-[#F52B8C]">do you need a nail tech website</Link>.</p>
       </section>
 
       <section id="photos">
@@ -90,7 +90,7 @@ registerArticle({
         <p className="text-gray-700 mb-4 leading-relaxed">Reviews are the single most impactful signal for both local ranking and client conversion. Profiles with more genuine reviews rank higher and convert at a higher rate when clients are deciding who to book. Copy a message from the <Link to="/blog/nail-tech-review-request-templates" className="underline text-[#F52B8C]">review request templates</Link> and send it the same day.</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Ask every satisfied client to leave a Google review: directly, with a link</li>
-          <li>Respond to every review, positive and negative: this shows you\'re active and professional</li>
+          <li>Respond to every review, positive and negative: this shows you're active and professional</li>
           <li>For negative reviews, respond calmly and offer to resolve: a handled negative review often increases trust</li>
           <li>Aim for specific, detailed reviews ("4-week retention, great nail art, easy to book") rather than generic ones: they rank better and convert better</li>
         </ul>

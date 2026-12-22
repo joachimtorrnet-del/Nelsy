@@ -63,7 +63,7 @@ registerArticle({
             ['Dry', 'Matte dome, holds shape firmly, little movement', 'Hard to press flat; creates drag marks; rough surface', 'Porous, grainy surface; weaker due to insufficient monomer bonds'],
           ]}
         />
-        <ArticleTip>The ideal bead for most nail tech work is a medium consistency: glossy but self-contained, moves when pressed but doesn\'t run. This consistency is what educational programs typically teach as the standard.</ArticleTip>
+        <ArticleTip>The ideal bead for most nail tech work is a medium consistency: glossy but self-contained, moves when pressed but doesn't run. This consistency is what educational programs typically teach as the standard.</ArticleTip>
       </section>
 
       <section id="picking-up-beads">

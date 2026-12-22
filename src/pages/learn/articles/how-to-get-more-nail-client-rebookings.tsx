@@ -59,12 +59,12 @@ registerArticle({
           {'\n\n'}
           For irregular clients: "When do you think you'll want a refresh? I can pencil you in: easier to move it later than find a slot from scratch."
         </ArticleCallout>
-        <ArticleTip>Frame rebooking as a convenience for them ("easier to book now than find a slot later") rather than as something you need from them ("I need to fill my calendar"). It\'s both true and more compelling.</ArticleTip>
+        <ArticleTip>Frame rebooking as a convenience for them ("easier to book now than find a slot later") rather than as something you need from them ("I need to fill my calendar"). It's both true and more compelling.</ArticleTip>
       </section>
 
       <section id="reminder-strategy">
         <h2 className="font-serif text-2xl font-bold mb-4">The reminder strategy</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">For clients who don\'t rebook on the day, a timed <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">reminder message</Link> recaptures many of them:</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">For clients who don't rebook on the day, a timed <Link to="/appointment-reminders-for-nail-techs" className="underline text-[#F52B8C]">reminder message</Link> recaptures many of them:</p>
         <ArticleTable
           headers={['Timing', 'Message focus', 'Example']}
           rows={[
