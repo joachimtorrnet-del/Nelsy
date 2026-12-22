@@ -84,6 +84,7 @@ registerArticle({
           <li><strong>Fonts:</strong> 1 to 2 fonts for text on graphics, used every time.</li>
           <li><strong>Logo:</strong> optional. A simple text logo works better than a detailed graphic that disappears at profile-photo size.</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Short on ideas? <Link to="/blog/nail-tech-branding-ideas" className="underline text-[#F52B8C]">Nail tech branding ideas</Link> has palettes, props and bio styles to borrow from.</p>
       </section>
 
       <section id="voice-tone">

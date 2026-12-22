@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -61,6 +62,7 @@ registerArticle({
           <li><strong>One pass per stroke:</strong> Stroke once, lift, reload if needed. Going back over the same area disturbs product that's started to settle</li>
           <li><strong>Work quickly:</strong> Gel starts to thicken at room temperature over time; work efficiently to get consistent viscosity throughout</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">If the colour looks even but comes away within days, see <Link to="/blog/why-does-gel-polish-peel-off" className="underline text-[#F52B8C]">why gel polish peels</Link>.</p>
       </section>
 
       <section id="layering">
@@ -74,6 +76,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Let the first coat do less work">
           A first coat that's thin and even (even if it looks patchy) gives a better end result than a thick first coat trying to cover in one go. The second coat smooths everything out when the first layer is flat.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">If the finish shows small dots rather than lines, the cause is different: see <Link to="/blog/how-to-get-rid-of-air-bubbles-gel-polish" className="underline text-[#F52B8C]">how to get rid of air bubbles in gel polish</Link>.</p>
       </section>
 
       <section id="problem-colours">

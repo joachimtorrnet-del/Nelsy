@@ -132,6 +132,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 leading-relaxed">At consultation, ask clients what they do with their hands every day. Keyboard work, childcare and wet work all point toward shorter, softer shapes, whatever the inspo photo shows.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Once the shape is chosen, <Link to="/blog/how-to-file-nail-extensions-into-shape" className="underline text-[#F52B8C]">how to file nail extensions into shape</Link> covers length, sidewalls and symmetry.</p>
       </section>
     </div>
   ),

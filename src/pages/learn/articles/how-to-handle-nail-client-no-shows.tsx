@@ -120,6 +120,7 @@ registerArticle({
           &quot;Hi [name]! Just a reminder of your [service] on [day] at [time]. Can&apos;t make it? Move it here before [time, day]: [link]. After that, the deposit is kept as per my policy. See you soon 💅&quot;
         </ArticleCallout>
         <p className="text-gray-700 leading-relaxed">Deposit amounts and wording: <Link to="/nail-tech-deposits" className={link}>how to take deposits as a nail tech</Link> and the <Link to="/blog/nail-tech-deposit-policy" className={link}>nail tech deposit policy guide</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">The wider picture, from deposits to reminders, is in <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">how to protect yourself against no-shows</Link>. For the first message after a missed appointment, use the <Link to="/blog/nail-tech-no-show-message-templates" className="underline text-[#F52B8C]">no-show message templates</Link>.</p>
       </section>
     </div>
   ),

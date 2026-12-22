@@ -147,6 +147,7 @@ registerArticle({
           <li>GRWM (get ready with me), including your own nails as part of prep</li>
           <li>Speed art challenge: the fastest nail art you can do in X seconds</li>
         </ol>
+        <p className="text-gray-700 mt-4 leading-relaxed">Trends bring views from everywhere, so say your town and keep <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">your TikTok booking link</Link> in your bio for the local ones.</p>
       </section>
 
       <section id="first-week">
@@ -161,6 +162,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 leading-relaxed">Before you post, make sure the link in your bio opens a page where viewers can book. For turning views into bookings: <Link to="/blog/how-to-get-nail-clients-from-tiktok" className={link}>how to get nail clients from TikTok</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Thinking beyond client bookings? See <Link to="/blog/how-to-make-money-on-tiktok-beauty-creator" className="underline text-[#F52B8C]">7 ways to make money from a beauty TikTok</Link>.</p>
       </section>
     </div>
   ),

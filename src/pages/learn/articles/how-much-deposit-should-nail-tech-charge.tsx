@@ -97,7 +97,7 @@ registerArticle({
 
       <section id="collecting">
         <h2 className="font-serif text-2xl font-bold mb-4">How to collect deposits</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">The most reliable method is automatic collection at the time of online booking: the client picks a slot, pays the deposit, and the booking is confirmed. No chasing.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">The most reliable method is automatic collection at the time of online booking: the client picks a slot, pays the deposit, and the booking is confirmed. No chasing. How the card side works is explained in <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">card payments for nail techs</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Alternatives all need more admin:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           <li><strong>Bank transfer:</strong> works, but you have to check every payment and confirm the booking by hand.</li>
@@ -105,6 +105,7 @@ registerArticle({
           <li><strong>Cash in advance:</strong> only practical for clients you see before the appointment.</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">Compare apps that take deposits automatically: <Link to="/best-booking-app-for-nail-techs" className={link}>best booking apps for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Where you work matters too. With Nelsy, <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">UK nail techs</Link> take deposits in pounds, <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canadian nail techs</Link> in Canadian dollars and <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australian nail techs</Link> in Australian dollars, while in <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">South Africa</Link> online deposits are not available yet.</p>
       </section>
 
       <section id="what-happens-after">

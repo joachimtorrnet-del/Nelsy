@@ -65,6 +65,7 @@ registerArticle({
           'No unanswered DMs older than 4 hours during working hours',
         ]} />
         <ArticleTip>Do a "stranger test" on your Instagram profile. Open it on your phone as if you know nothing about this nail tech. Within 10 seconds, can you tell: what they do, where they are, and how to book? If not, something needs fixing.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">A simple <Link to="/nail-tech-website" className="underline text-[#F52B8C]">nail tech website</Link> with your services, prices and a booking button does more here than a perfect feed.</p>
       </section>
 
       <section id="booking-communications">
@@ -94,6 +95,7 @@ registerArticle({
         <ArticleCallout variant="info" title="The first impression">
           Clients form their impression of you in the first 30 seconds. A tidy, well-lit, clean workspace immediately signals professionalism before you've said a word.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">For colours, props and small details, see <Link to="/blog/nail-tech-branding-ideas" className="underline text-[#F52B8C]">nail tech branding ideas that look premium</Link>.</p>
       </section>
 
       <section id="during-appointment">

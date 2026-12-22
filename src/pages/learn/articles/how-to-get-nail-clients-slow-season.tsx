@@ -70,6 +70,7 @@ registerArticle({
           <li><strong>Educational content:</strong> Nail care tips for winter (dryness, cuticle care) positions you as the expert and naturally leads to booking CTAs</li>
         </ul>
         <ArticleTip>Post consistently during slow season even if engagement feels low. Staying visible means you\'re the first nail tech clients think of when they\'re ready to book, which may be two weeks after they saw your post.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">A small local giveaway is one option: see <Link to="/blog/nail-tech-giveaway-ideas" className="underline text-[#F52B8C]">giveaway ideas that attract the right clients</Link>.</p>
       </section>
 
       <section id="packages">
@@ -94,6 +95,7 @@ registerArticle({
           <li>Review your pricing: slow season is a less disruptive time to update your price list than peak season</li>
           <li>Invest in training or a new skill: a new service (e.g. nail art, BIAB) to announce as the season picks up</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Seasonal hooks help: <Link to="/blog/back-to-school-marketing-nail-techs" className="underline text-[#F52B8C]">back to school marketing</Link> in September, <Link to="/blog/how-to-fill-january-nail-appointments" className="underline text-[#F52B8C]">how to fill January appointments</Link> after Christmas.</p>
       </section>
 
       <section id="use-the-time">

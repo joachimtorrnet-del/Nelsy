@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -63,6 +64,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Hi [Name]! Haven't seen you in a while: we miss you! I have some availability coming up if you fancy treating yourself. Book at [link] or message me if you have any questions. Hope to see you soon! 💅
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">Knowing who has not been back takes a client list with visit dates: see <Link to="/client-management-for-nail-techs" className="underline text-[#F52B8C]">client management for nail techs</Link>.</p>
       </section>
 
       <section id="seasonal-checkin">
@@ -85,6 +87,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Hey [Name]! Your nails must be getting to the infill stage 😄 I have a slot on [day] if you fancy it: let me know! 💕
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">More versions of this message are in the <Link to="/blog/nail-client-rebooking-message-templates" className="underline text-[#F52B8C]">rebooking message templates</Link>.</p>
       </section>
     </div>
   ),

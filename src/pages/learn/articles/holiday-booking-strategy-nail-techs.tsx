@@ -61,6 +61,7 @@ registerArticle({
         <ArticleCallout variant="warning" title="Decide before you open, not after">
           The worst time to decide how many hours you'll work over Christmas is when you're already overwhelmed with requests. Set your limits in advance and stick to them.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Whatever <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">nail tech scheduling app</Link> you use, block your days off in it before you open the December dates.</p>
       </section>
 
       <section id="deposit-strategy">
@@ -83,6 +84,7 @@ registerArticle({
           <li><strong>Phase 3:</strong> As it fills up, post "only X slots remaining". Social proof and urgency combined</li>
         </ul>
         <ArticleTip>Giving regulars early access costs you nothing but makes them feel valued. It's one of the most powerful loyalty tools you have.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the offers themselves, see <Link to="/blog/black-friday-ideas-nail-techs" className="underline text-[#F52B8C]">Black Friday ideas for nail techs</Link> and <Link to="/blog/how-to-fill-january-nail-appointments" className="underline text-[#F52B8C]">how to fill January appointments</Link> once the rush is over.</p>
       </section>
 
       <section id="protect-your-time">

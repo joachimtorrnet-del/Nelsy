@@ -128,6 +128,7 @@ registerArticle({
           <li>Remove any remaining adhesion gel residue gently from the natural nail</li>
           <li>Assess the natural nail and provide appropriate aftercare</li>
         </ol>
+        <p className="text-gray-700 mt-4 leading-relaxed">The same care applies to other systems: see <Link to="/blog/how-to-remove-nail-extensions-without-damage" className="underline text-[#F52B8C]">how to remove nail extensions without damage</Link>.</p>
       </section>
 
       <section id="common-issues">
@@ -142,6 +143,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For retention across all extension systems: <Link to="/blog/how-to-improve-nail-retention" className="underline text-[#F52B8C]">how to improve nail retention</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Each of these is taken further in <Link to="/blog/common-gel-x-mistakes" className="underline text-[#F52B8C]">common Gel-X mistakes and how to fix them</Link>.</p>
       </section>
     </div>
   ),

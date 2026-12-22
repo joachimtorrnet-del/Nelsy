@@ -53,6 +53,7 @@ registerArticle({
             ['Client brings an extra person unannounced', 'Disrupted timing; unfair to booked clients', 'Stated capacity; "bookings are for one person"'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">For the harder cases, see <Link to="/blog/how-to-handle-difficult-nail-clients" className="underline text-[#F52B8C]">how to handle difficult nail clients</Link>.</p>
       </section>
 
       <section id="scripts">

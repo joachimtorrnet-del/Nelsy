@@ -85,6 +85,7 @@ registerArticle({
           'Any previous reactions to nail services',
           'Signature / digital consent',
         ]} />
+        <p className="text-gray-700 mt-4 leading-relaxed">For the consent side, see the <Link to="/blog/nail-tech-consent-and-patch-test-form" className="underline text-[#F52B8C]">consent form and patch test record template</Link>.</p>
       </section>
 
       <section id="updating-records">

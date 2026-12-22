@@ -58,6 +58,7 @@ registerArticle({
           ]}
         />
         <ArticleTip>Apply product with a deliberate margin: closer is cleaner than flooding. 0.5–1mm from the cuticle and sidewall skin. Practice the margin, not just the coverage.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the cuticle area in particular, see <Link to="/blog/how-to-prevent-flooded-cuticles" className="underline text-[#F52B8C]">how to prevent flooded cuticles</Link>.</p>
       </section>
 
       <section id="consistent-shape">
@@ -79,6 +80,7 @@ registerArticle({
           <li><strong>Streaks:</strong> Usually from brush technique. See the air bubbles guide for stroke technique</li>
           <li><strong>Uneven gloss:</strong> Inconsistent top coat application; check each nail in the same light before curing</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Streaks are the most common surface flaw in colour: see <Link to="/blog/how-to-apply-gel-polish-without-streaks" className="underline text-[#F52B8C]">how to apply gel polish without streaks</Link>.</p>
       </section>
 
       <section id="finishing-steps">

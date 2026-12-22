@@ -84,6 +84,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Don't spread too thin">
           If you're starting out, pick one platform and do it well before adding another. Instagram first: the audience is there, the tools for nail content are strong, and you can repurpose to TikTok without much extra work.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">The longer answer is in <Link to="/blog/how-often-should-nail-techs-post" className="underline text-[#F52B8C]">how often should nail techs post</Link>.</p>
       </section>
 
       <section id="building-calendar">

@@ -63,6 +63,7 @@ registerArticle({
           caption="Illustrative example tiers only. Check real prices in your own area."
         />
         <ArticleTip>Whatever tier you aim for, the price has to cover your costs, your time and a profit. The calculation below tells you your floor.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">These are UK prices in pounds. To show yours to clients, see the <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">booking app for UK nail techs</Link>; in Ireland prices show in euro: <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">booking app for nail techs in Ireland</Link>.</p>
       </section>
 
       <section id="factors">
@@ -112,7 +113,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Example">
           Example: 8 local gel set prices: £30, £35, £38, £40, £42, £45, £50, £60. The middle two are £40 and £42, so the local midpoint is about £41. If your floor is £52.50, you either position above the middle with stronger photos and service, cut your costs, or rethink the service time.
         </ArticleCallout>
-        <p className="text-gray-700 leading-relaxed">Pricing at the right level from the start is easier than raising a low price later.</p>
+        <p className="text-gray-700 leading-relaxed">Pricing at the right level from the start is easier than raising a low price later. Then show those prices where clients book: <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">put your nail service menu online</Link>.</p>
       </section>
 
       <section id="undercharging">

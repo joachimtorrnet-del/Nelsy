@@ -90,6 +90,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For calculating your hourly rate: <Link to="/blog/how-to-calculate-nail-tech-hourly-rate" className="underline text-[#F52B8C]">how to calculate your nail tech hourly rate</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Fees are part of the margin. A cut on each new client adds up over a year: compare with <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">a no-commission booking app for nail techs</Link>.</p>
       </section>
     </div>
   ),

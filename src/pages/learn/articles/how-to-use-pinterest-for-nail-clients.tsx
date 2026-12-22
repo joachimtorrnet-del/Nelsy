@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleSteps, ArticleTip, ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -89,6 +90,7 @@ registerArticle({
           <li>Pinterest users often save pins for future reference: they may come back to book weeks or months after first seeing your work</li>
           <li>Track Pinterest referral traffic in your booking software analytics, if Pinterest is driving bookings, you'll see it in the referral source data</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Pins send people to a web page, so give them one worth landing on: <Link to="/nail-tech-website" className="underline text-[#F52B8C]">a nail tech website</Link> or a booking page with your prices.</p>
       </section>
     </div>
   ),

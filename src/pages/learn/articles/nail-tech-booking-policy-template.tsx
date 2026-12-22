@@ -76,6 +76,7 @@ registerArticle({
             ['Exceptions clause', 'Genuine emergencies at nail tech\'s discretion', 'Optional'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Two parts deserve their own page: the <Link to="/blog/nail-tech-rescheduling-policy" className="underline text-[#F52B8C]">rescheduling policy</Link> and the <Link to="/blog/nail-tech-refund-policy-template" className="underline text-[#F52B8C]">refund policy</Link>.</p>
       </section>
 
       <section id="where-to-use">
@@ -89,6 +90,7 @@ registerArticle({
             ['Instagram highlights / bio', 'Short version or link to your booking page'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">If you have <Link to="/nail-tech-website" className="underline text-[#F52B8C]">a nail tech website</Link>, put the short version on the booking page and the full one on a page of its own.</p>
       </section>
 
       <section id="customising">

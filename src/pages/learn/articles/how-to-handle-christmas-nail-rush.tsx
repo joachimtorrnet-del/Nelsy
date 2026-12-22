@@ -55,6 +55,7 @@ registerArticle({
           <li>Be prepared for last-minute "can you fit me in?" requests: have a clear response ready</li>
           <li>Existing regulars get priority for any cancellation slots before you post publicly</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">A waitlist turns the clients you cannot fit in into January bookings: <Link to="/blog/how-to-create-nail-tech-waitlist" className="underline text-[#F52B8C]">how to create a nail tech waitlist</Link>.</p>
       </section>
 
       <section id="stay-efficient">

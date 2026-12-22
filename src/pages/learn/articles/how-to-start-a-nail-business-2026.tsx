@@ -62,17 +62,18 @@ registerArticle({
           'GDPR: basic client data policy if you store names and contact details',
         ]} />
         <p className="text-gray-700 mt-4 leading-relaxed">Insurance is available from providers like PolicyBee and Salon Gold, typically under £150/year for a home nail tech. Don't skip it: a single adverse reaction claim without insurance could be financially devastating.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Rules for licences and insurance change from one country to the next, so check your own. The booking side changes less; we keep a short page for nail techs in <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">the UK</Link>, <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">Ireland</Link>, <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link>, <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australia</Link> and <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">South Africa</Link>.</p>
       </section>
 
       <section id="setup">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 3: Equipment and setup</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">You don't need a professional salon setup to start, but you need the right tools for safe, professional results. See the complete list: <Link to="/blog/nail-tech-starter-kit" className="underline text-[#F52B8C]">nail tech starter kit, what you actually need</Link>.</p>
-        <p className="text-gray-700 leading-relaxed">For home setups: good lighting (a ring light or dedicated nail lamp), a stable table at the right height, adequate ventilation, and a clean professional environment are more important than expensive furniture.</p>
+        <p className="text-gray-700 leading-relaxed">For home setups: good lighting (a ring light or dedicated nail lamp), a stable table at the right height, adequate ventilation, and a clean professional environment are more important than expensive furniture. The <Link to="/blog/nail-tech-beginner-business-checklist" className="underline text-[#F52B8C]">beginner business checklist</Link> lists everything to have in place before the first client, and <Link to="/blog/nail-tech-beginner-mistakes" className="underline text-[#F52B8C]">beginner mistakes to avoid</Link> covers what usually goes wrong.</p>
       </section>
 
       <section id="pricing">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 4: Pricing your services</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Price based on what you need to earn, not just what others charge. Before setting prices, calculate your monthly costs, target income, and working hours to arrive at a minimum hourly rate. Then set service prices above that floor.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Price based on what you need to earn, not just what others charge. Before setting prices, calculate your monthly costs, target income, and working hours to arrive at a minimum hourly rate. Then set service prices above that floor. Put the numbers in one place with a <Link to="/blog/nail-tech-business-plan" className="underline text-[#F52B8C]">nail tech business plan</Link>.</p>
         <p className="text-gray-700 leading-relaxed">New nail techs often start 20–30% below their target price as they build confidence and clientele, with a plan to raise prices at a specific milestone. See: <Link to="/blog/how-much-should-nail-tech-charge" className="underline text-[#F52B8C]">how much should a nail tech charge?</Link></p>
       </section>
 
@@ -87,7 +88,7 @@ registerArticle({
 
       <section id="marketing">
         <h2 className="font-serif text-2xl font-bold mb-4">Step 6: Instagram and marketing</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Instagram is the primary marketing channel for most nail techs. A dedicated nail account with your location in the name field, regular portfolio posts, and a booking link in your bio is the foundation.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Instagram is the primary marketing channel for most nail techs. A dedicated nail account with your location in the name field, regular portfolio posts, and a booking link in your bio is the foundation. Posting on TikTok as well? The same idea applies to your <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">TikTok booking link</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">You don't need a big following to get clients. You need a clear, professional profile that tells local visitors who you are and how to book. See: <Link to="/blog/how-to-get-nail-clients-from-instagram" className="underline text-[#F52B8C]">how to get nail clients from Instagram</Link>.</p>
       </section>
 

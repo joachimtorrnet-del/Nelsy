@@ -97,15 +97,13 @@ registerArticle({
           For a small salon, the relevant plan is <strong>Gold</strong> ($48 to $56/month), described as built for businesses with up to 9 staff. Salons with 10 or more team members move to <strong>Platinum</strong> ($148 to $168/month), which includes unlimited team members. Gold and Platinum also get 100% chargeback protection on Tap to Pay and GlossGenius <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">card reader</Link> payments.
         </p>
         <p className="text-gray-700 leading-relaxed">
-          What to check before choosing: which plan includes the features you need (Google Booking, text marketing, payroll), and how many of your payments are taken online versus in person, since the two rates differ.
-        </p>
+          What to check before choosing: which plan includes the features you need (Google Booking, text marketing, payroll), and how many of your payments are taken online versus in person, since the two rates differ. For a salon of one, see <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">booking software for a one-person nail salon</Link>.</p>
       </section>
 
       <section id="solo">
         <h2 className="font-serif text-2xl font-bold mb-4">Is it good for solo nail techs and estheticians?</h2>
         <p className="text-gray-700 leading-relaxed">
-          For a solo nail tech, lash artist or esthetician, Standard covers the essentials: a custom booking website, online booking without an app download, deposits and card payments. The main question is whether you need Gold for Google Booking and text marketing; if not, Standard keeps the cost at $24 to $28/month.
-        </p>
+          For a solo nail tech, lash artist or esthetician, Standard covers the essentials: a custom booking website, online booking without an app download, deposits and card payments. The main question is whether you need Gold for Google Booking and text marketing; if not, Standard keeps the cost at $24 to $28/month. Comparing before you commit? See <Link to="/blog/glossgenius-vs-booksy-nail-techs" className="underline text-[#F52B8C]">GlossGenius vs Booksy</Link> and <Link to="/blog/glossgenius-vs-fresha-for-nail-techs" className="underline text-[#F52B8C]">GlossGenius vs Fresha</Link>.</p>
       </section>
 
       <section id="pros-cons">
@@ -116,6 +114,7 @@ registerArticle({
             { label: 'Cons', pros: [], cons: ['Online and card-on-file payments at 3.4% + $0.15', 'Google Booking and text marketing start on Gold', 'No marketplace to bring you new clients', 'Countries of availability not listed on the pricing page'] },
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Looking at salon suites in general? We also compared <Link to="/vagaro-alternative-nail-techs" className="underline text-[#F52B8C]">Vagaro with Nelsy</Link> for independent nail techs.</p>
       </section>
 
       <section id="alternatives">

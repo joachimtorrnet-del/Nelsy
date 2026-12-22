@@ -54,11 +54,12 @@ registerArticle({
         <ArticleCallout variant="info" title="Model posts work better than you expect">
           When a real person posts photos of their nails and tags you, it reaches their friends, who are exactly the local potential clients you want. Your own posts reach your followers; your model's posts reach people who haven't found you yet.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">If paying for software feels early, look at <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">free booking apps for nail techs</Link> first. One of them is Setmore: <Link to="/setmore-alternative-nail-techs" className="underline text-[#F52B8C]">our Setmore comparison</Link> shows what its free plan leaves out.</p>
       </section>
 
       <section id="pricing-first-clients">
         <h2 className="font-serif text-2xl font-bold mb-4">How to price for first clients</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">A common mistake is charging too low for too long. Discounted pricing attracts bargain clients: people who are loyal to prices, not to you. When you eventually raise prices, they leave.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">A common mistake is charging too low for too long. Discounted pricing attracts bargain clients: people who are loyal to prices, not to you. When you eventually raise prices, they leave. It is one of the <Link to="/blog/nail-tech-beginner-mistakes" className="underline text-[#F52B8C]">beginner mistakes</Link> that costs the most later.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">A better approach:</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           <li>Model sets (first 5–10): free or £10–15 materials cost only</li>
@@ -101,6 +102,7 @@ registerArticle({
           <li>Follow up after 2 weeks: "How are your nails holding up? Booking for an infill yet?"</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">A client who books three times is a regular. Regulars are the foundation of a stable nail business. See: <Link to="/blog/how-to-get-more-nail-clients" className="underline text-[#F52B8C]">How to fill your nail appointment book</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">When DMs stop being enough to keep track, see <Link to="/blog/best-booking-apps-beginner-nail-techs" className="underline text-[#F52B8C]">best booking apps for beginner nail techs</Link>.</p>
       </section>
     </div>
   ),

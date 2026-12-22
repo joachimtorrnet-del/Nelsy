@@ -100,16 +100,14 @@ registerArticle({
       <section id="acuity">
         <h2 className="font-serif text-2xl font-bold mb-4">2. Acuity Scheduling</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          Acuity includes payments (via Stripe, Square, PayPal or Venmo) and custom client forms on every plan, which suits PMU consent and patch-test questions. Starter is $16/month billed annually ($20 monthly) for one calendar. Standard ($27/$34) adds text reminders, a waitlist and appointment packages with payment plans, useful for a microblading session plus touch-up. 7-day trial.
-        </p>
+          Acuity includes payments (via Stripe, Square, PayPal or Venmo) and custom client forms on every plan, which suits PMU consent and patch-test questions. Starter is $16/month billed annually ($20 monthly) for one calendar. Standard ($27/$34) adds text reminders, a waitlist and appointment packages with payment plans, useful for a microblading session plus touch-up. 7-day trial. For the nail tech version of this comparison, see <Link to="/acuity-alternative-nail-techs" className="underline text-[#F52B8C]">Acuity vs Nelsy</Link>.</p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> PMU artists who need forms and packages at a low price.</p>
       </section>
 
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">3. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius combines a custom booking website, built-in deposits, <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link> and a card reader. Standard is $24/month billed annually ($28 monthly). Gold ($48/$56) adds forms and waivers and an automated waitlist. 14-day trial.
-        </p>
+          GlossGenius combines a custom booking website, built-in deposits, <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link> and a card reader. Standard is $24/month billed annually ($28 monthly). Gold ($48/$56) adds forms and waivers and an automated waitlist. 14-day trial. Full table for nail techs: <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius alternative</Link>.</p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US brow studios that take most payments by card in person.</p>
       </section>
 

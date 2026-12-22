@@ -90,6 +90,7 @@ registerArticle({
           Gel polish with cuticle care and nail shape. Includes removal of existing gel.{'\n'}
           60 min · £38
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the pricing behind each line, see <Link to="/blog/how-to-price-acrylic-gel-x-builder-gel" className="underline text-[#F52B8C]">how to price acrylic, Gel-X and builder gel</Link>.</p>
       </section>
 
       <section id="add-ons">
@@ -119,6 +120,7 @@ registerArticle({
           'In your booking confirmation message (summarised)',
         ]} />
         <p className="text-gray-700 mt-4 leading-relaxed">For pricing examples: <Link to="/blog/nail-tech-price-list-examples" className="underline text-[#F52B8C]">nail tech price list examples</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">The version clients actually book from is the one on your booking page: see <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">how to put a nail service menu online</Link>.</p>
       </section>
     </div>
   ),

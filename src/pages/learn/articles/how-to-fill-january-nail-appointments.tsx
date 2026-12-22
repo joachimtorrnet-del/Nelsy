@@ -85,6 +85,7 @@ registerArticle({
           <li><strong>Nail care add-on</strong>: nail treatment or cuticle care promotion positioned as post-Christmas recovery</li>
           <li><strong>Instagram giveaway</strong>: a free appointment to generate reach and engagement at the start of the year</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">February comes quickly: see <Link to="/blog/valentines-day-marketing-nail-techs" className="underline text-[#F52B8C]">Valentine's Day marketing ideas for nail techs</Link>.</p>
       </section>
     </div>
   ),

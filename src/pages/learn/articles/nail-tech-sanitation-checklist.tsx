@@ -153,6 +153,7 @@ registerArticle({
         <p className="text-gray-700 mb-4 leading-relaxed">Sanitation fails when the calendar leaves no room for it. If appointments are booked back to back, the between-client routine is the first thing to shrink.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Time your full reset for a week, then make that gap part of every appointment. One way is to set each service duration so it includes the reset. A service listed on your booking page with its real duration, clean-up included, means clients cannot book into the minutes you need. On Nelsy, each service has its own duration, price and photo, so the reset time can simply be part of the duration you enter.</p>
         <p className="text-gray-700 leading-relaxed">Cleaning time is also a cost. When you work out your prices, count the minutes and the single-use items per client: the <Link to="/tools/nail-tech-pricing-calculator" className={link}>nail tech pricing calculator</Link> is the place to start, and the <Link to="/blog/nail-tech-expense-list" className={link}>nail tech expense list</Link> shows where hygiene supplies sit in your costs.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Build that buffer into your <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">scheduling app</Link>, so the calendar leaves you the minutes without you having to defend them.</p>
       </section>
 
       <section id="common-gaps">

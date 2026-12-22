@@ -153,6 +153,7 @@ registerArticle({
           Removal only · [time] · [£price] · Removal before a new set · included<br /><br />
           Deposit of [£amount] secures your appointment and comes off the final price.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">The examples are in pounds, but the layout works in any currency. A Nelsy booking page shows your prices in your own: pounds in <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">the UK</Link>, Canadian dollars in <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link>, Australian dollars in <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australia</Link>, rand in <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">South Africa</Link>.</p>
       </section>
 
       <section id="presenting-prices">

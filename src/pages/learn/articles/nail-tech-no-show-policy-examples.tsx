@@ -38,7 +38,7 @@ registerArticle({
       <section id="why-you-need-one">
         <h2 className="font-serif text-2xl font-bold mb-4">Why you need a no-show policy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">A no-show costs you the appointment fee, the time you held in your diary, and potentially another client you could have booked. Without a policy, there's no financial consequence for the client, so the behaviour continues.</p>
-        <p className="text-gray-700 leading-relaxed">A clear policy, communicated before booking, sets expectations and creates accountability. Most clients never test it. The ones who would have no-showed anyway are deterred by the deposit requirement.</p>
+        <p className="text-gray-700 leading-relaxed">A clear policy, communicated before booking, sets expectations and creates accountability. Most clients never test it. The ones who would have no-showed anyway are deterred by the deposit requirement. A policy is one part of <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">protecting yourself against no-shows</Link>; deposits and reminders do the rest.</p>
       </section>
 
       <section id="policy-templates">
@@ -95,7 +95,7 @@ registerArticle({
       <section id="enforcing">
         <h2 className="font-serif text-2xl font-bold mb-4">Enforcing your policy</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">A policy you don't enforce isn't a policy: it's a suggestion. Many nail techs write a clear policy and then feel too awkward to actually keep the deposit when a client cancels late.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed">Enforce your policy every time. If you make exceptions for some clients and not others, you create inconsistency that clients notice and take advantage of. The policy exists to protect you: use it.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Enforce your policy every time. If you make exceptions for some clients and not others, you create inconsistency that clients notice and take advantage of. The policy exists to protect you: use it. <Link to="/blog/how-to-handle-nail-client-no-shows" className="underline text-[#F52B8C]">How to handle a no-show professionally</Link> covers the conversation itself.</p>
         <p className="text-gray-700 leading-relaxed">Genuine emergencies (serious illness, bereavement, accident) are different: use your judgement. But "I forgot" and "something came up" are not emergencies.</p>
       </section>
 

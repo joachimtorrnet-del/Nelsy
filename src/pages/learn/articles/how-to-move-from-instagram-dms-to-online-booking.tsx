@@ -52,7 +52,7 @@ registerArticle({
 
       <section id="setup">
         <h2 className="font-serif text-2xl font-bold mb-4">Setting up your booking page</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Your <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> is the thing that needs to do the work your DMs were doing: show your services, let clients pick a time, and collect their deposit. The key is making it feel like you, not a generic system.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Your <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link> is the thing that needs to do the work your DMs were doing: show your services, let clients pick a time, and collect their deposit. The key is making it feel like you, not a generic system. That is what <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">Instagram booking for nail techs</Link> comes down to: one tap from your profile to a confirmed slot.</p>
         <ArticleSteps steps={[
           { title: 'Choose a platform and create an account', body: 'Start with Nelsy, Fresha, or another nail-tech-focused platform. Most offer a free trial without a credit card requirement.' },
           { title: 'Set up your service menu', body: 'Add every service you offer with accurate prices, durations, and descriptions. If you do nail art, add it as an add-on to base services rather than a separate service: this gives clients accurate time estimates.' },
@@ -87,7 +87,7 @@ registerArticle({
 
       <section id="handling-dm-enquiries">
         <h2 className="font-serif text-2xl font-bold mb-4">Handling DM enquiries during the transition</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">For the first few weeks after switching, clients will still DM you to book. That's expected. The key is to redirect them consistently rather than booking some through DMs and some through the booking page, that way lies confusion.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">For the first few weeks after switching, clients will still DM you to book. That's expected. The key is to redirect them consistently rather than booking some through DMs and some through the booking page, that way lies confusion. Saved replies help here: see the <Link to="/blog/nail-tech-enquiry-dm-reply-templates" className="underline text-[#F52B8C]">enquiry and DM reply templates</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Save this as a quick reply on Instagram:</p>
         <ArticleCallout variant="info" title="DM redirect script">
           "Hey! The best way to book is through my online booking page: you can see all my availability and secure your spot with a deposit in one go. Link in bio 🙂"
@@ -99,7 +99,7 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Common issues</h2>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>"Clients say they can't find availability"</strong>: check your calendar settings and make sure your working hours are set correctly. If you blocked out time for something but forgot to unblock it, you'll show as unavailable.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>"Clients complain about the deposit"</strong>: some will. Explain it simply: the deposit secures their slot and comes off the final price. Most clients accept this quickly, especially if they've been waiting for last-minute cancellations in the past.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>"I'm still getting DMs from people wanting to book"</strong>: this is normal for the first 2–3 weeks. Redirect consistently. If you accommodate DM bookings during the transition, the transition takes longer.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>"I'm still getting DMs from people wanting to book"</strong>: this is normal for the first 2–3 weeks. Redirect consistently. If you accommodate DM bookings during the transition, the transition takes longer. If you need convincing to hold the line, read <Link to="/blog/why-booking-through-dms-costs-nail-techs-clients" className="underline text-[#F52B8C]">why booking through DMs costs you clients</Link>.</p>
         <p className="text-gray-700 leading-relaxed">See also: <Link to="/blog/what-should-nail-tech-booking-page-include" className="underline text-[#F52B8C]">What your nail tech booking page should include</Link>.</p>
       </section>
     </div>

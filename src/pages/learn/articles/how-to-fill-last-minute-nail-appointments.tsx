@@ -79,7 +79,7 @@ registerArticle({
 
       <section id="booking-link">
         <h2 className="font-serif text-2xl font-bold mb-4">Live availability on your booking page</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">If your booking system updates availability in real time, a cancellation slot is immediately bookable without any action from you. Clients who are checking your page regularly, especially those following your Stories, will self-book. Make sure your booking link is in your Instagram bio and easily accessible.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">If your booking system updates availability in real time, a cancellation slot is immediately bookable without any action from you. Clients who are checking your page regularly, especially those following your Stories, will self-book. Make sure your booking link is in your Instagram bio and easily accessible. If you are active on TikTok, add <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">a booking link to your TikTok bio</Link> as well.</p>
       </section>
 
       <section id="preventing">
@@ -90,6 +90,7 @@ registerArticle({
           <li><strong>Reminders:</strong> An automated reminder 48 hours before the appointment significantly reduces no-shows and late cancellations. Clients who need to cancel do so earlier when reminded</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">For deposit policy setup: <Link to="/blog/nail-tech-deposit-policy" className="underline text-[#F52B8C]">nail tech deposit policy guide</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the longer-term fix, see <Link to="/blog/how-to-reduce-gaps-nail-appointments" className="underline text-[#F52B8C]">how to reduce gaps between nail appointments</Link>.</p>
       </section>
     </div>
   ),

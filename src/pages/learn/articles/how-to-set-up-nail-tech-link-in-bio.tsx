@@ -51,7 +51,7 @@ registerArticle({
       <section id="what-link-in-bio">
         <h2 className="font-serif text-2xl font-bold mb-4">What a link in bio page does</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Your Instagram or TikTok bio has one main clickable link. When you tell followers to &quot;check the link in bio&quot;, that page is where they decide whether to book.</p>
-        <p className="text-gray-700 leading-relaxed">It is the bridge between your content and your diary. Keep it simple, fast, and focused on one outcome: a confirmed booking.</p>
+        <p className="text-gray-700 leading-relaxed">It is the bridge between your content and your diary. Keep it simple, fast, and focused on one outcome: a confirmed booking. We go through the options on <Link to="/link-in-bio-for-nail-techs" className="underline text-[#F52B8C]">link in bio for nail techs</Link>.</p>
       </section>
 
       <section id="what-to-include">
@@ -112,6 +112,7 @@ registerArticle({
         <ArticleCallout variant="info" title="No tool needed if you have one booking link">
           If your only goal is bookings, link straight to your booking page. A separate link page makes sense only when you genuinely need several destinations.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed"><Link to="/blog/linktree-alternatives-for-beauty-pros" className="underline text-[#F52B8C]">Linktree alternatives for beauty pros</Link> compares the booking-first options.</p>
       </section>
 
       <section id="optimising">

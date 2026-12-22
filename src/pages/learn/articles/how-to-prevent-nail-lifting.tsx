@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout, ArticleTip, ArticleTable, ArticleSteps, ArticleChecklist } from '@/components/article/ArticleBodyComponents';
 
@@ -86,6 +87,7 @@ registerArticle({
           <li><strong>Expired products:</strong> Gels have a shelf life. Old gel can become thick, apply unevenly, and cure poorly. Check expiry dates on opened products.</li>
           <li><strong>Mixing incompatible systems:</strong> A base coat from one brand, colour from another, and top coat from a third can cause adhesion failures. Test before using on clients.</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Builder gel has its own pattern: see <Link to="/blog/why-does-builder-gel-lift" className="underline text-[#F52B8C]">why builder gel lifts</Link>.</p>
       </section>
 
       <section id="client-aftercare">
@@ -116,6 +118,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">Document which nails lift for clients who have recurring issues. The pattern usually points to a specific cause, which is much easier to fix than a general "my nails lift" complaint.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">For acrylic specifically, work through <Link to="/blog/why-do-acrylic-nails-lift" className="underline text-[#F52B8C]">the 12 causes of acrylic lifting</Link>.</p>
       </section>
     </div>
   ),

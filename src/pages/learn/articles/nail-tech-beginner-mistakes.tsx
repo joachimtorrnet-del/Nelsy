@@ -68,6 +68,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">See: <Link to="/blog/why-booking-through-dms-costs-nail-techs-clients" className="underline text-[#F52B8C]">why booking through DMs costs nail techs clients</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">If paying for software feels early, <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">free booking apps for nail techs</Link> lists the $0 plans and what they include.</p>
       </section>
 
       <section id="instagram-mistakes">

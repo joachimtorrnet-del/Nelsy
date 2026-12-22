@@ -81,6 +81,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Win-back with limited-time offer">
           "Hey [name], it's been a while! I'm running a [returning client special] this [month]: [£10 off / free add-on / etc.] for clients who haven't booked recently. Here's my link if you'd like to take advantage: [link]. Offer ends [date] 💅"
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">More wording for clients you have not seen in a while is in the <Link to="/blog/nail-tech-client-follow-up-templates" className="underline text-[#F52B8C]">client follow-up templates</Link>.</p>
       </section>
 
       <section id="seasonal">
@@ -99,6 +100,7 @@ registerArticle({
           "Hey [name]! A slot has just opened up: [day] at [time] for [service]. I thought of you first 💅 If you'd like it, reply or click here to book: [link]. First come first served: going to post it more widely in [X hours] if unclaimed!"
         </ArticleCallout>
         <p className="text-gray-700 mt-4 leading-relaxed">For welcome messages to new clients: <Link to="/blog/nail-client-welcome-message-templates" className="underline text-[#F52B8C]">nail client welcome message templates</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">For every stage of a waiting list, see the <Link to="/blog/nail-tech-waitlist-message-templates" className="underline text-[#F52B8C]">waitlist message templates</Link>.</p>
       </section>
     </div>
   ),

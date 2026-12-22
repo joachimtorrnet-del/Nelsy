@@ -60,11 +60,12 @@ registerArticle({
             ['Tag local businesses', 'Your content reaches their local follower base'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Whatever brings them to your profile, the next step should be one tap: <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">a booking link on Instagram</Link>.</p>
       </section>
 
       <section id="community-groups">
         <h2 className="font-serif text-2xl font-bold mb-4">Facebook and community groups</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Local Facebook groups (neighbourhood groups, women's groups, local buy/sell groups) regularly have recommendation requests like "Does anyone know a good nail tech in [area]?" These are high-intent enquiries from people actively looking.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Local Facebook groups (neighbourhood groups, women's groups, local buy/sell groups) regularly have recommendation requests like "Does anyone know a good nail tech in [area]?" These are high-intent enquiries from people actively looking. More channels that do not depend on a feed are in <Link to="/blog/how-to-get-nail-clients-without-instagram" className="underline text-[#F52B8C]">how to get nail clients without Instagram</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed">Two strategies:</p>
         <ol className="list-decimal list-inside space-y-3 text-gray-700">
           <li><strong>Monitor and respond:</strong> Join your local groups and search for nail-related posts. When someone asks for a recommendation, respond with a brief intro and your booking link.</li>
@@ -90,7 +91,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Simple referral programme">
           "Refer a friend and you both get £5 off your next appointment." Give clients a unique code to share, or simply ask them to mention their name when their referral books.
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">The financial incentive isn't the main driver: most clients who refer do it because they like you. But an explicit programme gives clients a reason to actively mention you rather than passively thinking "oh, they might like my nail tech."</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">The financial incentive isn't the main driver: most clients who refer do it because they like you. But an explicit programme gives clients a reason to actively mention you rather than passively thinking "oh, they might like my nail tech." The <Link to="/blog/nail-tech-referral-message-templates" className="underline text-[#F52B8C]">referral message templates</Link> give you the wording.</p>
       </section>
 
       <section id="word-of-mouth">

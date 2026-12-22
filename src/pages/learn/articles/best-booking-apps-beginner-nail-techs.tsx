@@ -59,13 +59,14 @@ registerArticle({
         <ArticleCallout variant="info" title="Why online booking from day one matters">
           Clients who book you through DMs at the start expect to continue that way. Starting with online booking from your first client is far easier than trying to migrate established clients later.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">One more thing to check before you sign up is who pays when the app sends you a client. StyleSeat, for example, charges growth fees on the clients it brings you: see our <Link to="/styleseat-alternative-nail-techs" className="underline text-[#F52B8C]">StyleSeat alternative for nail techs</Link>.</p>
       </section>
 
       <section id="top-picks">
         <h2 className="font-serif text-2xl font-bold mb-4">Best options for beginners</h2>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Fresha</strong>: Independent plan from €14.95/month, 7-day trial; easy to set up; marketplace gives you a chance of being found by new local clients even with zero existing audience. The low entry price and marketplace visibility make it a strong starting point for most beginners.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Nelsy</strong>: Built for nail techs; quick to set up with a professional <Link to="/online-booking-system-for-nail-techs" className="underline text-[#F52B8C]">booking page</Link>; includes deposit collection from day one. Good for beginners who want nail-specific tools without complexity. <Link to="/" className="underline text-[#F52B8C]">Start your free trial on Nelsy →</Link></p>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Marketplace visibility; well-known client-side app. Monthly subscription is a cost to consider before bookings are established.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Booksy</strong>: Marketplace visibility; well-known client-side app. Monthly subscription is a cost to consider before bookings are established. If that monthly cost is the worry, we list <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">the booking apps with a free plan</Link> and how each one makes its money.</p>
         <p className="text-gray-700 leading-relaxed">For the full side-by-side on deposits, branding and pricing, see our comparison of the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>
 
@@ -79,6 +80,7 @@ registerArticle({
           <li>Your booking link shared in your Instagram bio</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">Those four things are enough to run a professional nail booking operation as a beginner. Everything else (waitlists, packages, reporting, marketing tools) you can add when you need it. For the first client steps: <Link to="/blog/how-to-get-first-10-nail-clients" className="underline text-[#F52B8C]">how to get your first 10 nail clients</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Not sure which features you will really use? <Link to="/blog/nail-tech-booking-software-features" className="underline text-[#F52B8C]">Which booking software features matter</Link> sorts the essentials from the extras. Then follow <Link to="/blog/how-to-set-up-online-booking-nail-business" className="underline text-[#F52B8C]">how to set up online booking for your nail business</Link> step by step.</p>
       </section>
     </div>
   ),

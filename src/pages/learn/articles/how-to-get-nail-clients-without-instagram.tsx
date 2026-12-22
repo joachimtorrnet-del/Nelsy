@@ -40,6 +40,7 @@ registerArticle({
         <h2 className="font-serif text-2xl font-bold mb-4">Google Business Profile</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">When someone searches "nail tech near me", they're actively looking to book: this is higher purchase intent than most Instagram discovery. A well-optimised Google Business Profile with genuine reviews positions you at the top of these searches for free.</p>
         <p className="text-gray-700 leading-relaxed">This is typically the highest-ROI marketing channel available to a nail tech who isn't on Instagram. Full guide: <Link to="/blog/how-to-get-nail-clients-from-google-business-profile" className="underline text-[#F52B8C]">how to get more nail clients through Google Business Profile</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Google needs a page to send people to, so a simple <Link to="/nail-tech-website" className="underline text-[#F52B8C]">nail tech website</Link> or booking page comes first.</p>
       </section>
 
       <section id="referrals">
@@ -60,7 +61,7 @@ registerArticle({
 
       <section id="marketplaces">
         <h2 className="font-serif text-2xl font-bold mb-4">Booking marketplaces</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Platforms like Fresha, Treatwell, and Booksy have large consumer audiences actively searching for nail services. Listing on one or more of these puts you in front of people searching for a nail tech in your area, without you needing to generate your own audience.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Platforms like Fresha, Treatwell, and Booksy have large consumer audiences actively searching for nail services. Listing on one or more of these puts you in front of people searching for a nail tech in your area, without you needing to generate your own audience. The trade-off is the fee on those new clients. We compare the two models on our <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy alternative</Link>, <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha alternative</Link> and <Link to="/styleseat-alternative-nail-techs" className="underline text-[#F52B8C]">StyleSeat alternative</Link> pages.</p>
         <ArticleTable
           headers={['Platform', 'Notes']}
           rows={[
@@ -103,6 +104,7 @@ registerArticle({
           <li>Respond when people ask for nail tech recommendations in the group</li>
           <li>Don't spam: focus on being genuinely helpful and visible, not posting promotions repeatedly</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Pinterest is another quiet channel: see <Link to="/blog/how-to-use-pinterest-for-nail-clients" className="underline text-[#F52B8C]">how to use Pinterest to get nail clients</Link>.</p>
       </section>
     </div>
   ),

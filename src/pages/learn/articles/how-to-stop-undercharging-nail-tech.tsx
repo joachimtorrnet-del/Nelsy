@@ -90,6 +90,7 @@ registerArticle({
           <li>Communicate the change directly and confidently: see the script below</li>
           <li>Raise prices for new clients immediately; apply to existing clients from the effective date</li>
         </ol>
+        <p className="text-gray-700 mt-4 leading-relaxed">Start by knowing the floor: <Link to="/blog/nail-tech-break-even-point" className="underline text-[#F52B8C]">how to calculate your break-even point</Link>.</p>
       </section>
 
       <section id="communicating">

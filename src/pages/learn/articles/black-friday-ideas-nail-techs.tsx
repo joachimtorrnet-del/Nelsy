@@ -75,6 +75,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Copy this offer post">
           &quot;Black Friday at [studio name] 🖤 This weekend only: buy a £50 gift card for £45, or a £100 card for £90. Perfect for Christmas presents (or for you). Valid until [date]. Tap the link in bio or DM me GIFT. Offer ends Sunday at 9pm.&quot;
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Gift cards are the obvious no-discount offer; the set-up is in <Link to="/blog/how-to-offer-nail-gift-cards" className="underline text-[#F52B8C]">how to offer nail gift cards</Link>.</p>
       </section>
 
       <section id="run-the-numbers">

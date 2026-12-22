@@ -73,6 +73,7 @@ registerArticle({
         <ArticleCallout variant="info" title="TikTok DMs">
           Many TikTok viewers DM nail techs directly rather than clicking the link. If you're going to use TikTok, be prepared for DM enquiries and have a clear response process, even a pinned auto-reply directing people to your booking link.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Here is how to set up <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">a TikTok booking link for nail techs</Link>, including what to do if your account cannot add a tappable link yet.</p>
       </section>
 
       <section id="local-discovery">
@@ -97,6 +98,7 @@ registerArticle({
           <li>TikTok bookings often take weeks to materialise: a viewer watches multiple videos before becoming a client</li>
         </ul>
         <p className="text-gray-700 leading-relaxed">For TikTok content ideas: <Link to="/blog/tiktok-ideas-nail-techs" className="underline text-[#F52B8C]">50 TikTok ideas for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Once the account grows, bookings are not the only income it can bring: see <Link to="/blog/how-to-make-money-on-tiktok-beauty-creator" className="underline text-[#F52B8C]">how to monetize a beauty TikTok</Link>.</p>
       </section>
     </div>
   ),

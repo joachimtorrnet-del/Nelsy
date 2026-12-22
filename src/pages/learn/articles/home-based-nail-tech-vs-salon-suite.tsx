@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout, ArticleTable } from '@/components/article/ArticleBodyComponents';
 
@@ -56,7 +57,7 @@ registerArticle({
 
       <section id="salon-suite">
         <h2 className="font-serif text-2xl font-bold mb-4">Renting a salon suite</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">A salon suite is a private or semi-private room or space within a larger salon building, rented on a weekly or monthly basis. You bring your own equipment and run it as your own brand.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">A salon suite is a private or semi-private room or space within a larger salon building, rented on a weekly or monthly basis. You bring your own equipment and run it as your own brand. Your own brand also means your own booking page: see <Link to="/nail-salon-booking-software" className="underline text-[#F52B8C]">booking software for a one-chair nail business</Link>.</p>
         <p className="text-gray-700 mb-4 leading-relaxed"><strong>Advantages:</strong></p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Dedicated professional space: clear work/home separation</li>
@@ -90,7 +91,7 @@ registerArticle({
 
       <section id="which-to-choose">
         <h2 className="font-serif text-2xl font-bold mb-4">Which suits your situation?</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Home studio suits you if:</strong> you're starting out, want to minimise overhead risk, have a suitable space, and are comfortable with clients knowing your general area.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed"><strong>Home studio suits you if:</strong> you're starting out, want to minimise overhead risk, have a suitable space, and are comfortable with clients knowing your general area. On the tools side, see <Link to="/blog/best-booking-apps-home-based-nail-techs" className="underline text-[#F52B8C]">best booking apps for home-based nail techs</Link>.</p>
         <p className="text-gray-700 leading-relaxed"><strong>Salon suite suits you if:</strong> you have an established client base, want the clear home/work separation, can consistently cover the rent, and want a more professional-feeling environment for your brand.</p>
       </section>
 

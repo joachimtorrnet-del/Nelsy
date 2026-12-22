@@ -95,6 +95,7 @@ registerArticle({
           <li>A set from 6 months ago vs today (skill comparison)</li>
           <li>A set from a client who travels to see you</li>
         </ol>
+        <p className="text-gray-700 mt-4 leading-relaxed">Good portfolio shots can work twice: see <Link to="/blog/how-to-use-pinterest-for-nail-clients" className="underline text-[#F52B8C]">how to use Pinterest to get nail clients</Link>.</p>
       </section>
 
       <section id="reels">
@@ -164,6 +165,7 @@ registerArticle({
           <li>My busiest day ever as a nail tech</li>
           <li>&quot;Questions to ask before booking a nail tech&quot;</li>
         </ol>
+        <p className="text-gray-700 mt-4 leading-relaxed">Not sure how many of these to post a week? See <Link to="/blog/how-often-should-nail-techs-post" className="underline text-[#F52B8C]">how often nail techs should post on Instagram</Link>.</p>
       </section>
 
       <section id="seasonal">
@@ -186,6 +188,7 @@ registerArticle({
           <li>Your own seasonal colour predictions</li>
         </ol>
         <ArticleTip>Trend content gets reach; portfolio content converts. Use trends to grow your audience, then portfolio and availability posts to turn them into bookings.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For a full plan around one date, see <Link to="/blog/valentines-day-marketing-nail-techs" className="underline text-[#F52B8C]">Valentine's Day marketing ideas for nail techs</Link>.</p>
       </section>
 
       <section id="personal">

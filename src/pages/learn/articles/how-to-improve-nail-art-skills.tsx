@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip, ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -69,6 +70,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Master the fundamentals first">
           A nail tech with perfect lines, flawless french, and clean application looks more professional than one who attempts complex nail art over imperfect prep. Strong fundamentals are the highest-leverage investment.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">French tips are a good early test of brush control: see <Link to="/blog/how-to-do-french-tips-evenly" className="underline text-[#F52B8C]">how to do French tips more evenly</Link>.</p>
       </section>
 
       <section id="product-knowledge">
@@ -89,6 +91,7 @@ registerArticle({
           <li>Use seasonal nail art to drive new service uptake: new techniques tied to seasonal trends give existing clients a reason to try something different</li>
           <li>Document your work consistently: good photography of your nail art is its own marketing and keeps clients returning for new designs</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Embellishments are an easy first addition: see <Link to="/blog/how-to-apply-nail-charms-securely" className="underline text-[#F52B8C]">how to apply nail charms securely</Link>.</p>
       </section>
     </div>
   ),

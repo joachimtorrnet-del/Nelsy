@@ -64,6 +64,7 @@ registerArticle({
           ]}
         />
         <ArticleTip>Apply gel polish in smooth, single-direction strokes. If you need to make an adjustment to a placed stroke, do it immediately and minimally: don't keep working over the same area.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Thin, even coats also solve a second problem: see <Link to="/blog/how-to-apply-gel-polish-without-streaks" className="underline text-[#F52B8C]">how to apply gel polish without streaks</Link>.</p>
       </section>
 
       <section id="product-causes">

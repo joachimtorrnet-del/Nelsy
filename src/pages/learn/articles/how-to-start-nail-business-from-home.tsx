@@ -62,6 +62,7 @@ registerArticle({
         <ArticleCallout variant="warning" title="Check your tenancy agreement">
           If you rent, running a business from home may technically breach your tenancy. Some landlords are fine with a small client-facing business; others aren't. Have the conversation before you start, not after.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">This section describes the UK. Elsewhere the rules have other names, so check locally; for the booking side, see our pages for nail techs in <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">Ireland</Link>, <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link> and <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australia</Link>. Hygiene rules are local too: the <Link to="/blog/nail-tech-sanitation-checklist" className="underline text-[#F52B8C]">nail tech sanitation checklist</Link> is a starting point.</p>
       </section>
 
       <section id="setup">
@@ -77,6 +78,7 @@ registerArticle({
           'Clean towels or disposable nail mats',
         ]} />
         <ArticleTip>Invest in good lighting before anything else. A ring light (£30–50) makes a bigger difference to your portfolio photos, and therefore your ability to attract clients, than almost any other equipment purchase.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For bookings, privacy matters more at home than in a salon: see <Link to="/blog/best-booking-apps-home-based-nail-techs" className="underline text-[#F52B8C]">best booking apps for home-based nail techs</Link>.</p>
       </section>
 
       <section id="insurance">

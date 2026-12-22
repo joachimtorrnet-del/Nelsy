@@ -56,7 +56,7 @@ registerArticle({
             ['Confirmation', 'Verbal confirmation in DMs, easy to lose track of', 'Medium: no formal record'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">Each stage is an opportunity for the client to change their mind, forget, or find a nail tech who was easier to book. Online booking removes most of these stages entirely.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Each stage is an opportunity for the client to change their mind, forget, or find a nail tech who was easier to book. Online booking removes most of these stages entirely. With <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">a booking link in your Instagram bio</Link>, the client goes from your post to a confirmed slot without writing to you.</p>
       </section>
 
       <section id="the-hidden-time-cost">
@@ -69,7 +69,7 @@ registerArticle({
           <li>Adding to calendar and sending confirmation details: 3–5 minutes</li>
           <li>Manual reminder message the day before: 3 minutes</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">That's <strong>20–30 minutes of admin per booking</strong>, often fragmented across your day. For a nail tech taking 20 bookings a week, that's 7–10 hours of admin a month just from the booking process. Online booking reduces this to near zero.</p>
+        <p className="text-gray-700 leading-relaxed">That's <strong>20–30 minutes of admin per booking</strong>, often fragmented across your day. For a nail tech taking 20 bookings a week, that's 7–10 hours of admin a month just from the booking process. Online booking reduces this to near zero. A <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">scheduling app for nail techs</Link> does the back-and-forth for you: the client sees your free slots and picks one.</p>
       </section>
 
       <section id="the-no-show-problem">

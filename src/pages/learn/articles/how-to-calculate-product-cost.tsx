@@ -50,7 +50,7 @@ registerArticle({
       <section id="why-it-matters">
         <h2 className="font-serif text-2xl font-bold mb-4">Why product cost matters for pricing</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Many nail techs set prices based on what competitors charge or what feels &quot;reasonable&quot;, without ever calculating what the service costs to deliver. The result can be prices that look competitive but leave little profit after materials, time and overheads.</p>
-        <p className="text-gray-700 leading-relaxed">Knowing your product cost per service lets you calculate your real margin, see which services earn the most per hour, and justify your prices to yourself (and to the occasional client who pushes back).</p>
+        <p className="text-gray-700 leading-relaxed">Knowing your product cost per service lets you calculate your real margin, see which services earn the most per hour, and justify your prices to yourself (and to the occasional client who pushes back). It is also the starting point for <Link to="/blog/how-to-price-acrylic-gel-x-builder-gel" className="underline text-[#F52B8C]">pricing acrylic, Gel-X and builder gel differently</Link>.</p>
       </section>
 
       <section id="what-to-include">

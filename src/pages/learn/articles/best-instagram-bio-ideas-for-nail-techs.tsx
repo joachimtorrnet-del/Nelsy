@@ -142,7 +142,7 @@ registerArticle({
 
       <section id="link-strategy">
         <h2 className="font-serif text-2xl font-bold mb-4">Your bio link strategy</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">The bio link should go straight to a page where clients can book, not to a list of 10 equal options. Every extra tap between &quot;I want to book&quot; and &quot;booking confirmed&quot; loses some people.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">The bio link should go straight to a page where clients can book, not to a list of 10 equal options. Every extra tap between &quot;I want to book&quot; and &quot;booking confirmed&quot; loses some people. That is the case for <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">taking bookings straight from your Instagram bio</Link>.</p>
         <ArticleCallout variant="info" title="Example: why taps matter">
           Example: 100 people tap your bio link. If each extra step loses a fifth of them, a direct booking page leaves you with 80 people choosing a slot. A link list, then a DM, then a reply about availability adds two more steps: 100 × 0.8 × 0.8 × 0.8 = about 51 people. The numbers are illustrative; the pattern is the point.
         </ArticleCallout>
@@ -151,6 +151,7 @@ registerArticle({
           items={['A "Book" button first and most visible', 'Services with prices and durations', 'Live availability', 'Your deposit or cancellation policy', 'A few photos of your work']}
         />
         <p className="text-gray-700 leading-relaxed">Step-by-step setup: <Link to="/blog/how-to-set-up-nail-tech-link-in-bio" className={link}>how to set up a nail tech link in bio</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Right under the bio sit your Highlights: <Link to="/blog/nail-tech-instagram-highlight-ideas" className="underline text-[#F52B8C]">Instagram highlight ideas for nail techs</Link> covers what to pin there.</p>
       </section>
 
       <section id="examples-by-style">

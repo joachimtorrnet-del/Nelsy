@@ -89,6 +89,7 @@ registerArticle({
           <li>Picking at the cuticle area, if a tip starts to lift slightly, clients picking at it will pop it off entirely</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">Full Gel-X application guide: <Link to="/blog/gel-x-application-step-by-step" className="underline text-[#F52B8C]">Gel-X application step by step</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">If tips stay on but the set still looks wrong, check the list in <Link to="/blog/common-gel-x-mistakes" className="underline text-[#F52B8C]">common Gel-X mistakes</Link>.</p>
       </section>
     </div>
   ),

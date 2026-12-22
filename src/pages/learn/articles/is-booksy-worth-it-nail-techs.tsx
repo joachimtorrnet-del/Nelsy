@@ -76,11 +76,12 @@ registerArticle({
             ['You\'re comparing Booksy to Fresha on cost', 'Fresha\'s lower plan price (€14.95/month) is an advantage unless Booksy\'s marketplace is significantly stronger in your area'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Weighing Booksy against a tool with no marketplace? <Link to="/blog/glossgenius-vs-booksy-nail-techs" className="underline text-[#F52B8C]">GlossGenius vs Booksy</Link> puts the two models side by side, and our <Link to="/styleseat-alternative-nail-techs" className="underline text-[#F52B8C]">StyleSeat comparison</Link> covers the other big marketplace.</p>
       </section>
 
       <section id="verdict">
         <h2 className="font-serif text-2xl font-bold mb-4">Verdict</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Booksy is worth it in markets where its client marketplace is active and you can realistically expect discovery-driven bookings. It's less clearly worth it when you're paying a monthly subscription primarily for tools that other booking apps also provide.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Booksy is worth it in markets where its client marketplace is active and you can realistically expect discovery-driven bookings. It's less clearly worth it when you're paying a monthly subscription primarily for tools that other booking apps also provide. If your clients already come from your own Instagram, compare it with <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">a no-commission booking app</Link>.</p>
         <p className="text-gray-700 leading-relaxed">The honest question is: will the Booksy marketplace generate enough new clients to justify the subscription? Research whether Booksy has strong client presence in your specific city/area before committing. For UK nail techs: <Link to="/blog/fresha-vs-booksy-for-nail-techs" className="underline text-[#F52B8C]">Fresha vs Booksy comparison</Link>.</p>
         <p className="text-gray-700 mt-4 leading-relaxed">If the marketplace is not what you are paying for, compare a direct booking page in our <Link to="/booksy-alternative-nail-techs" className="underline text-[#F52B8C]">Booksy alternative for nail techs</Link> guide, or see all the <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
       </section>

@@ -66,6 +66,7 @@ registerArticle({
           Less than 48 hours\' notice: As I\'m unlikely to fill the slot at short notice, the deposit will not be transferred. A new deposit will be required to book a future appointment.{'\n\n'}
           Please note: I can only accommodate one reschedule per booking. If the rescheduled appointment needs to change again, a new deposit will be required.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the messages that go with these, see the <Link to="/blog/nail-tech-cancellation-message-templates" className="underline text-[#F52B8C]">cancellation message templates</Link>.</p>
       </section>
 
       <section id="deposit-handling">

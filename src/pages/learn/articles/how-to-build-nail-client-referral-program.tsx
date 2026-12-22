@@ -71,6 +71,7 @@ registerArticle({
           <li>On Instagram Stories: "Did you know I have a referral scheme? Refer a friend and you both save £8: DM me for details"</li>
         </ul>
         <ArticleTip>Ask for referrals at the peak of client satisfaction, when they\'re admiring their fresh nails. The same ask a week later, when the nails are 5 days old, will get a much lower response rate.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Words you can copy are in the <Link to="/blog/nail-tech-referral-message-templates" className="underline text-[#F52B8C]">referral message templates</Link>.</p>
       </section>
 
       <section id="communicating-the-scheme">

@@ -104,6 +104,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Lighting matters more than furniture">
           Clients judge your work through photos you post. Good lighting (a ring light) contributes more to client acquisition than an expensive nail table. Prioritise light before aesthetics.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">For keeping that workspace clean between clients, use the <Link to="/blog/nail-tech-sanitation-checklist" className="underline text-[#F52B8C]">nail tech sanitation checklist</Link>.</p>
       </section>
 
       <section id="photography">
@@ -128,6 +129,7 @@ registerArticle({
           <li><strong>Professional-grade tools before you can use them:</strong> A beginner with a £150 drill will get the same results as with a £60 drill. Skill matters more than equipment at this stage.</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">See also: <Link to="/blog/how-much-does-it-cost-to-start-nail-business" className="underline text-[#F52B8C]">how much does it cost to start a nail business?</Link></p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Kit sorted? The <Link to="/blog/nail-tech-beginner-business-checklist" className="underline text-[#F52B8C]">beginner business checklist</Link> covers the rest: insurance, booking, first clients. For the software side of the kit, see <Link to="/blog/best-tools-running-nail-business" className="underline text-[#F52B8C]">best tools for running a nail business</Link>.</p>
       </section>
     </div>
   ),

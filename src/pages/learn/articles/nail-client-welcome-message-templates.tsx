@@ -43,6 +43,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Personal follow-up (manual, next day)">
           "Hi [name]! Just wanted to say, so excited to have you booked in 🤍 If you have any inspiration photos or ideas for what you're thinking, feel free to send them over before your appointment. See you [day]!"
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">For more versions, including one for a paid deposit, see the <Link to="/blog/nail-tech-booking-confirmation-templates" className="underline text-[#F52B8C]">booking confirmation templates</Link>.</p>
       </section>
 
       <section id="pre-appointment">
@@ -71,7 +72,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Enquiry response">
           "Hi [name]! So glad you reached out 🤍 I'd love to have you in.{'\n\n'}I do [services], my prices start from [£X]. I'm currently booking [time frame / next availability].{'\n\n'}The easiest way to secure a slot is via my booking link: [link]. You can see all my availability and choose what works for you. Let me know if you have any questions!"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Always include the booking link directly in your enquiry response: every extra step a client has to take reduces the chance they book.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Always include the booking link directly in your enquiry response: every extra step a client has to take reduces the chance they book. More replies for first messages are in the <Link to="/blog/nail-tech-enquiry-dm-reply-templates" className="underline text-[#F52B8C]">enquiry and DM reply templates</Link>.</p>
       </section>
 
       <section id="waitlist-confirmation">

@@ -46,6 +46,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">Full comparison: <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">If you only pay for one app, make it this one. Here is what a <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">scheduling app for nail techs</Link> should handle: opening hours, buffer time and minimum notice.</p>
       </section>
 
       <section id="finance-apps">
@@ -101,6 +102,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For managing your whole business from your phone: <Link to="/blog/how-to-organize-nail-business-from-phone" className="underline text-[#F52B8C]">how to organise your nail business from your phone</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the wider kit, physical tools included, see <Link to="/blog/best-tools-running-nail-business" className="underline text-[#F52B8C]">best tools for running a nail business</Link>.</p>
       </section>
     </div>
   ),

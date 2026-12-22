@@ -103,6 +103,7 @@ registerArticle({
           ]}
         />
         <ArticleTip>Consider a tiered policy: 48 hours for standard services, 72 hours for appointments over 2 hours. You protect your most valuable time without being strict on quick bookings.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Moving an appointment is not the same as cancelling it: see <Link to="/blog/nail-tech-rescheduling-policy" className="underline text-[#F52B8C]">rescheduling policy examples</Link>.</p>
       </section>
 
       <section id="where-to-put-it">
@@ -118,7 +119,7 @@ registerArticle({
 
       <section id="enforcement">
         <h2 className="font-serif text-2xl font-bold mb-4">How to enforce it</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Apply it every time, except for the genuine emergencies you define below. If you enforce it only sometimes, clients notice.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Apply it every time, except for the genuine emergencies you define below. If you enforce it only sometimes, clients notice. The <Link to="/blog/nail-tech-cancellation-message-templates" className="underline text-[#F52B8C]">cancellation message templates</Link> give you the wording for each case.</p>
         <ArticleSteps
           steps={[
             { title: 'Reply the same day', body: 'Thank them for letting you know and show you care about the reason.' },
@@ -130,7 +131,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="Response script">
           &quot;I completely understand, sorry this came up. As my booking policy says, cancellations within 48 hours mean the deposit is kept, as I can&apos;t fill the slot at short notice. I&apos;d love to rebook you: here&apos;s my booking link whenever you&apos;re ready.&quot;
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">A deposit collected automatically at booking makes this much easier: there is nothing to chase, so the conversation is about rebooking, not money.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">A deposit collected automatically at booking makes this much easier: there is nothing to chase, so the conversation is about rebooking, not money. That is the idea behind <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show protection for nail techs</Link>.</p>
       </section>
 
       <section id="exceptions">

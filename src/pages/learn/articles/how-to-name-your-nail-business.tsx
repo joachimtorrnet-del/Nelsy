@@ -82,6 +82,7 @@ registerArticle({
           { title: 'Check Companies House', body: 'If you plan to register as a limited company, search at find-and-update.company-information.service.gov.uk. Sole traders don\'t need to register a company, but the same name being registered as a company by someone else can cause legal issues if you later want to register.' },
           { title: 'Check domain availability', body: 'Even if you don\'t plan a website immediately, securing the .co.uk domain for your business name (usually £5–15/year) is worthwhile if you might want it later.' },
         ]} />
+        <p className="text-gray-700 mt-4 leading-relaxed">Check that the name also works as a short web address: it will end up in the link to <Link to="/nail-tech-website" className="underline text-[#F52B8C]">your nail tech website</Link> or booking page.</p>
       </section>
 
       <section id="mistakes">

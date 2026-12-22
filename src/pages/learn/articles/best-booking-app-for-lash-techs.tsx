@@ -98,8 +98,7 @@ registerArticle({
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">2. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius offers a custom booking website, built-in deposits and cancellation and <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link>. Standard is $24/month billed annually ($28 monthly), Gold $48/$56 and Platinum $148/$168, with a 14-day trial. Gold adds forms and waivers and an automated waitlist, which lash techs who use consent forms may want.
-        </p>
+          GlossGenius offers a custom booking website, built-in deposits and cancellation and <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show policies</Link>. Standard is $24/month billed annually ($28 monthly), Gold $48/$56 and Platinum $148/$168, with a 14-day trial. Gold adds forms and waivers and an automated waitlist, which lash techs who use consent forms may want. The detailed side-by-side is in <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">our GlossGenius comparison</Link>, and our <Link to="/blog/is-glossgenius-worth-it-nail-techs" className="underline text-[#F52B8C]">GlossGenius review</Link> covers plans and fees.</p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US lash techs who want a salon-grade booking site with card payments.</p>
         <ArticleComparison
           items={[

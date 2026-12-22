@@ -88,6 +88,7 @@ registerArticle({
             ['General poor adhesion across all clients', 'System compatibility issue; wrong primer or base; expired product; lamp not curing correctly'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">The causes are listed one by one in <Link to="/blog/why-does-builder-gel-lift" className="underline text-[#F52B8C]">why does builder gel lift</Link>.</p>
       </section>
 
       <section id="infill-mistakes">

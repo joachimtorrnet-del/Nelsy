@@ -78,6 +78,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">These numbers assume one client at a time. Some experienced techs overlap appointments (for example, one client soaking off while another finishes curing), but that needs a specific setup and is not a safe default.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Timings for each service are in <Link to="/blog/how-long-to-book-each-nail-service" className="underline text-[#F52B8C]">how much time to book for each nail service</Link>.</p>
       </section>
 
       <section id="what-full-capacity-costs">
@@ -109,6 +110,7 @@ registerArticle({
           Example: you work 9:00 to 17:30 (510 minutes) with a 30-minute lunch, so 480 working minutes. Your average set takes 75 minutes, plus 15 buffer = 90-minute slots.<br />
           480 ÷ 90 = 5.3, rounded down to <strong>5 slots</strong>. Keep 1 flexible: <strong>4 fixed bookings a day</strong>, plus a fifth when it is safe.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Once you have your number, set it as real limits in your <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">nail tech scheduling app</Link>: service durations, buffers and a last slot of the day.</p>
       </section>
 
       <section id="income-check">

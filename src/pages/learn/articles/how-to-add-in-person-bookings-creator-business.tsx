@@ -138,6 +138,7 @@ registerArticle({
         />
         <p className={p}>Moving from DMs to a booking link: <Link to="/blog/how-to-move-from-instagram-dms-to-online-booking" className={a}>how to move from Instagram DMs to online booking</Link>. For what to put next to the booking button, see <Link to="/blog/what-to-put-in-link-in-bio-beauty-creators" className={a}>what to put in your link in bio</Link>.</p>
         <ArticleImage src="photo-1706629503650-cade709d15e3" alt="Modern salon with arched mirrors and beige chairs on a marble floor" />
+        <p className="text-gray-700 mt-4 leading-relaxed">Choose a tool that fits your craft. We compared the options for <Link to="/blog/best-booking-app-for-lash-techs" className="underline text-[#F52B8C]">lash techs</Link>, <Link to="/blog/best-booking-app-for-brow-artists" className="underline text-[#F52B8C]">brow artists</Link>, <Link to="/blog/best-booking-app-for-estheticians" className="underline text-[#F52B8C]">estheticians</Link> and <Link to="/blog/best-booking-app-for-makeup-artists" className="underline text-[#F52B8C]">makeup artists</Link>.</p>
       </section>
 
       <section id="policies">

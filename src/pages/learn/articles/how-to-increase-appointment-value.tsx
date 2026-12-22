@@ -91,6 +91,7 @@ registerArticle({
             ['Describe before pricing', 'Name and describe the add-on before showing the price: "Luxe Chrome Effect: a mirror-finish chrome overlay" at £12 rather than just "Chrome £12"'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Gift cards are another lever, covered in <Link to="/blog/how-to-offer-nail-gift-cards" className="underline text-[#F52B8C]">how to offer nail gift cards</Link>.</p>
       </section>
 
       <section id="rebooking">

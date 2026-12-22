@@ -45,6 +45,7 @@ registerArticle({
           <li><strong>What's my budget tolerance for monthly fees and transaction charges?</strong> Some platforms have no monthly fee but charge per booking. Others have a flat monthly cost. Run the numbers for your booking volume.</li>
         </ol>
         <ArticleTip>Write your service menu out on paper first. Then try to replicate it in every platform you evaluate. If the platform can't represent your menu accurately, move on.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Using a general calendar tool today? See how <Link to="/calendly-alternative-nail-techs" className="underline text-[#F52B8C]">Calendly</Link> and <Link to="/setmore-alternative-nail-techs" className="underline text-[#F52B8C]">Setmore</Link> compare with a booking page made for nail appointments.</p>
       </section>
 
       <section id="questions-to-ask">
@@ -61,11 +62,12 @@ registerArticle({
             ['Is there a free trial without a credit card?', 'Lets you test properly without risk'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">One question people forget: does it work in your country and your currency? For Nelsy, the answers are on separate pages for <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link>, <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australia</Link> and <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">South Africa</Link>.</p>
       </section>
 
       <section id="test-process">
         <h2 className="font-serif text-2xl font-bold mb-4">How to properly test a booking platform</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Most nail techs evaluate booking platforms by looking at the admin dashboard: the calendar view, the settings pages. That's the wrong approach. Evaluate the <em>client-facing</em> experience first.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Most nail techs evaluate booking platforms by looking at the admin dashboard: the calendar view, the settings pages. That's the wrong approach. Evaluate the <em>client-facing</em> experience first. Not sure you need an app at all? Start with <Link to="/blog/booking-app-vs-booking-website-nail-techs" className="underline text-[#F52B8C]">booking app vs booking website</Link>.</p>
         <ArticleSteps steps={[
           { title: 'Create a free account and set up a basic service menu', body: 'Add 2–3 real services with accurate prices and durations. Set a deposit amount. This tests how flexible the service setup is.' },
           { title: 'Send yourself the booking link', body: 'Open it on your phone as if you were a new client seeing it for the first time. How does it look? Is it clear? Can you find the services easily?' },
@@ -92,6 +94,7 @@ registerArticle({
           ]}
         />
         <ArticleTip>Calculate your expected monthly cost at your actual booking volume. A "free" platform with 2% commission on every booking can cost more than a £20/month flat subscription if you're booking 40+ appointments.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">For the commission model in particular, read <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">how booking apps charge nail techs, and which take no commission</Link>. StyleSeat's growth fees are a good example to study: <Link to="/styleseat-alternative-nail-techs" className="underline text-[#F52B8C]">StyleSeat vs Nelsy</Link>.</p>
       </section>
 
       <section id="switching">
@@ -103,7 +106,7 @@ registerArticle({
           <li>Message existing clients: "I've moved my booking to [new link]: please use this for your next appointment"</li>
           <li>Let any bookings that are already confirmed run out on the old platform before fully switching</li>
         </ul>
-        <p className="text-gray-700 leading-relaxed">Switching is less disruptive than nail techs fear. Clients who want to book with you will use whatever link you give them.</p>
+        <p className="text-gray-700 leading-relaxed">Switching is less disruptive than nail techs fear. Clients who want to book with you will use whatever link you give them. The steps are in <Link to="/blog/how-to-switch-nail-booking-software" className="underline text-[#F52B8C]">how to switch booking software without losing clients</Link>.</p>
       </section>
 
       <section id="useful-resources">

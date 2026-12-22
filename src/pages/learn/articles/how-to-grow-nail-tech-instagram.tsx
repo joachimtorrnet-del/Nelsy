@@ -38,7 +38,7 @@ registerArticle({
       <section id="local-vs-global">
         <h2 className="font-serif text-2xl font-bold mb-4">Local growth vs global reach: know which you need</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">Instagram's algorithm is built to give content global reach. For nail techs, global reach is largely useless: you need local clients who can physically get to you. This is why a nail tech with 2,000 engaged local followers will outperform one with 50,000 global admirers when it comes to actual bookings.</p>
-        <p className="text-gray-700 mb-4 leading-relaxed">The challenge is that the content types that get the most reach (viral nail art, trending sounds, satisfying videos) tend to attract global admirers. The content types that attract local clients (location tags, local mentions, clear booking CTAs) tends to get less viral reach but more booking conversions.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">The challenge is that the content types that get the most reach (viral nail art, trending sounds, satisfying videos) tend to attract global admirers. The content types that attract local clients (location tags, local mentions, clear booking CTAs) tends to get less viral reach but more booking conversions. If you already have the reach but not the clients, see <Link to="/blog/why-nail-page-gets-likes-but-no-bookings" className="underline text-[#F52B8C]">why your nail page gets likes but no bookings</Link>.</p>
         <ArticleCallout variant="info" title="Both matter">
           Use reach-maximising content (Reels, trending nail art) to grow your audience, then convert that audience with portfolio posts, availability CTAs, and local content. The strategy combines both rather than choosing one.
         </ArticleCallout>
@@ -96,6 +96,7 @@ registerArticle({
           <li>Engage with local accounts and potential clients' content</li>
           <li>Use Stories polls and questions to encourage interaction</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Giveaways can help if they attract local people: see <Link to="/blog/nail-tech-giveaway-ideas" className="underline text-[#F52B8C]">nail tech giveaway ideas</Link>.</p>
       </section>
 
       <section id="consistency">

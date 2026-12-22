@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTable, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -90,7 +91,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600 mb-4">
           Give the gift of gorgeous nails 💕 Gift cards available: perfect for Valentine's Day. DM me or grab one at [link].
         </blockquote>
-        <p className="text-gray-700 leading-relaxed">If you don't currently sell gift cards, Valentine's Day is a good reason to start, even a simple system (send by PayPal/bank transfer, handwritten card or digital voucher) is enough to start.</p>
+        <p className="text-gray-700 leading-relaxed">If you don't currently sell gift cards, Valentine's Day is a good reason to start, even a simple system (send by PayPal/bank transfer, handwritten card or digital voucher) is enough to start. <Link to="/blog/how-to-offer-nail-gift-cards" className="underline text-[#F52B8C]">How to offer nail gift cards</Link> covers pricing and expiry.</p>
       </section>
     </div>
   ),

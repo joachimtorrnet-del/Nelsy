@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -42,6 +43,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Hi [Name], thank you for your interest! I'm currently fully booked, but I'm happy to add you to my waitlist. I'll contact you as soon as a suitable appointment becomes available. If you have preferred days or a rough timeframe, please let me know. [Your name]
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">Not set up yet? Start with <Link to="/blog/how-to-create-nail-tech-waitlist" className="underline text-[#F52B8C]">how to create a nail tech waitlist that works</Link>.</p>
       </section>
 
       <section id="spot-opened">

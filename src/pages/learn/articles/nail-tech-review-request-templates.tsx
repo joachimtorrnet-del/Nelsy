@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -70,6 +71,7 @@ registerArticle({
           Hi [Name]! Here's that Google review link I mentioned, just takes 2 minutes and it really helps new clients find me: [link] 💕 Thank you!
         </blockquote>
         <ArticleTip>Create a short URL (using Bitly or just share your Google Maps link) so it's easy to paste into WhatsApp or Instagram. Long review URLs look spammy.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">Why Google reviews matter so much is explained in <Link to="/blog/how-to-get-nail-clients-from-google-business-profile" className="underline text-[#F52B8C]">how to get nail clients through Google Business Profile</Link>.</p>
       </section>
 
       <section id="instagram">

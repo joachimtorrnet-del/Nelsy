@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTable, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -92,6 +93,7 @@ registerArticle({
           <li>Run a light promotion for any unfilled slots, not a big discount, just a gentle "I have some rare availability" message to your client list</li>
           <li>Plan your autumn marketing ahead of time: back to school, autumn colours, Halloween</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">September is the next natural restart: see <Link to="/blog/back-to-school-marketing-nail-techs" className="underline text-[#F52B8C]">back to school marketing ideas for nail techs</Link>.</p>
       </section>
     </div>
   ),

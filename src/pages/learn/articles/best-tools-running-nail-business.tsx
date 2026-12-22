@@ -46,6 +46,7 @@ registerArticle({
           ]}
         />
         <p className="text-gray-700 mt-4 leading-relaxed">For the full comparison: <Link to="/best-booking-app-for-nail-techs" className="underline text-[#F52B8C]">best booking apps for nail techs</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">On a tight budget, start with <Link to="/free-booking-app-for-nail-techs" className="underline text-[#F52B8C]">a free booking app</Link> and move up when the bookings justify it. Working alone, you may not need everything a salon suite includes: see <Link to="/vagaro-alternative-nail-techs" className="underline text-[#F52B8C]">Vagaro vs Nelsy for independent nail techs</Link>.</p>
       </section>
 
       <section id="payment-tools">
@@ -60,6 +61,7 @@ registerArticle({
             ['QuickBooks / FreeAgent', 'More comprehensive self-employed accounting + tax support'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">How taking cards fits with your bookings, online or at the studio, is explained in <Link to="/card-payments-for-nail-techs" className="underline text-[#F52B8C]">card payments for nail techs</Link>.</p>
       </section>
 
       <section id="marketing-tools">

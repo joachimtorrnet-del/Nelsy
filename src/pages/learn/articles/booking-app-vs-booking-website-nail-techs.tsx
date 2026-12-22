@@ -54,6 +54,7 @@ registerArticle({
             ['Ongoing maintenance', 'Low: platform handles updates, hosting, security'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">A meeting scheduler is not the same thing as a nail booking app. We explain the difference in our <Link to="/calendly-alternative-nail-techs" className="underline text-[#F52B8C]">Calendly alternative for nail techs</Link>.</p>
       </section>
 
       <section id="booking-website-pros">

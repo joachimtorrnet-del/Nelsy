@@ -86,6 +86,7 @@ registerArticle({
             ['Practice on tips/hand models', 'Build application speed off-client, where mistakes don\'t matter'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Speed in art comes from the same kind of practice: see <Link to="/blog/how-to-improve-nail-art-skills" className="underline text-[#F52B8C]">how to improve your nail art skills</Link>.</p>
       </section>
 
       <section id="time-sinks">

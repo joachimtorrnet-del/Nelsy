@@ -109,8 +109,7 @@ registerArticle({
       <section id="glossgenius">
         <h2 className="font-serif text-2xl font-bold mb-4">2. GlossGenius</h2>
         <p className="text-gray-700 mb-4 leading-relaxed">
-          GlossGenius gives US beauty pros a custom booking website, card payments and built-in deposits. Standard is $24/month billed annually or $28 monthly, Gold $48/$56 and Platinum $148/$168, with a 14-day trial. Card fees are 2.4% + $0.15 in person and 3.4% + $0.15 online or card on file.
-        </p>
+          GlossGenius gives US beauty pros a custom booking website, card payments and built-in deposits. Standard is $24/month billed annually or $28 monthly, Gold $48/$56 and Platinum $148/$168, with a 14-day trial. Card fees are 2.4% + $0.15 in person and 3.4% + $0.15 online or card on file. We compare the two in detail on <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius vs Nelsy for nail techs</Link>; plans and fees are in <Link to="/blog/is-glossgenius-worth-it-nail-techs" className="underline text-[#F52B8C]">is GlossGenius worth it</Link>.</p>
         <p className="text-gray-700 mb-4"><strong>Best for:</strong> US pros who want a polished booking site and a card reader from one provider.</p>
         <ArticleComparison
           items={[

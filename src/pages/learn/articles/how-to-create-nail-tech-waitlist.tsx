@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleSteps, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -73,6 +74,7 @@ registerArticle({
           <li>Give each client 2–4 hours to respond before moving to the next person: slots that come up 24–48 hours in advance fill fastest; last-minute slots may need a broader message to the whole list</li>
           <li>For cancellations that come with very short notice (under 24 hours), send to multiple waitlist clients simultaneously and take the first response: speed matters more than strict order in last-minute situations</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">A waitlist fills cancelled slots; it does not stop the cancellations. For that side, see <Link to="/no-show-protection-for-nail-techs" className="underline text-[#F52B8C]">no-show protection for nail techs</Link>.</p>
       </section>
 
       <section id="communication">
@@ -83,6 +85,7 @@ registerArticle({
           <li>Follow up with clients who didn't get the slot: "That one went quickly: I'll keep you on the list and be in touch when the next one opens."</li>
           <li>Template these messages so you're not writing from scratch each time: saved message templates make the process fast and consistent</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Wording for each of these messages is in the <Link to="/blog/nail-tech-waitlist-message-templates" className="underline text-[#F52B8C]">waitlist message templates</Link>.</p>
       </section>
     </div>
   ),

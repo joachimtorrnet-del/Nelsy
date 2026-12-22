@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip, ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -64,6 +65,7 @@ registerArticle({
           <li>Some booking software has a built-in waitlist feature; otherwise a simple message thread or a notes list works fine</li>
           <li>Clients on a waitlist feel cared for rather than turned away: it's a better client experience than just saying "nothing available"</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Setting one up takes ten minutes: <Link to="/blog/how-to-create-nail-tech-waitlist" className="underline text-[#F52B8C]">how to create a nail tech waitlist</Link>.</p>
       </section>
 
       <section id="last-minute-slots">
@@ -84,6 +86,7 @@ registerArticle({
           <li>This weekly review takes 5 minutes but prevents gaps from sitting unfilled until the day before</li>
           <li>The further ahead you spot a gap, the more time you have to fill it</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Many gaps come from odd slot lengths. Setting real durations and buffers in your <Link to="/nail-tech-scheduling-app" className="underline text-[#F52B8C]">nail tech scheduling app</Link> closes them before they open.</p>
       </section>
     </div>
   ),

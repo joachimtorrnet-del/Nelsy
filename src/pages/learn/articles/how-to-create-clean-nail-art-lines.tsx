@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleTip, ArticleCallout } from '@/components/article/ArticleBodyComponents';
 
@@ -64,6 +65,7 @@ registerArticle({
         <ArticleCallout variant="info" title="Practice on a tile first">
           Every line technique should be tested on a flat tile or practice hand at a new product load before touching a client's nail, especially when you're learning a new product viscosity.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">For a practice plan that builds this control, see <Link to="/blog/how-to-improve-nail-art-skills" className="underline text-[#F52B8C]">how to improve your nail art skills</Link>.</p>
       </section>
 
       <section id="stroke-technique">
@@ -74,6 +76,7 @@ registerArticle({
           <li><strong>For curves:</strong> Rotate the hand (client's or yours) rather than trying to bend your wrist. This creates a consistent radius</li>
           <li><strong>Work with, not against, the natural motion of your hand:</strong> If you naturally draw toward your body more comfortably, position the nail so the direction of the line is toward you</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">The smile line is the same stroke under more pressure: see <Link to="/blog/how-to-do-french-tips-evenly" className="underline text-[#F52B8C]">how to do French tips more evenly</Link>.</p>
       </section>
 
       <section id="correcting">
@@ -84,6 +87,7 @@ registerArticle({
           <li><strong>After curing:</strong> Apply a thin layer of base colour over the error, re-cure, and redo the line, or use a fine brush with the background colour to paint over the mistake</li>
           <li><strong>Know when to start over:</strong> If the nail has multiple corrections layered over corrections, the finish will look thick and uneven, sometimes the cleanest result means removing and restarting</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Adding charms on top of line work? See <Link to="/blog/how-to-apply-nail-charms-securely" className="underline text-[#F52B8C]">how to apply nail charms securely</Link>.</p>
       </section>
     </div>
   ),

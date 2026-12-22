@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { registerArticle } from '@/lib/articles';
 import { ArticleCallout, ArticleTip } from '@/components/article/ArticleBodyComponents';
 
@@ -82,6 +83,7 @@ registerArticle({
         <blockquote className="border-l-4 border-[#F4C2C2] pl-4 italic text-gray-600">
           Prices updating [date]: book before then for current rates. Booking link below 💅
         </blockquote>
+        <p className="text-gray-700 mt-4 leading-relaxed">Change the prices on your <Link to="/nail-service-menu-online" className="underline text-[#F52B8C]">online service menu</Link> the same day the new prices start, so nobody books at the old rate by mistake.</p>
       </section>
 
       <section id="when-client-pushes-back">
@@ -93,6 +95,7 @@ registerArticle({
         <ArticleCallout variant="info" title="You don't owe anyone a discount">
           If a client pushes back and asks to keep the old price, it's okay to say no. Offering a loyalty discount to one client but not others is inconsistent and sets a precedent. Hold your pricing with warmth and confidence.
         </ArticleCallout>
+        <p className="text-gray-700 mt-4 leading-relaxed">Still unsure about the timing? Read <Link to="/blog/when-should-nail-tech-raise-prices" className="underline text-[#F52B8C]">when should a nail tech raise prices</Link>.</p>
       </section>
     </div>
   ),

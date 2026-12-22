@@ -83,8 +83,7 @@ registerArticle({
       <section id="new-clients">
         <h2 className="font-serif text-2xl font-bold mb-4">Fee on new clients</h2>
         <p className="text-gray-700 leading-relaxed">
-          Fresha charges a one-time fee on brand new clients who find you through the Fresha marketplace; returning clients and <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">bookings from Instagram</Link>, Facebook or your own link are free. Its pricing page doesn&apos;t give the percentage. GlossGenius&apos;s pricing and payments pages don&apos;t mention a marketplace or a fee on new clients.
-        </p>
+          Fresha charges a one-time fee on brand new clients who find you through the Fresha marketplace; returning clients and <Link to="/instagram-booking-for-nail-techs" className="underline text-[#F52B8C]">bookings from Instagram</Link>, Facebook or your own link are free. Its pricing page doesn&apos;t give the percentage. GlossGenius&apos;s pricing and payments pages don&apos;t mention a marketplace or a fee on new clients. If a fee on new clients is the deal-breaker, see <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">booking apps that take no commission</Link>.</p>
       </section>
 
       <section id="card-fees">

@@ -146,6 +146,7 @@ registerArticle({
           <li><strong>Fixed costs do not shrink in a quiet month.</strong> Rent and subscriptions are due whether you see 40 clients or 80, so know the number of appointments that covers them.</li>
         </ul>
         <ArticleTip>Clients per day has a physical limit: your hands and your hours. Before planning a sixth client, read <Link to="/blog/how-many-nail-clients-per-day" className={link}>how many nail clients per day</Link> is realistic for the services you offer.</ArticleTip>
+        <p className="text-gray-700 mt-4 leading-relaxed">One input people forget is the fee a booking marketplace takes on new clients. The models are compared in <Link to="/no-commission-booking-app-nail-techs" className="underline text-[#F52B8C]">booking apps with no commission</Link>.</p>
       </section>
 
       <section id="run-your-numbers">

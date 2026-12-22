@@ -68,7 +68,7 @@ registerArticle({
             ['Prominence', 'More reviews, higher review ratings, more photos, more engagement on your listing all improve prominence. This is the factor you can most actively improve.'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">Also ensure your business name, address, and phone number (NAP) are consistent across your Google profile, Instagram bio, and booking page. Inconsistency can confuse Google\'s local ranking signals.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Also ensure your business name, address, and phone number (NAP) are consistent across your Google profile, Instagram bio, and booking page. Inconsistency can confuse Google\'s local ranking signals. If you have no site to put in the website field, a booking page works: see <Link to="/nail-tech-website" className="underline text-[#F52B8C]">do you need a nail tech website</Link>.</p>
       </section>
 
       <section id="photos">
@@ -87,7 +87,7 @@ registerArticle({
 
       <section id="reviews">
         <h2 className="font-serif text-2xl font-bold mb-4">Reviews strategy</h2>
-        <p className="text-gray-700 mb-4 leading-relaxed">Reviews are the single most impactful signal for both local ranking and client conversion. Profiles with more genuine reviews rank higher and convert at a higher rate when clients are deciding who to book.</p>
+        <p className="text-gray-700 mb-4 leading-relaxed">Reviews are the single most impactful signal for both local ranking and client conversion. Profiles with more genuine reviews rank higher and convert at a higher rate when clients are deciding who to book. Copy a message from the <Link to="/blog/nail-tech-review-request-templates" className="underline text-[#F52B8C]">review request templates</Link> and send it the same day.</p>
         <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
           <li>Ask every satisfied client to leave a Google review: directly, with a link</li>
           <li>Respond to every review, positive and negative: this shows you\'re active and professional</li>

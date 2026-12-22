@@ -111,6 +111,7 @@ registerArticle({
           <li><strong>Inhibition layer:</strong> The tacky inhibition layer on gel products is normal. It's removed with cleanser before top coat. Don't confuse the inhibition layer with under-cure.</li>
           <li><strong>Dark/pigmented colours:</strong> Dark gel polishes absorb more UV/LED energy and may require longer curing time. Follow manufacturer guidance for dark or highly pigmented shades.</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">Under-curing is also a main cause of peeling: see <Link to="/blog/why-does-gel-polish-peel-off" className="underline text-[#F52B8C]">why clients' gel polish peels</Link>.</p>
       </section>
 
       <section id="client-aftercare">
@@ -151,6 +152,7 @@ registerArticle({
         />
         <ArticleTip>Change one thing at a time. If you switch prep, product and lamp all at once, you will not know which change fixed the problem.</ArticleTip>
         <p className="text-gray-700 mt-4 leading-relaxed">See also: <Link to="/blog/how-to-prevent-nail-lifting" className="underline text-[#F52B8C]">how to prevent nail lifting</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Chrome finishes fail for their own reasons: see <Link to="/blog/how-to-make-chrome-nails-last-longer" className="underline text-[#F52B8C]">how to make chrome nails last longer</Link>.</p>
       </section>
     </div>
   ),

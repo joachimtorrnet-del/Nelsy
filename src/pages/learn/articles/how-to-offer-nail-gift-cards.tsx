@@ -77,6 +77,7 @@ registerArticle({
           <li><strong>In bio:</strong> Add a gift card purchase link to your Instagram or TikTok bio</li>
           <li><strong>Email or message to existing clients:</strong> A direct message to your client list before seasonal peaks ("perfect gift idea for someone you love. Nail gift cards available now") consistently converts</li>
         </ul>
+        <p className="text-gray-700 mt-4 leading-relaxed">The two busiest moments are covered in <Link to="/blog/valentines-day-marketing-nail-techs" className="underline text-[#F52B8C]">Valentine's Day marketing ideas</Link> and <Link to="/blog/black-friday-ideas-nail-techs" className="underline text-[#F52B8C]">Black Friday ideas for nail techs</Link>.</p>
       </section>
 
       <section id="converting">

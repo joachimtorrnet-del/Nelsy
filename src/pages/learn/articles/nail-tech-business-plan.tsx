@@ -102,7 +102,7 @@ registerArticle({
             ['Total', '~£220–600'],
           ]}
         />
-        <p className="text-gray-700 mt-4 leading-relaxed">Break-even = when monthly revenue covers all costs plus your target personal income. Know this number before you start, so you know exactly what "success" looks like in month one.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Break-even = when monthly revenue covers all costs plus your target personal income. Know this number before you start, so you know exactly what "success" looks like in month one. Typical start-up figures are in <Link to="/blog/how-much-does-it-cost-to-start-nail-business" className="underline text-[#F52B8C]">how much it costs to start a nail business</Link>.</p>
       </section>
 
       <section id="marketing-plan">
@@ -115,6 +115,7 @@ registerArticle({
           <li><strong>Model posts:</strong> Ask models to post and tag you after each practice set</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">See: <Link to="/blog/how-to-get-more-nail-clients" className="underline text-[#F52B8C]">how to get more nail clients</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Plan where bookings will come from: a link in your Instagram bio, <Link to="/tiktok-booking-link-for-nail-techs" className="underline text-[#F52B8C]">a booking link on TikTok</Link>, Google, referrals.</p>
       </section>
 
       <section id="goals">

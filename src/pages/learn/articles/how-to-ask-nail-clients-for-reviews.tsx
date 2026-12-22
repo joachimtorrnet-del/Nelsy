@@ -65,7 +65,7 @@ registerArticle({
         <ArticleCallout variant="tip" title="After a client shares their nails on Instagram">
           "Love that you shared these! 😍 If you ever have a spare moment, a Google review would mean the world to me: [link]. You're the best!"
         </ArticleCallout>
-        <p className="text-gray-700 mt-4 leading-relaxed">Note: always include the direct review link. Don\'t just say "leave us a Google review." Every extra step the client has to take reduces the chance they\'ll do it. A direct link to your Google review page reduces the ask to two taps.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Note: always include the direct review link. Don\'t just say "leave us a Google review." Every extra step the client has to take reduces the chance they\'ll do it. A direct link to your Google review page reduces the ask to two taps. Ready-to-send wording is in the <Link to="/blog/nail-tech-review-request-templates" className="underline text-[#F52B8C]">review request message templates</Link>.</p>
       </section>
 
       <section id="where-to-direct">
