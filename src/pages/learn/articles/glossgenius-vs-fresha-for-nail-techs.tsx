@@ -115,6 +115,7 @@ registerArticle({
           <li><strong>Choose Fresha</strong> if you&apos;re in Europe or the UK, want the lowest entry price and card fees, and want a marketplace to bring new clients.</li>
         </ul>
         <p className="text-gray-700 mt-4 leading-relaxed">Full reviews: <Link to="/blog/is-glossgenius-worth-it-nail-techs" className={ext}>Is GlossGenius worth it?</Link> and <Link to="/blog/should-nail-techs-use-fresha" className={ext}>Fresha review</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Working in Ireland and want your prices shown in euro? See what a Nelsy page looks like on the <Link to="/booking-app-for-nail-techs-ireland" className={ext}>booking app page for nail techs in Ireland</Link>.</p>
         <p className="text-gray-700 mt-4 leading-relaxed" data-compare-links>
           Working alone and booked mostly from Instagram or TikTok? See how Nelsy compares with <Link to="/fresha-alternative-nail-techs" className="underline text-[#F52B8C]">Fresha</Link> and <Link to="/glossgenius-alternative-nail-techs" className="underline text-[#F52B8C]">GlossGenius</Link>, with prices quoted from each vendor's own page.
         </p>

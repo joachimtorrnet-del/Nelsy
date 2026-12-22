@@ -94,6 +94,7 @@ registerArticle({
             ['Payment rule per service', 'Pay on arrival, deposit, or full payment upfront set service by service'],
           ]}
         />
+        <p className="text-gray-700 mt-4 leading-relaxed">Pay on arrival matters most where online card payment is not open to you. In South Africa, for example, clients book online with Nelsy and pay at the studio: see the <Link to="/booking-app-for-nail-techs-south-africa" className={link}>booking app for nail techs in South Africa</Link>.</p>
         <ArticleTip>Write out your service menu before trying a platform, then rebuild it exactly in the trial. If you hit limits during setup, you will live with them every day.</ArticleTip>
       </section>
 

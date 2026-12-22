@@ -62,7 +62,7 @@ registerArticle({
           'GDPR: basic client data policy if you store names and contact details',
         ]} />
         <p className="text-gray-700 mt-4 leading-relaxed">Insurance is available from providers like PolicyBee and Salon Gold, typically under £150/year for a home nail tech. Don't skip it: a single adverse reaction claim without insurance could be financially devastating.</p>
-        <p className="text-gray-700 mt-4 leading-relaxed">Rules for licences and insurance change from one country to the next, so check your own. The booking side changes less; we keep a short page for nail techs in <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">the UK</Link>, <Link to="/booking-app-for-nail-techs-ireland" className="underline text-[#F52B8C]">Ireland</Link>, <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link>, <Link to="/booking-app-for-nail-techs-australia" className="underline text-[#F52B8C]">Australia</Link> and <Link to="/booking-app-for-nail-techs-south-africa" className="underline text-[#F52B8C]">South Africa</Link>.</p>
+        <p className="text-gray-700 mt-4 leading-relaxed">Rules for licences and insurance change from one country to the next, so check your own. The booking side changes less: see how it works for nail techs in <Link to="/booking-app-for-nail-techs-uk" className="underline text-[#F52B8C]">the UK</Link> or in <Link to="/booking-app-for-nail-techs-canada" className="underline text-[#F52B8C]">Canada</Link>.</p>
       </section>
 
       <section id="setup">
