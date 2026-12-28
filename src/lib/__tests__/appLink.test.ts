@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { cleanCountry, cleanRef, cleanSource, destination, platformOf } from '../../../api/app';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import handler, { cleanCountry, cleanRef, cleanSource, destination, isTikTok, platformOf } from '../../../api/app';
 
 const IPHONE_IG = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0.0.0';
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36';
@@ -53,5 +53,34 @@ describe('getnelsy.com/app smart link', () => {
     expect(cleanRef('a b')).toBeNull();
     expect(cleanRef('<script>')).toBeNull();
     expect(cleanRef(null)).toBeNull();
+  });
+});
+
+describe('getnelsy.com/app inside TikTok', () => {
+  // No network in tests: Apple's lookup says the app exists, and no click is sent to PostHog.
+  beforeEach(() => { vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(String(u).includes('itunes') ? { resultCount: 1 } : {})))); });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  const TIKTOK = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 musical_ly_40.0.0 JsSdk/2.0 NetType/WIFI Channel/App Store ByteLocale/en Region/US BytedanceWebview/d8a21c6';
+
+  it('recognises the TikTok in-app browser only', () => {
+    expect(isTikTok(TIKTOK)).toBe(true);
+    expect(isTikTok(IPHONE_IG)).toBe(false);
+    expect(isTikTok(null)).toBe(false);
+  });
+
+  it('serves a one-tap page that tries the App Store app, then Safari', async () => {
+    const res = await handler(new Request('https://getnelsy.com/app?src=tiktok', { headers: { 'user-agent': TIKTOK, 'x-vercel-ip-country': 'US' } }));
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('itms-apps://apps.apple.com/us/app/id6843351642?ct=tiktok&mt=8');
+    expect(html).toContain('x-safari-https://apps.apple.com/us/app/id6843351642?ct=tiktok&mt=8');
+    expect(html).toContain('Open in browser');
+  });
+
+  it('still redirects Instagram straight to the App Store', async () => {
+    const res = await handler(new Request('https://getnelsy.com/app?src=bio', { headers: { 'user-agent': IPHONE_IG, 'x-vercel-ip-country': 'US' } }));
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toContain('https://apps.apple.com/us/app/id6843351642');
   });
 });
