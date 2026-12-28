@@ -81,14 +81,10 @@ export function destination(input: { platform: Platform; country: string; src: s
  * The page shown inside TikTok on an iPhone. TikTok blocks every way out to the App Store from its
  * browser (tested 2026-12-28 on the owner's iPhone: itms-apps:// gives "The action could not be
  * completed"). The one route that always works is TikTok's own menu, ••• then "Open in browser",
- * so the page shows that first, with an arrow to the button. The pink button still tries Safari
- * (x-safari-https://) in case a TikTok version allows it.
- * Every value written into the page comes from destination(), which only builds Apple URLs.
+ * so the page shows only that, with an arrow to the menu, and the App Store search as a fallback.
+ * After "Open in browser", Safari loads the same link and is sent straight to the App Store.
  */
-export function tiktokPage(storeUrl: string): string {
-  const store = new URL(storeUrl);
-  const safari = `x-safari-${store.toString()}`;
-  const json = (s: string) => JSON.stringify(s).replace(/</g, '\\u003c');
+export function tiktokPage(): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -105,24 +101,18 @@ export function tiktokPage(storeUrl: string): string {
   .step{display:flex;align-items:center;gap:14px;padding:14px 0;font-size:16px;line-height:1.35}
   .step+.step{border-top:1px solid #F3ECEE}
   .n{flex:none;width:28px;height:28px;border-radius:50%;background:#F52B8C;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
-  a.btn{display:block;width:100%;max-width:340px;margin-top:22px;padding:17px;border-radius:999px;background:#1A1A1A;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
-  .why{margin-top:14px;font-size:13px;color:#9A9A9A;max-width:320px}
+  .alt{margin-top:22px;font-size:15px;color:#6B6B6B}
 </style></head>
 <body>
   <svg class="arrow" width="64" height="56" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 52 C 22 46, 44 34, 54 8"/><path d="M42 14 L54 6 L58 20"/></svg>
   <img class="logo" src="https://getnelsy.com/apple-touch-icon.png" alt="Nelsy">
-  <h1>Get Nelsy on the App Store</h1>
-  <p class="sub">The booking app for nail techs. 14 days free.</p>
+  <h1>Download Nelsy 💕</h1>
+  <p class="sub">The booking app for nail techs.<br>Start your 14-day free trial.</p>
   <div class="steps">
     <div class="step"><span class="n">1</span><span>Tap <b>•••</b> at the top right</span></div>
     <div class="step"><span class="n">2</span><span>Tap <b>Open in browser</b></span></div>
-    <div class="step"><span class="n">3</span><span>The App Store opens on Nelsy</span></div>
   </div>
-  <a class="btn" id="go" href="${store.toString().replace(/&/g, '&amp;')}">Try opening the App Store</a>
-  <p class="why">TikTok does not let links open the App Store directly.</p>
-<script>
-  document.getElementById('go').addEventListener('click', function(e){ e.preventDefault(); window.location.href=${json(safari)}; });
-</script>
+  <p class="alt">Or search <b>Nelsy</b> on the App Store.</p>
 </body></html>`;
 }
 
@@ -184,7 +174,7 @@ export default async function handler(request: Request): Promise<Response> {
   await track({ src, platform, country, app_available: appAvailable, destination: tiktok ? 'tiktok_page' : toStore ? 'app_store' : 'website' });
 
   if (tiktok) {
-    return new Response(tiktokPage(to), {
+    return new Response(tiktokPage(), {
       status: 200,
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
     });
