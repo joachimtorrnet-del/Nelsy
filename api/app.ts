@@ -78,15 +78,15 @@ export function destination(input: { platform: Platform; country: string; src: s
 }
 
 /**
- * The page shown inside TikTok on an iPhone. One button; on tap it tries, in order:
- *  1. the App Store app directly (itms-apps://),
- *  2. Safari (x-safari-https://), which then opens the App Store by itself,
- *  3. if she is still here, a short line telling her where "Open in browser" is.
+ * The page shown inside TikTok on an iPhone. TikTok blocks every way out to the App Store from its
+ * browser (tested 2026-12-28 on the owner's iPhone: itms-apps:// gives "The action could not be
+ * completed"). The one route that always works is TikTok's own menu, ••• then "Open in browser",
+ * so the page shows that first, with an arrow to the button. The pink button still tries Safari
+ * (x-safari-https://) in case a TikTok version allows it.
  * Every value written into the page comes from destination(), which only builds Apple URLs.
  */
 export function tiktokPage(storeUrl: string): string {
   const store = new URL(storeUrl);
-  const itms = `itms-apps://${store.host}${store.pathname}${store.search}`;
   const safari = `x-safari-${store.toString()}`;
   const json = (s: string) => JSON.stringify(s).replace(/</g, '\\u003c');
   return `<!doctype html>
@@ -96,31 +96,32 @@ export function tiktokPage(storeUrl: string): string {
 <title>Get Nelsy on the App Store</title>
 <style>
   *{box-sizing:border-box;margin:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;background:#FFFBFB;color:#1A1A1A;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center}
-  .logo{width:76px;height:76px;border-radius:18px;margin-bottom:20px}
-  h1{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:8px}
-  p{font-size:15px;color:#6B6B6B;line-height:1.45;max-width:320px}
-  a.btn{display:block;width:100%;max-width:340px;margin-top:28px;padding:18px;border-radius:999px;background:#F52B8C;color:#fff;font-size:17px;font-weight:600;text-decoration:none}
-  #help{display:none;margin-top:20px;font-size:14px;color:#1A1A1A;max-width:320px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;background:#FFFBFB;color:#1A1A1A;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 32px;text-align:center}
+  .arrow{align-self:flex-end;margin-right:2px;color:#F52B8C}
+  .logo{width:72px;height:72px;border-radius:17px;margin:8px 0 18px}
+  h1{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:8px;max-width:340px}
+  p.sub{font-size:15px;color:#6B6B6B;line-height:1.45;max-width:320px}
+  .steps{width:100%;max-width:340px;margin-top:26px;background:#fff;border-radius:20px;box-shadow:inset 0 0 0 1px #EFE6E8;padding:6px 18px;text-align:left}
+  .step{display:flex;align-items:center;gap:14px;padding:14px 0;font-size:16px;line-height:1.35}
+  .step+.step{border-top:1px solid #F3ECEE}
+  .n{flex:none;width:28px;height:28px;border-radius:50%;background:#F52B8C;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  a.btn{display:block;width:100%;max-width:340px;margin-top:22px;padding:17px;border-radius:999px;background:#1A1A1A;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+  .why{margin-top:14px;font-size:13px;color:#9A9A9A;max-width:320px}
 </style></head>
 <body>
+  <svg class="arrow" width="64" height="56" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 52 C 22 46, 44 34, 54 8"/><path d="M42 14 L54 6 L58 20"/></svg>
   <img class="logo" src="https://getnelsy.com/apple-touch-icon.png" alt="Nelsy">
-  <h1>Nelsy: the booking app for nail techs</h1>
-  <p>Booking link for your bio, deposits, reminders. 14 days free.</p>
-  <a class="btn" id="go" href="${store.toString().replace(/&/g, '&amp;')}">Get it on the App Store</a>
-  <p id="help">Nothing opened? Tap <b>•••</b> at the top right, then <b>Open in browser</b>.</p>
+  <h1>Get Nelsy on the App Store</h1>
+  <p class="sub">The booking app for nail techs. 14 days free.</p>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><span>Tap <b>•••</b> at the top right</span></div>
+    <div class="step"><span class="n">2</span><span>Tap <b>Open in browser</b></span></div>
+    <div class="step"><span class="n">3</span><span>The App Store opens on Nelsy</span></div>
+  </div>
+  <a class="btn" id="go" href="${store.toString().replace(/&/g, '&amp;')}">Try opening the App Store</a>
+  <p class="why">TikTok does not let links open the App Store directly.</p>
 <script>
-  (function(){
-    var itms=${json(itms)}, safari=${json(safari)};
-    document.getElementById('go').addEventListener('click', function(e){
-      e.preventDefault();
-      var left=false;
-      document.addEventListener('visibilitychange', function(){ if(document.hidden) left=true; });
-      window.location.href=itms;
-      setTimeout(function(){ if(!left) window.location.href=safari; }, 900);
-      setTimeout(function(){ if(!left) document.getElementById('help').style.display='block'; }, 2200);
-    });
-  })();
+  document.getElementById('go').addEventListener('click', function(e){ e.preventDefault(); window.location.href=${json(safari)}; });
 </script>
 </body></html>`;
 }

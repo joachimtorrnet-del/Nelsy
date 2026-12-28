@@ -69,11 +69,11 @@ describe('getnelsy.com/app inside TikTok', () => {
     expect(isTikTok(null)).toBe(false);
   });
 
-  it('serves a one-tap page that tries the App Store app, then Safari', async () => {
+  it('serves a page that shows the way out of TikTok and tries Safari', async () => {
     const res = await handler(new Request('https://getnelsy.com/app?src=tiktok', { headers: { 'user-agent': TIKTOK, 'x-vercel-ip-country': 'US' } }));
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain('itms-apps://apps.apple.com/us/app/id6843351642?ct=tiktok&mt=8');
+    expect(html).not.toContain('itms-apps://');
     expect(html).toContain('x-safari-https://apps.apple.com/us/app/id6843351642?ct=tiktok&mt=8');
     expect(html).toContain('Open in browser');
   });
